@@ -301,7 +301,7 @@ const Home = () => {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

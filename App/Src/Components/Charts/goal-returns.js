@@ -95,16 +95,16 @@ function GoalRetrunsChart(props) {
 
                         {/* Finvesto */}
                         <View>
-                            <View style={[Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius8, Styles.backgroundColorPrimary]}>
-                                <Text style={[Styles.manropeSemiBold, Styles.colorWhite, Styles.fontSize14, Styles.lineHeight20]}>
+                            <View style={[Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius8, Styles.backgroundColorGradientGreen]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.colorGreen, Styles.fontSize14, Styles.lineHeight20]}>
                                     {investmentStyle}
                                 </Text>
-                                <Text style={[Styles.manropeSemiBold, Styles.colorWhite, Styles.fontSize14, Styles.lineHeight20]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.colorGreen, Styles.fontSize14, Styles.lineHeight20]}>
                                     ₹ {data?.finvesto < 1000000000 ? _formatToRupees(data?.finvesto) : _amountInWords(data?.finvesto)}
                                 </Text>
                             </View>
 
-                            <View style={[Styles.marginTop4, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.Width48, Styles.alignSelfCenter, { backgroundColor: COLORS.PRIMARY_COLOR, height: data.corpus > 0 ? `${graphHeights.finvesto}%` : '10%' }]} />
+                            <View style={[Styles.marginTop4, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.Width48, Styles.alignSelfCenter, { backgroundColor: COLORS.GREEN, height: data.corpus > 0 ? `${graphHeights.finvesto}%` : '10%' }]} />
                         </View>
                     </View>
 

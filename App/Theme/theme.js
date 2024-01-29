@@ -298,6 +298,9 @@ export default StyleSheet.create({
     backgroundColorModal: {
         ...BASE.backgroundColorModal,
     },
+    backgroundColorGradientGreen: {
+        ...BASE.backgroundColorGradientGreen,
+    },
     backgroundColorWhite: {
         ...BASE.backgroundColorWhite,
     },
@@ -318,6 +321,12 @@ export default StyleSheet.create({
     },
     backgroundColorPrimary: {
         ...BASE.backgroundColorPrimary,
+    },
+    backgroundColorGreen: {
+        ...BASE.backgroundColorGreen,
+    },
+    backgroundColorButton:{
+        ...BASE.backgroundColorButton
     },
     backgroundColorPeriwinkle: {
         ...BASE.backgroundColorPeriwinkle,
@@ -757,6 +766,9 @@ export default StyleSheet.create({
     colorWhite: {
         ...BASE.colorWhite,
     },
+    colorGreen: {
+        ...BASE.colorGreen,
+    },
     colorFerrariRed: {
         ...BASE.colorFerrariRed
     },
@@ -816,6 +828,9 @@ export default StyleSheet.create({
     },
     colorNightBlack: {
         ...BASE.colorNightBlack,
+    },
+    colorLiteLightGrey:{
+        ...BASE.colorLiteLightGrey,
     },
     colorGeyserGrey: {
         ...BASE.colorGeyserGrey,

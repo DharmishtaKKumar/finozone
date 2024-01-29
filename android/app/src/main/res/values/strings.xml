@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Finvesto</string>
+    <string name="app_name">finozone</string>
     
     <!-- production key -->
     <!-- <string moduleConfig="true" name="CodePushDeploymentKey">mkrzgJ-SirPiwmKM-JieUljHRgQPNhJ3LLqKN</string> -->

@@ -38,37 +38,41 @@ export default function Introduction() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
                 backgroundColor={COLORS.PRIMARY_COLOR} />
-
+            <View style={[Styles.center, Styles.paddingTop32, Styles.paddingBottom18]}>
+                <Image source={require('../../../Assets/images/logo.png')}
+                    style={[Styles.width100, Styles.height20]}
+                    resizeMode='cover' />
+            </View>
             <Image source={require('../../../Assets/images/introduction.png')}
-                style={[Styles.width, Styles.height488]} />
+                style={[Styles.width, Styles.height428]} />
 
             <View style={[Styles.positionAbsoluteBottom, Styles.paddingHorizontal16, Styles.paddingBottom32]}>
-                <Text style={[Styles.manropeBold, Styles.fontSize32, Styles.colorWhite]}>
+                <Text style={[Styles.manropeBold, Styles.fontSize32, Styles.colorSecondary]}>
                     Welcome
                 </Text>
                 <View style={[Styles.marginTop4, Styles.marginBottom16]}>
-                    <Text style={[Styles.manropeRegular, Styles.fontSize18, Styles.lineHeight26, Styles.colorGreyWhite]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize18, Styles.lineHeight26, Styles.colorSecondary]}>
                         Secure your future by investing in Mutual Funds and defining personal Goals
                     </Text>
                 </View>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.heightWidth56, Styles.backgroundColorWhite, Styles.borderRadius30, Styles.center]}
+                    style={[Styles.heightWidth56, Styles.backgroundColorButton, Styles.borderRadius30, Styles.center]}
                     onPress={() => _handleNext()}>
                     {
                         apiLoader == true ? (
-                            <ActivityIndicator color={COLORS.PRIMARY_COLOR}
+                            <ActivityIndicator color={COLORS.WHITE}
                                 size={'small'} />
                         ) : (
                             <Icon name={'arrow-left'}
                                 size={CONSTANTS.Width16}
-                                color={COLORS.PRIMARY_COLOR}
+                                color={COLORS.WHITE}
                                 style={[Styles.transForm180]} />
                         )
                     }
