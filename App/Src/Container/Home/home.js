@@ -1,0 +1,472 @@
+/*
+ *   File : home.js
+ *   Author URI : https://evoqins.com
+ *   Description : Home screen
+ *   Integrations : react-native-permissions, react-native-onesignal, react-native-reanimated-carousel, @react-native-community/netinfo, react-native-toast-message, react-native-splash-screen
+ *   Version : v1.1
+ */
+
+import React, { useState, useEffect, useRef } from "react";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground, SafeAreaView, Image, FlatList, ActivityIndicator, Platform } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
+import { check, PERMISSIONS } from 'react-native-permissions';
+import OneSignal from 'react-native-onesignal';
+import Carousel from 'react-native-reanimated-carousel';
+import NetInfo from "@react-native-community/netinfo";
+import Toast from 'react-native-toast-message';
+import SplashScreen from 'react-native-splash-screen';
+
+// manual imports
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { TabHeader } from "../../Components/Header";
+import { GoalCard, KYCEsign, KYCResume, KYCSuccess, KycFailed, KycVerification } from "../../Components/Card";
+import { _formatToRupees } from "../../../Helper/converter";
+import { Service } from "../../../Service";
+import { Store } from '../../../Store';
+import { _getProfile } from "../../../Helper";
+import { ToastView } from "../../Components/Toast";
+import { useSelector } from "react-redux";
+import InvestmentSummaryCard from "../../Components/Card/investment-summary";
+
+const Home = () => {
+
+    //reference declaration
+    const bannerRef = useRef();
+
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useSelector variables
+    const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
+
+    // useStates declaration
+    const [screenLoading, setScreenLoading] = useState(false);
+    const [goalsList, setGoalsList] = useState([]);
+    const [investmentData, setInvestmentData] = useState({});
+    const [mfData, setMfData] = useState([]);
+    const [amcList, setAmcList] = useState([]);
+    const [bannersData, setBannersData] = useState([]);
+    const [bannerIndex, setBannerIndex] = useState(0);
+    const [notificationCount, setNotificationCount] = useState(0);
+    const [kyc, setKyc] = useState({});
+    const [errors, setErrors] = useState([]);
+
+    useEffect(() => {
+        SplashScreen.hide();
+        const unsubscribe = NetInfo.addEventListener(state => {
+            if (!state.isConnected) {
+                navigation.push('noInternet');
+            }
+        });
+
+        return unsubscribe;
+    }, []);
+
+    useEffect(() => {
+        const unSubscribe = navigation.addListener('focus', () => {
+            if (USER_TOKEN != null) {
+                _getHomeData();
+                _getProfile();
+                if (Platform.OS == 'android') {
+                    _checkPermission();
+                }
+            }
+        });
+
+        return unSubscribe;
+    }, [navigation, USER_TOKEN]);
+
+    useEffect(() => {
+        if (USER_TOKEN == null) {
+            _getHomeData();
+        }
+    }, [USER_TOKEN]);
+
+    // permission check
+    const _checkPermission = async () => {
+        let permission_check = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+        // console.log('permission_check |', permission_check);
+        if (permission_check == 'granted' || permission_check == 'unavailable') {
+            _savePlayerId();
+        } else if (permission_check == 'denied' || permission_check == 'blocked' || permission_check == 'limited') {
+            return _requestPermission();
+        }
+    }
+
+    // request permission
+    const _requestPermission = async () => {
+        let permission_request = await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+        if (permission_request == 'granted' || permission_request == 'unavailable') {
+            _savePlayerId();
+        }
+    }
+
+    // handling navigation
+    const _handleGoalPress = async (id, screen) => {
+        let user_status = await _getProfile();
+        // console.log('user_status || ', user_status);
+
+        if (user_status.status == true) {
+            navigation.navigate(screen, { goal_id: id });
+        } else {
+            navigation.navigate('signIn');
+        }
+    }
+
+    // handle navigation to view more
+    const _handleViewMore = (screen) => {
+        navigation.navigate(screen);
+    }
+
+    // navigate to explore stack
+    const _navigateToExplore = (value, type) => {
+        let filter_data = {
+            category_code: type == 1 ? [value] : [null],
+            amc_code: type == 2 ? [value] : [null]
+        }
+
+        Store.dispatch({ type: 'EXPLORE_FUNDS_FILTER', payload: filter_data });
+        navigation.navigate('explore-stack', {
+            screen: 'explore-fund'
+        });
+    }
+
+    // handling banner redirection
+    const _handleBannerPress = async (url) => {
+        if (url != null && url.length != 0) {
+            navigation.navigate('webview', {
+                url: url,
+                type: 2
+            });
+        } else {
+            Toast.show({ type: 'failure', text1: 'unable to open' });
+        }
+    }
+
+    // handling account creation navigation
+    const _handleAccountNavigation = async () => {
+        let user_status = await _getProfile();
+        if (user_status.status == true) {
+            navigation.navigate('personalDetail');
+        } else {
+            navigation.navigate('signIn');
+        }
+    }
+
+    // API - Api to get the goals list
+    const _getHomeData = async () => {
+        let api = 'home/get';
+        let is_get = true;
+        let params = null;
+
+        try {
+            setScreenLoading(true);
+            var response = await Service(is_get, api, params);
+
+            // console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setGoalsList(response.data.goal);
+                // setSignupProgress(response.data.signup_progress);
+                setInvestmentData(response.data.investment_data);
+                setAmcList(response.data.amc_list);
+                setMfData(response.data.mf_categories);
+                setBannersData(response.data.banner_data)
+                setNotificationCount(response.data.notification_count);
+                setKyc(response.data.kyc);
+                setErrors(response.data.kyc.errors);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log(api + ' error |', error);
+            setScreenLoading(false);
+        }
+    };
+
+
+    // API - api to send the notification player id to backend
+    const _savePlayerId = async () => {
+        if (Platform.OS == 'ios') {     // not implementing in ios as the ios onesignal configuration is not completed
+            return;
+        }
+
+        let device_state = await OneSignal.getDeviceState();
+
+        let is_get = false;
+        let api = 'notification/save-id';
+        let params = {
+            player_id: device_state.userId,
+            platform: Platform.OS
+        };
+
+        try {
+            let response = await Service(is_get, api, params);
+            // console.log(api + ' response |', JSON.stringify(response));
+        } catch (error) {
+            // console.log(api + ' error |', error);
+        }
+    }
+
+    // INLINE COMPONENT - mutual card
+    const MutualFundCard = ({ item }) => {
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.flexOne]}
+                onPress={() => _navigateToExplore(item.category_code, 1)}>
+                <ImageBackground source={{ uri: item.icon }}
+                    style={[Styles.height82, Styles.fullWidth, Styles.borderRadius16, Styles.marginTop8, Styles.marginRight8]}
+                    resizeMode='contain'>
+                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme, Styles.paddingHorizontal16, Styles.marginTop42]}>
+                        {item.name}
+                    </Text>
+                </ImageBackground>
+            </TouchableOpacity>
+        )
+    }
+
+    // INLINE COMPONENT - top AMC's card
+    const AMCCard = ({ item, index }) => {
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => _navigateToExplore(item.amc_code, 2)}
+                style={[Styles.height84, Styles.Width72, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.center, index == amcList.length - 1 ? Styles.marginRight16 : Styles.marginRight8]}>
+
+                <Image source={{ uri: item.image }}
+                    style={[Styles.heightWidth32]}
+                    resizeMode='contain' />
+                {/* <View style={[Styles.heightWidth32]}>
+                    <Image source={{ uri: item.image }}
+                        style={[Styles.fullHeight, Styles.fullWidth]}
+                        resizeMode='contain' />
+                </View> */}
+
+                {/* name */}
+                <View style={[Styles.marginTop8, Styles.alignItemsCenter]}>
+                    <Text style={[Styles.manropeRegular, Styles.textAlignCenter, Styles.fontSize10, Styles.lineHeight17, Styles.colorBlackTheme]}>
+                        {item.name}
+                    </Text>
+                </View>
+            </TouchableOpacity>
+        )
+    };
+
+    // INLINE COMPONENT - component to swith the kyc card
+    const KycCards = (kyc_props) => {
+        // let temp_data = {
+        //     "status": 3,
+        //     "status_text": "VERIFIED",
+        //     "reason": "Your KYC application has been successfully approved by KRA. You can now start your wealth creation journey.",
+        //     "errors": [
+        //         'The image uploaded is not clear', 'Document do not match user data', 'do not match user data',  'not match user data'
+        //     ]
+        // }
+        let data = kyc_props.data;
+        // let data = temp_data;  //tempt data
+        if (data.status == 0) {
+            return (
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => _handleAccountNavigation()}>
+                    <ImageBackground source={require('../../../Assets/images/creataccountbg.png')}
+                        style={[Styles.width328, Styles.height144, Styles.borderRadius16, Styles.paddingHorizontal16]}
+                        resizeMode='contain'>
+                        <Text style={[Styles.manropeSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorBlackTheme, Styles.paddingTop24]}>
+                            Start your wealth creation today
+                        </Text>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                            <Text style={[Styles.manropeBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorPrimary, Styles.marginRight10]}>
+                                Create your account
+                            </Text>
+                            <Icon name={'arrow-left'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.PRIMARY_COLOR}
+                                style={[Styles.transForm180]} />
+                        </View>
+                    </ImageBackground>
+                </TouchableOpacity>
+            )
+        } else if (data.status == 1) {
+            return (<KYCResume />)
+        } else if (data.status == 2) {
+            return (<KYCEsign data={kyc} />)
+        } else if (data.status == 3) {
+            return (
+                <KycFailed data={kyc}
+                    errors={data.errors} />)
+        } else if (data.status == 4) {
+            return (<KycVerification data={kyc} />)
+        } else if (data.status == 5) {
+            return (<KYCSuccess data={kyc} />)
+        }
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <StatusBar barStyle={'dark-content'}
+                backgroundColor={COLORS.LIGHT_BLUE} />
+
+            {/* tab header */}
+            <TabHeader title={''}
+                type={2}
+                notificationCount={notificationCount} />
+
+            {
+                screenLoading == true ? (
+                    <View style={[Styles.flexOne, Styles.center]}>
+                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                    </View>
+                ) : (
+                    <ScrollView style={[Styles.flexOne]}
+                        showsVerticalScrollIndicator={false}
+                        scrollEnabled={true}
+                        bounces={false}
+                        overScrollMode={'never'}>
+
+                        {/* banner */}
+                        {
+                            bannersData.length != 0 &&
+                            <View style={[Styles.marginTop16]}>
+                                <Carousel loop={bannersData.length > 1}
+                                    autoPlayInterval={2000}
+                                    width={CONSTANTS.Width}
+                                    height={CONSTANTS.Width178}
+                                    autoPlay={bannersData.length > 1}
+                                    // autoPlay={false}
+                                    data={bannersData}
+                                    scrollAnimationDuration={500}
+                                    onSnapToItem={(index) => setBannerIndex(index)}
+                                    ref={bannerRef}
+                                    autoFillData={false}
+                                    renderItem={({ item, index }) => (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
+                                            onPress={() => _handleBannerPress(item.redirection_url)}
+                                            style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                                            <Image source={{ uri: item.image_url }}
+                                                style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
+                                        </TouchableOpacity>
+                                    )} />
+                                {
+                                    bannersData.length > 1 &&
+                                    <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTopMinus20]}>
+                                        {
+                                            bannersData.map((_, index) => {
+                                                return (
+                                                    <View key={index}
+                                                        style={[Styles.borderRadius8, Styles.marginRight4, index == bannerIndex ? [Styles.heightWidth8, Styles.backgroundColorWhite] : [Styles.heightWidth5, Styles.backgroundColorGreyWhite]]} />
+                                                )
+                                            })
+                                        }
+                                    </View>
+                                }
+                            </View>
+                        }
+
+                        {/* goal list */}
+                        <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme]}>
+                                    Invest in life goals
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleViewMore('life-goals-stack')}>
+                                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
+                                        View more
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+
+                            <FlatList data={goalsList}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                showsVerticalScrollIndicator={false}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                numColumns={2}
+                                contentContainerStyle={[Styles.marginBottom24]}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <View style={[Styles.flexOne, index % 2 == 0 ? Styles.marginRight8 : null]}>
+                                            <GoalCard goal={item}
+                                                onPress={_handleGoalPress} />
+                                        </View>
+                                    )
+                                }} />
+
+                            {/* Investments */}
+                            {
+                                investmentData != null && USER_TOKEN != null ?
+                                    <View style={[Styles.marginBottom8]}>
+                                        <View style={[Styles.row, Styles.spaceBetween]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
+                                                My investments
+                                            </Text>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handleViewMore('portfolio-stack')}>
+                                                <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>View details</Text>
+                                            </TouchableOpacity>
+                                        </View>
+
+                                        <InvestmentSummaryCard data={{ 'summary': investmentData }} />
+                                    </View>
+                                    :
+                                    null
+                            }
+
+                            {/* mutual fund */}
+                            <View style={[Styles.marginBottom24]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
+                                    Explore mutual funds
+                                </Text>
+
+                                <FlatList data={mfData}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    numColumns={2}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.flexOne, index % 2 == 0 ? Styles.marginRight8 : null]}>
+                                                <MutualFundCard item={item} />
+                                            </View>
+                                        )
+                                    }} />
+                            </View>
+
+                            {/* create account card */}
+                            {
+                                <View style={[kyc.status != 6 && Styles.marginBottom24]}>
+                                    <KycCards data={kyc} />
+                                </View>
+                            }
+
+                        </View>
+
+                        {/* Explore funds of top AMC's */}
+                        <View style={[Styles.marginBottom73]}>
+                            <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
+                                    Explore funds of top AMC's
+                                </Text>
+                            </View>
+                            <FlatList data={amcList}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                showsHorizontalScrollIndicator={false}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                horizontal={true}
+                                contentContainerStyle={[Styles.paddingLeft16]}
+                                renderItem={AMCCard} />
+                        </View>
+                    </ScrollView>
+                )
+            }
+            <ToastView />
+        </SafeAreaView>
+    )
+}
+
+export default Home;

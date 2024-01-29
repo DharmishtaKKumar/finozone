@@ -1,0 +1,78 @@
+/*
+ *   File : investment-summary.js
+ *   Author URI : https://evoqins.com
+ *   Description : investment summary component
+ *   Integrations : null
+ *   Version : v1.1
+ */
+
+import React, { useState, useEffect } from "react";
+import { View, Text, ImageBackground } from "react-native";
+
+// manual imports
+import { Styles } from "../../../Theme";
+import { _formatToRupees } from "../../../Helper/converter";
+
+export default function InvestmentSummaryCard(props) {
+
+    // useState variables
+    const [data, setData] = useState(props.data);
+
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
+
+    return (
+        <View style={[Styles.padding8, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginTop8, Styles.marginBottom16]}>
+            <View style={[Styles.row, Styles.spaceBetween]}>
+                <ImageBackground source={require('../../../Assets/images/investbg.png')}
+                    resizeMode='contain'
+                    style={[Styles.height82, Styles.Width152, Styles.borderRadius16, Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                        Invested amount
+                    </Text>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginTop8]}>
+                        {data.summary.invested_amount_text}
+                    </Text>
+                </ImageBackground>
+
+                <ImageBackground source={require('../../../Assets/images/currentbg.png')}
+                    resizeMode='contain'
+                    style={[Styles.height82, Styles.Width152, Styles.borderRadius16, Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                        Current value
+                    </Text>
+
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.marginTop8, data.summary.returns_percentage >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]}>
+                        {data.summary.current_amount_text}
+                    </Text>
+                </ImageBackground>  
+            </View>
+
+            {/* p and l */}
+            <View style={[Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingVertical19, Styles.backgroundColorZircon, Styles.borderRadius16]}>
+                <View style={[Styles.rowSpaceCenter]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorPrimary]}>
+                        P&L
+                    </Text>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.returns_amount >= 0 ? Styles.colorSuccessGreen : Styles.colorErrorRed]]}>
+                        {data.summary.returns_amount_text}
+                        <Text style={[data.summary.returns_percentage >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]}>
+                            ({data.summary.returns_percentage_text})
+                        </Text>
+                    </Text>
+                </View>
+
+                {/* xirr */}
+                <View style={[Styles.rowSpaceCenter, Styles.marginTop16]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorPrimary]}>
+                        XIRR
+                    </Text>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.xirr >= 0 ? Styles.colorSuccessGreen : Styles.colorErrorRed]]}>
+                        {data.summary.xirr_text}
+                    </Text>
+                </View>
+            </View>
+        </View>
+    )
+};

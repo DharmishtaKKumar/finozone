@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "997847039998",
+    "project_id": "investo-78f3c",
+    "storage_bucket": "investo-78f3c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:997847039998:android:77a4e2a36f7ea807028aaf",
+        "android_client_info": {
+          "package_name": "com.investo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "997847039998-v4u7g4lu7iq850ft0e60fjgkqost5kqg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYculJN2mSeNo0wN1tzJG4ZrXKlMioleE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "997847039998-v4u7g4lu7iq850ft0e60fjgkqost5kqg.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

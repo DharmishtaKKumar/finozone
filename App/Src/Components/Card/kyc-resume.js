@@ -1,0 +1,61 @@
+/*
+ *   File : kyc-resume.js
+ *   Author URI : https://evoqins.com
+ *   Description : kyc resume card component
+ *   Integrations : null
+ *   Version : v1.1
+ */
+
+import React from 'react';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
+
+//manual imports 
+import { CONSTANTS, Styles } from '../../../Theme';
+
+export default function KYCResume() {
+
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // handling primary button
+    const _resumeKYC = () => {
+        navigation.navigate('personalDetail');
+    }
+
+    return (
+        <View style={[Styles.backgroundColorLavender, Styles.borderRadius16, Styles.padding16]}>
+            <View style={[Styles.alignSelfFlexEnd, Styles.position]}>
+                <Image source={require("../../../Assets/images/kyc-resume-bubble.png")}
+                    style={[Styles.width94, Styles.height72, Styles.borderTopRightRadius16]} />
+            </View>
+            <View style={[Styles.alignItemsCenter, Styles.marginBottom8]}>
+                <Image source={require("../../../Assets/images/kyc-resume.png")}
+                    style={[Styles.Width60, Styles.height72, Styles.marginBottom20]}
+                    resizeMode='contain' />
+
+                <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.textAlignCenter]}>
+                    Complete your KYC
+                </Text>
+            </View>
+
+            <View style={[Styles.marginBottom38]}>
+                <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorBlackTheme, Styles.textAlignCenter]}>
+                    You almost there. Complete your KYC to start investing.
+                </Text>
+            </View>
+
+            {/* <View style={[Styles.paddingBottom16]}>
+                <PrimaryButton label={'Finish set-up'}
+                    onPress={() => _resumeKYC()} />
+            </View> */}
+            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
+                activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => _resumeKYC()}>
+                <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
+                    Finish set-up
+                </Text>
+            </TouchableOpacity>
+        </View>
+    );
+};

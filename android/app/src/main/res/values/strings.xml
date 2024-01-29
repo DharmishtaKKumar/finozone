@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Finvesto</string>
+    
+    <!-- production key -->
+    <!-- <string moduleConfig="true" name="CodePushDeploymentKey">mkrzgJ-SirPiwmKM-JieUljHRgQPNhJ3LLqKN</string> -->
+    
+    <!-- staging key -->
+    <string moduleConfig="true" name="CodePushDeploymentKey">V08KgKw3CbqOT4YFOxieZC3CWt6h2IBxqn7dR</string>
+</resources>

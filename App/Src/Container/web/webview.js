@@ -1,0 +1,228 @@
+/*
+ *   File : webview.js
+ *   Author URI : https://evoqins.com
+ *   Description : Common webview screen
+ *   Integrations : react-native-webview
+ *   Version : v1.1
+ */
+
+import React, { useState, createRef, useRef } from "react";
+import { View, StatusBar } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
+import { useNavigation } from "@react-navigation/native";
+import { WebView } from 'react-native-webview';
+import Toast from 'react-native-toast-message';
+
+// manual imports
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { ToastView } from "../../Components/Toast";
+import { CustomNavBar } from "../../Components/Header";
+import { KYCStatusModal, OrderStatusModal } from "../../Components/Modal";
+import { Service } from "../../../Service";
+
+export default function Webview(props) {
+
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // reference declarations
+    const webViewRef = createRef();
+    const statusUpdatedRef = useRef(false);
+
+    // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
+    const [type, setType] = useState(props.route.params.type);
+    const [webUrl, setWebUrl] = useState(props.route.params.url);
+    const [title, setTitle] = useState(props.route.params.title);
+    const [orderStatus, setOrderStatus] = useState(null);
+    const [orderStatusModalVisible, setOrderStatusModalVisible] = useState(false);
+    const [eSignModalVisible, setESignModalVisible] = useState(false);
+
+    //  handle status from url                      => [ function to handle url_status ]
+    const _showToastMessage = (status, msg) => {
+        if (status == 'SUCCESS') {
+            Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
+        } else if (status == 'FAILURE') {
+            Toast.show({ type: 'failure', text1: msg });
+        }
+    }
+
+    //  handle create mandate success             =>  [ on complete create bank mandate ]
+    function _onFinishMandate() {
+        // if (statusUpdatedRef.current == true) {
+        //     return;
+        // }
+
+        navigation.goBack();
+        // statusUpdatedRef.current = true;
+    }
+
+    // handling e-sign success modal submit
+    const _handleEsignSubmit = () => {
+        setESignModalVisible(false);
+        navigation.popToTop();
+    }
+
+    // handle cancel modal
+    const _handleStatusModalCancel = () => {
+        setOrderStatusModalVisible(false);
+        if (orderStatus == 1) {
+            navigation.popToTop();
+            navigation.navigate('home-screen');
+        } else if (orderStatus == 2) {                      // => if payment fails and on go back, going back to invest screen
+            navigation.goBack();
+        }
+    }
+
+    // handle submit modal
+    const _handleStatusModalSubmit = () => {
+        if (orderStatus == 1) {
+            setOrderStatusModalVisible(false);
+            navigation.popToTop();
+            navigation.navigate('orders', { fund_tab: props.route.params.from == 'goal' ? false : true });
+        } else if (orderStatus == 2) {                      // => if payment fails and retries, calling invest api again
+            _retryInvestment();                             //    replacing the url
+        }
+    }
+
+    // API - api to invest in case of failure
+    const _retryInvestment = async () => {
+        let api = props.route.params.from == 'goal' ? 'goal/invest' : 'mf/invest';
+        let is_get = false;
+        let params = props.route.params.paramsData;
+
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params);
+            // console.log(api + ' response |', params, JSON.stringify(response));
+            if (response.status_code == 200) {
+                statusUpdatedRef.current = false;           // on retry turn on the listening to the url changes
+
+                let payment_url = response.data.payment_url;
+                if (payment_url != null && payment_url.length != 0) {
+                    setWebUrl(payment_url);
+                }
+                setApiLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+            }
+            setOrderStatusModalVisible(false);
+        } catch (error) {
+            setApiLoading(false);
+            console.log(api + ' error |', error);
+        }
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorAliceBlue]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <StatusBar barStyle={'dark-content'}
+                backgroundColor={COLORS.LIGHT_BLUE} />
+
+            {/* navigation bar */}
+            <View style={[Styles.paddingHorizontal16]}>
+                <CustomNavBar navigationEnabled={true}
+                    title={title}
+                    rightIcon={null} />
+            </View>
+
+            {/* webview */}
+            <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+                <WebView ref={webViewRef}
+                    renderLoading={true}
+                    style={[Styles.backgroundColorWhite]}
+                    ignoreSslError={true}
+                    javaScriptEnabled={true}
+                    domStorageEnabled={true}
+                    incognito={true}
+                    source={{ uri: webUrl }}
+                    onNavigationStateChange={async (navState) => {
+                        if (type == 2) {
+                            return;
+                        }
+                        var url = navState.url;
+                        let url_status = '';
+                        let additional_param_status = url.search('&');
+
+                        url = url.split("?");
+
+                        if (additional_param_status != -1) {                    // => failure block
+                            url = url.length > 1 && url[1].split("&");
+                            url_status = url[0];
+                            url_status = url_status.split("=")[1];
+                        } else {                                                // => success block
+                            url = url.length > 1 && url[1].split("=");
+                            url_status = url.length > 1 && url[1];
+                        };
+
+                        if (url.length > 1 && url_status == "SUCCESS") {
+                            console.log('url_status |', url_status);
+                            setTimeout(() => {
+                                if (statusUpdatedRef.current == true) {
+                                    return;             // once the status in the url is updated, stop listening to the status
+                                }
+
+                                if (type == 1) {
+                                    _showToastMessage(url_status, null);
+                                    _onFinishMandate();
+                                } else if (type == 3) {
+                                    setOrderStatus(1);
+                                    setOrderStatusModalVisible(true);
+                                } else if (type == 4) {
+                                    setESignModalVisible(true);
+                                }
+                                statusUpdatedRef.current = true;    // after completing the actions, stop actions after status
+                            }, 2000);
+                        } else if (url.length > 1 && url_status == "FAILURE") {
+                            console.log('url_status |', url_status);
+                            setTimeout(() => {
+                                if (statusUpdatedRef.current == true) {
+                                    return;             // once the status in the url is updated, stop listening to the status
+                                }
+
+                                let url_message = url.length > 1 && url[1].split("=");
+                                url_message = url_message.length > 1 ? decodeURI(url_message[1]) : 'mandate creation failed, please try again later';
+
+                                if (type == 1) {
+                                    _showToastMessage(url_status, url_message);
+                                    _onFinishMandate();
+                                } else if (type == 3) {
+                                    setOrderStatus(2);
+                                    setOrderStatusModalVisible(true);
+                                } else if (type == 4) {         // if e-sign fails going back to home screen
+                                    _handleEsignSubmit();
+                                }
+                                statusUpdatedRef.current = true;    // after completing the actions, stop actions after status
+                            }, 2000);
+                        }
+                    }} />
+            </View>
+
+            {/* Toast */}
+            <ToastView />
+
+            {
+                // order status modal
+                orderStatusModalVisible == true &&
+                <OrderStatusModal show={orderStatusModalVisible}
+                    type={orderStatus}
+                    amountType={props.route.params.amountType}
+                    apiLoading={apiLoading}
+                    onCancel={_handleStatusModalCancel}
+                    onSubmit={_handleStatusModalSubmit} />
+            }
+
+            {
+                // e-sign success modal
+                eSignModalVisible == true &&
+                <KYCStatusModal show={eSignModalVisible}
+                    type={3}
+                    onClose={_handleEsignSubmit}
+                    onSubmit={_handleEsignSubmit} />
+            }
+        </SafeAreaView>
+    )
+}

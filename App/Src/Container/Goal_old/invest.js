@@ -1,0 +1,664 @@
+/*
+ *   File : invest.js
+ *   Author URI : https://evoqins.com
+ *   Description : screen for invest popup
+ *   Integrations : react-native-toast-message
+ *   Version : v1.1
+ */
+
+import React, { useEffect, useState, useRef, Fragment } from "react";
+import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, TouchableOpacity, ActivityIndicator, Keyboard, BackHandler } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
+import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
+
+//manual imports
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { _formatToRupees } from "../../../Helper/converter";
+import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
+import { PrimaryButton } from "../../Components/Button";
+import { SIPCalender } from "../../Components/Modal";
+import { Service } from "../../../Service";
+import { ToastView } from "../../Components/Toast";
+import { Store } from "../../../Store";
+import { _sendAuthenticationOtp } from "../../../Helper";
+
+const RADIO_DATA = [
+    {
+        id: 1,
+        value: 'UPI',
+        display_name: 'UPI'
+    },
+    {
+        id: 2,
+        value: 'NETBANKING',
+        display_name: 'Net banking'
+    }
+];
+
+export default function Invest(props) {
+
+    // useRef variables
+    const otpRef = useRef();
+
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useStates declarations
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [from, setFrom] = useState(props.route.params.from);
+    const [paymentId, setPaymentId] = useState(RADIO_DATA[0].id);
+    const [investData, setInvestData] = useState({});
+    const [timer, setTimer] = useState(30);
+    const [paymentIdError, setPaymentIdError] = useState('');
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+    const [investStyle, setInvestStyle] = useState('');
+    const [investColor, setInvestColor] = useState('');
+    const [investIcon, setInvestIcon] = useState('');
+    const [sipDateVisible, setSipDateVisible] = useState(false);
+    const [sipDate, setSipDate] = useState('');
+    const [afterDate, setAfterDate] = useState('');
+    const [dateToday, setDateToday] = useState('');
+    const [mandateStatus, setMandateStatus] = useState(false);
+    const [amountType, setAmountType] = useState('');
+    const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            setMandateStatus(false);
+            if (from == 'goal') {
+                if (props.route.params.data.type == null) {
+                    _getInvestmentSummary();
+                } else {
+                    let data = props.route.params.data;
+                    let invest_data = {
+                        name: data.name,
+                        id: props.route.params.data.id,
+                        lumpsum: data.lumpsum != null ? data.lumpsum.amount : null,
+                        sip: data.sip != null ? data.sip.amount : null,
+                        tenure: data.tenure,
+                        step_sip: data.sip != null ? Number(data.sip.step_sip) : null,
+                        investment_style_id: data.investment_style_id,
+                        type: props.route.params.data.type
+                    }
+                    setInvestData(invest_data);
+                    setSipDatesAllowed(props.route.params.data.sip_dates);
+
+                    // mandate creation is only required if sip is included in the goal
+                    if (data.sip != null && data.sip.amount > 0) {
+                        _getCreateMandate(false);
+                    } else {
+                        setMandateStatus(true);
+                        setScreenLoading(false);
+                    }
+                }
+            } else {
+                let invest_data = {
+                    name: props.route.params.data.name,
+                    id: props.route.params.data.id,
+                    lumpsum: props.route.params.data.lumpsum != null ? props.route.params.data.lumpsum.amount : null,
+                    sip: props.route.params.data.sip != null ? props.route.params.data.sip.amount : null,
+                    // tenure: props.route.params.data.sip != null ? props.route.params.data.sip.tenure : null,
+                    step_sip: props.route.params.data.sip != null ? Number(props.route.params.data.sip.step_sip) : null,
+                    type: props.route.params.data.type
+                }
+                setInvestData(invest_data);
+                setSipDatesAllowed(props.route.params.data.sip_dates);
+
+                if (invest_data.sip != null) {
+                    _getCreateMandate(false);
+                } else {
+                    setMandateStatus(true);
+                    setScreenLoading(false);
+                }
+            }
+        });
+
+        return unsubscribe;
+    }, [navigation]);
+
+    // preventing hardware back button when api is in progress
+    useEffect(() => {
+        const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+            return apiLoading;
+        });
+        return () => backHandler.remove();
+    }, []);
+
+    useEffect(() => {
+        // setInvestData(props.route.params.data);
+        if (investData.sip != null && investData.lumpsum != null) {
+            setAmountType('SIP and lumpsum');
+        } else if (investData.sip != null) {
+            setAmountType('SIP');
+        } else {
+            setAmountType('lumpsum');
+        }
+    }, [investData]);
+
+    // resend timer
+    useEffect(() => {
+        if (timer > 0) {
+            setTimeout(() => setTimer(timer - 1), 1000);
+        }
+    }, [timer]);
+
+    useEffect(() => {
+        if (from == 'mf') {
+            return;
+        }
+        switch (investData.investment_style_id) {
+            case 1:
+                setInvestColor(COLORS.SUCCESS_GREEN);
+                setInvestStyle('Conservative');
+                setInvestIcon('rupees');
+                break;
+            case 2:
+                setInvestColor(COLORS.ALERT_ORANGE);
+                setInvestStyle('Balanced');
+                setInvestIcon('money');
+                break;
+            case 3:
+                setInvestColor(COLORS.LIGHT_SLATE_BLUE);
+                setInvestStyle('Aggressive');
+                setInvestIcon('bank');
+                break;
+            default:
+                setInvestColor(COLORS.SUCCESS_GREEN);
+                setInvestStyle('Conservative');
+                setInvestIcon('rupees');
+                break;
+        }
+    }, [investData]);
+
+    useEffect(() => {
+        _setAfterDate();
+    }, [sipDate]);
+
+    useEffect(() => {
+        let today = new Date();
+        let date_today = today.getDate();
+        setDateToday(date_today);
+        let tomorrow = today.getDate() + 1;
+        if (tomorrow > 28) {
+            setSipDate('1');
+        } else {
+            setSipDate(tomorrow.toString());
+        }
+    }, []);
+
+    useEffect(() => {
+        if (mandateStatus == true) {
+            let params = {
+                type: from == 'goal' ? 'Goal' : 'MF'
+            }
+            _sendAuthenticationOtp(params);
+        }
+    }, [mandateStatus]);
+
+    useEffect(() => {
+        setOtpError('');
+    }, [otp])
+
+    // handling closing
+    const _goBack = () => {
+        navigation.goBack();
+    }
+
+    // handling calendar
+    const _openCalendar = () => {
+        setSipDateVisible(true);
+    }
+
+    // handling payment methods
+    const _handlePaymentChange = (id) => {
+        setPaymentId(id);
+    }
+
+    //handle resend otp
+    const _handleResendOTP = async () => {
+        setTimer(30);
+        // _getOTP(true);
+        let params = {
+            type: from == 'goal' ? 'Goal' : 'MF'
+        }
+        let otp_response = await _sendAuthenticationOtp(params);
+        if (otp_response.status == true) {
+            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
+        } else {
+            Toast.show({ type: 'failure', text1: otp_response.message });
+        }
+    }
+
+    // handling sip date picker
+    function _handleDatePicker(date) {
+        setSipDate(date.toString());
+        setSipDateVisible(false);
+    }
+
+    // function to set text after sip date
+    const _setAfterDate = () => {
+        if (sipDate == 1 || sipDate == 21) {
+            setAfterDate('st');
+        } else if (sipDate == 2 || sipDate == 22) {
+            setAfterDate('nd');
+        } else if (sipDate == 3 || sipDate == 23) {
+            setAfterDate('rd');
+        } else {
+            setAfterDate('th');
+        }
+    }
+
+    // fields validation
+    const _validateFields = () => {
+        if (otp.length == 0) {
+            setOtpError('Please enter otp');
+            otpRef.current.focus();
+            return false;
+        }
+        if (otp.length != 4) {
+            setOtpError('Otp must be of 4 digit');
+            otpRef.current.focus();
+            return false;
+        }
+        return true;
+    }
+
+    // API - investment summary api
+    const _getInvestmentSummary = async () => {
+        let api = 'goal/summary';
+        let is_get = false;
+        let params = {
+            goal_id: props.route.params.data.id,
+            type: props.route.params.data.type
+        }
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(is_get, api, params);
+            // console.log(api + ' response |', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                let data = response.data;
+                let invest_data = {
+                    name: data.goal,
+                    id: props.route.params.data.id,
+                    lumpsum: data.lumpsum != null ? data.lumpsum.amount : null,
+                    sip: data.sip != null ? data.sip.amount : null,
+                    tenure: data.tenure,
+                    step_sip: data.sip != null ? Number(data.sip.step_sip) : null,
+                    investment_style_id: data.investment_style_id,
+                    type: props.route.params.data.type
+                }
+                setInvestData(invest_data);
+                let sip_dates = data.sip_dates.split(',');
+                let sip_dates_format = sip_dates.map((item) => Number(item));
+                setSipDatesAllowed(sip_dates_format);
+
+                // mandate creation is only required if sip is included in the goal
+                if (data.sip != null && data.sip.amount > 0) {
+                    _getCreateMandate(false);
+                } else {
+                    setMandateStatus(true);
+                    setScreenLoading(false);
+                }
+            }
+        } catch (error) {
+            // console.log(api + ' error |', error);
+        }
+    }
+
+    // API - handling primary button and api to invest
+    const _handlePrimaryButton = async () => {
+        Keyboard.dismiss();
+        if (investData.sip != null && mandateStatus == false) {
+            _getCreateMandate(true);
+            return;
+        }
+
+        let is_valid = _validateFields();
+
+        if (is_valid == true) {
+            let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
+            let is_get = false;
+            let params = {
+                type: props.route.params.data.type,
+                // goal_id: investData.id,
+                lumpsum: null,
+                payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
+                sip: null,
+                otp: otp
+            }
+
+            if (investData.lumpsum != null) {
+                params.lumpsum = {
+                    amount: investData.lumpsum
+                }
+            }
+
+            if (from == 'goal') {
+                params.goal_id = investData.id
+                if (investData.sip != null) {
+                    params.sip = {
+                        amount: investData.sip,
+                        date: Number(sipDate)
+                    }
+                }
+            } else {
+                params.mf_id = investData.id
+                if (investData.sip != null) {
+                    params.sip = {
+                        amount: investData.sip,
+                        date: Number(sipDate),
+                        step_sip: investData.step_sip,
+                        // tenure: investData.tenure
+                    }
+                }
+            }
+
+            try {
+                setApiLoading(true);
+                let response = await Service(is_get, api, params);
+                // console.log(api + ' response |', params, JSON.stringify(response));
+                if (response.status_code == 200) {
+                    let payment_url = response.data.payment_url;
+                    if (payment_url != null && payment_url.length != 0) {
+                        navigation.navigate('webview', {
+                            url: payment_url,
+                            title: 'Payment',
+                            type: 3,
+                            from: from,
+                            paramsData: params,
+                            amountType: amountType
+                        });
+                    }
+                    setApiLoading(false);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                    setApiLoading(false);
+                }
+            } catch (error) {
+                setApiLoading(false);
+                // console.log(api + ' error |', error);
+            }
+        }
+    }
+
+    // API - api to check the mandate
+    const _getCreateMandate = async (is_create) => {
+        let api = 'mandate/check';
+        let is_get = false;
+        let params = {
+            create: is_create
+        }
+
+        if (is_create == true) {
+            setApiLoading(true);
+        }
+
+        try {
+            let response = await Service(is_get, api, params);
+            // console.log(api + ' response |', response, params);
+            if (response.status_code == 200) {
+                setMandateStatus(response.data.status);
+                if (is_create) {
+                    if (response.data.mandate_url != null) {
+                        navigation.navigate('webview', {
+                            url: response.data.mandate_url,
+                            title: 'Create Mandate',
+                            type: 1,
+                            from: from,
+                            paramsData: investData
+                        });
+                    } else {
+                        Toast.show({ type: 'failure', text1: 'unable to create mandate, please try again later' });
+                    }
+                    setApiLoading(false);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                if (is_create) {
+                    setApiLoading(false);
+                }
+            }
+            setScreenLoading(false)
+        } catch (error) {
+            // console.log(api + ' error |', error);
+            setApiLoading(false);
+        }
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+
+                {/* name and closing */}
+                <View style={[Styles.rowSpace]}>
+                    <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight22, Styles.fullWidth70]}>
+                        {investData?.name}
+                    </Text>
+
+                    <TouchableOpacity disabled={apiLoading}
+                        activeOpacity={CONSTANTS.activeOpacity}
+                        hitSlop={Styles.hitSlop5}
+                        onPress={() => _goBack()}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.THEME_BLACK} />
+                    </TouchableOpacity>
+                </View>
+
+                {
+                    screenLoading == true ? (
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                        </View>
+                    ) : (
+                        <View style={[Styles.flexOne]}>
+                            <ScrollView bounces={false}
+                                showsVerticalScrollIndicator={false}
+                                style={[Styles.flexOne]}
+                                contentContainerStyle={[Styles.flexGrowOne]}
+                                keyboardShouldPersistTaps={'always'}>
+
+                                {/* sip and lumpsum details */}
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.marginTop20, Styles.backgroundColorZircon, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
+                                    {
+                                        investData.lumpsum != null &&
+                                        <View style={[Styles.marginBottom16, Styles.fullWidth50]}>
+                                            <View style={[Styles.marginBottom4]}>
+                                                <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    Lumpsum Amount
+                                                </Text>
+                                            </View>
+                                            <Text style={[Styles.manropeBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                                ₹{_formatToRupees(investData.lumpsum)}
+                                            </Text>
+                                        </View>
+                                    }
+                                    {
+                                        investData.sip != null &&
+                                        <Fragment>
+                                            <View style={[Styles.marginBottom16, Styles.fullWidth50]}>
+                                                <View style={[Styles.marginBottom4]}>
+                                                    <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                        SIP Amount
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.manropeBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    ₹{_formatToRupees(investData.sip)}
+                                                </Text>
+                                            </View>
+                                            {
+                                                investData.tenure != undefined &&
+                                                <View style={[Styles.marginBottom16, Styles.fullWidth50]}>
+                                                    <View style={[Styles.marginBottom4]}>
+                                                        <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                            Tenure
+                                                        </Text>
+                                                    </View>
+                                                    <Text style={[Styles.manropeBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                                        {investData.tenure} {investData.tenure > 1 ? 'years' : 'year'}
+                                                    </Text>
+                                                </View>
+                                            }
+                                            <View style={[Styles.marginBottom16, Styles.fullWidth50]}>
+                                                <View style={[Styles.marginBottom4]}>
+                                                    <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                        Step up SIP
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.manropeBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    {investData.step_sip}%
+                                                </Text>
+                                            </View>
+                                        </Fragment>
+                                    }
+                                </View>
+
+                                {/* investment style */}
+                                {
+                                    from == 'goal' &&
+                                    <View style={[Styles.marginTop16, Styles.padding16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderWidth1, { borderColor: investColor }]}>
+                                        <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                            Investment style
+                                        </Text>
+                                        <View style={[Styles.rowCenter]}>
+                                            <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, { color: investColor }]}>
+                                                {investStyle}
+                                            </Text>
+                                            <Icon name={investIcon}
+                                                size={CONSTANTS.Width24}
+                                                color={investColor}
+                                                style={[Styles.marginLeft8]} />
+                                        </View>
+                                    </View>
+                                }
+
+                                {
+                                    investData.sip != null &&
+                                    <Fragment>
+                                        <View style={[Styles.marginTop16]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                                Monthly SIP date
+                                            </Text>
+                                        </View>
+
+                                        {/* sip date */}
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _openCalendar()}
+                                            style={[Styles.marginTop16, Styles.height52,, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderColorLiteDarkGreyish, Styles.borderWidth1]}>
+                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
+                                                {`${sipDate}${afterDate} of every month`}
+                                            </Text>
+
+                                            <Icon name={'calendar'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.GUN_SMOKE_GREY} />
+                                        </TouchableOpacity>
+
+                                        {/* sip starting month info */}
+                                        <View style={[Styles.rowCenter, Styles.padding8, Styles.backgroundColorAlertOrangeDull, Styles.borderRadius8, Styles.marginTop16]}>
+                                            <Icon name={'info'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.ALERT_ORANGE}
+                                                style={[Styles.marginRight8]} />
+                                            <Text style={[Styles.manropeSemiBold, Styles.colorAlertOrange, Styles.fontSize14, Styles.lineHeight20]}>
+                                                Your SIP is starting {Number(sipDate) > dateToday ? 'this' : 'next'} month
+                                            </Text>
+                                        </View>
+                                    </Fragment>
+                                }
+
+                                {
+                                    mandateStatus == true &&
+                                    <Fragment>
+                                        {/* radio data for payment method */}
+                                        <View style={[Styles.marginTop16]}>
+                                            <RadioGroup data={RADIO_DATA}
+                                                label={'Payment method'}
+                                                selectedId={paymentId}
+                                                error={paymentIdError}
+                                                onChange={_handlePaymentChange} />
+                                        </View>
+
+                                        {/* otp confirmation */}
+                                        <View style={[Styles.padding16, Styles.borderRadius8, Styles.backgroundColorZircon, Styles.marginBottom24]}>
+                                            <View style={[Styles.rowCenter, Styles.marginBottom4]}>
+                                                <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    Purchase confirmation OTP
+                                                </Text>
+                                                <Icon name={'info'}
+                                                    size={CONSTANTS.Width24}
+                                                    color={COLORS.THEME_BLACK}
+                                                    style={[Styles.marginLeft8]} />
+                                            </View>
+
+                                            {/* otp input */}
+                                            <CustomTextInput label=''
+                                                value={otp}
+                                                error={otpError}
+                                                inputRef={otpRef}
+                                                keyboardType={'number-pad'}
+                                                returnKeyType={'done'}
+                                                placeHolder='Eg: 1267'
+                                                maxLength={4}
+                                                onChangeText={val => {
+                                                    setOtp(val);
+                                                }} />
+
+                                            <View style={[Styles.row, Styles.justifyFlexEnd]}>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    disabled={timer > 0}
+                                                    onPress={() => _handleResendOTP()}>
+                                                    <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize14, Styles.lineHeight24]}>
+                                                        Resend OTP
+                                                    </Text>
+                                                </TouchableOpacity>
+                                                {
+                                                    timer > 0 &&
+                                                    <Text style={[Styles.colorBlackTheme, Styles.fontSize12, Styles.manropeBold, Styles.lineHeight26]}>
+                                                        {' '}in {timer} seconds
+                                                    </Text>
+                                                }
+                                            </View>
+                                        </View>
+                                    </Fragment>
+                                }
+                            </ScrollView>
+
+                            {/* primary button */}
+                            <View style={[Styles.marginBottom8]}>
+                                <PrimaryButton label={mandateStatus == true ? 'Approve to Invest' : 'Create mandate'}
+                                    type={2}
+                                    loading={apiLoading}
+                                    onPress={_handlePrimaryButton} />
+                            </View>
+                        </View>
+                    )
+                }
+            </KeyboardAvoidingView>
+
+            {/* toaster */}
+            <ToastView />
+
+            {
+                // sip date picker
+                sipDateVisible == true &&
+                <SIPCalender show={sipDateVisible}
+                    datesAllowed={sipDatesAllowed}
+                    defaultDate={sipDate}
+                    onClose={() => setSipDateVisible(false)}
+                    onSelectDate={_handleDatePicker} />
+            }
+        </SafeAreaView>
+    )
+}

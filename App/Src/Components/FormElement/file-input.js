@@ -1,0 +1,292 @@
+/*
+ *   File : file-input.js
+ *   Author URI : https://evoqins.com
+ *   Description : file input component
+ *   Integrations : react-native-document-picker, react-native-toast-message
+ *   Version : v1.1
+ */
+
+import React, { useEffect, useState, memo, Fragment } from "react";
+import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native'
+import { _formatToRupees } from "../../../Helper/converter";
+import DocumentPicker from 'react-native-document-picker';
+import Toast from 'react-native-toast-message';
+
+// manual imports
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { AwsService, Service } from "../../../Service";
+
+export default memo(FileInput);
+function FileInput(props) {
+    
+    // useState variables
+    const [fileUrl, setFileUrl] = useState(props.defaultValue == null ? '' : props.defaultValue);
+    const [fileName, setFileName] = useState('');
+    const [fileType, setFileType] = useState('');
+    const [fileLoading, setFileLoading] = useState(false);
+
+    const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
+
+    useEffect(() => {
+        setFileUrl(props.defaultValue == null ? '' : props.defaultValue);
+        if (props.type == 'image') {
+            setFileType('png');
+        } else if (props.type == 'doc') {
+            // setFileName(props.label);
+            setFileName((props.defaultValue != null) && props.defaultValue.substring(props.defaultValue.lastIndexOf('/') + 1, props.defaultValue.length).split('?')[0].trim());
+        }
+    }, [props.defaultValue]);
+
+    // handling doc selection
+    const _handleUploadDoc = () => {
+        if (fileUrl.length != 0) {
+            return false;
+        }
+        try {
+            DocumentPicker.pick({
+                type: DOC_TYPE
+            }).then((document) => {
+                let file = {
+                    name: document[0].name,
+                    uri: document[0].uri,
+                    type: document[0].type
+                }
+                _uploadFile(file);
+            })
+                .catch((err) => {
+                    if (DocumentPicker.isCancel(err)) {
+                        console.log('picker cancelled');
+                    } else {
+                        props.onPress(false, 'Something went wrong');
+                    }
+                })
+        } catch (error) {
+            console.log('failed');
+        }
+    }
+
+    // handling document removing
+    const _removeDoc = () => {
+        setFileName('');
+        setFileUrl('');
+        setFileType('');
+        props.onRemoveDoc();
+    }
+
+    // API - api to upload the file to server
+    const _uploadFile = async (file) => {
+        let api = 'file/upload';
+        let isGet = false;
+        let params = {
+            type: file.type,
+            file: file.name,
+            is_public: false
+        }
+
+        try {
+            setFileLoading(true);
+            let response = await Service(isGet, api, params);
+            // console.log(api + ' response |', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                let aws_fields = response.data.upload_info.fields;
+                let aws_url = response.data.upload_info.url;
+                try {
+                    let awsResponse = await await AwsService(aws_fields, file, aws_url);
+                    // console.log('awsResponse |', awsResponse);
+                    if (awsResponse.status == 'ok') {
+                        setFileName(file.name);
+                        setFileUrl(response.data.view_info);
+                        setFileType(file.type);
+                        setFileLoading(false);
+                        props.onPress(true, response.data.view_info);
+                    } else {
+                        Toast.show({ type: 'failure', text1: awsResponse.message });
+                        setFileLoading(false);
+                    }
+                } catch (error) {
+                    setFileLoading(false);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setFileLoading(false);
+            }
+        } catch (error) {
+            console.log(api + ' error |', error);
+            setFileLoading(false);
+        }
+    }
+
+    return (
+        <Fragment>
+            {
+                props.label != undefined && props.label != null &&
+                <View style={[Styles.marginBottom8]}>
+                    <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                        {props.label}{props.isMandatory == true && <Text style={[Styles.colorRed]}>*</Text>}
+                    </Text>
+                </View>
+            }
+            <View style={[(fileUrl.length != 0 && props.type == 'image') && [Styles.backgroundColorWhite, Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorLiteDarkGreyish]]}>
+
+                {
+                    (fileUrl.length != 0) ?
+                        (
+                            (fileType == 'jpeg' || fileType == 'png' || fileType == 'jpg' || fileType == 'image/jpeg' || fileType == 'image/png' || fileType == 'image/jpg') ?
+
+                                <View style={[Styles.paddingTop8, Styles.overFlow]}>
+                                    <Image source={{ uri: fileUrl }}
+                                        resizeMode={'cover'}
+                                        style={[Styles.width312, Styles.height126, Styles.alignSelfCenter, Styles.borderRadius8]} />
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _removeDoc()}
+                                        style={[Styles.position, Styles.backgroundColorWhite, Styles.borderRadius25, Styles.top16, Styles.right16]}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.THEME_BLACK} />
+                                    </TouchableOpacity>
+
+                                    <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical16]}>
+                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
+                                            {props.title}
+                                        </Text>
+
+                                        <Icon name={'upload'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.PRIMARY_COLOR}
+                                            style={[Styles.marginLeft8]} />
+                                    </View>
+                                </View>
+                                :
+                                <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.rowSpaceCenter, Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorSoftPeachGrey]}>
+                                    <View style={[Styles.rowCenter, Styles.flexOne]}>
+                                        <Image source={require('../../../Assets/images/document.png')}
+                                            style={[Styles.heightWidth24, Styles.marginRight8]} />
+                                        <Text style={[Styles.manropeMedium, Styles.flexOne, Styles.fontSize14, Styles.lineHeight18, Styles.colorRaisinBlack]}
+                                            numberOfLines={1}
+                                            ellipsizeMode='middle'>
+                                            {fileName}
+                                        </Text>
+                                    </View>
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _removeDoc()}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.THEME_BLACK} />
+                                    </TouchableOpacity>
+                                </View>
+                        )
+                        :
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            disabled={fileLoading}
+                            onPress={() => _handleUploadDoc()}
+                            style={[Styles.paddingVertical16, Styles.borderRadius8, (props.type == 'image') ? (fileUrl.length == 0 && [Styles.borderWidth1, Styles.borderColorPrimary]) : [Styles.borderWidth1, Styles.borderColorPrimary]]}>
+                            {
+                                fileLoading == true ? (
+                                    <View style={[Styles.center]}>
+                                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                                    </View>
+                                ) : (
+                                    <View style={[Styles.rowCenter, Styles.justifyCenter]}>
+                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
+                                            {props.title}
+                                        </Text>
+
+                                        <Icon name={'upload'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.PRIMARY_COLOR}
+                                            style={[Styles.marginLeft8]} />
+                                    </View>
+                                )
+                            }
+                        </TouchableOpacity>
+                }
+                {/* {
+                    (fileUrl.length != 0) && (
+                        (fileType == 'jpeg' || fileType == 'png' || fileType == 'jpg' || fileType == 'image/jpeg' || fileType == 'image/png' || fileType == 'image/jpg') ?
+
+                            <View style={[Styles.paddingTop8, Styles.overFlow]}>
+                                <Image source={{ uri: fileUrl }}
+                                    resizeMode={'cover'}
+                                    style={[Styles.width312, Styles.height126, Styles.alignSelfCenter, Styles.borderRadius8]} />
+
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _removeDoc()}
+                                    style={[Styles.position, Styles.backgroundColorWhite, Styles.borderRadius25, Styles.top16, Styles.right16]}>
+                                    <Icon name={'close'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.THEME_BLACK} />
+                                </TouchableOpacity>
+
+                                <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical16]}>
+                                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
+                                        {props.title}
+                                    </Text>
+
+                                    <Icon name={'upload'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.PRIMARY_COLOR}
+                                        style={[Styles.marginLeft8]} />
+                                </View>
+                            </View>
+                            :
+                            <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.rowSpaceCenter, Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorSoftPeachGrey]}>
+                                <View style={[Styles.rowCenter]}>
+                                    <Image source={require('../../../Assets/images/document.png')}
+                                        style={[Styles.heightWidth24, Styles.marginRight8]} />
+                                    <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorRaisinBlack]}
+                                        numberOfLines={1}>
+                                        {fileName}
+                                    </Text>
+                                </View>
+
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _removeDoc()}>
+                                    <Icon name={'close'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.THEME_BLACK} />
+                                </TouchableOpacity>
+                            </View>
+                    )
+                }
+                {
+                    fileUrl.length == 0 &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        disabled={fileLoading}
+                        onPress={() => _handleUploadDoc()}
+                        style={[Styles.paddingVertical16, Styles.borderRadius8, (props.type == 'image') ? (fileUrl.length == 0 && [Styles.borderWidth1, Styles.borderColorPrimary]) : [Styles.borderWidth1, Styles.borderColorPrimary]]}>
+                        {
+                            fileLoading == true ? (
+                                <View style={[Styles.center]}>
+                                    <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                                </View>
+                            ) : (
+                                <View style={[Styles.rowCenter, Styles.justifyCenter]}>
+                                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
+                                        {props.title}
+                                    </Text>
+
+                                    <Icon name={'upload'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.PRIMARY_COLOR}
+                                        style={[Styles.marginLeft8]} />
+                                </View>
+                            )
+                        }
+                    </TouchableOpacity>
+                } */}
+            </View>
+
+            <View style={[Styles.height24]}>
+                {
+                    props.error.length != 0 &&
+                    <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
+                        numberOfLines={1}>
+                        {'* '}{props.error}
+                    </Text>
+                }
+            </View>
+        </Fragment>
+    )
+}

@@ -1,0 +1,68 @@
+/*
+ *   File : tab-header.js
+ *   Author URI : https://evoqins.com
+ *   Description : tab header component
+ *   Integrations : null
+ *   Version : v1.1
+ */
+
+import React from "react";
+import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
+
+// manual imports
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+
+export default function TabHeader(props) {
+    
+    // navigation declarations
+    const navigation = useNavigation();
+
+    // handling navigation
+    const _openDrawer = () => {
+        navigation.openDrawer();
+    };
+
+    return (
+        <View>
+            {
+                props.type == 1 ? (
+                    <View>
+                        <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize24]}>
+                            {props.title}
+                        </Text>
+                    </View>
+                ) : (
+                    <View style={[Styles.rowSpaceCenter, Styles.padding16, Styles.marginTop8]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            hitSlop={Styles.hitSlop5}
+                            onPress={() => _openDrawer()}>
+                            <Icon name='menu'
+                                size={CONSTANTS.Width24}
+                                color={COLORS.THEME_BLACK} />
+                        </TouchableOpacity>
+
+                        <Image source={require('../../../Assets/images/logo.png')}
+                            style={[Styles.width100, Styles.height20]}
+                            resizeMode='cover' />
+
+                        <View>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => navigation.navigate('notificationList')}
+                                hitSlop={Styles.hitSlop5}>
+                                <Icon name='notification'
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
+                            
+                            {
+                                props.notificationCount > 0 &&
+                                <View style={[Styles.heightWidth10, Styles.borderRadius10, Styles.backgroundColorPrimary, Styles.position, Styles.right0]} />
+                            }
+                        </View>
+                    </View>
+                )
+            }
+        </View>
+    );
+};
