@@ -115,12 +115,12 @@ export default function Webview(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorAliceBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
-                backgroundColor={COLORS.LIGHT_BLUE} />
+                backgroundColor={COLORS.WHITE} />
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>

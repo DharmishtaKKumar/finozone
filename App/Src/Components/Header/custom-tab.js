@@ -20,7 +20,7 @@ export default function CustomTab(props) {
     }
 
     return (
-        <View style={[Styles.paddingHorizontal16, Styles.rowCenter, Styles.backgroundColorZircon]}>
+        <View style={[Styles.paddingHorizontal16, Styles.rowCenter, Styles.backgroundColorWhite]}>
             {
                 props.data.map((item, index) => {
                     return (

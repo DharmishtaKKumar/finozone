@@ -225,11 +225,11 @@ export default function EmergencyFund(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={[CONSTANTS.forceInset]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}

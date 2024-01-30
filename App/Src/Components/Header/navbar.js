@@ -25,7 +25,7 @@ export default function CustomNavBar(props) {
         }
     }
     return (
-        <View style={[Styles.rowSpaceCenter, Styles.backgroundColorLightBlue, Styles.paddingVertical16]}>
+        <View style={[Styles.rowSpaceCenter, Styles.backgroundColorWhite, Styles.paddingVertical16]}>
             <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.marginRight20]}

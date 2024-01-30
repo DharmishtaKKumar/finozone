@@ -218,7 +218,7 @@ export default function Unlock(props) {
 
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
-                                    <OtpInput label={'Enter your PIN'}
+                                    <OtpInput label={'Enter your pin'}
                                         isMandatory={true}
                                         error={pinError}
                                         pinInvalid={invalidPin}     //? props to handle clear pin-Input-field

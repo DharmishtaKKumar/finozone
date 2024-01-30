@@ -233,11 +233,11 @@ export default function Fund(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             {/* tab header */}
             <View style={[Styles.padding16]}>
@@ -271,7 +271,7 @@ export default function Fund(props) {
 
                         <View style={[Styles.marginTop70]} />
 
-                        <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.marginBottom16, Styles.alignSelfFlexEnd]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.halfActiveOpacity}
                                 style={[Styles.row, Styles.alignItemsCenter, Styles.alignSelfFlexStart]}
                                 // disabled={filterLoading}
@@ -293,9 +293,9 @@ export default function Fund(props) {
                                     </View>
                                 }
 
-                                <Icon name={'chevron-right'}
+                                <Icon name={'chevron-right'}    
                                     size={CONSTANTS.Width14}
-                                    color={COLORS.THEME_BLACK}
+                                    color={COLORS.PRIMARY_COLOR}
                                     style={[Styles.transForm90, Styles.paddingBottom4]} />
                             </TouchableOpacity>
                         </View>

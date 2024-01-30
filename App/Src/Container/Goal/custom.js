@@ -239,11 +239,11 @@ export default function Custom(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={[CONSTANTS.forceInset]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -261,13 +261,13 @@ export default function Custom(props) {
                                 overScrollMode={'never'}
                                 style={[Styles.flexOne, Styles.paddingHorizontal16]}
                                 contentContainerStyle={[Styles.flexGrowOne]}>
- 
+
                                 {/* navigation bar */}
                                 <CustomNavBar navigationEnabled={true}
                                     title={null}
                                     rightIcon={null} />
 
-                                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16]}>
+                                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.borderWidth1, Styles.borderColorGreyishWhite]}>
 
                                     {/* background image */}
                                     <Image source={require('../../../Assets/images/goal-detail-bg.png')}
@@ -395,7 +395,7 @@ export default function Custom(props) {
                     )
                 }
             </KeyboardAvoidingView>
-            
+
             {/* toaster */}
             <ToastView />
         </SafeAreaView>

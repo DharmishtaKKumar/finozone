@@ -64,7 +64,7 @@ function PortfolioCard(props) {
     }
 
     return (
-        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16]}>
+        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
             <TouchableOpacity style={[Styles.marginBottom16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 // disabled={data.type == 'Fund'}
@@ -95,7 +95,7 @@ function PortfolioCard(props) {
             {/* amount details */}
             <View style={[Styles.rowCenter, Styles.marginBottom16]}>
                 <View style={[Styles.flexTwo]}>
-                    <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                    <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                         Curr. amount
                     </Text>
                     <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
@@ -104,7 +104,7 @@ function PortfolioCard(props) {
                 </View>
 
                 <View style={[Styles.flexTwo]}>
-                    <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                    <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                         Invt. amount
                     </Text>
                     <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
@@ -117,7 +117,7 @@ function PortfolioCard(props) {
                 // data.type == 'Fund'
                 true ?
                     <View>
-                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondary]}>P&L</Text>
+                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondaryGrey]}>P&L</Text>
                         <View style={[Styles.row, Styles.paddingBottom16]}>
                             <View style={[Styles.paddingRight8]}>
                                 <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, [(data.returns_amount >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
@@ -135,16 +135,16 @@ function PortfolioCard(props) {
 
             {/* buttons */}
             <View style={[Styles.rowCenter]}>
-                <TouchableOpacity style={[Styles.flexTwo, Styles.borderColorPrimary, Styles.borderWidth1, Styles.borderRadius10, Styles.marginRight16, Styles.paddingVertical8, data.current_amount <= 0 && Styles.opacity50]}
+                <TouchableOpacity style={[Styles.flexTwo, Styles.borderColorButton, Styles.borderWidth1, Styles.borderRadius10, Styles.marginRight16, Styles.paddingVertical8, data.current_amount <= 0 && Styles.opacity50]}
                     activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleRedeem()}
                     disabled={data.current_amount <= 0}>
-                    <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>
+                    <Text style={[Styles.manropeBold, Styles.colorButton, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>
                         Redeem
                     </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={[Styles.flexTwo, Styles.borderRadius10, Styles.paddingVertical8, Styles.backgroundColorPrimary]}
+                <TouchableOpacity style={[Styles.flexTwo, Styles.borderRadius10, Styles.paddingVertical8, Styles.backgroundColorButton]}
                     activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleInvest()}>
                     <Text style={[Styles.manropeBold, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>

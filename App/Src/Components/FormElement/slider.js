@@ -53,10 +53,10 @@ function Slider(props) {
                 onValuesChange={_handleSlider} />
 
             <View style={[Styles.rowSpaceCenter]}>
-                <Text style={[Styles.manropeMedium, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
+                <Text style={[Styles.manropeMedium, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                     {props.type == 1 && '₹'}{_amountInWords(props.min)}{props.type == 2 && (props.min > 1 ? ' years' : ' year')}{props.type == 3 && '%'}
                 </Text>
-                <Text style={[Styles.manropeMedium, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
+                <Text style={[Styles.manropeMedium, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                     {props.type == 1 && '₹'}{_amountInWords(props.max)}{props.type == 2 && (props.max > 1 ? ' years' : ' year')}{props.type == 3 && '%'}
                 </Text>
             </View>

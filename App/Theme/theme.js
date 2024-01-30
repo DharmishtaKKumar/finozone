@@ -298,6 +298,9 @@ export default StyleSheet.create({
     backgroundColorModal: {
         ...BASE.backgroundColorModal,
     },
+    backgroundColorBlackGradient: {
+        ...BASE.backgroundColorBlackGradient,
+    },
     backgroundColorGradientGreen: {
         ...BASE.backgroundColorGradientGreen,
     },
@@ -325,11 +328,14 @@ export default StyleSheet.create({
     backgroundColorGreen: {
         ...BASE.backgroundColorGreen,
     },
-    backgroundColorButton:{
+    backgroundColorButton: {
         ...BASE.backgroundColorButton
     },
     backgroundColorPeriwinkle: {
         ...BASE.backgroundColorPeriwinkle,
+    },
+    backgroundColorDarkishGrey: {
+        ...BASE.backgroundColorDarkishGrey,
     },
     backgroundColorSecondary: {
         ...BASE.backgroundColorSecondary,
@@ -363,6 +369,9 @@ export default StyleSheet.create({
     },
     backgroundColorLightBlue: {
         ...BASE.backgroundColorLightBlue,
+    },
+    backgroundColorGreyGradient: {
+        ...BASE.backgroundColorGreyGradient,
     },
     backgroundColorZircon: {
         ...BASE.backgroundColorZircon,
@@ -507,6 +516,9 @@ export default StyleSheet.create({
     },
     backgroundColorBlack: {
         ...BASE.backgroundColorBlack,
+    },
+    backgroundColorDarkerishGrey: {
+        ...BASE.backgroundColorDarkerishGrey,
     },
     backgroundColorRaisinBlack: {
         ...BASE.backgroundColorRaisinBlack,
@@ -654,6 +666,12 @@ export default StyleSheet.create({
     borderColorPrimary: {
         ...BASE.borderColorPrimary,
     },
+    borderColorGeyser: {
+        ...BASE.borderColorGeyser,
+    },
+    borderColorButton: {
+        ...BASE.borderColorButton,
+    },
     borderColorSoftPeachGrey: {
         ...BASE.borderColorSoftPeachGrey,
     },
@@ -672,11 +690,17 @@ export default StyleSheet.create({
     borderColorGhostWhite: {
         ...BASE.borderColorGhostWhite
     },
+    borderColorGreyishWhite: {
+        ...BASE.borderColorGreyishWhite
+    },
     borderColorWhite: {
         ...BASE.borderColorWhite
     },
     borderColorBrightGrey: {
         ...BASE.borderColorBrightGrey
+    },
+    borderColorDarkerishGrey: {
+        ...BASE.borderColorDarkerishGrey
     },
     borderColorPaleGrey: {
         ...BASE.borderColorPaleGrey
@@ -739,6 +763,9 @@ export default StyleSheet.create({
     colorPrimary: {
         ...BASE.colorPrimary
     },
+    colorButton: {
+        ...BASE.colorButton
+    },
     colorSecondary: {
         ...BASE.colorSecondary
     },
@@ -750,6 +777,9 @@ export default StyleSheet.create({
     },
     colorErrorRed: {
         ...BASE.colorErrorRed,
+    },
+    colorDarkerGrey: {
+        ...BASE.colorDarkerGrey,
     },
     colorGoldFoil: {
         ...BASE.colorGoldFoil
@@ -826,10 +856,13 @@ export default StyleSheet.create({
     colorGunSmokeGrey: {
         ...BASE.colorGunSmokeGrey,
     },
+    colorSecondaryGrey: {
+        ...BASE.colorSecondaryGrey,
+    },
     colorNightBlack: {
         ...BASE.colorNightBlack,
     },
-    colorLiteLightGrey:{
+    colorLiteLightGrey: {
         ...BASE.colorLiteLightGrey,
     },
     colorGeyserGrey: {
@@ -2747,6 +2780,16 @@ export default StyleSheet.create({
         elevation: 1,
     },
     cardShadowLite: {
+        elevation: 1,
+    },
+    boxShadow: {
+        shadowColor: "rgba(203, 203, 203, 0.25)",
+        shadowOffset: {
+            width: 2,
+            height: 8,
+        },
+        shadowOpacity: 0.16,
+        shadowRadius: 4,
         elevation: 1,
     },
 });

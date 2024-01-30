@@ -226,7 +226,7 @@ function OrderCard(props) {
 
             {
                 investmentData.payment_status != null && investmentData.order_status != null && (
-                    <View style={[Styles.rowCenter, Styles.backgroundColorZircon, Styles.borderRadius8, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.rowCenter, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
 
                         {/* payment status */}
                         <StatusCard label={'Payment Status'}

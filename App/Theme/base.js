@@ -247,6 +247,9 @@ export default StyleSheet.create({
   backgroundColorModal: {
     backgroundColor: COLOURS.MODAL,
   },
+  backgroundColorBlackGradient: {
+    backgroundColor: COLOURS.BLACK_GRADIENT,
+  },
   backgroundColorGradientGreen: {
     backgroundColor: COLOURS.GRADIENT_GREEN,
   },
@@ -289,6 +292,9 @@ export default StyleSheet.create({
   backgroundColorPeriwinkle: {
     backgroundColor: COLOURS.PERIWINKLE,
   },
+  backgroundColorDarkishGrey: {
+    backgroundColor: COLOURS.DARKISH_GREY,
+  },
   backgroundColorSecondary: {
     backgroundColor: COLOURS.SECONDARY_COLOR,
   },
@@ -327,6 +333,9 @@ export default StyleSheet.create({
   },
   backgroundColorLightBlue: {
     backgroundColor: COLOURS.LIGHT_BLUE,
+  },
+  backgroundColorGreyGradient: {
+    backgroundColor: COLOURS.GREY_GRADIENT,
   },
   backgroundColorZircon: {
     backgroundColor: COLOURS.ZIRCON,
@@ -570,6 +579,12 @@ export default StyleSheet.create({
   borderColorPrimary: {
     borderColor: COLOURS.PRIMARY_COLOR,
   },
+  borderColorGeyser: {
+    borderColor: COLOURS.GEYSER_GREY,
+  },
+  borderColorButton: {
+    borderColor: COLOURS.BUTTON_COLOR,
+  },
   borderColorTransparent: {
     borderColor: 'transparent',
   },
@@ -615,6 +630,9 @@ export default StyleSheet.create({
   borderColorBrightGrey: {
     borderColor: COLOURS.BRIGHT_GRAY,
   },
+  borderColorDarkerishGrey: {
+    borderColor: COLOURS.DARKERISH_GREY,
+  },
   borderColorPaleGrey: {
     borderColor: COLOURS.PALE_GRAY,
   },
@@ -647,6 +665,9 @@ export default StyleSheet.create({
   },
   borderColorGhostWhite: {
     borderColor: COLOURS.GHOST_WHITE,
+  },
+  borderColorGreyishWhite: {
+    borderColor: COLOURS.GREYISH_WHITE,
   },
   borderColorSoftPeachGrey: {
     borderColor: COLOURS.SOFT_PEACH_GREY,
@@ -681,6 +702,9 @@ export default StyleSheet.create({
   },
   colorErrorRed: {
     color: COLOURS.ERR_RED,
+  },
+  colorDarkerGrey: {
+    color: COLOURS.DARKER_GREY,
   },
   colorLinkBlue: {
     color: COLOURS.LINK_BLUE,
@@ -754,6 +778,9 @@ export default StyleSheet.create({
   colorGunSmokeGrey: {
     color: COLOURS.GUN_SMOKE_GREY,
   },
+  colorSecondaryGrey: {
+    color: COLOURS.SECONDARY_GREY,
+  },
   colorNightBlack: {
     color: COLOURS.NIGHT_BLACK,
   },
@@ -774,6 +801,9 @@ export default StyleSheet.create({
   },
   colorPrimary: {
     color: COLOURS.PRIMARY_COLOR,
+  },
+  colorButton: {
+    color: COLOURS.BUTTON_COLOR,
   },
   colorSecondary: {
     color: COLOURS.SECONDARY_COLOR,
@@ -871,6 +901,9 @@ export default StyleSheet.create({
   },
   backgroundColorBlack: {
     backgroundColor: COLOURS.BLACK,
+  },
+  backgroundColorDarkerishGrey: {
+    backgroundColor: COLOURS.DARKERISH_GREY,
   },
   backgroundColorRaisinBlack: {
     backgroundColor: COLOURS.RAISIN_BLACK,

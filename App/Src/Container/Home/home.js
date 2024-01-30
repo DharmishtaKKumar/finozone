@@ -270,15 +270,15 @@ const Home = () => {
                     <ImageBackground source={require('../../../Assets/images/creataccountbg.png')}
                         style={[Styles.width328, Styles.height144, Styles.borderRadius16, Styles.paddingHorizontal16]}
                         resizeMode='contain'>
-                        <Text style={[Styles.manropeSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorBlackTheme, Styles.paddingTop24]}>
+                        <Text style={[Styles.manropeSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorWhite, Styles.paddingTop24]}>
                             Start your wealth creation today
                         </Text>
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                            <Text style={[Styles.manropeBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorPrimary, Styles.marginRight10]}>
+                            <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary, Styles.marginRight10]}>
                                 Create your account
                             </Text>
                             <Icon name={'arrow-left'}
-                                size={CONSTANTS.Width16}
+                                size={CONSTANTS.Width14}
                                 color={COLORS.PRIMARY_COLOR}
                                 style={[Styles.transForm180]} />
                         </View>
@@ -306,7 +306,7 @@ const Home = () => {
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
-                backgroundColor={COLORS.LIGHT_BLUE} />
+                backgroundColor={COLORS.WHITE} />
 
             {/* tab header */}
             <TabHeader title={''}

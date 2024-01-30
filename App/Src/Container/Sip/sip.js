@@ -112,10 +112,10 @@ export default function Sip() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorZircon, Styles.paddingHorizontal16]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.ZIRCON} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             {/* navigation bar */}
             <CustomNavBar navigationEnabled={true}
@@ -140,7 +140,7 @@ export default function Sip() {
                             keyboardShouldPersistTaps='always'
                             keyExtractor={(item, i) => `key-${i}`}
                             showsVerticalScrollIndicator={false}
-                            contentContainerStyle={[Styles.backgroundColorZircon]}
+                            contentContainerStyle={[Styles.backgroundColorWhite]}
                             renderItem={({ item, index }) => {
                                 return (
                                     <SIPCard data={item}

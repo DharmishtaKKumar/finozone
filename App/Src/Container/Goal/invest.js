@@ -471,7 +471,7 @@ export default function Invest(props) {
                                 keyboardShouldPersistTaps={'always'}>
 
                                 {/* sip and lumpsum details */}
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.marginTop20, Styles.backgroundColorZircon, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.marginTop20, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
                                     {
                                         investData.lumpsum != null &&
                                         <View style={[Styles.marginBottom16, Styles.fullWidth50]}>
@@ -548,7 +548,7 @@ export default function Invest(props) {
                                     investData.sip != null &&
                                     <Fragment>
                                         <View style={[Styles.marginTop16]}>
-                                            <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                                                 Monthly SIP date
                                             </Text>
                                         </View>
@@ -592,9 +592,9 @@ export default function Invest(props) {
                                         </View>
 
                                         {/* otp confirmation */}
-                                        <View style={[Styles.padding16, Styles.borderRadius8, Styles.backgroundColorZircon, Styles.marginBottom24]}>
+                                        <View style={[Styles.padding16, Styles.borderRadius8, Styles.backgroundColorGreyWhite, Styles.marginBottom24]}>
                                             <View style={[Styles.rowCenter, Styles.marginBottom4]}>
-                                                <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                <Text style={[Styles.manropeSemiBold, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                                                     Purchase confirmation OTP
                                                 </Text>
                                                 <Icon name={'info'}

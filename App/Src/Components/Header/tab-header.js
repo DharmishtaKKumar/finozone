@@ -52,7 +52,7 @@ export default function TabHeader(props) {
                                 hitSlop={Styles.hitSlop5}>
                                 <Icon name='notification'
                                     size={CONSTANTS.Width24}
-                                    color={COLORS.BLACK} />
+                                    color={COLORS.BLACK_DARK} />
                             </TouchableOpacity>
                             
                             {

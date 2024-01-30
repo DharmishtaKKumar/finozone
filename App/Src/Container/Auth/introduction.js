@@ -43,14 +43,12 @@ export default function Introduction() {
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
-                backgroundColor={COLORS.PRIMARY_COLOR} />
-            <View style={[Styles.center, Styles.paddingTop32, Styles.paddingBottom18]}>
-                <Image source={require('../../../Assets/images/logo.png')}
-                    style={[Styles.width100, Styles.height20]}
-                    resizeMode='cover' />
-            </View>
+                backgroundColor={COLORS.WHITE} />
+            <View style={[Styles.paddingTop36]}>
             <Image source={require('../../../Assets/images/introduction.png')}
-                style={[Styles.width, Styles.height428]} />
+                style={[Styles.width, Styles.height495]} />
+            </View>
+           
 
             <View style={[Styles.positionAbsoluteBottom, Styles.paddingHorizontal16, Styles.paddingBottom32]}>
                 <Text style={[Styles.manropeBold, Styles.fontSize32, Styles.colorSecondary]}>

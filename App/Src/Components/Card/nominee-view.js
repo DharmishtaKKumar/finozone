@@ -22,7 +22,7 @@ export default function NomineeViewCard(props) {
 
     return (
         <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.marginTop8, Styles.borderWidth1, Styles.borderColorSoftPeachGrey]}>
-            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.manropeRegular, Styles.colorSecondary]}>
+            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.manropeRegular, Styles.colorSecondaryGrey]}>
                 Nominee
             </Text>
 
@@ -38,7 +38,7 @@ export default function NomineeViewCard(props) {
             </View>
 
             <View style={[Styles.paddingTop16, Styles.row, Styles.spaceBetween, Styles.paddingBottom8]}>
-                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.manropeRegular, Styles.colorSecondary]}>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.manropeRegular, Styles.colorSecondaryGrey]}>
                     Date of Birth
                 </Text>
                 <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.paddingRight8]}>
@@ -46,8 +46,8 @@ export default function NomineeViewCard(props) {
                 </Text>
             </View>
 
-            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical12, Styles.backgroundColorLightBlue, Styles.paddingHorizontal16, Styles.borderRadius8]}>
-                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.manropeRegular, Styles.colorSecondary]}>
+            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical12, Styles.backgroundColorGreyWhite, Styles.paddingHorizontal16, Styles.borderRadius8]}>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.manropeRegular, Styles.colorSecondaryGrey]}>
                     Allocation%
                 </Text>
                 <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.manropeSemiBold, Styles.colorPrimary]}>

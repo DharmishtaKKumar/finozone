@@ -14,7 +14,7 @@ import { CustomNavBar } from "../../Components/Header";
 
 export default function AboutUs() {
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorZircon, Styles.paddingHorizontal16]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
 
             {/* custom navbar */}
             <CustomNavBar navigationEnabled={true}

@@ -158,7 +158,7 @@ export default function Redeem(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
                     title={'Review your order'}
@@ -180,7 +180,7 @@ export default function Redeem(props) {
                                 bounces={false}
                                 overScrollMode={'never'}>
 
-                                <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginBottom24]}>
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginBottom24, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom8]}>
                                         <View>
                                             <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.width200, Styles.manropeSemiBold, Styles.colorBlackTheme]}
@@ -196,7 +196,7 @@ export default function Redeem(props) {
                                         }
                                     </View>
 
-                                    <View style={[Styles.padding12, Styles.marginBottom24, Styles.backgroundColorLightBlue, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
+                                    <View style={[Styles.padding12, Styles.marginBottom24, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
                                         <View style={[Styles.fullWidth50, Styles.marginBottom16]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorSecondary]}>
                                                 Redemption time

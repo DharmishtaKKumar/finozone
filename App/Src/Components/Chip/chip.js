@@ -22,8 +22,8 @@ function Chip(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.disabled}
             onPress={() => _handlePress()}>
-            <View style={[Styles.backgroundColorLightBlue, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorPrimary, props.type == 1 ? [Styles.paddingVertical4, Styles.paddingHorizontal8] : [Styles.paddingVertical2, Styles.paddingHorizontal8]]}>
-                <Text style={[Styles.colorPrimary, props.type == 3 ? [Styles.manropeSemiBold, Styles.fontSize12] : [Styles.manropeRegular, Styles.fontSize12], props.type == 2 && Styles.lineHeight18]}>
+            <View style={[Styles.borderRadius16, Styles.borderWidth1, props.type == 1 ? [Styles.paddingVertical4, Styles.borderColorPrimary, Styles.paddingHorizontal8, Styles.backgroundColorLightBlue] : [Styles.paddingVertical2, Styles.borderColorPrimary, Styles.paddingHorizontal8, Styles.backgroundColorLightBlue], (props.type == 4) && [Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderColorPrimary, Styles.backgroundColorWhite], (props.type == 3) && [Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.backgroundColorBlack, Styles.borderColorDarkerishGrey]]}>
+                <Text style={[props.type == 3 ? [Styles.manropeSemiBold, Styles.fontSize12, Styles.colorGraniteGray] : [Styles.manropeRegular, Styles.fontSize12, Styles.colorPrimary], (props.type == 2) && [Styles.lineHeight18, Styles.colorPrimary], (props.type == 4) && [Styles.manropeRegular, Styles.fontSize12, Styles.colorPrimary]]}>
                     {props.name}
                 </Text>
             </View>

@@ -67,7 +67,7 @@ function SIPCard(props) {
         return (
             <View style={[Styles.spaceBetween, Styles.row]}>
                 <View style={[Styles.column, (props.type == 2) && [Styles.Width84]]}>
-                    <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondary, Styles.lineHeight22]}>
+                    <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.lineHeight22]}>
                         {props.label}
                     </Text>
                     <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.lineHeight22]}>
@@ -79,14 +79,14 @@ function SIPCard(props) {
     }
 
     return (
-        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16]}>
+        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
 
             {/* card title for both tabs*/}
             <Text style={[Styles.fontSize16, Styles.alignItemsCenter, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme, Styles.paddingBottom8]}>
                 {data.name}
             </Text>
 
-            <View style={[Styles.backgroundColorLightBlue, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.borderRadius8]}>
+            <View style={[Styles.backgroundColorGreyWhite, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.borderRadius8]}>
                 {/* current datas */}
                 {
                     props.type == 1 &&
@@ -109,7 +109,7 @@ function SIPCard(props) {
                         <View style={[Styles.backgroundColorSoftPeachGrey, { height: StyleSheet.hairlineWidth }]} />
 
                         <View style={[Styles.row, Styles.paddingTop8, Styles.spaceBetween, Styles.paddingBottom18]}>
-                            <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondary, Styles.lineHeight22]}>
+                            <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.lineHeight22]}>
                                 Amount
                             </Text>
                             <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.manropeBold, Styles.colorBlackTheme]}>
@@ -128,7 +128,7 @@ function SIPCard(props) {
                         <Definition label='Date' value={data.executed_date} />
 
                         <View style={[Styles.column, Styles.Width84]}>
-                            <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondary, Styles.lineHeight22]}>
+                            <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.lineHeight22]}>
                                 Status
                             </Text>
                             <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight22, (data.status == 'Failed') ? [Styles.colorRed]: [Styles.colorSuccessGreen]]}>
@@ -147,7 +147,7 @@ function SIPCard(props) {
                     {/* cancel button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _openWarningModal()}>
-                        <Text style={[Styles.fontSize14, Styles.paddingTop8, Styles.lineHeight24, Styles.manropeBold, Styles.colorErrorRed]}>
+                        <Text style={[Styles.fontSize14, Styles.paddingTop8, Styles.lineHeight24, Styles.manropeBold, Styles.colorDarkerGrey]}>
                             Cancel SIP
                         </Text>
                     </TouchableOpacity>

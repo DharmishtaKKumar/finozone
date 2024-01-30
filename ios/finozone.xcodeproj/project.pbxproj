@@ -525,7 +525,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.finvesto";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.finozone";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Finvesto.app/Finvesto";
 			};
@@ -549,7 +549,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.finvesto";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.finozone";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Finvesto.app/Finvesto";
 			};
@@ -575,7 +575,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.finvesto";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.finozone";
 				PRODUCT_NAME = "Finvesto";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -602,7 +602,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.finvesto";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.finozone";
 				PRODUCT_NAME = "Finvesto";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

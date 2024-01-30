@@ -54,7 +54,7 @@ function DropdownList(props) {
 
             {/* name of the textinput */}
             <View style={[Styles.marginBottom8]}>
-                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                     {props.name}
                     {(props.isMandatory == true) &&
                         <Text style={[Styles.colorRed]}>*</Text>

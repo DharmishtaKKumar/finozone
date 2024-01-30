@@ -10,8 +10,9 @@ import React, { useState, useEffect } from "react";
 import { View, Text, ImageBackground } from "react-native";
 
 // manual imports
-import { Styles } from "../../../Theme";
+import { COLORS, Styles } from "../../../Theme";
 import { _formatToRupees } from "../../../Helper/converter";
+import LinearGradient from "react-native-linear-gradient";
 
 export default function InvestmentSummaryCard(props) {
 
@@ -23,12 +24,12 @@ export default function InvestmentSummaryCard(props) {
     }, [props.data]);
 
     return (
-        <View style={[Styles.padding8, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginTop8, Styles.marginBottom16]}>
+        <View style={[Styles.padding8, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginTop8, Styles.marginBottom16, Styles.borderWidth1, Styles.boxShadow, Styles.borderColorGreyishWhite]}>
             <View style={[Styles.row, Styles.spaceBetween]}>
                 <ImageBackground source={require('../../../Assets/images/investbg.png')}
                     resizeMode='contain'
                     style={[Styles.height82, Styles.Width152, Styles.borderRadius16, Styles.paddingTop8, Styles.paddingHorizontal16]}>
-                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                         Invested amount
                     </Text>
                     <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginTop8]}>
@@ -39,25 +40,28 @@ export default function InvestmentSummaryCard(props) {
                 <ImageBackground source={require('../../../Assets/images/currentbg.png')}
                     resizeMode='contain'
                     style={[Styles.height82, Styles.Width152, Styles.borderRadius16, Styles.paddingTop8, Styles.paddingHorizontal16]}>
-                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                         Current value
                     </Text>
 
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.marginTop8, data.summary.returns_percentage >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.marginTop8, data.summary.returns_percentage >= 0 ? Styles.colorBlackTheme : Styles.colorRed]}>
                         {data.summary.current_amount_text}
                     </Text>
-                </ImageBackground>  
+                </ImageBackground>
             </View>
 
             {/* p and l */}
-            <View style={[Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingVertical19, Styles.backgroundColorZircon, Styles.borderRadius16]}>
+            <LinearGradient colors={[COLORS.BLACK_DARK, COLORS.BLACK_LIGHT]}
+                style={[Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingVertical19, Styles.backgroundColorBlackGradient, Styles.borderRadius16]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }} >
                 <View style={[Styles.rowSpaceCenter]}>
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorPrimary]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite]}>
                         P&L
                     </Text>
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.returns_amount >= 0 ? Styles.colorSuccessGreen : Styles.colorErrorRed]]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.returns_amount >= 0 ? Styles.colorWhite : Styles.colorErrorRed]]}>
                         {data.summary.returns_amount_text}
-                        <Text style={[data.summary.returns_percentage >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]}>
+                        <Text style={[(data.summary.returns_percentage >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]}>
                             ({data.summary.returns_percentage_text})
                         </Text>
                     </Text>
@@ -65,14 +69,14 @@ export default function InvestmentSummaryCard(props) {
 
                 {/* xirr */}
                 <View style={[Styles.rowSpaceCenter, Styles.marginTop16]}>
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorPrimary]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite]}>
                         XIRR
                     </Text>
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.xirr >= 0 ? Styles.colorSuccessGreen : Styles.colorErrorRed]]}>
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.xirr >= 0 ? Styles.colorWhite : Styles.colorErrorRed]]}>
                         {data.summary.xirr_text}
                     </Text>
                 </View>
-            </View>
+            </LinearGradient>
         </View>
     )
 };

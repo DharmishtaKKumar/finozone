@@ -1,4 +1,4 @@
-package com.finvesto;
+package com.finozone;
 
 import android.app.Application;
 import com.facebook.react.PackageList;

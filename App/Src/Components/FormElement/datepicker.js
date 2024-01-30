@@ -61,7 +61,7 @@ export default function CustomDatePicker(props) {
             {
                 props.label &&
                 <View style={[Styles.marginBottom8]}>
-                    <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                    <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                         {props.label}
                         {(props.isMandatory == true) &&
                             <Text style={[Styles.colorRed]}>*</Text>

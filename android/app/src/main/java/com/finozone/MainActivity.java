@@ -1,4 +1,4 @@
-package com.finvesto;
+package com.finozone;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;

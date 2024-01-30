@@ -18,6 +18,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { COLORS, CONSTANTS, Styles } from "../../Theme";
 import { Store } from "../../Store";
 import { Service } from "../../Service";
+import { transform } from "typescript";
 
 export default function DrawerContent({ navigation }) {
 
@@ -96,7 +97,8 @@ export default function DrawerContent({ navigation }) {
                 <View style={[Styles.rowCenter]}>
                     <Icon name={props.icon}
                         size={CONSTANTS.Width24}
-                        color={COLORS.THEME_BLACK} />
+                        color={COLORS.THEME_BLACK} 
+                        style={props.style}/>
 
                     <View style={[Styles.marginLeft8]}>
                         <Text style={[Styles.manropeMedium, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight22]}>
@@ -174,12 +176,12 @@ export default function DrawerContent({ navigation }) {
                         {/* SIP's */}
                         <DrawerItem label={'Manage SIPs'}
                             screen={'sip'}
-                            icon={'settings'} />
+                            icon={'manage-sip'} />
 
                         {/* reports */}
                         <DrawerItem label={'Reports'}
                             screen={'reports'}
-                            icon={'menu-book'} />
+                            icon={'report-book'} />
 
                         {/* account settings */}
                         <DrawerItem label={'Account settings'}
@@ -189,7 +191,8 @@ export default function DrawerContent({ navigation }) {
                         {/* {About Us} */}
                         <DrawerItem label={'About us'}
                             screen={'about-us'}
-                            icon={'about-us'} />
+                            icon={'note'}
+                            style={[Styles.transForm180]}/>
 
                         {/* {Logout} */}
                         {

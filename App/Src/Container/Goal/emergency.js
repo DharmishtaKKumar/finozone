@@ -24,7 +24,7 @@ import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
 
 export default function EmergencyFund(props) {
-    
+
     // useRef variables
     const lumpsumRef = useRef();
     const sipRef = useRef();
@@ -217,11 +217,11 @@ export default function EmergencyFund(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={[CONSTANTS.forceInset]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -246,7 +246,7 @@ export default function EmergencyFund(props) {
                                     title={null}
                                     rightIcon={null} />
 
-                                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16]}>
+                                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.borderWidth1, Styles.borderColorGreyishWhite]}>
 
                                     {/* background image */}
                                     <Image source={require('../../../Assets/images/goal-detail-bg.png')}
