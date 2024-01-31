@@ -42,7 +42,7 @@ export default function Unlock(props) {
     useEffect(() => {
         let refresh_token = props.route.params.token;
         _validateRefreshToken(refresh_token);
-        
+
         // preventing hardware back button when api is in progress
         const backAction = () => {
             let is_logged_in = props.route.params.isLoggedIn != undefined ? props.route.params.isLoggedIn : false;
@@ -53,11 +53,11 @@ export default function Unlock(props) {
                 return is_logged_in;
             }
         };
-    
+
         const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
-    
+
         return () => backHandler.remove();
-      }, [goBackStatus]);
+    }, [goBackStatus]);
 
     useEffect(() => {
         setPinError('');
@@ -74,7 +74,7 @@ export default function Unlock(props) {
                 setInvalidPin(false);
             }, 900);
         }
-    },[invalidPin]);
+    }, [invalidPin]);
 
     //handling set pin
     const _handlePin = (status, pin) => {
@@ -96,7 +96,7 @@ export default function Unlock(props) {
 
     //handle forgot pin
     const _handleForgotPin = async () => {
-        
+
         setGoBackNavigation(true);
         // await EncryptedStorage.clear();
         // Store.dispatch({ type: 'RESET' });
@@ -113,7 +113,7 @@ export default function Unlock(props) {
 
     //handling button
     const _handlePrimaryButton = () => {
-      
+
         let valid = _validatePin();
 
         if (valid) {
@@ -163,17 +163,17 @@ export default function Unlock(props) {
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOKEN', payload: authToken });
                 await EncryptedStorage.setItem('@USER_TOKEN', authToken);
                 if (props.route.params?.from == 'noInternet') {
-                    navigation.navigate('home')    
+                    navigation.navigate('home')
                 } else {
                     navigation.popToTop();
                 };
             } else {
-                Toast.show({ 
+                Toast.show({
                     visibilityTime: 4000,
-                    autoHide: true, 
-                    type: 'failure', 
+                    autoHide: true,
+                    type: 'failure',
                     text1: response.message,
-                    onPress: () => {Toast.hide()},
+                    onPress: () => { Toast.hide() },
                 });
                 setInvalidPin(true);
             }
@@ -190,7 +190,7 @@ export default function Unlock(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} 
+            <StatusBar barStyle={'dark-content'}
                 backgroundColor={COLORS.WHITE} />
 
             {
@@ -209,10 +209,11 @@ export default function Unlock(props) {
                             showsVerticalScrollIndicator={false}
                             contentContainerStyle={[Styles.flexGrowOne, Styles.spaceBetween]}
                             overScrollMode={'never'}>
-                            <View>
+                            <View style={[Styles.marginTop30]}>
                                 {/* auth banner */}
                                 <Authbanner image={require('../../../Assets/images/unlock-pin-banner.png')}
-                                    description='Enter your secret password to continue. You almost there'
+                                    title='Happy to see you again'
+                                    description='Enter your secret pin to continue. You almost there!'
                                     imageResizMode={'contain'}
                                     navigationEnabled={props.route.params.isLoggedIn == true ? false : true} />
 
@@ -256,7 +257,7 @@ export default function Unlock(props) {
                     </KeyboardAvoidingView>
                 )
             }
-           
+
         </SafeAreaView>
     )
 };

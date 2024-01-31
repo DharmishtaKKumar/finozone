@@ -255,7 +255,7 @@ export default function EmergencyFund(props) {
 
                                     {/* goal title */}
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom16]}>
-                                        <Text style={[Styles.manropeBold, Styles.fontSize24, Styles.lineHeight30, Styles.colorBlack, Styles.flexOne]}
+                                        <Text style={[Styles.manropeBold, Styles.fontSize24, Styles.lineHeight30, Styles.colorBlackTheme, Styles.flexOne]}
                                             numberOfLines={2}>
                                             {adminData.name}
                                         </Text>
@@ -295,7 +295,7 @@ export default function EmergencyFund(props) {
                                     {/* turnover slider */}
                                     <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey]}>
                                         Tenure
-                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                             {''} {tenure} year{tenure > 1 && 's'}
                                         </Text>
                                     </Text>
@@ -310,7 +310,7 @@ export default function EmergencyFund(props) {
                                     {/* SIP slider */}
                                     <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey, Styles.marginTop16]}>
                                         Increase my SIP annually
-                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                             {''} {stepSIP}%
                                         </Text>
                                     </Text>

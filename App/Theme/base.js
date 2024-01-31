@@ -582,6 +582,9 @@ export default StyleSheet.create({
   borderColorGeyser: {
     borderColor: COLOURS.GEYSER_GREY,
   },
+  borderColorQuickSilver: {
+    borderColor: COLOURS.QUICK_SILVER,
+  },
   borderColorButton: {
     borderColor: COLOURS.BUTTON_COLOR,
   },
@@ -647,6 +650,9 @@ export default StyleSheet.create({
   },
   borderColorLavenderLightBlue: {
     borderColor: COLOURS.LAVENDER_LIGHT_BLUE,
+  },
+  borderColorLiteRed: {
+    borderColor: COLOURS.LITE_RED,
   },
   borderColorRed: {
     borderColor: COLOURS.RED,

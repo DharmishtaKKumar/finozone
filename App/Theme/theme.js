@@ -669,6 +669,9 @@ export default StyleSheet.create({
     borderColorGeyser: {
         ...BASE.borderColorGeyser,
     },
+    borderColorQuickSilver: {
+        ...BASE.borderColorQuickSilver,
+    },
     borderColorButton: {
         ...BASE.borderColorButton,
     },
@@ -716,6 +719,9 @@ export default StyleSheet.create({
     },
     borderColorLavenderLightBlue: {
         ...BASE.borderColorLavenderLightBlue
+    },
+    borderColorLiteRed: {
+        ...BASE.borderColorLiteRed
     },
     borderColorRed: {
         ...BASE.borderColorRed,
@@ -2785,11 +2791,10 @@ export default StyleSheet.create({
     boxShadow: {
         shadowColor: "rgba(203, 203, 203, 0.25)",
         shadowOffset: {
-            width: 2,
-            height: 8,
+            boxShadow: "0px 4px 13.7px 0px ",
         },
-        shadowOpacity: 0.16,
-        shadowRadius: 4,
+        shadowOpacity: 0.40,
+        shadowRadius: 7,
         elevation: 1,
     },
 });

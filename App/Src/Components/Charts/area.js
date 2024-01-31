@@ -137,7 +137,7 @@ function AreaChart(props) {
                 contentContainerStyle={[Styles.paddingLeft6, Styles.marginBottom30]}
                 renderItem={({ item, index }) => {
                     return (
-                        <TouchableOpacity style={[Styles.row, Styles.paddingVertical5, Styles.paddingHorizontal8, Styles.marginRight12, tenureCode == item.period && Styles.borderWidth1, Styles.borderRadius8, Styles.borderColorLavenderLightBlue]}
+                        <TouchableOpacity style={[Styles.row, Styles.paddingVertical5, Styles.paddingHorizontal8, Styles.marginRight12, tenureCode == item.period && Styles.borderWidth1, Styles.borderRadius8, Styles.borderColorLiteRed]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             disabled={props.loading}
                             hitSlop={Styles.hitSlop5}

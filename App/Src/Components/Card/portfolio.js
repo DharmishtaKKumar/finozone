@@ -117,7 +117,9 @@ function PortfolioCard(props) {
                 // data.type == 'Fund'
                 true ?
                     <View>
-                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondaryGrey]}>P&L</Text>
+                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
+                            P&L
+                        </Text>
                         <View style={[Styles.row, Styles.paddingBottom16]}>
                             <View style={[Styles.paddingRight8]}>
                                 <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, [(data.returns_amount >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>

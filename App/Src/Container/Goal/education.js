@@ -338,7 +338,10 @@ export default function Education(props) {
                                     {/* current age slider */}
                                     <View style={[Styles.rowCenter, Styles.marginBottom8]}>
                                         <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                            Current age of child <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>{currentAge} {currentAge > 1 ? 'years' : 'year'}</Text>
+                                            Current age of child
+                                            <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>
+                                                {currentAge} {currentAge > 1 ? 'years' : 'year'}
+                                            </Text>
                                         </Text>
                                     </View>
                                     <Slider min={currentAgeSlider['min']}

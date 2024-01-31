@@ -45,10 +45,10 @@ export default function Introduction() {
             <StatusBar barStyle={'dark-content'}
                 backgroundColor={COLORS.WHITE} />
             <View style={[Styles.paddingTop36]}>
-            <Image source={require('../../../Assets/images/introduction.png')}
-                style={[Styles.width, Styles.height495]} />
+                <Image source={require('../../../Assets/images/introduction.png')}
+                    style={[Styles.width, Styles.height495]} />
             </View>
-           
+
 
             <View style={[Styles.positionAbsoluteBottom, Styles.paddingHorizontal16, Styles.paddingBottom32]}>
                 <Text style={[Styles.manropeBold, Styles.fontSize32, Styles.colorSecondary]}>
@@ -56,7 +56,7 @@ export default function Introduction() {
                 </Text>
                 <View style={[Styles.marginTop4, Styles.marginBottom16]}>
                     <Text style={[Styles.manropeRegular, Styles.fontSize18, Styles.lineHeight26, Styles.colorSecondary]}>
-                        Secure your future by investing in Mutual Funds and defining personal Goals
+                        Login using your registered phone number and stride to your wealth creation.
                     </Text>
                 </View>
 

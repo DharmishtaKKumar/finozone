@@ -99,7 +99,7 @@ function OrderCard(props) {
             <View style={[Styles.rowCenter]}>
 
                 {/* label */}
-                <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                     {itemProps.label}:{' '}
                 </Text>
 
@@ -138,7 +138,7 @@ function OrderCard(props) {
     }
 
     return (
-        <TouchableOpacity style={[Styles.backgroundColorWhite, Styles.borderRadius10, Styles.padding16, Styles.marginBottom16]}
+        <TouchableOpacity style={[Styles.backgroundColorWhite, Styles.borderRadius10, Styles.padding16, Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}
             activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.type == 2 || props.isDetails == true}
             onPress={() => _navigateToDetails()}>
@@ -179,7 +179,7 @@ function OrderCard(props) {
                 {/* date */}
                 <View style={[Styles.rowCenter]}>
                     <View style={[Styles.marginRight4]}>
-                        <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                        <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                             Date:
                         </Text>
                     </View>
@@ -226,7 +226,7 @@ function OrderCard(props) {
 
             {
                 investmentData.payment_status != null && investmentData.order_status != null && (
-                    <View style={[Styles.rowCenter, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.rowCenter, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
 
                         {/* payment status */}
                         <StatusCard label={'Payment Status'}

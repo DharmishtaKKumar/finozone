@@ -137,7 +137,7 @@ export default function GoalDetail(props) {
                             bounces={false}
                             overScrollMode={'never'}>
 
-                            <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                            <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom24]}>
                                     <Text style={[Styles.manropeBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight22, Styles.flexOne]}>
                                         {data.name}
@@ -184,21 +184,21 @@ export default function GoalDetail(props) {
                             {/* processing amount card */}
                             {
                                 summary.processing_amount?.total != undefined && summary.processing_amount.total > 0 &&
-                                <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.marginTop16]}>
+                                <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.marginTop16, Styles.borderColorGreyishWhite, Styles.borderWidth1, Styles.boxShadow]}>
                                     <View style={[Styles.paddingBottom8]}>
                                         <Text style={[Styles.fontSize16, Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.lineHeight20]}>
                                             Processing amount
                                         </Text>
                                     </View>
 
-                                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorPrimary]}>
+                                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorGreen]}>
                                         {summary.processing_amount.total_text}
                                     </Text>
 
                                     {
                                         summary.processing_amount.purchase_amount > 0 &&
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
-                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                                                 Purchase amount
                                             </Text>
                                             <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
@@ -210,7 +210,7 @@ export default function GoalDetail(props) {
                                     {
                                         summary.processing_amount.withdraw_amount > 0 &&
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
-                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                                                 Withdraw amount
                                             </Text>
                                             <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
@@ -219,14 +219,14 @@ export default function GoalDetail(props) {
                                         </View>
                                     }
 
-                                    <View style={[Styles.padding8, Styles.backgroundColorLightBlue, Styles.borderRadius8, Styles.marginTop16]}>
+                                    <View style={[Styles.padding8, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.marginTop16]}>
                                         <View style={[Styles.row]}>
                                             <Icon name={'info'}
                                                 size={CONSTANTS.Width19}
                                                 color={COLORS.THEME_BLACK}
                                                 style={[Styles.paddingHorizontal8]} />
                                             <View style={[Styles.Width245]}>
-                                                <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorSecondary]}>
+                                                <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
                                                     Wait for T+5 days to get reflected in your account.
                                                 </Text>
                                             </View>
@@ -241,7 +241,7 @@ export default function GoalDetail(props) {
                                 </Text>
                             </View>
 
-                            <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                            <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                 <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
                                     <View>
                                         <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme]}>

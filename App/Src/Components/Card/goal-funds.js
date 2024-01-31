@@ -34,10 +34,10 @@ function GoalFunds(props) {
     return (
         <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom24, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
             <View style={[Styles.row, Styles.spaceBetween]}>
-                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                     Fund name
                 </Text>
-                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary, Styles.width70, Styles.textAlignCenter]}>
+                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey, Styles.width70, Styles.textAlignCenter]}>
                     Allocation
                 </Text>
             </View>

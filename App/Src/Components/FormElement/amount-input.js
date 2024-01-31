@@ -56,7 +56,7 @@ function AmountTextInput(props) {
             {
                 props.label &&
                 <View style={[Styles.marginBottom8]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeSemiBold, props.labelColor == undefined ? Styles.colorGunSmokeGrey : { color: props.labelColor }]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeSemiBold, props.labelColor == undefined ? Styles.colorSecondaryGrey : { color: props.labelColor }]}>
                         {props.label}
                         {(props.isMandatory == true) &&
                             <Text style={[Styles.colorRed]}>*</Text>

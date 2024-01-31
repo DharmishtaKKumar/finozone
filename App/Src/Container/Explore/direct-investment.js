@@ -193,7 +193,7 @@ export default function DirectInvestment(props) {
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}>
 
-                            <View style={[Styles.padding16, Styles.marginTop24, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.marginHorizontal16]}>
+                            <View style={[Styles.padding16, Styles.marginTop24, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.marginHorizontal16]}>
 
                                 {/* image and name */}
                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
