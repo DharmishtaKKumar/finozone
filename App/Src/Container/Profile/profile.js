@@ -111,35 +111,39 @@ export default function Profile() {
                         </View>
 
 
-                        <View style={[Styles.paddingTop16, Styles.paddingBottom16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
-                            <View style={[Styles.row, Styles.paddingLeft22]}>
+                        <View style={[Styles.paddingTop16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+
+                            <View style={[Styles.row, Styles.paddingLeft16]}>
                                 <Icon name='phone'
                                     style={[Styles.paddingTop4]}
-                                    size={CONSTANTS.Width22}
+                                    size={CONSTANTS.Width24}
                                     color={COLORS.PRIMARY_COLOR} />
+                                <View style={[Styles.alignContentStart, Styles.paddingLeft8]}>
+                                    <Text style={[Styles.fontSize14, Styles.paddingLeft8, Styles.manropeMedium, Styles.lineHeight22, Styles.colorSecondaryGrey]}>
+                                        Phone number
+                                    </Text>
 
-                                <Text style={[Styles.fontSize14, Styles.paddingLeft12, Styles.manropeMedium, Styles.lineHeight22, Styles.colorSecondaryGrey]}>
-                                    Phone number
-                                </Text>
+                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight22, Styles.colorBlackTheme,Styles.paddingLeft4]}>
+                                        {userData.phone.country_code != null ? userData.phone.country_code : '-'} {userData.phone.number != null ? userData.phone.number : '-'}
+                                    </Text>
+                                </View>
                             </View>
 
-                            <Text style={[Styles.fontSize14, Styles.paddingLeft48, Styles.manropeBold, Styles.lineHeight22, Styles.colorBlackTheme]}>
-                                {userData.phone.country_code != null ? userData.phone.country_code : '-'} {userData.phone.number != null ? userData.phone.number : '-'}
-                            </Text>
 
-                            <View style={[Styles.row, Styles.paddingLeft18, Styles.paddingTop36]}>
+
+                            <View style={[Styles.row, Styles.paddingLeft18, Styles.paddingTop16]}>
                                 <Icon name='email'
-                                    style={[Styles.paddingTop4]}
-                                    size={CONSTANTS.Width18}
+                                    size={CONSTANTS.Width24}
                                     color={COLORS.PRIMARY_COLOR} />
-
-                                <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.paddingLeft10, Styles.lineHeight22, Styles.colorSecondaryGrey]}>
-                                    Email
-                                </Text>
+                                <View style={[Styles.alignContentStart, Styles.paddingLeft12]}>
+                                    <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorSecondaryGrey]}>
+                                        Email
+                                    </Text>
+                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight22, Styles.colorBlackTheme]}>
+                                        {userData.email != null ? userData.email : '-'}
+                                    </Text>
+                                </View>
                             </View>
-                            <Text style={[Styles.fontSize14, Styles.paddingLeft48, Styles.manropeBold, Styles.lineHeight22, Styles.colorBlackTheme]}>
-                                {userData.email != null ? userData.email : '-'}
-                            </Text>
                         </View>
                     </View>
                 )

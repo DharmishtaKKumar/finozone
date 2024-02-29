@@ -209,6 +209,7 @@ export default function NomineeDetail(props) {
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         hitSlop={CONSTANTS.normalHitSlop}
+                        style={[Styles.paddingRight10]}
                         onPress={() => _deleteNominee()}>
                         <Icon name='delete'
                             size={CONSTANTS.Width24}

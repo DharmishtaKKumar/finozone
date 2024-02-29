@@ -37,7 +37,7 @@ export default function NotificationCard(props) {
                     <View style={[Styles.borderRadius16, Styles.paddingTop16, Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderWidth1,Styles.boxShadow, Styles.borderColorGreyishWhite]}>
 
                         <View style={[Styles.row, Styles.spaceBetween]}>
-                            <Text style={[Styles.colorBlack, Styles.fontSize16, Styles.manropeSemiBold, Styles.lineHeight24, Styles.width278, (data.is_general == false && data.notification_type == 1) && Styles.colorBlack]}>
+                            <Text style={[Styles.fontSize16, Styles.manropeSemiBold, Styles.lineHeight24, Styles.width278, (data.is_general == false && data.notification_type == 1) && Styles.colorBlackTheme]}>
                                 {data.message}
                             </Text>
                             <View>

@@ -826,7 +826,7 @@ export default function FundDetail(props) {
                         {/* primary button */}
                         {
                             canInvest == true &&
-                            <View style={[Styles.position, Styles.width, Styles.paddingHorizontal16, Styles.bottom8]}>
+                            <View style={[Styles.position, Styles.width, Styles.paddingHorizontal16, Styles.bottom16]}>
                                 <PrimaryButton label='Invest Now'
                                     loading={apiLoader}
                                     disabled={investDisabled}

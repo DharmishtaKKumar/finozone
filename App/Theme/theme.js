@@ -322,6 +322,9 @@ export default StyleSheet.create({
     backgroundColorGreyWhite: {
         ...BASE.backgroundColorGreyWhite,
     },
+    backgroundColorSnowSolid: {
+        ...BASE.backgroundColorSnowSolid,
+    },
     backgroundColorPrimary: {
         ...BASE.backgroundColorPrimary,
     },
@@ -2340,11 +2343,14 @@ export default StyleSheet.create({
     paddingHorizontal32: {
         ...BASE.paddingHorizontal32,
     },
+    paddingHorizontal38: {
+        ...BASE.paddingHorizontal38,
+    },
     paddingHorizontal45: {
         ...BASE.paddingHorizontal45,
     },
-    paddingHorizontal38: {
-        ...BASE.paddingHorizontal38,
+    paddingHorizontal48: {
+        ...BASE.paddingHorizontal48,
     },
     paddingHorizontal56: {
         ...BASE.paddingHorizontal56,
@@ -2660,6 +2666,9 @@ export default StyleSheet.create({
     },
     bottom15: {
         ...BASE.bottom15,
+    },
+    bottom16: {
+        ...BASE.bottom16,
     },
     bottom30: {
         ...BASE.bottom30,

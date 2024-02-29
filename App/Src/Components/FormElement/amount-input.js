@@ -64,7 +64,7 @@ function AmountTextInput(props) {
                     </Text>
                 </View>
             }
-            <View style={[Styles.height52, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius8, Styles.borderColorLiteDarkGreyish, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
+            <View style={[Styles.height52, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius8, Styles.borderColorSoftPeachGrey, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
                 <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorBlackTheme]}>
                     ₹
                 </Text>

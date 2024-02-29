@@ -252,7 +252,7 @@ export default function Settings() {
                                 userData.signup_progress_status == 'LOGGED_IN' || userData.signup_progress_status == 'OTP_REQUESTED' || userData.signup_progress_status == 'PERSONAL_DETAIL_ADDED' ? null : (
 
                                     <View style={[Styles.paddingTop16]}>
-                                        <View style={[Styles.paddingVertical16,Styles.backgroundColorGreyWhite, Styles.paddingHorizontal16, Styles.borderRadius16]}>
+                                        <View style={[Styles.paddingVertical16, Styles.backgroundColorGreyWhite, Styles.paddingHorizontal16, Styles.borderRadius16]}>
                                             <View style={[Styles.row, Styles.spaceBetween]}>
                                                 <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                                     Nominee details
@@ -347,9 +347,11 @@ export default function Settings() {
                                     }} />
 
                                 {/* update button */}
-                                <PrimaryButton label={'Update PIN'}
-                                    loading={apiLoading}
-                                    onPress={_handlePrimaryButton} />
+                                <View style={[Styles.alignItemsFlexEnd]}>
+                                    <PrimaryButton label={'    Update PIN     '}
+                                        loading={apiLoading}
+                                        onPress={_handlePrimaryButton} />
+                                </View>
                             </View>
                         </ScrollView>
                     )

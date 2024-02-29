@@ -55,9 +55,9 @@ export default function AboutUs() {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => Linking.openURL('mailto:connect@finvesto.in')} >
+                            onPress={() => Linking.openURL('mailto:connect@finozone.in')} >
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorPrimary]}>
-                                connect@finvesto.in
+                                feedbacks@finozone.com
                             </Text>
                         </TouchableOpacity>
                     </View>

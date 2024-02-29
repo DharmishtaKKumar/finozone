@@ -95,7 +95,7 @@ export default function OrderDetail(props) {
     // INLINE-COMPONENT fund card
     const FundStatusCard = ({ data, paymentStatus }) => {
         return (
-            <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16]}>
+            <View style={[Styles.backgroundColorWhite,Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16]}>
                 {/* name of the fund */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _navigateToFund(data.mf_id)}

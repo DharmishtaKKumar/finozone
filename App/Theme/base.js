@@ -280,6 +280,9 @@ export default StyleSheet.create({
   backgroundColorGreyWhite: {
     backgroundColor: COLOURS.GREY_WHITE,
   },
+  backgroundColorSnowSolid: {
+    backgroundColor: COLOURS.SNOW_SOLID,
+  },
   backgroundColorPrimary: {
     backgroundColor: COLOURS.PRIMARY_COLOR,
   },
@@ -2361,11 +2364,14 @@ export default StyleSheet.create({
   paddingHorizontal32: {
     paddingHorizontal: CONSTANTS.Width32,
   },
-  paddingHorizontal45: {
-    paddingHorizontal: CONSTANTS.Width45,
-  },
   paddingHorizontal38: {
     paddingHorizontal: CONSTANTS.Width38,
+  },
+  paddingHorizontal45: {
+    paddingHorizontal: CONSTANTS.Width45,
+  },  
+  paddingHorizontal48: {
+    paddingHorizontal: CONSTANTS.Width48,
   },
   paddingHorizontal56: {
     paddingHorizontal: CONSTANTS.Width56,
@@ -2666,6 +2672,9 @@ export default StyleSheet.create({
   },
   bottom15: {
     bottom: CONSTANTS.Width15,
+  },
+  bottom16: {
+    bottom: CONSTANTS.Width16,
   },
   bottom30: {
     bottom: CONSTANTS.Width30,

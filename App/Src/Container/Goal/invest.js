@@ -17,7 +17,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { _formatToRupees } from "../../../Helper/converter";
 import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { SIPCalender } from "../../Components/Modal";
+import { InvestSuccessModal, SIPCalender } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
@@ -64,6 +64,8 @@ export default function Invest(props) {
     const [mandateStatus, setMandateStatus] = useState(false);
     const [amountType, setAmountType] = useState('');
     const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
+    const [modalVisible, setModalVisible] = useState(false);
+
 
     useEffect(() => {
         let today = new Date();
@@ -218,6 +220,17 @@ export default function Invest(props) {
         setPaymentId(id);
     }
 
+
+    //handling close invest modal
+    const _closeModal = () => {
+        setModalVisible(false);
+    }
+
+    const _onNavigation = () => {
+        navigation.navigate('orders');
+        setModalVisible(false);
+    }
+
     // handle resend otp
     const _handleResendOTP = async () => {
         setTimer(30);
@@ -313,77 +326,83 @@ export default function Invest(props) {
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
         Keyboard.dismiss();
-        if (investData.sip != null && mandateStatus == false) {
-            _getCreateMandate(true);
-            return;
-        }
+        // if (investData.sip != null && mandateStatus == false) {
+        //     console.log('2');
+        //     _getCreateMandate(true);
+        //     return;
+        // }
 
         let is_valid = _validateFields();
-
         if (is_valid == true) {
-            let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
-            let is_get = false;
-            let params = {
-                type: props.route.params.data.type,
-                // goal_id: investData.id,
-                lumpsum: null,
-                payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
-                sip: null,
-                otp: otp
-            }
-
-            if (investData.lumpsum != null) {
-                params.lumpsum = {
-                    amount: investData.lumpsum
-                }
-            }
-
-            if (from == 'goal') {
-                params.goal_id = investData.id
-                if (investData.sip != null) {
-                    params.sip = {
-                        amount: investData.sip,
-                        date: Number(sipDate)
-                    }
-                }
-            } else {
-                params.mf_id = investData.id
-                if (investData.sip != null) {
-                    params.sip = {
-                        amount: investData.sip,
-                        date: Number(sipDate),
-                        step_sip: investData.step_sip,
-                        // tenure: investData.tenure
-                    }
-                }
-            }
-
-            try {
-                setApiLoading(true);
-                let response = await Service(is_get, api, params);
-                // console.log( ' response |', params, JSON.stringify(response));
-                if (response.status_code == 200) {
-                    let payment_url = response.data.payment_url;
-                    if (payment_url != null && payment_url.length != 0) {
-                        navigation.navigate('webview', {
-                            url: payment_url,
-                            title: 'Payment',
-                            type: 3,
-                            from: from,
-                            paramsData: params,
-                            amountType: amountType
-                        });
-                    }
-                    setApiLoading(false);
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });
-                    setApiLoading(false);
-                }
-            } catch (error) {
-                setApiLoading(false);
-                // console.log(api + ' error |', error);
-            }
+            setModalVisible(true);
         }
+        // if (is_valid == true) {
+        //     let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
+        //     let is_get = false;
+        //     let params = {
+        //         type: props.route.params.data.type,
+        //         // goal_id: investData.id,
+        //         lumpsum: null,
+        //         payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
+        //         sip: null,
+        //         otp: otp
+        //     }
+
+        //     if (investData.lumpsum != null) {
+        //         params.lumpsum = {
+        //             amount: investData.lumpsum
+        //         }
+        //     }
+
+        //     if (from == 'goal') {
+        //         params.goal_id = investData.id
+        //         if (investData.sip != null) {
+        //             params.sip = {
+        //                 amount: investData.sip,
+        //                 date: Number(sipDate)
+        //             }
+        //         }
+        //     } else {
+        //         params.mf_id = investData.id
+        //         if (investData.sip != null) {
+        //             params.sip = {
+        //                 amount: investData.sip,
+        //                 date: Number(sipDate),
+        //                 step_sip: investData.step_sip,
+        //                 // tenure: investData.tenure
+        //             }
+        //         }
+        //     }
+
+        //     try {
+        //         setApiLoading(true);
+        //         let response = await Service(is_get, api, params);
+        //         console.log(' response |', params, JSON.stringify(response));
+        //         if (response.status_code == 200) {
+        //             setModalVisible(true);
+        //             // let payment_url = response.data.payment_url;
+        //             // if (payment_url != null && payment_url.length != 0) {
+        //             //     navigation.navigate('webview', {
+        //             //         url: payment_url,
+        //             //         title: 'Payment',
+        //             //         type: 3,
+        //             //         from: from,
+        //             //         paramsData: params,
+        //             //         amountType: amountType
+        //             //     });
+        //             // }
+        //             setApiLoading(false);
+        //         } else {
+        //              setModalVisible(true);
+        //              console.log('failure');
+        //             // Toast.show({ type: 'failure', text1: response.message });
+        //             setApiLoading(false);
+        //         }
+        //     } catch (error) {
+        //         setApiLoading(false);
+        //         // console.log(api + ' error |', error);
+        //     }
+        // }
     }
 
     // API - api to check or create the mandate
@@ -556,7 +575,7 @@ export default function Invest(props) {
                                         {/* sip date */}
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _openCalendar()}
-                                            style={[Styles.marginTop16, Styles.height52,, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderColorLiteDarkGreyish, Styles.borderWidth1]}>
+                                            style={[Styles.marginTop16, Styles.height52, , Styles.paddingHorizontal16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderColorLiteDarkGreyish, Styles.borderWidth1]}>
                                             <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                                 {`${sipDate}${afterDate} of every month`}
                                             </Text>
@@ -580,7 +599,8 @@ export default function Invest(props) {
                                 }
 
                                 {
-                                    mandateStatus == true &&
+                                    // mandateStatus == true &&   // mandate is required
+
                                     <Fragment>
                                         {/* radio data for payment method */}
                                         <View style={[Styles.marginTop16]}>
@@ -637,8 +657,9 @@ export default function Invest(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8]}>
-                                <PrimaryButton label={mandateStatus == true ? 'Approve to Invest' : 'Create mandate'}
+                            <View style={[Styles.paddingTop16]}>
+                                {/* <PrimaryButton label={mandateStatus == true ? 'Approve to Invest' : 'Create mandate'} */}
+                                <PrimaryButton label={'Invest'}
                                     type={2}
                                     loading={apiLoading}
                                     onPress={_handlePrimaryButton} />
@@ -659,6 +680,13 @@ export default function Invest(props) {
                     defaultDate={sipDate}
                     onClose={() => setSipDateVisible(false)}
                     onSelectDate={_handleDatePicker} />
+            }
+
+            {
+
+                <InvestSuccessModal show={modalVisible}
+                    onClose={_closeModal}
+                    onPrimaryButton={_onNavigation} />
             }
         </SafeAreaView>
     )

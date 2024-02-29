@@ -171,9 +171,9 @@ export default function UpdateBank(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexGrowOne]}>
+                style={[Styles.flexOne, Styles.justifyFlexEnd]}>
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.flexGrowOne, Styles.paddingBottom16, Styles.borderTopLeftRadius16, Styles.paddingHorizontal16, Styles.marginTop62]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.flexOne, Styles.paddingBottom16, Styles.borderTopLeftRadius16, Styles.paddingHorizontal16, Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
 
                     {/* header and closing the modal */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical16]}>
@@ -194,6 +194,7 @@ export default function UpdateBank(props) {
                         bounces={false}
                         showsVerticalScrollIndicator={false}
                         style={[Styles.flexOne]}
+                        contentContainerStyle={[Styles.flexGrowOne]}
                         overScrollMode={'never'}>
 
                         {/* bank account number input */}
@@ -253,7 +254,7 @@ export default function UpdateBank(props) {
                     </ScrollView>
 
                     {/* cancel and save button */}
-                    <View style={[Styles.row, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.justifyFlexEnd, Styles.paddingBottom16]}>
+                    <View style={[Styles.row, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.justifyFlexEnd]}>
                         <View style={[Styles.flexTwo, Styles.marginRight16]}>
                             <LineButton label={'Cancel'}
                                 color={COLORS.ERR_RED}

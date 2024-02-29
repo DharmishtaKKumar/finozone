@@ -104,7 +104,7 @@ function DropdownList(props) {
                         <View style={[Styles.backgroundColorWhite, Styles.paddingTop16, Styles.paddingBottom24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingBottom20]}>
-                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlack, Styles.lineHeight24]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme, Styles.lineHeight24]}>
                                     {props.name}
                                 </Text>
                                 <Icon name={'close'}
@@ -122,7 +122,7 @@ function DropdownList(props) {
 
                                         //  selection of item
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
-                                            style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorGreyWhite : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
+                                            style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorSnowSolid : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
                                             onPress={() => _handleSelect(item)}>
                                             <Text style={[Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? [Styles.colorPrimary, Styles.manropeSemiBold] : [Styles.colorGunSmokeGrey, Styles.manropeRegular], Styles.lineHeight24]}>
                                                 {item.display_name}
