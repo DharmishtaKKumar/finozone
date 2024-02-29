@@ -298,6 +298,12 @@ export default StyleSheet.create({
     backgroundColorModal: {
         ...BASE.backgroundColorModal,
     },
+    backgroundColorBlackGradient: {
+        ...BASE.backgroundColorBlackGradient,
+    },
+    backgroundColorGradientGreen: {
+        ...BASE.backgroundColorGradientGreen,
+    },
     backgroundColorWhite: {
         ...BASE.backgroundColorWhite,
     },
@@ -319,8 +325,17 @@ export default StyleSheet.create({
     backgroundColorPrimary: {
         ...BASE.backgroundColorPrimary,
     },
+    backgroundColorGreen: {
+        ...BASE.backgroundColorGreen,
+    },
+    backgroundColorButton: {
+        ...BASE.backgroundColorButton
+    },
     backgroundColorPeriwinkle: {
         ...BASE.backgroundColorPeriwinkle,
+    },
+    backgroundColorDarkishGrey: {
+        ...BASE.backgroundColorDarkishGrey,
     },
     backgroundColorSecondary: {
         ...BASE.backgroundColorSecondary,
@@ -354,6 +369,9 @@ export default StyleSheet.create({
     },
     backgroundColorLightBlue: {
         ...BASE.backgroundColorLightBlue,
+    },
+    backgroundColorGreyGradient: {
+        ...BASE.backgroundColorGreyGradient,
     },
     backgroundColorZircon: {
         ...BASE.backgroundColorZircon,
@@ -498,6 +516,9 @@ export default StyleSheet.create({
     },
     backgroundColorBlack: {
         ...BASE.backgroundColorBlack,
+    },
+    backgroundColorDarkerishGrey: {
+        ...BASE.backgroundColorDarkerishGrey,
     },
     backgroundColorRaisinBlack: {
         ...BASE.backgroundColorRaisinBlack,
@@ -645,6 +666,15 @@ export default StyleSheet.create({
     borderColorPrimary: {
         ...BASE.borderColorPrimary,
     },
+    borderColorGeyser: {
+        ...BASE.borderColorGeyser,
+    },
+    borderColorQuickSilver: {
+        ...BASE.borderColorQuickSilver,
+    },
+    borderColorButton: {
+        ...BASE.borderColorButton,
+    },
     borderColorSoftPeachGrey: {
         ...BASE.borderColorSoftPeachGrey,
     },
@@ -663,11 +693,17 @@ export default StyleSheet.create({
     borderColorGhostWhite: {
         ...BASE.borderColorGhostWhite
     },
+    borderColorGreyishWhite: {
+        ...BASE.borderColorGreyishWhite
+    },
     borderColorWhite: {
         ...BASE.borderColorWhite
     },
     borderColorBrightGrey: {
         ...BASE.borderColorBrightGrey
+    },
+    borderColorDarkerishGrey: {
+        ...BASE.borderColorDarkerishGrey
     },
     borderColorPaleGrey: {
         ...BASE.borderColorPaleGrey
@@ -683,6 +719,9 @@ export default StyleSheet.create({
     },
     borderColorLavenderLightBlue: {
         ...BASE.borderColorLavenderLightBlue
+    },
+    borderColorLiteRed: {
+        ...BASE.borderColorLiteRed
     },
     borderColorRed: {
         ...BASE.borderColorRed,
@@ -730,6 +769,9 @@ export default StyleSheet.create({
     colorPrimary: {
         ...BASE.colorPrimary
     },
+    colorButton: {
+        ...BASE.colorButton
+    },
     colorSecondary: {
         ...BASE.colorSecondary
     },
@@ -741,6 +783,9 @@ export default StyleSheet.create({
     },
     colorErrorRed: {
         ...BASE.colorErrorRed,
+    },
+    colorDarkerGrey: {
+        ...BASE.colorDarkerGrey,
     },
     colorGoldFoil: {
         ...BASE.colorGoldFoil
@@ -756,6 +801,9 @@ export default StyleSheet.create({
     },
     colorWhite: {
         ...BASE.colorWhite,
+    },
+    colorGreen: {
+        ...BASE.colorGreen,
     },
     colorFerrariRed: {
         ...BASE.colorFerrariRed
@@ -814,8 +862,14 @@ export default StyleSheet.create({
     colorGunSmokeGrey: {
         ...BASE.colorGunSmokeGrey,
     },
+    colorSecondaryGrey: {
+        ...BASE.colorSecondaryGrey,
+    },
     colorNightBlack: {
         ...BASE.colorNightBlack,
+    },
+    colorLiteLightGrey: {
+        ...BASE.colorLiteLightGrey,
     },
     colorGeyserGrey: {
         ...BASE.colorGeyserGrey,
@@ -2732,6 +2786,15 @@ export default StyleSheet.create({
         elevation: 1,
     },
     cardShadowLite: {
+        elevation: 1,
+    },
+    boxShadow: {
+        shadowColor: "rgba(203, 203, 203, 0.25)",
+        shadowOffset: {
+            boxShadow: "0px 4px 13.7px 0px ",
+        },
+        shadowOpacity: 0.40,
+        shadowRadius: 7,
         elevation: 1,
     },
 });

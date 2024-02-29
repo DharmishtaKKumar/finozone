@@ -14,7 +14,7 @@ import { CustomNavBar } from "../../Components/Header";
 
 export default function AboutUs() {
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorZircon, Styles.paddingHorizontal16]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
 
             {/* custom navbar */}
             <CustomNavBar navigationEnabled={true}
@@ -29,11 +29,11 @@ export default function AboutUs() {
 
                 <ImageBackground source={require('../../../Assets/images/about_banner.png')}
                     style={[Styles.height172, Styles.borderRadius16]}>
-                    <View style={[Styles.alignItemsCenter, Styles.paddingTop50]}>
+                    {/* <View style={[Styles.alignItemsCenter, Styles.paddingTop50]}>
                         <Image source={require('../../../Assets/images/finvestoLogo.png')}
                             style={[Styles.width156]}
                             resizeMode="contain" />
-                    </View>
+                    </View> */}
                 </ImageBackground>
 
                 <View style={[Styles.paddingTop16, Styles.width225]}>

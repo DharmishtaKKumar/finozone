@@ -36,7 +36,7 @@ export default function SearchTextInput(props) {
             onChangeText={(val) => _handleQuery(val)}
             renderTextInput={(inputProps) => {
                 return (
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.borderWidth1, Styles.borderRadius8, Styles.paddingHorizontal16, Styles.borderColorLiteDarkGreyish, Styles.backgroundColorWhite, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.borderWidth1, Styles.borderRadius8, Styles.paddingHorizontal16, Styles.borderColorGeyser, Styles.backgroundColorWhite, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
                         <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                             {/* search icon */}

@@ -164,11 +164,11 @@ export default function DirectInvestment(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -193,7 +193,7 @@ export default function DirectInvestment(props) {
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}>
 
-                            <View style={[Styles.padding16, Styles.marginTop24, Styles.backgroundColorWhite, Styles.borderRadius8, Styles.marginHorizontal16]}>
+                            <View style={[Styles.padding16, Styles.marginTop24, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.marginHorizontal16]}>
 
                                 {/* image and name */}
                                 <View style={[Styles.row, Styles.alignItemsCenter]}>

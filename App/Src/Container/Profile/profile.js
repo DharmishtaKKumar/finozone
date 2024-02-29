@@ -41,7 +41,7 @@ export default function Profile() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorZircon]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>
@@ -75,7 +75,7 @@ export default function Profile() {
 
                             <View style={[Styles.paddingTop16, Styles.spaceBetween, Styles.row]}>
                                 <View style={[Styles.column]}>
-                                    <Text style={[Styles.colorSecondary, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
+                                    <Text style={[Styles.colorSecondaryGrey, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
                                         Date of birth
                                     </Text>
                                     <Text style={[Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight22, Styles.manropeBold]}>
@@ -84,7 +84,7 @@ export default function Profile() {
                                 </View>
 
                                 <View style={[Styles.column]}>
-                                    <Text style={[Styles.colorSecondary, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
+                                    <Text style={[Styles.colorSecondaryGrey, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
                                         Gender
                                     </Text>
                                     <Text style={[Styles.colorBlackTheme, Styles.fontSize14, Styles.alignItemsCenter, Styles.lineHeight22, Styles.manropeBold]}>
@@ -92,7 +92,7 @@ export default function Profile() {
                                     </Text>
                                 </View>
                                 <View style={[Styles.column]}>
-                                    <Text style={[Styles.colorSecondary, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
+                                    <Text style={[Styles.colorSecondaryGrey, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
                                         Marital status
                                     </Text>
                                     <Text style={[Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight22, Styles.manropeBold]}>
@@ -118,7 +118,7 @@ export default function Profile() {
                                     size={CONSTANTS.Width22}
                                     color={COLORS.PRIMARY_COLOR} />
 
-                                <Text style={[Styles.fontSize14, Styles.paddingLeft12, Styles.manropeMedium, Styles.lineHeight22, Styles.colorSecondary]}>
+                                <Text style={[Styles.fontSize14, Styles.paddingLeft12, Styles.manropeMedium, Styles.lineHeight22, Styles.colorSecondaryGrey]}>
                                     Phone number
                                 </Text>
                             </View>
@@ -133,7 +133,7 @@ export default function Profile() {
                                     size={CONSTANTS.Width18}
                                     color={COLORS.PRIMARY_COLOR} />
 
-                                <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.paddingLeft10, Styles.lineHeight22, Styles.colorSecondary]}>
+                                <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.paddingLeft10, Styles.lineHeight22, Styles.colorSecondaryGrey]}>
                                     Email
                                 </Text>
                             </View>

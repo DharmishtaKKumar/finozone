@@ -269,7 +269,7 @@ export default function Reports() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorZircon]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps={'always'}
@@ -282,7 +282,7 @@ export default function Reports() {
                     title={'Reports'} />
 
                 {/* capital gain card */}
-                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                     <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
                         Capital gain
                     </Text>
@@ -292,7 +292,7 @@ export default function Reports() {
                         onSetEndDate={_handleSetCGEndDate} />
 
                     {/* primary button for capital gain */}
-                    <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
+                    <TouchableOpacity style={[Styles.backgroundColorButton, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
                         activeOpacity={CONSTANTS.activeOpacity}
                         disabled={cgLoader}
                         onPress={() => _handleCg()}>
@@ -310,7 +310,7 @@ export default function Reports() {
 
                 {/* Transaction card */}
                 <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                         <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
                             Transaction
                         </Text>
@@ -320,7 +320,7 @@ export default function Reports() {
                             onSetEndDate={_handleSetTransactionEndDate} />
 
                         {/* primary button for transaction */}
-                        <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
+                        <TouchableOpacity style={[Styles.backgroundColorButton, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             disabled={transactionLoader}
                             onPress={() => _handleTransaction()}>
@@ -339,13 +339,13 @@ export default function Reports() {
 
                 {/* primary button */}
                 <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                         <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme, Styles.paddingBottom24]}>
                             Current holding report
                         </Text>
 
                         {/* primary button for holding data */}
-                        <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
+                        <TouchableOpacity style={[Styles.backgroundColorButton, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             disabled={holdingsLoader}
                             onPress={() => _handleHolding()}>

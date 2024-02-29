@@ -116,7 +116,7 @@ export default function SignUp(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            // console.log('responseSignup ', response);
+            console.log('responseSignup ', response);
             if (response.status_code == 200) {
                 navigation.navigate('verifyOtp', {
                     phone: phone,

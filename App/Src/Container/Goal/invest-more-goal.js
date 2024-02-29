@@ -186,7 +186,7 @@ export default function InvestMoreGoal(props) {
                                     showsVerticalScrollIndicator={false}
                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingHorizontal16]}
                                     keyboardShouldPersistTaps={'always'}>
-                                    <View style={[Styles.padding16, Styles.marginBottom16, Styles.backgroundColorZircon, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
+                                    <View style={[Styles.padding16, Styles.marginBottom16, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.row, Styles.flexWrap]}>
                                         <View style={[Styles.marginBottom16, Styles.fullWidth]}>
                                             <View style={[Styles.marginBottom4]}>
                                                 <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>

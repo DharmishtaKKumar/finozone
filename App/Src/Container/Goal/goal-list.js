@@ -68,11 +68,11 @@ export default function LifeGoals() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <View style={[Styles.padding16]}>
                 {/* tab header */}

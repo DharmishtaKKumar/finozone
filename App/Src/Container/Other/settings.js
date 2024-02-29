@@ -161,7 +161,7 @@ export default function Settings() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorZircon]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
             {/* custom navbar */}
             <View style={[Styles.paddingHorizontal16]}>
@@ -188,7 +188,7 @@ export default function Settings() {
                                 userData.signup_progress_status == 'LOGGED_IN' || userData.signup_progress_status == 'OTP_REQUESTED' || userData.signup_progress_status == 'PERSONAL_DETAIL_ADDED' ? null : (
                                     <View>
                                         {/* Bank details card */}
-                                        <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.paddingHorizontal16, Styles.borderRadius16]}>
+                                        <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                             <View style={[Styles.row, Styles.spaceBetween]}>
                                                 <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                                     Bank details
@@ -210,7 +210,7 @@ export default function Settings() {
                                             {/* bank details */}
                                             <View style={[Styles.marginBottom20, Styles.row, Styles.spaceBetween, Styles.paddingVertical16]}>
                                                 <View style={[Styles.flexTwo]}>
-                                                    <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                                                         Bank name
                                                     </Text>
                                                     <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
@@ -218,7 +218,7 @@ export default function Settings() {
                                                     </Text>
                                                 </View>
                                                 <View style={[Styles.flexTwo]}>
-                                                    <Text style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                                                         Account number
                                                     </Text>
                                                     <View style={[Styles.row]}>
@@ -232,7 +232,7 @@ export default function Settings() {
                                                     </View>
                                                 </View>
                                             </View>
-                                            <View style={[Styles.backgroundColorLightBlue, Styles.paddingTop12, Styles.paddingBottom12, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.borderRadius8]}>
+                                            <View style={[Styles.backgroundColorGreyWhite, Styles.paddingTop12, Styles.paddingBottom12, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.borderRadius8]}>
                                                 <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorGunSmokeGrey]}>
                                                     Autopay ID
                                                 </Text>
@@ -252,7 +252,7 @@ export default function Settings() {
                                 userData.signup_progress_status == 'LOGGED_IN' || userData.signup_progress_status == 'OTP_REQUESTED' || userData.signup_progress_status == 'PERSONAL_DETAIL_ADDED' ? null : (
 
                                     <View style={[Styles.paddingTop16]}>
-                                        <View style={[Styles.paddingVertical16, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.borderRadius16]}>
+                                        <View style={[Styles.paddingVertical16,Styles.backgroundColorGreyWhite, Styles.paddingHorizontal16, Styles.borderRadius16]}>
                                             <View style={[Styles.row, Styles.spaceBetween]}>
                                                 <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                                     Nominee details
@@ -291,7 +291,7 @@ export default function Settings() {
 
 
                             {/* change pin */}
-                            <View style={[Styles.padding16, Styles.marginTop16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                            <View style={[Styles.padding16, Styles.marginTop16, Styles.backgroundColorGreyWhite, Styles.borderRadius16]}>
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                                     <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                         Change PIN

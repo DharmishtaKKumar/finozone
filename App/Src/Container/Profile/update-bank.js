@@ -257,6 +257,7 @@ export default function UpdateBank(props) {
                         <View style={[Styles.flexTwo, Styles.marginRight16]}>
                             <LineButton label={'Cancel'}
                                 color={COLORS.ERR_RED}
+                                border={true}
                                 onPress={_handleCancelButton} />
                         </View>
 

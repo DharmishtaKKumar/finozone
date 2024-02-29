@@ -55,13 +55,13 @@ function GoalRetrunsChart(props) {
         <Fragment>
             {
                 loading == false &&
-                <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom24]}>
+                <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom24, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                     <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight24]}>
                         Your investment value at the end of tenure
                     </Text>
 
                     <View style={[Styles.marginTop8]}>
-                        <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize18, Styles.lineHeight28]}>
+                        <Text style={[Styles.manropeBold, Styles.colorGreen, Styles.fontSize18, Styles.lineHeight28]}>
                             ₹{_formatToRupees(data.finvesto)}
                         </Text>
                     </View>
@@ -81,7 +81,7 @@ function GoalRetrunsChart(props) {
 
                         {/* fixed deposit */}
                         <View>
-                            <View style={[Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius8, Styles.backgroundColorLightBlue]}>
+                            <View style={[Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius8, Styles.backgroundColorGreyGradient]}>
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
                                     FD
                                 </Text>
@@ -90,32 +90,32 @@ function GoalRetrunsChart(props) {
                                 </Text>
                             </View>
 
-                            <View style={[Styles.marginTop4, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.Width48, Styles.alignSelfCenter, { backgroundColor: COLORS.TROPICAL_BLUE, height: data.corpus > 0 ? `${graphHeights.fd}%` : '10%' }]} />
+                            <View style={[Styles.marginTop4, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.Width48, Styles.alignSelfCenter, { backgroundColor: COLORS.DARKISH_GREY, height: data.corpus > 0 ? `${graphHeights.fd}%` : '10%' }]} />
                         </View>
 
                         {/* Finvesto */}
                         <View>
-                            <View style={[Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius8, Styles.backgroundColorPrimary]}>
-                                <Text style={[Styles.manropeSemiBold, Styles.colorWhite, Styles.fontSize14, Styles.lineHeight20]}>
+                            <View style={[Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius8, Styles.backgroundColorGradientGreen]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.colorGreen, Styles.fontSize14, Styles.lineHeight20]}>
                                     {investmentStyle}
                                 </Text>
-                                <Text style={[Styles.manropeSemiBold, Styles.colorWhite, Styles.fontSize14, Styles.lineHeight20]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.colorGreen, Styles.fontSize14, Styles.lineHeight20]}>
                                     ₹ {data?.finvesto < 1000000000 ? _formatToRupees(data?.finvesto) : _amountInWords(data?.finvesto)}
                                 </Text>
                             </View>
 
-                            <View style={[Styles.marginTop4, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.Width48, Styles.alignSelfCenter, { backgroundColor: COLORS.PRIMARY_COLOR, height: data.corpus > 0 ? `${graphHeights.finvesto}%` : '10%' }]} />
+                            <View style={[Styles.marginTop4, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.Width48, Styles.alignSelfCenter, { backgroundColor: COLORS.GREEN, height: data.corpus > 0 ? `${graphHeights.finvesto}%` : '10%' }]} />
                         </View>
                     </View>
 
                     {/* note section */}
-                    <View style={[Styles.padding8, Styles.row, Styles.borderRadius8, Styles.backgroundColorLightBlue]}>
+                    <View style={[Styles.padding8, Styles.row, Styles.borderRadius8, Styles.backgroundColorGreyWhite]}>
                         <Icon name='info'
                             size={CONSTANTS.Width24}
                             color={COLORS.THEME_BLACK}
                             style={[Styles.marginRight8]} />
 
-                        <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
+                        <Text style={[Styles.manropeSemiBold, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
                             The returns calculation is based on historical performance of the fund.
                         </Text>
                     </View>

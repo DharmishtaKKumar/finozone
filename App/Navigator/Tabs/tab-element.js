@@ -20,11 +20,11 @@ export default function TabElement(props) {
             {/* icon */}
             <Icon name={ICONS[props.index]}
                 size={CONSTANTS.Width24}
-                color={props.isFocused ? COLORS.PRIMARY_COLOR : COLORS.NIGHT_BLACK} />
+                color={props.isFocused ? COLORS.PRIMARY_COLOR : COLORS.LITE_LIGHT_GREY} />
 
             {/* name */}
             <View style={[Styles.marginTop4]}>
-                <Text style={[Styles.fontSize12, Styles.lineHeight15, Styles.manropeMedium, props.isFocused ? [Styles.manropeSemiBold, Styles.colorPrimary] : [Styles.manropeRegular, Styles.colorNightBlack]]}>
+                <Text style={[Styles.fontSize12, Styles.lineHeight15, Styles.manropeMedium, props.isFocused ? [Styles.manropeSemiBold, Styles.colorPrimary] : [Styles.manropeRegular, Styles.colorLiteLightGrey]]}>
                     {LABELS[props.index]}
                 </Text>
             </View>

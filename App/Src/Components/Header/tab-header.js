@@ -43,7 +43,7 @@ export default function TabHeader(props) {
                         </TouchableOpacity>
 
                         <Image source={require('../../../Assets/images/logo.png')}
-                            style={[Styles.width100, Styles.height20]}
+                            style={[Styles.width100, Styles.height32]}
                             resizeMode='cover' />
 
                         <View>
@@ -52,7 +52,7 @@ export default function TabHeader(props) {
                                 hitSlop={Styles.hitSlop5}>
                                 <Icon name='notification'
                                     size={CONSTANTS.Width24}
-                                    color={COLORS.BLACK} />
+                                    color={COLORS.BLACK_DARK} />
                             </TouchableOpacity>
                             
                             {

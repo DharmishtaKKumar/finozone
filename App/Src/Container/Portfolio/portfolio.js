@@ -160,12 +160,12 @@ export default function Portfolio() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
-                backgroundColor={COLORS.LIGHT_BLUE} />
+                backgroundColor={COLORS.WHITE} />
 
             {/* tab header */}
             {
@@ -185,7 +185,7 @@ export default function Portfolio() {
                             color={COLORS.PRIMARY_COLOR} />
                     </View>
                 ) : (
-                    <ScrollView style={[Styles.flexOne, Styles.backgroundColorLightBlue, Styles.paddingHorizontal16]}
+                    <ScrollView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
                         showsVerticalScrollIndicator={false}
                         scrollEnabled={true}
                         bounces={false}
@@ -218,21 +218,21 @@ export default function Portfolio() {
                                                 {/* processing amount card */}
                                                 {
                                                     portfolio.summary.processing_amount.total > 0 &&
-                                                    <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius8, assetsAllocationData.length != 0 && Styles.marginBottom16]}>
+                                                    <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius8, assetsAllocationData.length != 0 && Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
                                                             <Text style={[Styles.fontSize16, Styles.manropeSemiBold, Styles.colorRaisinBlack, Styles.lineHeight20]}>
                                                                 Processing amount
                                                             </Text>
                                                         </View>
 
-                                                        <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorPrimary]}>
+                                                        <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorGreen]}>
                                                             {portfolio.summary.processing_amount.total_text}
                                                         </Text>
 
                                                         {
                                                             portfolio.summary.processing_amount.purchase_amount > 0 &&
                                                             <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                                                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                                                                     Purchase amount
                                                                 </Text>
                                                                 <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorRaisinBlack]}>
@@ -244,7 +244,7 @@ export default function Portfolio() {
                                                         {
                                                             portfolio.summary.processing_amount.withdraw_amount > 0 &&
                                                             <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                                                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                                                                     Withdraw amount
                                                                 </Text>
                                                                 <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorRaisinBlack]}>
@@ -253,14 +253,14 @@ export default function Portfolio() {
                                                             </View>
                                                         }
 
-                                                        <View style={[Styles.padding8, Styles.backgroundColorLightBlue, Styles.borderRadius8, Styles.marginVertical16]}>
+                                                        <View style={[Styles.padding8, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.marginVertical16]}>
                                                             <View style={[Styles.row]}>
                                                                 <Icon name={'info'}
                                                                     size={CONSTANTS.Width19}
                                                                     color={COLORS.THEME_BLACK}
                                                                     style={[Styles.paddingHorizontal8]} />
                                                                 <View style={[Styles.Width245]}>
-                                                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorSecondary]}>
+                                                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
                                                                         Wait for T+5 days to get reflected in your account.
                                                                     </Text>
                                                                 </View>
@@ -272,7 +272,7 @@ export default function Portfolio() {
                                                 {/* scheme distribution */}
                                                 {
                                                     assetsAllocationData.length != 0 &&
-                                                    <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                                                    <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16,Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                                         <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                                             Scheme distribution
                                                         </Text>
@@ -295,7 +295,7 @@ export default function Portfolio() {
                                                                         <View key={index}
                                                                             style={[Styles.rowCenter, Styles.marginBottom8, Styles.paddingRight16]}>
                                                                             <View style={[Styles.heightWidth12, Styles.textAlignCenter, Styles.alignItemsCenter, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: item.color }]} />
-                                                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorSecondary]}>
+                                                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
                                                                                 {item.asset_class}  <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
                                                                                     {Math.round(item.percentage * 100) / 100}%
                                                                                 </Text>
@@ -323,7 +323,7 @@ export default function Portfolio() {
                                                         </Text>
                                                         <Icon name={'chevron-right'}
                                                             size={CONSTANTS.Width14}
-                                                            color={COLORS.THEME_BLACK}
+                                                            color={COLORS.PRIMARY_COLOR}
                                                             style={[Styles.transForm90, Styles.marginLeft4]} />
                                                     </TouchableOpacity>
                                                 </View>

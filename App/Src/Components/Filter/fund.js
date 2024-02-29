@@ -147,7 +147,7 @@ function FundFilter(props) {
                     <ScrollView showsVerticalScrollIndicator={false}
                         bounces={false}>
                         <View style={[Styles.marginBottom8]}>
-                            <Text style={[Styles.manropeSemiBold, Styles.colorNightBlack, Styles.fontSize16, Styles.lineHeight24]}>
+                            <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize16, Styles.lineHeight24]}>
                                 Category 
                             </Text>
                         </View>
@@ -171,7 +171,7 @@ function FundFilter(props) {
                             }} />
 
                         <View style={[Styles.marginVertical8]}>
-                            <Text style={[Styles.manropeSemiBold, Styles.colorNightBlack, Styles.fontSize16, Styles.lineHeight24]}>
+                            <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize16, Styles.lineHeight24]}>
                                 Fund House
                             </Text>
                         </View>
@@ -198,7 +198,7 @@ function FundFilter(props) {
                     </ScrollView>
 
                     <View style={[Styles.rowCenter, Styles.paddingHorizontal24, Styles.paddingVertical8, Styles.backgroundColorWhite, Styles.positionAbsoluteBottom, Styles.leftRight0, Platform.OS == 'ios' && Styles.bottom12]}>
-                        <TouchableOpacity style={[Styles.flexTwo, Styles.borderColorPrimary, Styles.borderWidth1, Styles.borderRadius16, Styles.marginRight12, Styles.paddingVertical16]}
+                        <TouchableOpacity style={[Styles.flexTwo,Styles.borderRadius16, Styles.marginRight12, Styles.paddingVertical16]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _goBack()}>
                             <Text style={[Styles.manropeSemiBold, Styles.colorPrimary, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>

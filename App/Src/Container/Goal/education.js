@@ -260,11 +260,11 @@ export default function Education(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -290,7 +290,7 @@ export default function Education(props) {
                                     title={null}
                                     rightIcon={null} />
 
-                                <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                                <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorGreyishWhite]}>
 
                                     {/* background image */}
                                     <Image source={require('../../../Assets/images/goal-detail-bg.png')}
@@ -338,7 +338,10 @@ export default function Education(props) {
                                     {/* current age slider */}
                                     <View style={[Styles.rowCenter, Styles.marginBottom8]}>
                                         <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                            Current age of child <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>{currentAge} {currentAge > 1 ? 'years' : 'year'}</Text>
+                                            Current age of child
+                                            <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>
+                                                {currentAge} {currentAge > 1 ? 'years' : 'year'}
+                                            </Text>
                                         </Text>
                                     </View>
                                     <Slider min={currentAgeSlider['min']}

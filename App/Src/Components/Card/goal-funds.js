@@ -32,12 +32,12 @@ function GoalFunds(props) {
     }
 
     return (
-        <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom24]}>
+        <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom24, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
             <View style={[Styles.row, Styles.spaceBetween]}>
-                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary]}>
+                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
                     Fund name
                 </Text>
-                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondary, Styles.width70, Styles.textAlignCenter]}>
+                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey, Styles.width70, Styles.textAlignCenter]}>
                     Allocation
                 </Text>
             </View>
@@ -55,10 +55,10 @@ function GoalFunds(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _handleFund(item.mf_id)}
                             style={[Styles.row, Styles.spaceBetween, Styles.marginTop16]}>
-                            <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary, Styles.flexOne, Styles.marginRight20]}>
+                            <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme, Styles.flexOne, Styles.marginRight20]}>
                                 {item.mf_name}
                             </Text>
-                            <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.width70, Styles.textAlignCenter]}>
+                            <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme, Styles.width70, Styles.textAlignCenter]}>
                                 {item.allocation}
                             </Text>
                         </TouchableOpacity>

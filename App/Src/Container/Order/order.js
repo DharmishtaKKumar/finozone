@@ -86,7 +86,7 @@ export default function Orders(props) {
     // INLINE-COMPONENT - custom tab for goals and funds
     const CustomTab = (tab_props) => {
         return (
-            <View style={[Styles.paddingHorizontal16, Styles.rowCenter, Styles.backgroundColorZircon]}>
+            <View style={[Styles.paddingHorizontal16, Styles.rowCenter, Styles.backgroundColorWhite]}>
                 {
                     tab_props.tabs.map((item, index) => {
                         return (
@@ -108,11 +108,11 @@ export default function Orders(props) {
         )
     }
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorZircon]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.ZIRCON} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>
@@ -139,7 +139,7 @@ export default function Orders(props) {
                         <SectionList sections={sectionsData}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsVerticalScrollIndicator={false}
-                            contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorZircon]}
+                            contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorWhite]}
                             renderSectionHeader={({ section: { title } }) => {
                                 return (
                                     <View style={[Styles.marginBottom8]}>

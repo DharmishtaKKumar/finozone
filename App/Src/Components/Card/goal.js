@@ -48,7 +48,7 @@ export default function GoalCard(props) {
     }
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginTop40]}
+            style={[Styles.backgroundColorGreyWhite, Styles.borderRadius16, Styles.padding16, Styles.marginTop40]}
             onPress={() => _handlePress(goal.goal_id)}>
 
             <Image source={{ uri: goal.icon }}

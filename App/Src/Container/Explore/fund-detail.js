@@ -394,7 +394,7 @@ export default function FundDetail(props) {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.marginRight16, selectedPortfolio == 1 && Styles.borderBottomWidth2, Styles.borderBottomColorPrimary]}
                         onPress={() => _handlePortfolio(1)}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, selectedPortfolio == 1 ? [Styles.manropeSemiBold, Styles.colorBlackTheme] : [Styles.manropeRegular, Styles.colorGunSmokeGrey]]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, selectedPortfolio == 1 ? [Styles.manropeSemiBold, Styles.colorBlackTheme] : [Styles.manropeRegular, Styles.colorSecondaryGrey]]}>
                             Holdings
                         </Text>
                     </TouchableOpacity>
@@ -402,7 +402,7 @@ export default function FundDetail(props) {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[selectedPortfolio == 2 && Styles.borderBottomWidth2, Styles.borderBottomColorPrimary]}
                         onPress={() => _handlePortfolio(2)}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, selectedPortfolio == 2 ? [Styles.manropeSemiBold, Styles.colorBlackTheme] : [Styles.manropeRegular, Styles.colorGunSmokeGrey]]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, selectedPortfolio == 2 ? [Styles.manropeSemiBold, Styles.colorBlackTheme] : [Styles.manropeRegular, Styles.colorSecondaryGrey]]}>
                             Sector
                         </Text>
                     </TouchableOpacity>
@@ -451,7 +451,7 @@ export default function FundDetail(props) {
     // INLINE COMPONENT - accordian header
     const _renderHeader = (section, _, is_active) => {
         return (
-            <TouchableOpacity style={[Styles.rowSpaceCenter, Styles.backgroundColorLightBlue, Styles.marginRight2, Styles.paddingHorizontal16, Styles.paddingBottom16]}
+            <TouchableOpacity style={[Styles.rowSpaceCenter, Styles.backgroundColorWhite, Styles.marginRight2, Styles.paddingHorizontal16, Styles.paddingBottom16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleAccordianHeader(section, is_active)}>
                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight26]}>
@@ -521,7 +521,7 @@ export default function FundDetail(props) {
                                 return (
                                     <TouchableOpacity key={index}
                                         activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.marginRight10, Styles.borderRadius8, comparisonFilterId == item.filter_type ? [Styles.backgroundColorPrimary] : [Styles.borderColorSoftPeachGrey, Styles.borderWidth1]]}
+                                        style={[Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.marginRight10, Styles.borderRadius8, comparisonFilterId == item.filter_type ? [Styles.backgroundColorGreen] : [Styles.borderColorSoftPeachGrey, Styles.borderWidth1]]}
                                         hitSlop={Styles.hitSlop5}
                                         onPress={() => _handleInvestedFilter(item.filter_type)}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight17, comparisonFilterId == item.filter_type ? [Styles.colorWhite, Styles.manropeBold] : [Styles.colorBlackTheme, Styles.manropeRegular]]}>
@@ -565,7 +565,7 @@ export default function FundDetail(props) {
                 </View>
 
                 {/* Comparision box */}
-                <View style={[Styles.backgroundColorLightBlue, Styles.paddingVertical16, Styles.paddingHorizontal28, Styles.borderRadius16, Styles.rowSpaceCenter]}>
+                <View style={[Styles.backgroundColorGreyWhite, Styles.paddingVertical16, Styles.paddingHorizontal28, Styles.borderRadius16, Styles.rowSpaceCenter]}>
                     {
                         comparisonData.map((item, index) => {
                             return (
@@ -581,7 +581,7 @@ export default function FundDetail(props) {
                                     </View>
 
                                     <View style={[Styles.Width32, Styles.borderRadius4, Styles.backgroundColorSoftPeachGrey, Styles.marginTop6, Styles.alignSelfCenter, Styles.columnReverse, { height: CONSTANTS.Width104 }]}>
-                                        <View style={[Styles.borderRadius4, item.compare == true ? Styles.backgroundColorPrimary : Styles.backgroundColorPeriwinkle, { height: CONSTANTS.Width104 * item.fill_percentage / 100 }]} />
+                                        <View style={[Styles.borderRadius4, item.compare == true ? Styles.backgroundColorGreen : Styles.backgroundColorDarkishGrey, { height: CONSTANTS.Width104 * item.fill_percentage / 100 }]} />
                                     </View>
 
                                     <View style={[Styles.marginTop8]}>
@@ -600,11 +600,11 @@ export default function FundDetail(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             {
                 screenLoading == true ? (
@@ -624,7 +624,7 @@ export default function FundDetail(props) {
                             overScrollMode={'never'}>
 
 
-                            <View style={[Styles.paddingHorizontal16, Styles.backgroundColorLightBlue]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite]}>
 
                                 {/* navigation bar */}
                                 <CustomNavBar navigationEnabled={true}
@@ -804,7 +804,7 @@ export default function FundDetail(props) {
                                                     <View style={[Styles.marginRight8, Styles.marginBottom8]}
                                                         key={index}>
                                                         <Chip name={item}
-                                                            type={1}
+                                                            type={4}
                                                             disabled={true} />
                                                     </View>
                                                 )

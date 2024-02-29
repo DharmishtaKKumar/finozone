@@ -70,11 +70,10 @@ export default function OrderStatusModal(props) {
                     <View style={[Styles.alignItemsCenter]}>
 
                         {/* success or failure image */}
-                        <Image source={image}
-                            defaultSource={image}
-                            style={[Styles.Width113, Styles.height123]}
-                            resizeMode='contain' />
-
+                            <Image source={image}
+                                defaultSource={image}
+                                style={[Styles.width110, Styles.height130]}
+                                resizeMode='contain' />
                         <View style={[Styles.marginVertical8]}>
                             <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight24, Styles.textAlignCenter]}>
                                 {title}

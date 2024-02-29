@@ -221,10 +221,11 @@ export default function House(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]} forceInset={[CONSTANTS.forceInset]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+         forceInset={[CONSTANTS.forceInset]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />
+            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE}/>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -249,7 +250,7 @@ export default function House(props) {
                                     title={null}
                                     rightIcon={null} />
 
-                                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16]}>
+                                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.borderWidth1, Styles.borderColorGreyishWhite]}>
 
                                     {/* background image */}
                                     <Image source={require('../../../Assets/images/goal-detail-bg.png')}
@@ -258,7 +259,7 @@ export default function House(props) {
 
                                     {/* goal title */}
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom16]}>
-                                        <Text style={[Styles.manropeBold, Styles.fontSize24, Styles.lineHeight30, Styles.colorBlack, Styles.flexOne]}
+                                        <Text style={[Styles.manropeBold, Styles.fontSize24, Styles.lineHeight30, Styles.colorBlackTheme, Styles.flexOne]}
                                             numberOfLines={2}>
                                             {adminData.name}
                                         </Text>
@@ -298,9 +299,9 @@ export default function House(props) {
                                         }} />
 
                                     {/* turnover slider */}
-                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorSecondary]}>
+                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
                                         Tenure
-                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                             {''} {tenure} year{tenure > 1 && 's'}
                                         </Text>
                                     </Text>
@@ -313,9 +314,9 @@ export default function House(props) {
                                         onValuesChange={(value) => _handleSlider(value, 1)} />
 
                                     {/* SIP slider */}
-                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorSecondary, Styles.marginTop16]}>
+                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorSecondaryGrey, Styles.marginTop16]}>
                                         Increase my SIP annually
-                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                             {''} {stepSIP}%
                                         </Text>
                                     </Text>

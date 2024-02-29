@@ -134,7 +134,7 @@ export default function NotificationList() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorZircon]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal20]}>

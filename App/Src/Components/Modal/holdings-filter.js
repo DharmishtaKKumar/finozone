@@ -82,7 +82,7 @@ export default function HoldingsFilterModal(props) {
                     </View>
 
                     <View style={[Styles.paddingTop17, Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorNightBlack]}>
+                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorLiteGrey]}>
                             Orders
                         </Text>
                     </View>
@@ -106,7 +106,7 @@ export default function HoldingsFilterModal(props) {
                     </View>
 
                     <View style={[Styles.paddingTop13, Styles.row, Styles.paddingHorizontal24, Styles.spaceBetween]}>
-                        <TouchableOpacity style={[Styles.flexTwo, Styles.borderColorPrimary, Styles.borderWidth1, Styles.borderRadius16, Styles.marginRight12, Styles.paddingVertical16]}
+                        <TouchableOpacity style={[Styles.flexTwo, Styles.marginRight12, Styles.paddingVertical16]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _goBack()}>
                             <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>

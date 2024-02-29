@@ -36,7 +36,7 @@ export default function FilterChip(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => _selectChip()}
             style={[Styles.borderRadius16, Styles.paddingVertical2, Styles.paddingHorizontal10, Styles.marginRight8, isActive == true ? Styles.backgroundColorPrimary : Styles.backgroundColorGreyWhite]}>
-            <Text style={[Styles.fontSize14, Styles.lineHeight24, isActive == true ? [Styles.colorWhite, Styles.manropeBold] : [Styles.colorNightBlack, Styles.manropeRegular]]}>
+            <Text style={[Styles.fontSize14, Styles.lineHeight24, isActive == true ? [Styles.colorWhite, Styles.manropeBold] : [Styles.colorLiteGrey, Styles.manropeRegular]]}>
                 {chip.name}
             </Text>
         </TouchableOpacity>

@@ -124,7 +124,7 @@ export default function ForgotPin(props) {
                         {/* auth banner */}
                         <Authbanner image={require('../../../Assets/images/login-banner.png')}
                             title='Confirm your number'
-                            description='Enter your registered phone number to reset your PIN'
+                            description='Enter your registered phone number to reset your pin'
                             imageResizMode={'contain'}
                             navigationEnabled={true} />
 

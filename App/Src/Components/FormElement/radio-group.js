@@ -31,7 +31,7 @@ function RadioGroup(props) {
         <View>
             {
                 props.label &&
-                    <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight24]}>
+                    <Text style={[Styles.manropeSemiBold, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight24]}>
                         {props.label}{props.isMandatory == true && <Text style={[Styles.colorRed]}>*</Text>}
                     </Text>
             }
@@ -46,10 +46,10 @@ function RadioGroup(props) {
                                 onPress={() => _handlePress(item.id)}>
                                 <Icon name={item.id == selectedId ? 'radio-checked' : 'radio-unchecked'}
                                     size={CONSTANTS.Width24}
-                                    color={item.id == selectedId ? COLORS.PRIMARY_COLOR : COLORS.GUN_SMOKE_GREY}
+                                    color={item.id == selectedId ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
                                     style={[Styles.marginRight4]} />
                                     
-                                <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight19, item.id == selectedId ? Styles.colorPrimary : Styles.colorSecondary]}>
+                                <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight19, item.id == selectedId ? Styles.colorPrimary : Styles.colorLiteGrey]}>
                                     {item.display_name}
                                 </Text>
                             </TouchableOpacity>

@@ -115,7 +115,7 @@ function AreaChart(props) {
     }
 
     return (
-        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16]}>
+        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.borderWidth1,Styles.boxShadow, Styles.borderColorGreyishWhite]}>
             <View style={[Styles.row, Styles.marginBottom8]}>
                 <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
                     Total returns in {_getTenureText(tenureCode)}
@@ -137,7 +137,7 @@ function AreaChart(props) {
                 contentContainerStyle={[Styles.paddingLeft6, Styles.marginBottom30]}
                 renderItem={({ item, index }) => {
                     return (
-                        <TouchableOpacity style={[Styles.row, Styles.paddingVertical5, Styles.paddingHorizontal8, Styles.marginRight12, tenureCode == item.period && Styles.borderWidth1, Styles.borderRadius8, Styles.borderColorLavenderLightBlue]}
+                        <TouchableOpacity style={[Styles.row, Styles.paddingVertical5, Styles.paddingHorizontal8, Styles.marginRight12, tenureCode == item.period && Styles.borderWidth1, Styles.borderRadius8, Styles.borderColorLiteRed]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             disabled={props.loading}
                             hitSlop={Styles.hitSlop5}
@@ -164,30 +164,30 @@ function AreaChart(props) {
                         <VerticalAxis tickCount={4}
                             theme={{
                                 axis: {
-                                    stroke: { color: COLORS.LITE_LIGHT_GREYISH, width: 1 }
+                                    stroke: { color: COLORS.LIGHTISH_GREY, width: 1 }
                                 },
                                 labels: { visible: false },
                                 ticks: { visible: false },
                                 grid: {
-                                    stroke: { color: COLORS.LITE_LIGHT_GREYISH, width: 1, dashArray: [5] }
+                                    stroke: { color: COLORS.LIGHTISH_GREY, width: 1, dashArray: [5] }
                                 }
                             }} />
                         <HorizontalAxis theme={{
                             axis: {
-                                stroke: { color: COLORS.LITE_LIGHT_GREYISH, width: 2 }
+                                stroke: { color: COLORS.LIGHTISH_GREY, width: 2 }
                             }
                         }} />
                         <Area smoothing={'cubic-spline'}
                             theme={{
                                 gradient: {
-                                    from: { color: COLORS.PRIMARY_COLOR, opacity: 0.5 },
-                                    to: { color: COLORS.PRIMARY_COLOR, opacity: 0 }
+                                    from: { color: COLORS.DARK_GREEN, opacity: 0.5 },
+                                    to: { color: COLORS.DARK_GREEN, opacity: 0 }
                                 }
                             }} />
                         <Line smoothing={'cubic-spline'}
                             ref={lineRef}
                             theme={{
-                                stroke: { color: COLORS.PRIMARY_COLOR, width: 1 },
+                                stroke: { color: COLORS.GREEN, width: 1 },
                                 // scatter: {
                                 //     selected: { width: 8, height: 8, rx: 8, color: COLORS.PRIMARY_COLOR },
                                 // }
