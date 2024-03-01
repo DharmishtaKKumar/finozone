@@ -286,7 +286,7 @@ export default function Fund(props) {
 
                                 {
                                     filtersLength != 0 &&
-                                    <View style={[Styles.center, Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.paddingVertical2, Styles.paddingHorizontal8, Styles.borderRadius20]}>
+                                    <View style={[Styles.center, Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.height20, Styles.width20, Styles.borderRadius20]}>
                                         <Text style={[Styles.colorWhite, Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20]}>
                                             {filtersLength}
                                         </Text>

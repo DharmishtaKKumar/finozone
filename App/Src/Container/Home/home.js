@@ -343,7 +343,7 @@ const Home = () => {
                                     renderItem={({ item, index }) => (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
-                                            onPress={() => _handleBannerPress(item.redirection_url)}
+                                            // onPress={() => _handleBannerPress(item.redirection_url)}
                                             style={[Styles.flexOne, Styles.alignItemsCenter]}>
                                             <Image source={{ uri: item.image_url }}
                                                 style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
@@ -446,7 +446,7 @@ const Home = () => {
                         </View>
 
                         {/* Explore funds of top AMC's */}
-                        <View style={[Styles.marginBottom73]}>
+                        <View style={[Styles.marginBottom32]}>
                             <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
                                     Explore funds of top AMC's

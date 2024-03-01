@@ -66,7 +66,9 @@ export default function Invest(props) {
     const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
     const [modalVisible, setModalVisible] = useState(false);
 
-
+    useEffect(() => {
+        console.log('from', from);
+    }, [props.route.params.from])
     useEffect(() => {
         let today = new Date();
         let date_today = today.getDate();
@@ -223,12 +225,19 @@ export default function Invest(props) {
 
     //handling close invest modal
     const _closeModal = () => {
+        let type = from;
         setModalVisible(false);
+        if (type == 'goal') {
+            navigation.navigate('life-goals');
+        } else {
+            navigation.navigate('explore-fund');
+        }
     }
 
     const _onNavigation = () => {
-        navigation.navigate('orders');
         setModalVisible(false);
+        navigation.popToTop();
+        navigation.navigate('orders')
     }
 
     // handle resend otp
@@ -685,7 +694,10 @@ export default function Invest(props) {
             {
 
                 <InvestSuccessModal show={modalVisible}
+                    title={'Investment successful'}
+                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
                     onClose={_closeModal}
+                    label={'Order'}
                     onPrimaryButton={_onNavigation} />
             }
         </SafeAreaView>

@@ -59,16 +59,16 @@ export default function InvestSuccessModal(props) {
                         <Image source={require("../../../Assets/images/success-image.png")}
                             style={[Styles.width104, Styles.height126, Styles.marginBottom14]} />
                         <Text style={[Styles.colorBlackTheme, Styles.fontSize18, Styles.manropeSemiBold, Styles.lineHeight24, Styles.textAlignCenter]}>
-                            Investment successful
+                            {props.title} {/* Investment successful */}
                         </Text>
-                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorLiteGrey, Styles.lineHeight22, Styles.textAlignCenter]}>
-                            Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account.
+                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorLiteGrey, Styles.lineHeight22, Styles.textAlignCenter, Styles.paddingTop4]}>
+                            {props.description} {/* Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. */}
                         </Text>
                     </View>
 
                     <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal48, Styles.paddingTop24, Styles.paddingBottom32]}>
                         <PrimaryButton type={2}
-                            label='View order'
+                            label={props.label}
                             onPress={_handleOrderButton}
                         />
                     </View>

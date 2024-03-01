@@ -995,6 +995,12 @@ export default StyleSheet.create({
         ...BASE.marginBottomMinus10
     },
 
+    
+    marginRightMinus10: {
+        ...BASE.marginRightMinus10
+    },
+
+
     marginTopMinus2: {
         ...BASE.marginTopMinus2
     },
@@ -1197,6 +1203,9 @@ export default StyleSheet.create({
     // margin horizontal
     marginHorizontal0: {
         ...BASE.marginHorizontal0
+    },
+    marginHorizontal10: {
+        ...BASE.marginHorizontal10
     },
     marginHorizontal16: {
         ...BASE.marginHorizontal16

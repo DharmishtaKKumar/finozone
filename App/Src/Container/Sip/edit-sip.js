@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
 import { AmountTextInput, CustomTextInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { SIPCalender } from "../../Components/Modal";
+import { InvestSuccessModal, SIPCalender } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { _sendAuthenticationOtp } from "../../../Helper";
@@ -42,6 +42,7 @@ export default function EditSip(props) {
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [timer, setTimer] = useState(30);
+    const [modalVisible, setModalVisible] = useState(false);
 
     useEffect(() => {
         let params = {
@@ -108,6 +109,15 @@ export default function EditSip(props) {
         setSipCalendarVisible(false);
     }
 
+    const _closeModal = () => {
+        setModalVisible(false);
+    }
+
+    const _onNavigation = () => {
+        setModalVisible(false);
+        navigation.goBack();
+    }
+
     // form validation
     const _validateFields = () => {
         if (sip == 0) {
@@ -169,10 +179,11 @@ export default function EditSip(props) {
             try {
                 setApiLoading(true);
                 let response = await Service(is_get, api, params);
-                // console.log(api + ' response |', response, params);
+                console.log(api + ' response |', response, params);
                 if (response.status_code == 200) {
                     Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
-                    _goBack();
+                    setModalVisible(true);
+                    // _goBack();
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                     setApiLoading(false);
@@ -343,6 +354,16 @@ export default function EditSip(props) {
                     defaultDate={sipDate}
                     onClose={() => setSipCalendarVisible(false)}
                     onSelectDate={_handleDatePicker} />
+            }
+
+            {
+
+                <InvestSuccessModal show={modalVisible}
+                    title={'Investment successful'}
+                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    onClose={_closeModal}
+                    label={'Go back'}
+                    onPrimaryButton={_onNavigation} />
             }
 
             {/* toaster */}

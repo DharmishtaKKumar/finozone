@@ -61,7 +61,7 @@ export default function Profile() {
                         {/* <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}> */}
                         <ImageBackground source={require('../../../Assets/images/profilebg.png')}
                             defaultSource={require('../../../Assets/images/profilebg.png')}
-                            style={[Styles.padding16]}
+                            style={[Styles.padding16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.borderRadius16]}
                             imageStyle={[Styles.flexOne, Styles.borderRadius16]}>
 
                             <View style={[Styles.row, Styles.marginRight32]} >

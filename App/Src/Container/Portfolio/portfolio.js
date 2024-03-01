@@ -111,6 +111,10 @@ export default function Portfolio() {
         navigation.navigate('life-goals-stack');
     }
 
+    function _handleProcessAmt() {
+        navigation.navigate('orders')
+    }
+
     // API - get dashboard
     async function _getDashboard() {
         let get = true;
@@ -218,11 +222,18 @@ export default function Portfolio() {
                                                 {/* processing amount card */}
                                                 {
                                                     portfolio.summary.processing_amount.total > 0 &&
+
                                                     <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius8, assetsAllocationData.length != 0 && Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
-                                                        <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
+                                                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16, Styles.paddingBottom8]}>
                                                             <Text style={[Styles.fontSize16, Styles.manropeSemiBold, Styles.colorRaisinBlack, Styles.lineHeight20]}>
                                                                 Processing amount
                                                             </Text>
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                onPress={_handleProcessAmt}>
+                                                                <Icon name={'chevron-right'}
+                                                                    size={CONSTANTS.Width24}
+                                                                    color={COLORS.THEME_BLACK} />
+                                                            </TouchableOpacity>
                                                         </View>
 
                                                         <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorGreen]}>
@@ -260,7 +271,7 @@ export default function Portfolio() {
                                                                     color={COLORS.THEME_BLACK}
                                                                     style={[Styles.paddingHorizontal8]} />
                                                                 <View style={[Styles.Width245]}>
-                                                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
+                                                                    <Text style={[Styles.fontSize12, Styles.manropeMedium, Styles.lineHeight18, Styles.colorSecondaryGrey]}>
                                                                         Wait for T+5 days to get reflected in your account.
                                                                     </Text>
                                                                 </View>
@@ -272,7 +283,7 @@ export default function Portfolio() {
                                                 {/* scheme distribution */}
                                                 {
                                                     assetsAllocationData.length != 0 &&
-                                                    <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16,Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                                                    <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                                         <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                                             Scheme distribution
                                                         </Text>

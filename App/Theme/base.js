@@ -972,6 +972,11 @@ export default StyleSheet.create({
     marginBottom: -(CONSTANTS.Width10)
   },
 
+  marginRightMinus10: {
+    marginRight: -(CONSTANTS.Width10)
+  },
+
+
   marginTopMinus2: {
     marginTop: -(CONSTANTS.Width2)
   },
@@ -1149,6 +1154,9 @@ export default StyleSheet.create({
   // margin horizontal
   marginHorizontal0: {
     marginHorizontal: 0,
+  },
+  marginHorizontal10: {
+    marginHorizontal: CONSTANTS.Width10,
   },
   marginHorizontal16: {
     marginHorizontal: CONSTANTS.Width16,

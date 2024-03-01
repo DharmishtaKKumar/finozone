@@ -173,7 +173,7 @@ export default function UpdateBank(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.justifyFlexEnd]}>
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.flexOne, Styles.paddingBottom16, Styles.borderTopLeftRadius16, Styles.paddingHorizontal16, Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.flexOne, Styles.borderTopLeftRadius16, Styles.paddingHorizontal16, Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
 
                     {/* header and closing the modal */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical16]}>
@@ -254,11 +254,10 @@ export default function UpdateBank(props) {
                     </ScrollView>
 
                     {/* cancel and save button */}
-                    <View style={[Styles.row, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.row, Styles.backgroundColorWhite,Styles.paddingVertical16, Styles.spaceBetween, Styles.justifyFlexEnd]}>
                         <View style={[Styles.flexTwo, Styles.marginRight16]}>
                             <LineButton label={'Cancel'}
                                 color={COLORS.ERR_RED}
-                                border={true}
                                 onPress={_handleCancelButton} />
                         </View>
 

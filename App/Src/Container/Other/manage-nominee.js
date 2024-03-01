@@ -279,11 +279,10 @@ export default function ManageNominee(props) {
                     </ScrollView>
 
                     {/* cancel and save button */}
-                    <View style={[Styles.row, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.row, Styles.paddingTop16, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.justifyFlexEnd]}>
                         <View style={[Styles.flexTwo, Styles.marginRight16]}>
                             <LineButton label={'Cancel'}
                                 color={COLORS.ERR_RED}
-                                border={true}
                                 onPress={_handleCancelButton} />
                         </View>
                         <View style={[Styles.flexTwo]}>
