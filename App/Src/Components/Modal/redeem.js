@@ -66,12 +66,12 @@ export default function RedeemStatusModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                    <View style={[Styles.alignItemsCenter]}>
+                <View style={[Styles.backgroundColorWhite,Styles.paddingVertical24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                    <View style={[Styles.alignItemsCenter, Styles.paddingHorizontal20]}>
 
                         {/* success or failure image */}
-                        <Image source={image}
-                            style={[Styles.Width194, Styles.height123]}
+                        <Image source={image}   
+                            style={[Styles.width104, Styles.height126]}
                             resizeMode='contain' />
 
                         <View style={[Styles.marginVertical8]}>
@@ -80,7 +80,7 @@ export default function RedeemStatusModal(props) {
                             </Text>
                         </View>
 
-                        <View style={[Styles.marginBottom24]}>
+                        <View style={[Styles.marginBottom24, Styles.paddingHorizontal64]}>
                             <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}
                                 numberOfLines={2}>
                                 {description}

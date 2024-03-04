@@ -976,6 +976,9 @@ export default StyleSheet.create({
     marginRight: -(CONSTANTS.Width10)
   },
 
+  marginLeftMinus10: {
+    marginLeft: -(CONSTANTS.Width10)
+  },
 
   marginTopMinus2: {
     marginTop: -(CONSTANTS.Width2)
@@ -1438,6 +1441,9 @@ export default StyleSheet.create({
   },
 
   // padding top
+  paddingTop2: {
+    paddingTop: CONSTANTS.Width2,
+  },
   paddingTop4: {
     paddingTop: CONSTANTS.Width4,
   },

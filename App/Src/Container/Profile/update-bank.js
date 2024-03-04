@@ -68,6 +68,7 @@ export default function UpdateBank(props) {
         setAccountTypeError('');
     }, [accountTypeId]);
 
+
     // handling account type dropdown data
     const _handleAccountType = (id, status) => {
         if (status == true) {
@@ -254,7 +255,7 @@ export default function UpdateBank(props) {
                     </ScrollView>
 
                     {/* cancel and save button */}
-                    <View style={[Styles.row, Styles.backgroundColorWhite,Styles.paddingVertical16, Styles.spaceBetween, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.row, Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.spaceBetween, Styles.justifyFlexEnd]}>
                         <View style={[Styles.flexTwo, Styles.marginRight16]}>
                             <LineButton label={'Cancel'}
                                 color={COLORS.ERR_RED}

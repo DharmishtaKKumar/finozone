@@ -632,7 +632,7 @@ export default function FundDetail(props) {
                                     rightIcon={null} />
 
                                 {/* fund name section */}
-                                <View style={[Styles.row, Styles.marginBottom20]}>
+                                <View style={[Styles.row, Styles.marginBottom20, Styles.borderWidth1, Styles.borderColorBrightGrey, Styles.borderRadius16, Styles.paddingVertical12]}>
                                     <View style={[Styles.backgroundColorWhite, Styles.Width56, Styles.height56, Styles.center, Styles.borderRadius8, Styles.paddingVertical10, Styles.paddingHorizontal8]}>
                                         <Image source={{ uri: fundData.image }}
                                             style={[Styles.heightWidth36]}
@@ -649,12 +649,12 @@ export default function FundDetail(props) {
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.flexWrap]}>
                                             <View style={[Styles.marginRight8]}>
                                                 <Chip name={fundData.asset_category}
-                                                    type={1}
+                                                    type={2}
                                                     disabled={true} />
                                             </View>
                                             <View style={[Styles.marginRight8]}>
                                                 <Chip name={fundData.option_name}
-                                                    type={1}
+                                                    type={2}
                                                     disabled={true} />
                                             </View>
                                         </View>
@@ -804,7 +804,7 @@ export default function FundDetail(props) {
                                                     <View style={[Styles.marginRight8, Styles.marginBottom8]}
                                                         key={index}>
                                                         <Chip name={item}
-                                                            type={4}
+                                                            type={2}
                                                             disabled={true} />
                                                     </View>
                                                 )

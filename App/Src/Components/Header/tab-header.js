@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
 export default function TabHeader(props) {
-    
+
     // navigation declarations
     const navigation = useNavigation();
 
@@ -46,18 +46,26 @@ export default function TabHeader(props) {
                             style={[Styles.width100, Styles.height32]}
                             resizeMode='cover' />
 
-                        <View>
+                        <View style={[Styles.row]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => navigation.navigate('notificationList')}
                                 hitSlop={Styles.hitSlop5}>
                                 <Icon name='notification'
                                     size={CONSTANTS.Width24}
                                     color={COLORS.BLACK_DARK} />
+
                             </TouchableOpacity>
-                            
+
                             {
                                 props.notificationCount > 0 &&
-                                <View style={[Styles.heightWidth10, Styles.borderRadius10, Styles.backgroundColorPrimary, Styles.position, Styles.right0]} />
+                                <View style={[Styles.borderRadius20, Styles.backgroundColorPrimary, Styles.marginTopMinus8, Styles.heightWidth22, Styles.marginLeftMinus10]}>
+                                    <Text style={[Styles.colorWhite, Styles.manropeMedium, Styles.fontSize10, Styles.lineHeight18, Styles.alignSelfCenter, Styles.paddingTop2]}>
+                                        {
+                                            (props.notificationCount <= 99) ? (props.notificationCount) : '99+'
+                                        }
+
+                                    </Text>
+                                </View>
                             }
                         </View>
                     </View>

@@ -82,6 +82,8 @@ const Home = () => {
         }
     }, [USER_TOKEN]);
 
+
+
     // permission check
     const _checkPermission = async () => {
         let permission_check = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);

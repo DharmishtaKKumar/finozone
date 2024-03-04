@@ -10,9 +10,10 @@ import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, FlatList, ScrollView, Platform } from 'react-native';
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { Store } from "../../../Store";
+import { LineButton, PrimaryButton } from "../Button";
 
 export default memo(FundFilter);
 function FundFilter(props) {
@@ -148,7 +149,7 @@ function FundFilter(props) {
                         bounces={false}>
                         <View style={[Styles.marginBottom8]}>
                             <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize16, Styles.lineHeight24]}>
-                                Category 
+                                Category
                             </Text>
                         </View>
 
@@ -194,25 +195,22 @@ function FundFilter(props) {
                                 )
                             }} />
 
-                        <View style={[Styles.marginBottom70]} />
+                        <View style={[Styles.marginBottom32]} />
                     </ScrollView>
 
-                    <View style={[Styles.rowCenter, Styles.paddingHorizontal24, Styles.paddingVertical8, Styles.backgroundColorWhite, Styles.positionAbsoluteBottom, Styles.leftRight0, Platform.OS == 'ios' && Styles.bottom12]}>
-                        <TouchableOpacity style={[Styles.flexTwo,Styles.borderRadius16, Styles.marginRight12, Styles.paddingVertical16]}
-                            activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack()}>
-                            <Text style={[Styles.manropeSemiBold, Styles.colorPrimary, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>
-                                Cancel
-                            </Text>
-                        </TouchableOpacity>
+                    <View style={[Styles.rowCenter, Styles.paddingVertical8, Styles.spaceBetween, Styles.backgroundColorWhite, Platform.OS == 'ios' && Styles.bottom12]}>
 
-                        <TouchableOpacity style={[Styles.flexTwo, Styles.borderRadius16, Styles.marginLeft12, Styles.paddingVertical16, Styles.backgroundColorPrimary]}
-                            activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _applyFilter()}>
-                            <Text style={[Styles.manropeBold, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>
-                                Filter
-                            </Text>
-                        </TouchableOpacity>
+                        <View style={[Styles.flexTwo, Styles.marginRight8]}>
+                            <LineButton label={'Cancel'}
+                                color={COLORS.ERR_RED}
+                                onPress={() => _goBack()} />
+                        </View>
+
+                        <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+                            <PrimaryButton type={2}
+                                label='Filter'
+                                onPress={() => _applyFilter()} />
+                        </View>
                     </View>
 
                 </View>

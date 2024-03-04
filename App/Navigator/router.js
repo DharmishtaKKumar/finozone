@@ -6,8 +6,8 @@
  */
 
 import React, { useEffect, useReducer, useMemo } from 'react';
-import { LogBox, Platform } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { LogBox, Platform, View, StatusBar } from 'react-native';
+import { NavigationContainer, useIsFocused } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -51,6 +51,8 @@ const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
+
+
 // drawer
 function DrawerScreen({ navigation }) {
     return (
@@ -80,11 +82,19 @@ function Tabs() {
             tabBarShowLabel: false,
             tabBarHideOnKeyboard: true,
             tabBarStyle: {
-                borderTopWidth: 0,
+                borderTopWidth: 1,
                 height: CONSTANTS.Height72,
-                elevation: 0,
+                borderColor: '#EA5151',
                 backgroundColor: '#fff',
-            }
+                shadowoffset: {
+                    width: 0,
+                    height: 12,
+                },
+                shadowColor: 'rgba(0, 0, 0, 0.5)',
+                shadowopacity: 0.58,
+                shadowradius: 16.0,
+                elevation: 14,
+            },
         }}>
             <Tab.Screen name='home-screen'
                 component={HomeStackScreen}
@@ -117,7 +127,7 @@ function Tabs() {
                         <TabElement index={3} isFocused={focused} />
                     )
                 })} />
-        </Tab.Navigator>
+        </Tab.Navigator >
     )
 }
 
@@ -130,7 +140,7 @@ function HomeStackScreen({ navigation }) {
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
-                }} />
+                }}/>
         </Stack.Navigator>
     );
 }
