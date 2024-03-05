@@ -130,6 +130,7 @@ function CalendarInput(props) {
                         todayTextStyle={[Styles.manropeBold, Styles.fontSize22, Styles.colorRed ]}
                         customDatesStyles={customDatesStyles}
                         dayShape={'square'}
+                        headerWrapperStyle={[ Styles.paddingHorizontal6]}
                         selectedDayStyle={[Styles.backgroundColorPrimary, Styles.borderRadius8]}
                         selectedDayTextStyle={[Styles.manropeMedium, Styles.colorWhite, Styles.fontSize12]}
                         onDateChange={(day) => {

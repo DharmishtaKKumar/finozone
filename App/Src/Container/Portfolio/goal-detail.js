@@ -131,7 +131,7 @@ export default function GoalDetail(props) {
                 ) : (
                     <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
                         <ScrollView style={[Styles.flexOne]}
-                            contentContainerStyle={[Styles.paddingBottom96]}
+                            contentContainerStyle={[Styles.paddingBottom32]}
                             showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
                             bounces={false}
@@ -287,21 +287,21 @@ export default function GoalDetail(props) {
                         </ScrollView>
 
                         {/* redeem and invest more buttons */}
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.position, Styles.width, Styles.paddingHorizontal16, Styles.bottom24]}>
-                            <View style={[Styles.flexTwo, Styles.marginRight16]}>
-                                <LineButton label={'Redeem now'}
-                                    color={COLORS.PRIMARY_COLOR}
-                                    disabled={summary.current_amount <= 0}
-                                    btnTextStyle={[Styles.manropeBold, summary.current_amount <= 0 && Styles.opacity50]}
-                                    onPress={_handleRedeem} />
-                            </View>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorWhite, Styles.paddingTop16,  Styles.bottom24]}>
+                                <View style={[Styles.flexTwo, Styles.marginRight16]}>
+                                    <LineButton label={'Redeem now'}
+                                        color={COLORS.PRIMARY_COLOR}
+                                        disabled={summary.current_amount <= 0}
+                                        btnTextStyle={[Styles.manropeBold, summary.current_amount <= 0 && Styles.opacity50]}
+                                        onPress={_handleRedeem} />
+                                </View>
 
-                            <View style={[Styles.flexTwo]}>
-                                <PrimaryButton type={2}
-                                    label='Invest more'
-                                    loading={false}
-                                    onPress={_handleInvestMore} />
-                            </View>
+                                <View style={[Styles.flexTwo]}>
+                                    <PrimaryButton type={2}
+                                        label='Invest more'
+                                        loading={false}
+                                        onPress={_handleInvestMore} />
+                                </View>
                         </View>
                     </View>
                 )

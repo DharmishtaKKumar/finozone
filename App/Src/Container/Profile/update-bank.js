@@ -11,6 +11,7 @@ import { View, Text, Platform, KeyboardAvoidingView, TouchableOpacity, ScrollVie
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -68,6 +69,7 @@ export default function UpdateBank(props) {
         setAccountTypeError('');
     }, [accountTypeId]);
 
+
     // handling account type dropdown data
     const _handleAccountType = (id, status) => {
         if (status == true) {
@@ -80,6 +82,14 @@ export default function UpdateBank(props) {
     const _goBack = () => {
         navigation.goBack();
     };
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
 
     // validate fields
     function _validateFields() {
@@ -162,117 +172,125 @@ export default function UpdateBank(props) {
     };
 
 
+
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, { backgroundColor: 'transparent' }]}
-            forceInset={CONSTANTS.forceInset}>
-
+        <SafeAreaView style={[Styles.flexOne]}>
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
+            
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                style={[Styles.flexGrowOne]}>
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.flexGrowOne, Styles.paddingBottom16, Styles.borderTopLeftRadius16, Styles.paddingHorizontal16, Styles.marginTop62]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, { backgroundColor: 'transparent' }]}
+                forceInset={CONSTANTS.forceInset}>
 
-                    {/* header and closing the modal */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical16]}>
-                        <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight23, Styles.colorRaisinBlack]}>
-                            Edit bank details
-                        </Text>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            hitSlop={Styles.hitSlop5}
-                            onPress={() => _goBack()}>
-                            <Icon name={'close'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.THEME_BLACK} />
-                        </TouchableOpacity>
-                    </View>
 
-                    <ScrollView keyboardShouldPersistTaps={'always'}
-                        bounces={false}
-                        showsVerticalScrollIndicator={false}
-                        style={[Styles.flexOne]}
-                        overScrollMode={'never'}>
+                <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                    enabled={true}
+                    style={[Styles.flexOne, Styles.justifyFlexEnd]}>
 
-                        {/* bank account number input */}
-                        <CustomTextInput label='Bank account number'
-                            value={accountNumber}
-                            error={accountNumberError}
-                            inputRef={accountNumberRef}
-                            isMandatory={true}
-                            keyboardType={'number-pad'}
-                            returnKeyType={'done'}
-                            maxLength={18}
-                            placeHolder='Enter the account number'
-                            onSubmitEditing={() => accountNumberRef.current.blur()}
-                            onChangeText={val => {
-                                setAccountNumber(val);
-                            }} />
+                    <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.flexOne, Styles.borderTopLeftRadius16, Styles.paddingHorizontal16, Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
 
-                        {/* account type */}
-                        <DropdownList name={'Account type'}
-                            label={'Select account type'}
-                            error={accountTypeError}
-                            isMandatory={true}
-                            data={accountTypes}
-                            selectedId={accountTypeId}
-                            onSelect={_handleAccountType} />
+                        {/* header and closing the modal */}
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical16]}>
+                            <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight23, Styles.colorRaisinBlack]}>
+                                Edit bank details
+                            </Text>
 
-                        {/* bank account holder name input */}
-                        <CustomTextInput label='Account holder name'
-                            value={accountHolderName}
-                            error={accountHolderNameError}
-                            inputRef={accountHolderNameRef}
-                            isMandatory={true}
-                            keyboardType={'default'}
-                            returnKeyType={'next'}
-                            placeHolder='John Honai'
-                            autoCapitalize={'words'}
-                            onSubmitEditing={() => IFSCCodeRef.current.focus()}
-                            onChangeText={val => {
-                                setAccountHolderName(val);
-                            }} />
-
-                        {/* IFSC code input */}
-                        <CustomTextInput label='IFSC code'
-                            value={IFSCCode}
-                            error={IFSCCodeError}
-                            inputRef={IFSCCodeRef}
-                            isMandatory={true}
-                            keyboardType={'default'}
-                            returnKeyType={'done'}
-                            maxLength={11}
-                            autoCapitalize={'characters'}
-                            placeHolder='Enter the IFSC code'
-                            onSubmitEditing={() => IFSCCodeRef.current.blur()}
-                            onChangeText={val => {
-                                setIFSCCode(val);
-                            }} />
-                    </ScrollView>
-
-                    {/* cancel and save button */}
-                    <View style={[Styles.row, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.justifyFlexEnd, Styles.paddingBottom16]}>
-                        <View style={[Styles.flexTwo, Styles.marginRight16]}>
-                            <LineButton label={'Cancel'}
-                                color={COLORS.ERR_RED}
-                                border={true}
-                                onPress={_handleCancelButton} />
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                hitSlop={Styles.hitSlop5}
+                                onPress={() => _goBack()}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.THEME_BLACK} />
+                            </TouchableOpacity>
                         </View>
 
-                        <View style={[Styles.flexTwo]}>
-                            <PrimaryButton type={2}
-                                label='Save'
-                                loading={apiLoading}
-                                onPress={_handleSaveButton} />
+                        <ScrollView keyboardShouldPersistTaps={'always'}
+                            bounces={false}
+                            showsVerticalScrollIndicator={false}
+                            style={[Styles.flexOne]}
+                            contentContainerStyle={[Styles.flexGrowOne]}
+                            overScrollMode={'never'}>
+
+                            {/* bank account number input */}
+                            <CustomTextInput label='Bank account number'
+                                value={accountNumber}
+                                error={accountNumberError}
+                                inputRef={accountNumberRef}
+                                isMandatory={true}
+                                keyboardType={'number-pad'}
+                                returnKeyType={'done'}
+                                maxLength={18}
+                                placeHolder='Enter the account number'
+                                onSubmitEditing={() => accountNumberRef.current.blur()}
+                                onChangeText={val => {
+                                    setAccountNumber(val);
+                                }} />
+
+                            {/* account type */}
+                            <DropdownList name={'Account type'}
+                                label={'Select account type'}
+                                error={accountTypeError}
+                                isMandatory={true}
+                                data={accountTypes}
+                                selectedId={accountTypeId}
+                                onSelect={_handleAccountType} />
+
+                            {/* bank account holder name input */}
+                            <CustomTextInput label='Account holder name'
+                                value={accountHolderName}
+                                error={accountHolderNameError}
+                                inputRef={accountHolderNameRef}
+                                isMandatory={true}
+                                keyboardType={'default'}
+                                returnKeyType={'next'}
+                                placeHolder='John Honai'
+                                autoCapitalize={'words'}
+                                onSubmitEditing={() => IFSCCodeRef.current.focus()}
+                                onChangeText={val => {
+                                    setAccountHolderName(val);
+                                }} />
+
+                            {/* IFSC code input */}
+                            <CustomTextInput label='IFSC code'
+                                value={IFSCCode}
+                                error={IFSCCodeError}
+                                inputRef={IFSCCodeRef}
+                                isMandatory={true}
+                                keyboardType={'default'}
+                                returnKeyType={'done'}
+                                maxLength={11}
+                                autoCapitalize={'characters'}
+                                placeHolder='Enter the IFSC code'
+                                onSubmitEditing={() => IFSCCodeRef.current.blur()}
+                                onChangeText={val => {
+                                    setIFSCCode(val);
+                                }} />
+                        </ScrollView>
+
+                        {/* cancel and save button */}
+                        <View style={[Styles.row, Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.spaceBetween, Styles.justifyFlexEnd]}>
+                            <View style={[Styles.flexTwo, Styles.marginRight16]}>
+                                <LineButton label={'Cancel'}
+                                    color={COLORS.ERR_RED}
+                                    onPress={_handleCancelButton} />
+                            </View>
+
+                            <View style={[Styles.flexTwo]}>
+                                <PrimaryButton type={2}
+                                    label='Save'
+                                    loading={apiLoading}
+                                    onPress={_handleSaveButton} />
+                            </View>
                         </View>
                     </View>
-                </View>
-            </KeyboardAvoidingView>
+                </KeyboardAvoidingView>
 
-            {/* toast */}
-            <ToastView />
+                {/* toast */}
+                <ToastView />
+            </SafeAreaView>
         </SafeAreaView>
     )
 }

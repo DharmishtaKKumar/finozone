@@ -71,7 +71,7 @@ export default function Sip() {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, null);
-            // console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code = 200) {
                 if (activeTab == 1) {
                     setActiveSIPs(response.data);

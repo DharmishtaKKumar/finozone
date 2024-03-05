@@ -11,6 +11,7 @@ import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, Touc
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -19,6 +20,7 @@ import { AmountTextInput, Slider } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { ToastView } from "../../Components/Toast";
 import { Service } from "../../../Service";
+import { InvestSuccessModal } from "../../Components/Modal";
 
 export default function InvestMoreGoal(props) {
 
@@ -37,6 +39,7 @@ export default function InvestMoreGoal(props) {
     const [sip, setSip] = useState(0);
     const [sipError, setSipError] = useState('');
     const [stepSIP, setStepSIP] = useState(6);
+    const [modalVisible, setModalVisible] = useState(false);
     const [stepSIPSlider, setStepSIPSlider] = useState({
         'min': 0,
         'max': 50,
@@ -56,6 +59,13 @@ export default function InvestMoreGoal(props) {
         setSipError('');
     }, [sip]);
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
     // handling closing
     const _goBack = () => {
         navigation.goBack();
@@ -66,25 +76,43 @@ export default function InvestMoreGoal(props) {
         setStepSIP(value);
     }
 
+    //handling close invest modal
+    const _closeModal = () => {
+        setModalVisible(false);
+    }
+
+
+    const _onNavigation = () => {
+        setModalVisible(false);
+        navigation.popToTop();
+        navigation.navigate('orders')
+    }
+
     // sip and lumpsum validation
     const _validateFields = () => {
-        if (sip == 0 && lumpsum == 0) {
-            Toast.show({ type: 'failure', text1: 'SIP or lumpsum are required' });
+        // if (sip == 0 && lumpsum == 0) {
+        //     Toast.show({ type: 'failure', text1: 'SIP or lumpsum are required' });
+        //     return false;
+        // }
+        // if (sip != 0) {
+        //     if (/^[0-9]+$/.test(sip) == false || isNaN(sip) == true) {
+        //         setSipError('Enter a valid SIP');
+        //         sipRef.current.focus();
+        //         return false;
+        //     }
+        // }
+        // if (lumpsum != 0) {
+        //     if (/^[0-9]+$/.test(lumpsum) == false || isNaN(lumpsum) == true) {
+        //         setLumpsumError('Enter a valid lumpsum');
+        //         lumpsumRef.current.focus();
+        //         return false;
+        //     }
+        // }
+        // return true;
+        if (lumpsum == 0) {
+            setLumpsumError('Enter a valid lumpsum');
+            lumpsumRef.current.focus();
             return false;
-        }
-        if (sip != 0) {
-            if (/^[0-9]+$/.test(sip) == false || isNaN(sip) == true) {
-                setSipError('Enter a valid SIP');
-                sipRef.current.focus();
-                return false;
-            }
-        }
-        if (lumpsum != 0) {
-            if (/^[0-9]+$/.test(lumpsum) == false || isNaN(lumpsum) == true) {
-                setLumpsumError('Enter a valid lumpsum');
-                lumpsumRef.current.focus();
-                return false;
-            }
         }
         return true;
     }
@@ -92,27 +120,29 @@ export default function InvestMoreGoal(props) {
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
         let is_valid = _validateFields();
-
         if (is_valid == true) {
-            Keyboard.dismiss();
-            let sip_dates = goalData.sip_dates.split(',');
-            let sip_dates_format = sip_dates.map((item) => Number(item));
-
-            let data = {
-                id: props.route.params.id,
-                type: 'REINVEST',
-                name: goalData.name,
-                lumpsum: lumpsum > 0 ? { amount: lumpsum } : null,
-                sip: sip > 0 ? { amount: sip, step_sip: stepSIP } : null,
-                tenure: goalData.tenure,
-                investment_style_id: goalData.investment_style_id,
-                sip_dates: sip_dates_format
-            };
-            navigation.navigate('invest', {
-                from: 'goal',
-                data: data
-            });
+            setModalVisible(true);
         }
+        // if (is_valid == true) {
+        //     Keyboard.dismiss();
+        //     let sip_dates = goalData.sip_dates.split(',');
+        //     let sip_dates_format = sip_dates.map((item) => Number(item));
+
+        //     let data = {
+        //         id: props.route.params.id,
+        //         type: 'REINVEST',
+        //         name: goalData.name,
+        //         lumpsum: lumpsum > 0 ? { amount: lumpsum } : null,
+        //         sip: sip > 0 ? { amount: sip, step_sip: stepSIP } : null,
+        //         tenure: goalData.tenure,
+        //         investment_style_id: goalData.investment_style_id,
+        //         sip_dates: sip_dates_format
+        //     };
+        //     navigation.navigate('invest', {
+        //         from: 'goal',
+        //         data: data
+        //     });
+        // }
     }
 
     // API - api to get the goal details
@@ -151,7 +181,8 @@ export default function InvestMoreGoal(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -235,7 +266,7 @@ export default function InvestMoreGoal(props) {
                                         }} />
 
                                     {/* sip input */}
-                                    <AmountTextInput label='Monthly SIP amount'
+                                    {/* <AmountTextInput label='Monthly SIP amount'
                                         placeHolder='5,000'
                                         value={sip}
                                         error={sipError}
@@ -249,7 +280,6 @@ export default function InvestMoreGoal(props) {
                                             setSip(value);
                                         }} />
 
-                                    {/* SIP slider */}
                                     <View style={[Styles.rowCenter]}>
                                         <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey, Styles.marginTop16]}>
                                             Increase my SIP annually
@@ -264,7 +294,7 @@ export default function InvestMoreGoal(props) {
                                         step={1}
                                         type={3}
                                         sliderLength={CONSTANTS.Width328}
-                                        onValuesChange={(value) => _handleSlider(value)} />
+                                        onValuesChange={(value) => _handleSlider(value)} /> */}
                                 </ScrollView>
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -281,6 +311,15 @@ export default function InvestMoreGoal(props) {
 
             {/* toaster */}
             <ToastView />
+
+            {
+                <InvestSuccessModal show={modalVisible}
+                    title={'Investment successful'}
+                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    onClose={_closeModal}
+                    label={'Order'}
+                    onPrimaryButton={_onNavigation} />
+            }
         </SafeAreaView >
     )
 }

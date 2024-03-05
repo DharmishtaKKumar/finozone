@@ -189,7 +189,7 @@ export default function DrawerContent({ navigation }) {
                             icon={'account-settings'} />
 
                         {/* {About Us} */}
-                        <DrawerItem label={'About us'}
+                        <DrawerItem label={'About'}
                             screen={'about-us'}
                             icon={'note'}
                             style={[Styles.transForm180]}/>

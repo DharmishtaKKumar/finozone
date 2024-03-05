@@ -280,6 +280,9 @@ export default StyleSheet.create({
   backgroundColorGreyWhite: {
     backgroundColor: COLOURS.GREY_WHITE,
   },
+  backgroundColorSnowSolid: {
+    backgroundColor: COLOURS.SNOW_SOLID,
+  },
   backgroundColorPrimary: {
     backgroundColor: COLOURS.PRIMARY_COLOR,
   },
@@ -288,6 +291,12 @@ export default StyleSheet.create({
   },
   backgroundColorButton: {
     backgroundColor: COLOURS.BUTTON_COLOR,
+  },
+  backgroundColorTealBlue: {
+    backgroundColor: COLOURS.TEAL_BLUE,
+  },
+  backgroundColorElfGreen: {
+    backgroundColor: COLOURS.ELF_GREEN,
   },
   backgroundColorPeriwinkle: {
     backgroundColor: COLOURS.PERIWINKLE,
@@ -527,6 +536,7 @@ export default StyleSheet.create({
   },
 
   borderDash: {
+    gap:7,
     borderStyle: 'dashed',
   },
 
@@ -645,6 +655,9 @@ export default StyleSheet.create({
   borderColorBlackTheme: {
     borderColor: COLOURS.THEME_BLACK,
   },
+  borderColorGrey77: {
+    borderColor: COLOURS.GREY_77,
+  },
   borderColorSuccessGreen: {
     borderColor: COLOURS.SUCCESS_GREEN,
   },
@@ -662,6 +675,9 @@ export default StyleSheet.create({
   },
   borderColorWhite: {
     borderColor: COLOURS.WHITE
+  },
+  borderColorGreyWhite: {
+    borderColor: COLOURS.GREY_WHITE
   },
   borderColorLustRed: {
     borderColor: COLOURS.LUST_RED,
@@ -969,6 +985,14 @@ export default StyleSheet.create({
     marginBottom: -(CONSTANTS.Width10)
   },
 
+  marginRightMinus10: {
+    marginRight: -(CONSTANTS.Width10)
+  },
+
+  marginLeftMinus10: {
+    marginLeft: -(CONSTANTS.Width10)
+  },
+
   marginTopMinus2: {
     marginTop: -(CONSTANTS.Width2)
   },
@@ -1146,6 +1170,9 @@ export default StyleSheet.create({
   // margin horizontal
   marginHorizontal0: {
     marginHorizontal: 0,
+  },
+  marginHorizontal10: {
+    marginHorizontal: CONSTANTS.Width10,
   },
   marginHorizontal16: {
     marginHorizontal: CONSTANTS.Width16,
@@ -1427,6 +1454,9 @@ export default StyleSheet.create({
   },
 
   // padding top
+  paddingTop2: {
+    paddingTop: CONSTANTS.Width2,
+  },
   paddingTop4: {
     paddingTop: CONSTANTS.Width4,
   },
@@ -2358,14 +2388,20 @@ export default StyleSheet.create({
   paddingHorizontal28: {
     paddingHorizontal: CONSTANTS.Width28,
   },
+  paddingHorizontal30: {
+    paddingHorizontal: CONSTANTS.Width30,
+  },
   paddingHorizontal32: {
     paddingHorizontal: CONSTANTS.Width32,
   },
-  paddingHorizontal45: {
-    paddingHorizontal: CONSTANTS.Width45,
-  },
   paddingHorizontal38: {
     paddingHorizontal: CONSTANTS.Width38,
+  },
+  paddingHorizontal45: {
+    paddingHorizontal: CONSTANTS.Width45,
+  },  
+  paddingHorizontal48: {
+    paddingHorizontal: CONSTANTS.Width48,
   },
   paddingHorizontal56: {
     paddingHorizontal: CONSTANTS.Width56,
@@ -2666,6 +2702,9 @@ export default StyleSheet.create({
   },
   bottom15: {
     bottom: CONSTANTS.Width15,
+  },
+  bottom16: {
+    bottom: CONSTANTS.Width16,
   },
   bottom30: {
     bottom: CONSTANTS.Width30,

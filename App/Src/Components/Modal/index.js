@@ -12,5 +12,6 @@ import KYCStatusModal from "./kyc-status";
 import RedeemStatusModal from "./redeem";
 import HoldingsFilterModal from "./holdings-filter";
 import SIPCancelModal from "./cancel-sip";
+import InvestSuccessModal from "./invest-success";
 
-export { OrderStatusModal, SIPCalender, KYCStatusModal, RedeemStatusModal, HoldingsFilterModal, SIPCancelModal };
+export { OrderStatusModal, SIPCalender, KYCStatusModal, RedeemStatusModal, HoldingsFilterModal, SIPCancelModal, InvestSuccessModal };

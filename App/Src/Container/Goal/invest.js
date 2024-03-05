@@ -17,7 +17,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { _formatToRupees } from "../../../Helper/converter";
 import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { SIPCalender } from "../../Components/Modal";
+import { InvestSuccessModal, SIPCalender } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
@@ -64,7 +64,11 @@ export default function Invest(props) {
     const [mandateStatus, setMandateStatus] = useState(false);
     const [amountType, setAmountType] = useState('');
     const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
+    const [modalVisible, setModalVisible] = useState(false);
 
+    useEffect(() => {
+        console.log('from', from);
+    }, [props.route.params.from])
     useEffect(() => {
         let today = new Date();
         let date_today = today.getDate();
@@ -163,17 +167,17 @@ export default function Invest(props) {
         }
         switch (investData.investment_style_id) {
             case 1:
-                setInvestColor(COLORS.SUCCESS_GREEN);
+                setInvestColor(COLORS.ELF_GREEN);
                 setInvestStyle('Conservative');
                 setInvestIcon('rupees');
                 break;
             case 2:
-                setInvestColor(COLORS.ALERT_ORANGE);
+                setInvestColor(COLORS.TEAL_BLUE);
                 setInvestStyle('Balanced');
                 setInvestIcon('money');
                 break;
             case 3:
-                setInvestColor(COLORS.LIGHT_SLATE_BLUE);
+                setInvestColor(COLORS.BUTTON_COLOR);
                 setInvestStyle('Aggressive');
                 setInvestIcon('bank');
                 break;
@@ -216,6 +220,24 @@ export default function Invest(props) {
     // handling payment methods
     const _handlePaymentChange = (id) => {
         setPaymentId(id);
+    }
+
+
+    //handling close invest modal
+    const _closeModal = () => {
+        let type = from;
+        setModalVisible(false);
+        if (type == 'goal') {
+            navigation.navigate('life-goals');
+        } else {
+            navigation.navigate('explore-fund');
+        }
+    }
+
+    const _onNavigation = () => {
+        setModalVisible(false);
+        navigation.popToTop();
+        navigation.navigate('orders')
     }
 
     // handle resend otp
@@ -313,13 +335,16 @@ export default function Invest(props) {
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
         Keyboard.dismiss();
-        if (investData.sip != null && mandateStatus == false) {
-            _getCreateMandate(true);
-            return;
-        }
+        // if (investData.sip != null && mandateStatus == false) {
+        //     console.log('2');
+        //     _getCreateMandate(true);
+        //     return;
+        // }
 
         let is_valid = _validateFields();
-
+        // if (is_valid == true) {
+        //     setModalVisible(true);
+        // }
         if (is_valid == true) {
             let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
             let is_get = false;
@@ -361,22 +386,25 @@ export default function Invest(props) {
             try {
                 setApiLoading(true);
                 let response = await Service(is_get, api, params);
-                // console.log( ' response |', params, JSON.stringify(response));
+                console.log(' response |', params, JSON.stringify(response));
                 if (response.status_code == 200) {
-                    let payment_url = response.data.payment_url;
-                    if (payment_url != null && payment_url.length != 0) {
-                        navigation.navigate('webview', {
-                            url: payment_url,
-                            title: 'Payment',
-                            type: 3,
-                            from: from,
-                            paramsData: params,
-                            amountType: amountType
-                        });
-                    }
+                    setModalVisible(true);
+                    // let payment_url = response.data.payment_url;
+                    // if (payment_url != null && payment_url.length != 0) {
+                    //     navigation.navigate('webview', {
+                    //         url: payment_url,
+                    //         title: 'Payment',
+                    //         type: 3,
+                    //         from: from,
+                    //         paramsData: params,
+                    //         amountType: amountType
+                    //     });
+                    // }
                     setApiLoading(false);
                 } else {
-                    Toast.show({ type: 'failure', text1: response.message });
+                     setModalVisible(true);
+                     console.log('failure');
+                    // Toast.show({ type: 'failure', text1: response.message });
                     setApiLoading(false);
                 }
             } catch (error) {
@@ -556,7 +584,7 @@ export default function Invest(props) {
                                         {/* sip date */}
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _openCalendar()}
-                                            style={[Styles.marginTop16, Styles.height52,, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderColorLiteDarkGreyish, Styles.borderWidth1]}>
+                                            style={[Styles.marginTop16, Styles.height52, , Styles.paddingHorizontal16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderColorLiteDarkGreyish, Styles.borderWidth1]}>
                                             <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                                 {`${sipDate}${afterDate} of every month`}
                                             </Text>
@@ -580,7 +608,8 @@ export default function Invest(props) {
                                 }
 
                                 {
-                                    mandateStatus == true &&
+                                    // mandateStatus == true &&   // mandate is required
+
                                     <Fragment>
                                         {/* radio data for payment method */}
                                         <View style={[Styles.marginTop16]}>
@@ -637,8 +666,9 @@ export default function Invest(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8]}>
-                                <PrimaryButton label={mandateStatus == true ? 'Approve to Invest' : 'Create mandate'}
+                            <View style={[Styles.paddingTop16]}>
+                                {/* <PrimaryButton label={mandateStatus == true ? 'Approve to Invest' : 'Create mandate'} */}
+                                <PrimaryButton label={'Invest'}
                                     type={2}
                                     loading={apiLoading}
                                     onPress={_handlePrimaryButton} />
@@ -659,6 +689,16 @@ export default function Invest(props) {
                     defaultDate={sipDate}
                     onClose={() => setSipDateVisible(false)}
                     onSelectDate={_handleDatePicker} />
+            }
+
+            {
+
+                <InvestSuccessModal show={modalVisible}
+                    title={'Investment successful'}
+                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    onClose={_closeModal}
+                    label={'View order'}
+                    onPrimaryButton={_onNavigation} />
             }
         </SafeAreaView>
     )

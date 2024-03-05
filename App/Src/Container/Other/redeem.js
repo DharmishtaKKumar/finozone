@@ -273,7 +273,7 @@ export default function Redeem(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8]}>
+                            <View style={[Styles.marginVertical16]}>
                                 <PrimaryButton label={'Redeem'}
                                     loading={apiLoading}
                                     type={2}

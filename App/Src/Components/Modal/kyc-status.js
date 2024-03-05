@@ -23,7 +23,7 @@ export default function KYCStatusModal(props) {
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
-    
+
     useEffect(() => {
         switch (props.type) {
             case 1:
@@ -67,12 +67,12 @@ export default function KYCStatusModal(props) {
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                 <View style={[Styles.backgroundColorWhite, Styles.paddingVertical24, { borderTopLeftRadius: CONSTANTS.Width8, borderTopRightRadius: CONSTANTS.Width8 }]}>
                     <Image source={require('../../../Assets/images/success-image.png')}
-                        style={[Styles.width156, Styles.height194, Styles.alignSelfCenter, Styles.marginBottom16]} />
+                        style={[Styles.Width132, Styles.height164, Styles.alignSelfCenter, Styles.marginBottom16]} />
 
                     <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, Styles.textAlignCenter]}>
                         {title}
                     </Text>
-                    <View style={[Styles.marginTop8, Styles.paddingHorizontal24]}>
+                    <View style={[Styles.marginTop8, (props.type == 2) ? Styles.paddingHorizontal28 : Styles.paddingHorizontal58]}>
                         <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorGunSmokeGrey, Styles.textAlignCenter]}>
                             {description}
                         </Text>
@@ -81,7 +81,7 @@ export default function KYCStatusModal(props) {
                     {/* proceed button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleSubmit()}
-                        style={[Styles.paddingVertical16, Styles.backgroundColorPrimary, Styles.borderRadius16, Styles.marginTop24, { marginHorizontal: CONSTANTS.Width60 }]}>
+                        style={[Styles.paddingVertical16, Styles.backgroundColorButton, Styles.borderRadius16, Styles.marginTop24, { marginHorizontal: CONSTANTS.Width60 }]}>
                         <Text style={[Styles.manropeBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
                             {button}
                         </Text>

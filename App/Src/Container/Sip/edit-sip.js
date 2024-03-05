@@ -11,12 +11,13 @@ import { View, Text, TouchableOpacity, StatusBar, Platform, KeyboardAvoidingView
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
 import { AmountTextInput, CustomTextInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { SIPCalender } from "../../Components/Modal";
+import { InvestSuccessModal, SIPCalender } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { _sendAuthenticationOtp } from "../../../Helper";
@@ -42,6 +43,7 @@ export default function EditSip(props) {
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [timer, setTimer] = useState(30);
+    const [modalVisible, setModalVisible] = useState(false);
 
     useEffect(() => {
         let params = {
@@ -92,6 +94,13 @@ export default function EditSip(props) {
         }
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
     //  handling back button
     const _goBack = () => {
         navigation.goBack();
@@ -106,6 +115,15 @@ export default function EditSip(props) {
     function _handleDatePicker(date) {
         setSipDate(date.toString());
         setSipCalendarVisible(false);
+    }
+
+    const _closeModal = () => {
+        setModalVisible(false);
+    }
+
+    const _onNavigation = () => {
+        setModalVisible(false);
+        navigation.goBack();
     }
 
     // form validation
@@ -169,10 +187,11 @@ export default function EditSip(props) {
             try {
                 setApiLoading(true);
                 let response = await Service(is_get, api, params);
-                // console.log(api + ' response |', response, params);
+                console.log(api + ' response |', response, params);
                 if (response.status_code == 200) {
                     Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
-                    _goBack();
+                    setModalVisible(true);
+                    // _goBack();
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                     setApiLoading(false);
@@ -212,7 +231,8 @@ export default function EditSip(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -343,6 +363,16 @@ export default function EditSip(props) {
                     defaultDate={sipDate}
                     onClose={() => setSipCalendarVisible(false)}
                     onSelectDate={_handleDatePicker} />
+            }
+
+            {
+
+                <InvestSuccessModal show={modalVisible}
+                    title={'Investment successful'}
+                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    onClose={_closeModal}
+                    label={'Go back'}
+                    onPrimaryButton={_onNavigation} />
             }
 
             {/* toaster */}

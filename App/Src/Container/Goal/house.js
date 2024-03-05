@@ -352,7 +352,7 @@ export default function House(props) {
 
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8, Styles.marginHorizontal16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     type={2}

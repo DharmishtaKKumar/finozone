@@ -82,7 +82,7 @@ export default function Documents() {
         });
         return subscribe;
     }, [navigation]);
-    
+
     // callback for address proof to update the label
     useEffect(() => {
         if (addressProofId != null) {
@@ -440,7 +440,7 @@ export default function Documents() {
                 </ScrollView>
 
                 {/* primary button */}
-                <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                <View style={[Styles.padding16]}>
                     <PrimaryButton label={'Continue'}
                         loading={apiLoading}
                         type={2}

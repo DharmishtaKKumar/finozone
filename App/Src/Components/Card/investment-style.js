@@ -17,26 +17,26 @@ const INVESTMENT_STYLES = [
     {
         id: 1,
         name: 'Conservative',
-        color: COLORS.SUCCESS_GREEN,
+        color: COLORS.ELF_GREEN,
         icon: 'rupees'
     },
     {
         id: 2,
         name: 'Balanced',
-        color: COLORS.ALERT_ORANGE,
+        color: COLORS.TEAL_BLUE,
         icon: 'money'
     },
     {
         id: 3,
         name: 'Aggressive',
-        color: COLORS.LIGHT_SLATE_BLUE,
+        color: COLORS.BUTTON_COLOR,
         icon: 'bank'
     },
 ];
 
 export default memo(InvestmentStyle);
 function InvestmentStyle(props) {
-    
+
     // useState variables
     const [selectedId, setSelected] = useState('');
 
@@ -46,6 +46,7 @@ function InvestmentStyle(props) {
 
     // handling button press
     const _handlePress = (id) => {
+        console.log('djncdjcd', id);
         props.onChange(id);
     }
 
@@ -63,7 +64,8 @@ function InvestmentStyle(props) {
                         return (
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handlePress(item.id)}
-                                style={[Styles.padding8, Styles.width104, Styles.borderRadius16, { backgroundColor: item.id == selectedId ? item.color : COLORS.WHITE }]}
+                                style={[Styles.padding8, Styles.width104, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorSoftPeachGrey, Styles.cardShadow,{ backgroundColor: item.id == selectedId ? item.color : COLORS.WHITE }]}
+                                // style={[Styles.padding8, Styles.width104, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorSoftPeachGrey, Styles.cardShadow, (item.id == '1') ? [Styles.backgroundColoreElfGreen] : (item.id == '2') ? [Styles.backgroundColorTealBlue] : (item.id == '3') ? [Styles.backgroundColorButton] : [Styles.backgroundColorWhite]]}
                                 key={index}>
                                 <View style={[Styles.rowSpaceCenter, Styles.marginBottom12]}>
                                     <Icon name={item.id == selectedId ? 'radio-checked' : 'radio-unchecked'}

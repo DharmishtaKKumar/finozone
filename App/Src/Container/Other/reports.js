@@ -7,10 +7,11 @@
  */
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, ScrollView, Platform } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, ScrollView, Platform, PermissionsAndroid } from "react-native";
 import RNFetchBlob from 'rn-fetch-blob';
 import Toast from 'react-native-toast-message';
-import { check, PERMISSIONS, request } from 'react-native-permissions';
+import { PERMISSIONS, request } from 'react-native-permissions';
+import DeviceInfo from "react-native-device-info";
 
 // manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -126,11 +127,17 @@ export default function Reports() {
 
     // permission check
     const _checkPermission = async (type) => {
-        let permission_check = await check(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
-        if (permission_check == 'granted' || permission_check == 'unavailable') {
-            return true;
-        } else if (permission_check == 'denied' || permission_check == 'blocked' || permission_check == 'limited') {
-            return _requestPermission(type);
+        let deviceVersion = DeviceInfo.getSystemVersion();
+        let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        if (deviceVersion >= 11) {
+            granted = PermissionsAndroid.RESULTS.GRANTED;
+        } else {
+            if (permission_check == false) {
+                return _requestPermission(type);
+            } else {
+                return true;
+            }
+
         }
     }
 
@@ -144,12 +151,6 @@ export default function Reports() {
             Toast.show({ type: 'failure', text1: 'Please allow storage permission' });
             return false;
         }
-        // else if (permission_request == 'denied' || permission_request == 'limited') {
-        //     return false;
-        // } else if (permission_request == 'blocked') {
-        //     Toast.show({ type: 'failure', text1: 'Please allow storage permission' });
-        //     return false;
-        // }
     }
 
     // downloading the file from url
@@ -282,7 +283,7 @@ export default function Reports() {
                     title={'Reports'} />
 
                 {/* capital gain card */}
-                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                     <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
                         Capital gain
                     </Text>
@@ -310,7 +311,7 @@ export default function Reports() {
 
                 {/* Transaction card */}
                 <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                         <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
                             Transaction
                         </Text>
@@ -339,7 +340,7 @@ export default function Reports() {
 
                 {/* primary button */}
                 <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                         <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme, Styles.paddingBottom24]}>
                             Current holding report
                         </Text>

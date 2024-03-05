@@ -351,7 +351,7 @@ export default function PersonalDetail() {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Continue'}
                                     loading={apiLoading}
                                     type={2}

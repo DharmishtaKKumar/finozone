@@ -74,7 +74,7 @@ export default function LifeGoals() {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
-            <View style={[Styles.padding16]}>
+            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                 {/* tab header */}
                 <TabHeader title={'Life goals'}
                     type={1} />

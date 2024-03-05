@@ -19,6 +19,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
+import { InvestSuccessModal } from "../../Components/Modal";
 
 const TABS_DATA = [
     {
@@ -50,6 +51,7 @@ export default function DirectInvestment(props) {
     const [sip, setSip] = useState(0);
     const [sipError, setSipError] = useState('');
     const [stepSIP, setStepSIP] = useState(6);
+    const [modalVisible, setModalVisible] = useState(false);
     const [stepSIPSlider, setStepSIPSlider] = useState({
         'min': 0,
         'max': 50,
@@ -87,21 +89,33 @@ export default function DirectInvestment(props) {
         setStepSIP(value);
     }
 
+    //handling close invest modal
+    const _closeModal = () => {
+        setModalVisible(false);
+    }
+
+    const _onNavigation = () => {
+        setModalVisible(false);
+        navigation.popToTop();
+        navigation.navigate('orders')
+    }
+
+
     // inputs validation
     const _validateFields = () => {
-        if (activeTab == 1) {
-            if (sip == 0) {
-                setSipError('SIP is required');
-                sipRef.current.focus();
-                return false;
-            }
-        } else {
-            if (lumpsum == 0) {
-                setLumpsumError('Lumpsum is required');
-                lumpsumRef.current.focus();
-                return false;
-            }
+        // if (activeTab == 1) {
+        //     if (sip == 0) {
+        //         setSipError('SIP is required');
+        //         sipRef.current.focus();
+        //         return false;
+        //     }
+        // } else {
+        if (lumpsum == 0) {
+            setLumpsumError('Lumpsum is required');
+            lumpsumRef.current.focus();
+            return false;
         }
+        // }
         return true;
     }
 
@@ -110,18 +124,20 @@ export default function DirectInvestment(props) {
         let is_valid = _validateFields();
 
         if (is_valid == true) {
-            let data = {
-                id: fundData.id,
-                type: props.route.params.data.type,
-                name: fundData.name,
-                lumpsum: activeTab == 1 ? null : { amount: lumpsum },
-                sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
-                sip_dates: fundData.sip_dates
-            };
-            navigation.navigate('invest', {
-                from: 'mf',
-                data: data
-            });
+
+            setModalVisible(true);
+            // let data = {
+            //     id: fundData.id,
+            //     type: props.route.params.data.type,
+            //     name: fundData.name,
+            //     lumpsum: activeTab == 1 ? null : { amount: lumpsum },
+            //     sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
+            //     sip_dates: fundData.sip_dates
+            // };
+            // navigation.navigate('invest', {
+            //     from: 'mf',
+            //     data: data
+            // });
         }
     }
 
@@ -186,115 +202,131 @@ export default function DirectInvestment(props) {
                             <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
                         </View>
                     ) : (
-                        <ScrollView bounces={false}
-                            showsVerticalScrollIndicator={false}
-                            style={[Styles.flexOne]}
-                            contentContainerStyle={[Styles.flexGrowOne]}
-                            overScrollMode={'never'}
-                            keyboardShouldPersistTaps={'always'}>
+                        <View style={[Styles.flexOne]}>
+                            <ScrollView bounces={false}
+                                showsVerticalScrollIndicator={false}
+                                style={[Styles.flexOne]}
+                                contentContainerStyle={[Styles.flexGrowOne]}
+                                overScrollMode={'never'}
+                                keyboardShouldPersistTaps={'always'}>
 
-                            <View style={[Styles.padding16, Styles.marginTop24, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.marginHorizontal16]}>
+                                <View style={[Styles.padding16, Styles.marginTop24, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.marginHorizontal16]}>
 
-                                {/* image and name */}
-                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                    <Image source={{ uri: fundData.image }}
-                                        style={[Styles.heightWidth36, Styles.marginRight8]}
-                                        resizeMode='contain' />
-                                    <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight20, Styles.fullWidth90]}
-                                        numberOfLines={2}>
-                                        {fundData.name}
-                                    </Text>
-                                </View>
-
-                                {/* nav */}
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                    <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                        NAV
-                                    </Text>
-                                    <View style={[Styles.marginLeft8]}>
-                                        <Text style={[Styles.manropeSemiBold, Styles.colorSuccessGreen, Styles.fontSize14, Styles.lineHeight20]}>
-                                            ₹{fundData.nav}
+                                    {/* image and name */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        <Image source={{ uri: fundData.image }}
+                                            style={[Styles.heightWidth36, Styles.marginRight8]}
+                                            resizeMode='contain' />
+                                        <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight20, Styles.fullWidth90]}
+                                            numberOfLines={2}>
+                                            {fundData.name}
                                         </Text>
                                     </View>
-                                </View>
-                            </View>
 
-                            {/*  select tab bar  */}
-                            <View style={[Styles.marginVertical16]}>
+                                    {/* nav */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                        <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize14, Styles.lineHeight20]}>
+                                            NAV
+                                        </Text>
+                                        <View style={[Styles.marginLeft8]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.colorSuccessGreen, Styles.fontSize14, Styles.lineHeight20]}>
+                                                ₹{fundData.nav}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                </View>
+
+                                {/*  select tab bar  */}
+                                {/* <View style={[Styles.marginVertical16]}>
                                 <CustomTab activeTab={activeTab}
                                     data={TABS_DATA}
                                     disabled={screenLoading}
                                     onSelectTab={_handleSelectTab} />
-                            </View>
+                            </View> */}
 
-                            <View style={[Styles.paddingHorizontal16]}>
-                                {
-                                    activeTab == 1 ? (
+                                <View style={[Styles.padding16]}>
+                                    {/* <Text style={[Styles.fontSize14, Styles.alignSelfCenter, Styles.lineHeight20, Styles.textAlignCenter, Styles.paddingBottom8, Styles.manropeSemiBold, Styles.colorBlackTheme]}>
+                                    Lumpsum
+                                </Text> */}
+                                    {
+                                        // activeTab == 1 ? (
 
-                                        // sip
-                                        <View>
-                                            <AmountTextInput label='SIP amount'
+                                        //     // sip
+                                        //     <View>
+                                        //         <AmountTextInput label='SIP amount'
+                                        //             labelColor={COLORS.THEME_BLACK}
+                                        //             placeHolder='5,000'
+                                        //             value={sip}
+                                        //             error={sipError}
+                                        //             inputRef={sipRef}
+                                        //             keyboardType={'number-pad'}
+                                        //             maxLength={7}
+                                        //             returnKeyType={'done'}
+                                        //             isMandatory={true}
+                                        //             onSubmitEditing={() => sipRef.current.blur()}
+                                        //             onChangeText={(value) => {
+                                        //                 setSip(value);
+                                        //             }} />
+
+                                        //         {/* SIP slider */}
+                                        //         <View style={[Styles.rowCenter]}>
+                                        //             <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey, Styles.marginTop16]}>
+                                        //                 Increase my SIP annually
+                                        //                 <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                        //                     {''} {stepSIP}%
+                                        //                 </Text>
+                                        //             </Text>
+                                        //         </View>
+                                        //         <Slider min={stepSIPSlider['min']}
+                                        //             max={stepSIPSlider['max']}
+                                        //             values={[stepSIP]}
+                                        //             step={1}
+                                        //             type={3}
+                                        //             sliderLength={CONSTANTS.Width328}
+                                        //             onValuesChange={(value) => _handleSlider(value)} />
+                                        //     </View>
+                                        // ) :
+                                        (
+
+                                            // lumpsum
+                                            <AmountTextInput label='Lumpsum amount'
                                                 labelColor={COLORS.THEME_BLACK}
                                                 placeHolder='5,000'
-                                                value={sip}
-                                                error={sipError}
-                                                inputRef={sipRef}
+                                                value={lumpsum}
+                                                error={lumpsumError}
+                                                inputRef={lumpsumRef}
                                                 keyboardType={'number-pad'}
                                                 maxLength={7}
                                                 returnKeyType={'done'}
                                                 isMandatory={true}
-                                                onSubmitEditing={() => sipRef.current.blur()}
+                                                onSubmitEditing={() => lumpsumRef.current.blur()}
                                                 onChangeText={(value) => {
-                                                    setSip(value);
+                                                    setLumpsum(value);
                                                 }} />
+                                        )
+                                    }
+                                </View>
 
-                                            {/* SIP slider */}
-                                            <View style={[Styles.rowCenter]}>
-                                                <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey, Styles.marginTop16]}>
-                                                    Increase my SIP annually
-                                                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                                                        {''} {stepSIP}%
-                                                    </Text>
-                                                </Text>
-                                            </View>
-                                            <Slider min={stepSIPSlider['min']}
-                                                max={stepSIPSlider['max']}
-                                                values={[stepSIP]}
-                                                step={1}
-                                                type={3}
-                                                sliderLength={CONSTANTS.Width328}
-                                                onValuesChange={(value) => _handleSlider(value)} />
-                                        </View>
-                                    ) : (
 
-                                        // lumpsum
-                                        <AmountTextInput label='Lumpsum amount'
-                                            labelColor={COLORS.THEME_BLACK}
-                                            placeHolder='5,000'
-                                            value={lumpsum}
-                                            error={lumpsumError}
-                                            inputRef={lumpsumRef}
-                                            keyboardType={'number-pad'}
-                                            maxLength={7}
-                                            returnKeyType={'done'}
-                                            isMandatory={true}
-                                            onSubmitEditing={() => lumpsumRef.current.blur()}
-                                            onChangeText={(value) => {
-                                                setLumpsum(value);
-                                            }} />
-                                    )
-                                }
-                            </View>
-
-                            <View style={[Styles.marginTop8, Styles.marginHorizontal16]}>
+                            </ScrollView>
+                            <View style={[Styles.margin16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     onPress={_handlePrimaryButton} />
                             </View>
-                        </ScrollView>
+                        </View>
                     )
                 }
             </KeyboardAvoidingView>
+
+            {
+                <InvestSuccessModal show={modalVisible}
+                    title={'Investment successful'}
+                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    onClose={_closeModal}
+                    label={'Order'}
+                    onPrimaryButton={_onNavigation} />
+            }
         </SafeAreaView>
     )
 }

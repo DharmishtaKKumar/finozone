@@ -82,6 +82,8 @@ const Home = () => {
         }
     }, [USER_TOKEN]);
 
+
+
     // permission check
     const _checkPermission = async () => {
         let permission_check = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
@@ -212,15 +214,20 @@ const Home = () => {
     const MutualFundCard = ({ item }) => {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.flexOne]}
+                style={[Styles.flexOne, Styles.width160, Styles.backgroundColorGreyWhite, Styles.borderRadius16, Styles.marginBottom8, Styles.borderWidth1, Styles.borderColorGreyWhite]}
                 onPress={() => _navigateToExplore(item.category_code, 1)}>
-                <ImageBackground source={{ uri: item.icon }}
-                    style={[Styles.height82, Styles.fullWidth, Styles.borderRadius16, Styles.marginTop8, Styles.marginRight8]}
-                    resizeMode='contain'>
-                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme, Styles.paddingHorizontal16, Styles.marginTop42]}>
-                        {item.name}
-                    </Text>
-                </ImageBackground>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
+                    <Image source={{ uri: item.icon }}
+                        style={[Styles.heightWidth32, Styles.marginBottom4]} />
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
+                            {item.name}
+                        </Text>
+                        <Icon name='chevron-right'
+                            size={CONSTANTS.Width20}
+                            color={COLORS.THEME_BLACK} />
+                    </View>
+                </View>
             </TouchableOpacity>
         )
     }
@@ -263,6 +270,7 @@ const Home = () => {
         // }
         let data = kyc_props.data;
         // let data = temp_data;  //tempt data
+        // console.log('kyc data', data);
         if (data.status == 0) {
             return (
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -343,7 +351,7 @@ const Home = () => {
                                     renderItem={({ item, index }) => (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
-                                            onPress={() => _handleBannerPress(item.redirection_url)}
+                                            // onPress={() => _handleBannerPress(item.redirection_url)}
                                             style={[Styles.flexOne, Styles.alignItemsCenter]}>
                                             <Image source={{ uri: item.image_url }}
                                                 style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
@@ -422,6 +430,7 @@ const Home = () => {
                                 </Text>
 
                                 <FlatList data={mfData}
+                                    style={[Styles.paddingTop24]}
                                     bounces={false}
                                     overScrollMode={'never'}
                                     showsVerticalScrollIndicator={false}
@@ -446,7 +455,7 @@ const Home = () => {
                         </View>
 
                         {/* Explore funds of top AMC's */}
-                        <View style={[Styles.marginBottom73]}>
+                        <View style={[Styles.marginBottom32]}>
                             <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
                                     Explore funds of top AMC's

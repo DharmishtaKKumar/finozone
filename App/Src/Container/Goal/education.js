@@ -338,7 +338,7 @@ export default function Education(props) {
                                     {/* current age slider */}
                                     <View style={[Styles.rowCenter, Styles.marginBottom8]}>
                                         <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                            Current age of child
+                                            Current age of child {' '}
                                             <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>
                                                 {currentAge} {currentAge > 1 ? 'years' : 'year'}
                                             </Text>
@@ -356,7 +356,7 @@ export default function Education(props) {
                                     {/* retirement age slider */}
                                     <View style={[Styles.rowCenter, Styles.marginBottom8]}>
                                         <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                            Education age of my child starts at <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>{educationAge} {educationAge > 1 ? 'years' : 'year'}</Text>
+                                            Education age of my child starts at {' '}<Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>{educationAge} {educationAge > 1 ? 'years' : 'year'}</Text>
                                         </Text>
                                     </View>
                                     <Slider min={educationAgeSlider['min']}
@@ -371,7 +371,7 @@ export default function Education(props) {
                                     {/* SIP step up slider */}
                                     <View style={[Styles.rowCenter, Styles.marginBottom8]}>
                                         <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                            Increase my SIP annually <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>{stepSIP}%</Text>
+                                            Increase my SIP annually{' '} <Text style={[Styles.colorBlackTheme, Styles.manropeBold]}>{stepSIP}%</Text>
                                         </Text>
                                     </View>
                                     <Slider min={stepSIPSlider['min']}
@@ -405,7 +405,7 @@ export default function Education(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8, Styles.marginHorizontal16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     type={2}
