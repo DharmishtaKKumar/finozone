@@ -477,7 +477,7 @@ export default function BankDetail() {
                 </ScrollView>
 
                 {/* primary button */}
-                <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                <View style={[Styles.padding16]}>
                     <PrimaryButton label={isKycCompleted == true ? 'Create investment account' : 'Continue'}
                         type={2}
                         loading={apiLoading}

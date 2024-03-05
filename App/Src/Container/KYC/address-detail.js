@@ -447,7 +447,7 @@ export default function AddressDetail() {
                 if (corresStateId == null) {
                     Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                     setCorresStateIdError('State name is required');
-                    
+
                     return false;
                 }
                 if (corresCityId == null) {
@@ -1153,7 +1153,7 @@ export default function AddressDetail() {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Continue'}
                                     type={2}
                                     loading={apiLoader}

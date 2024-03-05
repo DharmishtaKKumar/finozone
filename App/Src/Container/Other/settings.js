@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, FlatList, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
+import { View, Text, SafeAreaView, StatusBar, TouchableOpacity, ActivityIndicator, FlatList, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -162,7 +162,7 @@ export default function Settings() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
-
+            
             {/* custom navbar */}
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}

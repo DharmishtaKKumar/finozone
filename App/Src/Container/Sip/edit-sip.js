@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, StatusBar, Platform, KeyboardAvoidingView
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
@@ -91,6 +92,13 @@ export default function EditSip(props) {
         } else {
             setAfterDate('th');
         }
+    }
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
     }
 
     //  handling back button
@@ -223,7 +231,8 @@ export default function EditSip(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}

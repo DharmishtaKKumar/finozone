@@ -334,6 +334,12 @@ export default StyleSheet.create({
     backgroundColorButton: {
         ...BASE.backgroundColorButton
     },
+    backgroundColorTealBlue: {
+        ...BASE.backgroundColorTealBlue
+    },
+    backgroundColoreElfGreen: {
+        ...BASE.backgroundColorElfGreen
+    },
     backgroundColorPeriwinkle: {
         ...BASE.backgroundColorPeriwinkle,
     },
@@ -702,6 +708,9 @@ export default StyleSheet.create({
     borderColorWhite: {
         ...BASE.borderColorWhite
     },
+    borderColorGreyWhite: {
+        ...BASE.borderColorGreyWhite
+    },
     borderColorBrightGrey: {
         ...BASE.borderColorBrightGrey
     },
@@ -716,6 +725,9 @@ export default StyleSheet.create({
     },
     borderColorBlackTheme: {
         ...BASE.borderColorBlackTheme
+    },
+    borderColorGrey77: {
+        ...BASE.borderColorGrey77
     },
     borderColorSuccessGreen: {
         ...BASE.borderColorSuccessGreen
@@ -2356,6 +2368,9 @@ export default StyleSheet.create({
     },
     paddingHorizontal28: {
         ...BASE.paddingHorizontal28,
+    },
+    paddingHorizontal30: {
+        ...BASE.paddingHorizontal30,
     },
     paddingHorizontal32: {
         ...BASE.paddingHorizontal32,

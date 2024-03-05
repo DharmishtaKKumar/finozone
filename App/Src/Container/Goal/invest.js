@@ -167,17 +167,17 @@ export default function Invest(props) {
         }
         switch (investData.investment_style_id) {
             case 1:
-                setInvestColor(COLORS.SUCCESS_GREEN);
+                setInvestColor(COLORS.ELF_GREEN);
                 setInvestStyle('Conservative');
                 setInvestIcon('rupees');
                 break;
             case 2:
-                setInvestColor(COLORS.ALERT_ORANGE);
+                setInvestColor(COLORS.TEAL_BLUE);
                 setInvestStyle('Balanced');
                 setInvestIcon('money');
                 break;
             case 3:
-                setInvestColor(COLORS.LIGHT_SLATE_BLUE);
+                setInvestColor(COLORS.BUTTON_COLOR);
                 setInvestStyle('Aggressive');
                 setInvestIcon('bank');
                 break;
@@ -342,76 +342,76 @@ export default function Invest(props) {
         // }
 
         let is_valid = _validateFields();
-        if (is_valid == true) {
-            setModalVisible(true);
-        }
         // if (is_valid == true) {
-        //     let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
-        //     let is_get = false;
-        //     let params = {
-        //         type: props.route.params.data.type,
-        //         // goal_id: investData.id,
-        //         lumpsum: null,
-        //         payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
-        //         sip: null,
-        //         otp: otp
-        //     }
-
-        //     if (investData.lumpsum != null) {
-        //         params.lumpsum = {
-        //             amount: investData.lumpsum
-        //         }
-        //     }
-
-        //     if (from == 'goal') {
-        //         params.goal_id = investData.id
-        //         if (investData.sip != null) {
-        //             params.sip = {
-        //                 amount: investData.sip,
-        //                 date: Number(sipDate)
-        //             }
-        //         }
-        //     } else {
-        //         params.mf_id = investData.id
-        //         if (investData.sip != null) {
-        //             params.sip = {
-        //                 amount: investData.sip,
-        //                 date: Number(sipDate),
-        //                 step_sip: investData.step_sip,
-        //                 // tenure: investData.tenure
-        //             }
-        //         }
-        //     }
-
-        //     try {
-        //         setApiLoading(true);
-        //         let response = await Service(is_get, api, params);
-        //         console.log(' response |', params, JSON.stringify(response));
-        //         if (response.status_code == 200) {
-        //             setModalVisible(true);
-        //             // let payment_url = response.data.payment_url;
-        //             // if (payment_url != null && payment_url.length != 0) {
-        //             //     navigation.navigate('webview', {
-        //             //         url: payment_url,
-        //             //         title: 'Payment',
-        //             //         type: 3,
-        //             //         from: from,
-        //             //         paramsData: params,
-        //             //         amountType: amountType
-        //             //     });
-        //             // }
-        //             setApiLoading(false);
-        //         } else {
-        //              setModalVisible(true);
-        //              console.log('failure');
-        //             // Toast.show({ type: 'failure', text1: response.message });
-        //             setApiLoading(false);
-        //         }
-        //     } catch (error) {
-        //         setApiLoading(false);
-        //         // console.log(api + ' error |', error);
-        //     }
+        //     setModalVisible(true);
         // }
+        if (is_valid == true) {
+            let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
+            let is_get = false;
+            let params = {
+                type: props.route.params.data.type,
+                // goal_id: investData.id,
+                lumpsum: null,
+                payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
+                sip: null,
+                otp: otp
+            }
+
+            if (investData.lumpsum != null) {
+                params.lumpsum = {
+                    amount: investData.lumpsum
+                }
+            }
+
+            if (from == 'goal') {
+                params.goal_id = investData.id
+                if (investData.sip != null) {
+                    params.sip = {
+                        amount: investData.sip,
+                        date: Number(sipDate)
+                    }
+                }
+            } else {
+                params.mf_id = investData.id
+                if (investData.sip != null) {
+                    params.sip = {
+                        amount: investData.sip,
+                        date: Number(sipDate),
+                        step_sip: investData.step_sip,
+                        // tenure: investData.tenure
+                    }
+                }
+            }
+
+            try {
+                setApiLoading(true);
+                let response = await Service(is_get, api, params);
+                console.log(' response |', params, JSON.stringify(response));
+                if (response.status_code == 200) {
+                    setModalVisible(true);
+                    // let payment_url = response.data.payment_url;
+                    // if (payment_url != null && payment_url.length != 0) {
+                    //     navigation.navigate('webview', {
+                    //         url: payment_url,
+                    //         title: 'Payment',
+                    //         type: 3,
+                    //         from: from,
+                    //         paramsData: params,
+                    //         amountType: amountType
+                    //     });
+                    // }
+                    setApiLoading(false);
+                } else {
+                     setModalVisible(true);
+                     console.log('failure');
+                    // Toast.show({ type: 'failure', text1: response.message });
+                    setApiLoading(false);
+                }
+            } catch (error) {
+                setApiLoading(false);
+                // console.log(api + ' error |', error);
+            }
+        }
     }
 
     // API - api to check or create the mandate
@@ -697,7 +697,7 @@ export default function Invest(props) {
                     title={'Investment successful'}
                     description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
                     onClose={_closeModal}
-                    label={'Order'}
+                    label={'View order'}
                     onPrimaryButton={_onNavigation} />
             }
         </SafeAreaView>

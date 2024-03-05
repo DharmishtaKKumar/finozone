@@ -11,6 +11,7 @@ import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, Touc
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -57,6 +58,13 @@ export default function InvestMoreGoal(props) {
     useEffect(() => {
         setSipError('');
     }, [sip]);
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
 
     // handling closing
     const _goBack = () => {
@@ -173,7 +181,8 @@ export default function InvestMoreGoal(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}

@@ -292,6 +292,12 @@ export default StyleSheet.create({
   backgroundColorButton: {
     backgroundColor: COLOURS.BUTTON_COLOR,
   },
+  backgroundColorTealBlue: {
+    backgroundColor: COLOURS.TEAL_BLUE,
+  },
+  backgroundColorElfGreen: {
+    backgroundColor: COLOURS.ELF_GREEN,
+  },
   backgroundColorPeriwinkle: {
     backgroundColor: COLOURS.PERIWINKLE,
   },
@@ -530,6 +536,7 @@ export default StyleSheet.create({
   },
 
   borderDash: {
+    gap:7,
     borderStyle: 'dashed',
   },
 
@@ -648,6 +655,9 @@ export default StyleSheet.create({
   borderColorBlackTheme: {
     borderColor: COLOURS.THEME_BLACK,
   },
+  borderColorGrey77: {
+    borderColor: COLOURS.GREY_77,
+  },
   borderColorSuccessGreen: {
     borderColor: COLOURS.SUCCESS_GREEN,
   },
@@ -665,6 +675,9 @@ export default StyleSheet.create({
   },
   borderColorWhite: {
     borderColor: COLOURS.WHITE
+  },
+  borderColorGreyWhite: {
+    borderColor: COLOURS.GREY_WHITE
   },
   borderColorLustRed: {
     borderColor: COLOURS.LUST_RED,
@@ -2374,6 +2387,9 @@ export default StyleSheet.create({
   },
   paddingHorizontal28: {
     paddingHorizontal: CONSTANTS.Width28,
+  },
+  paddingHorizontal30: {
+    paddingHorizontal: CONSTANTS.Width30,
   },
   paddingHorizontal32: {
     paddingHorizontal: CONSTANTS.Width32,

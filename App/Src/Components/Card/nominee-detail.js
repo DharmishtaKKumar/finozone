@@ -201,7 +201,7 @@ function NomineeDetailCard(props) {
             <Text style={[Styles.manropeRegular, Styles.colorCarbonGrey, Styles.fontSize14, Styles.lineHeight24]}>
                 Enter the nominee details below
             </Text>
-            <View style={[Styles.marginTop8, Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+            <View style={[Styles.marginTop8, Styles.padding16,Styles.borderWidth1, Styles.borderColorPaleGrey, Styles.boxShadow, Styles.borderRadius16]}>
 
                 {/* nominee name input */}
                 <CustomTextInput label='Name'

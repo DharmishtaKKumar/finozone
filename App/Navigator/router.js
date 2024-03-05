@@ -82,17 +82,15 @@ function Tabs() {
             tabBarShowLabel: false,
             tabBarHideOnKeyboard: true,
             tabBarStyle: {
-                borderTopWidth: 1,
                 height: CONSTANTS.Height72,
-                borderColor: '#EA5151',
                 backgroundColor: '#fff',
                 shadowoffset: {
                     width: 0,
                     height: 12,
                 },
-                shadowColor: 'rgba(0, 0, 0, 0.5)',
+                shadowColor: '#EBEBEB',
                 shadowopacity: 0.58,
-                shadowradius: 16.0,
+                shadowradius: 6,
                 elevation: 14,
             },
         }}>

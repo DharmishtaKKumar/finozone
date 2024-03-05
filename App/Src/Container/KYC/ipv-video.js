@@ -265,13 +265,13 @@ export default function IpvVideo(props) {
                         </Text>
 
                         <View style={[Styles.marginTop8, Styles.marginBottom24]}>
-                            <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
+                            <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight24]}>
                                 Copy the code below clearly on a white paper and hold it up while recording the video
                             </Text>
                         </View>
 
                         {/* otp code */}
-                        <View style={[Styles.paddingHorizontal24, Styles.paddingVertical10, Styles.alignSelfFlexStart, Styles.borderColorBlackTheme, Styles.borderWidth1, Styles.borderRadius5, Styles.borderDash]}>
+                        <View style={[Styles.paddingHorizontal24, Styles.paddingVertical10, Styles.alignSelfFlexStart, Styles.borderColorGrey77, Styles.borderWidth1, Styles.borderRadius5, Styles.borderDash]}>
                             <Text style={[Styles.manropeBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                 {otpCode}
                             </Text>
@@ -363,7 +363,7 @@ export default function IpvVideo(props) {
                 </ScrollView>
 
                 {/* primary button */}
-                <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                <View style={[Styles.padding16]}>
                     <PrimaryButton label={videoFile == '' ? timer > 0 ? 'Recording...' : 'Record video' : 'Proceed'}
                         disabled={isCameraPermitted == false || timer > 0}
                         loading={apiLoading}
