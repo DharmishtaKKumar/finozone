@@ -169,12 +169,31 @@ const Home = () => {
             if (response.status_code == 200) {
                 setGoalsList(response.data.goal);
                 // setSignupProgress(response.data.signup_progress);
-                setInvestmentData(response.data.investment_data);
+                // setInvestmentData(response.data.investment_data);
                 setAmcList(response.data.amc_list);
                 setMfData(response.data.mf_categories);
                 setBannersData(response.data.banner_data)
-                setNotificationCount(response.data.notification_count);
-                setKyc(response.data.kyc);
+                // setNotificationCount(response.data.notification_count);
+                // setKyc(response.data.kyc);
+                setInvestmentData({
+                    "invested_amount": 378978.1,
+                    "invested_amount_text": "₹3,78,978.1",
+                    "current_amount": 387913.15,
+                    "current_amount_text": "₹3,87,913.15",
+                    "returns_amount": 8935,
+                    "returns_amount_text": "₹8,935",
+                    "returns_percentage": 2.36,
+                    "returns_percentage_text": "2.36%",
+                    "xirr": 29.44,
+                    "xirr_text": "29.44%"
+                });
+                setNotificationCount(5);
+                setKyc({
+                    "status": 6,
+                    "status_text": "INVESTED",
+                    "reason": "Your KYC application has been successfully approved by KRA.",
+                    "errors": []
+                });
                 setErrors(response.data.kyc.errors);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -333,44 +352,51 @@ const Home = () => {
                         bounces={false}
                         overScrollMode={'never'}>
 
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                            <Image source={require("../../../Assets/images/finozone-banner.png")}
+                                // source={{ uri: item.image_url }}
+                                style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
+                        </TouchableOpacity>
+
                         {/* banner */}
                         {
-                            bannersData.length != 0 &&
-                            <View style={[Styles.marginTop16]}>
-                                <Carousel loop={bannersData.length > 1}
-                                    autoPlayInterval={2000}
-                                    width={CONSTANTS.Width}
-                                    height={CONSTANTS.Width178}
-                                    autoPlay={bannersData.length > 1}
-                                    // autoPlay={false}
-                                    data={bannersData}
-                                    scrollAnimationDuration={500}
-                                    onSnapToItem={(index) => setBannerIndex(index)}
-                                    ref={bannerRef}
-                                    autoFillData={false}
-                                    renderItem={({ item, index }) => (
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
-                                            // onPress={() => _handleBannerPress(item.redirection_url)}
-                                            style={[Styles.flexOne, Styles.alignItemsCenter]}>
-                                            <Image source={{ uri: item.image_url }}
-                                                style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
-                                        </TouchableOpacity>
-                                    )} />
-                                {
-                                    bannersData.length > 1 &&
-                                    <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTopMinus20]}>
-                                        {
-                                            bannersData.map((_, index) => {
-                                                return (
-                                                    <View key={index}
-                                                        style={[Styles.borderRadius8, Styles.marginRight4, index == bannerIndex ? [Styles.heightWidth8, Styles.backgroundColorWhite] : [Styles.heightWidth5, Styles.backgroundColorGreyWhite]]} />
-                                                )
-                                            })
-                                        }
-                                    </View>
-                                }
-                            </View>
+                            false && bannersData.length != 0 &&
+                                <View style={[Styles.marginTop16]}>
+                                    <Carousel loop={bannersData.length > 1}
+                                        autoPlayInterval={2000}
+                                        width={CONSTANTS.Width}
+                                        height={CONSTANTS.Width178}
+                                        autoPlay={bannersData.length > 1}
+                                        // autoPlay={false}
+                                        data={bannersData}
+                                        scrollAnimationDuration={500}
+                                        onSnapToItem={(index) => setBannerIndex(index)}
+                                        ref={bannerRef}
+                                        autoFillData={false}
+                                        renderItem={({ item, index }) => (
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
+                                                // onPress={() => _handleBannerPress(item.redirection_url)}
+                                                style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                                                <Image source={{ uri: item.image_url }}
+                                                    style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
+                                            </TouchableOpacity>
+                                        )} />
+                                    {
+                                        bannersData.length > 1 &&
+                                        <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTopMinus20]}>
+                                            {
+                                                bannersData.map((_, index) => {
+                                                    return (
+                                                        <View key={index}
+                                                            style={[Styles.borderRadius8, Styles.marginRight4, index == bannerIndex ? [Styles.heightWidth8, Styles.backgroundColorWhite] : [Styles.heightWidth5, Styles.backgroundColorGreyWhite]]} />
+                                                    )
+                                                })
+                                            }
+                                        </View>
+                                    }
+                                </View>
                         }
 
                         {/* goal list */}
