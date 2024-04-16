@@ -536,7 +536,7 @@ export default StyleSheet.create({
   },
 
   borderDash: {
-    gap:7,
+    gap: 7,
     borderStyle: 'dashed',
   },
 
@@ -627,6 +627,9 @@ export default StyleSheet.create({
   },
   borderLeftColorSuccessGreen: {
     borderLeftColor: COLOURS.SUCCESS_GREEN,
+  },
+  borderLeftColorPrimary: {
+    borderLeftColor:COLOURS.PRIMARY_COLOR,
   },
   borderLeftColorSoftPeachGrey: {
     borderLeftColor: COLOURS.SOFT_PEACH_GREY,
@@ -2399,7 +2402,7 @@ export default StyleSheet.create({
   },
   paddingHorizontal45: {
     paddingHorizontal: CONSTANTS.Width45,
-  },  
+  },
   paddingHorizontal48: {
     paddingHorizontal: CONSTANTS.Width48,
   },

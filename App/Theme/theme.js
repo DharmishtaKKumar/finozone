@@ -225,6 +225,9 @@ export default StyleSheet.create({
     borderLeftColorSuccessGreen: {
         ...BASE.borderLeftColorSuccessGreen,
     },
+    borderLeftColorPrimary: {
+        ...BASE.borderLeftColorPrimary,
+    },
     borderLeftColorSoftPeachGrey: {
         ...BASE.borderLeftColorSoftPeachGrey,
     },

@@ -42,9 +42,10 @@ export default function TabHeader(props) {
                                 color={COLORS.THEME_BLACK} />
                         </TouchableOpacity>
 
-                        <Image source={require('../../../Assets/images/logo.png')}
-                            style={[Styles.width100, Styles.height32]}
+                        <Image source={require("../../../Assets/images/mfnxt-logo.png")}
+                            style={[Styles.width100, Styles.height28]}
                             resizeMode='cover' />
+
 
                         <View style={[Styles.row]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
