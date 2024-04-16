@@ -61,7 +61,7 @@ export default function Introduction() {
                 </View>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.heightWidth56, Styles.backgroundColorButton, Styles.borderRadius30, Styles.center]}
+                    style={[Styles.heightWidth56, Styles.backgroundColorPrimary, Styles.borderRadius30, Styles.center]}
                     onPress={() => _handleNext()}>
                     {
                         apiLoader == true ? (

@@ -18,7 +18,7 @@ export default function PrimaryButton(props) {
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 disabled={props.disabled || props.loading}
                 onPress={() => props.onPress()}
-                style={[Styles.padding16, Styles.borderRadius16, Styles.center, Styles.backgroundColorButton,
+                style={[Styles.padding16, Styles.borderRadius16, Styles.center, Styles.backgroundColorPrimary,
                 props.type === 2 && [Styles.height56],
                 props.type === 3 && [Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.borderRadius10],
                 props.disabled === true && [Styles.opacity50],

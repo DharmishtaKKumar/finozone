@@ -81,7 +81,7 @@ export default function KYCStatusModal(props) {
                     {/* proceed button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleSubmit()}
-                        style={[Styles.paddingVertical16, Styles.backgroundColorButton, Styles.borderRadius16, Styles.marginTop24, { marginHorizontal: CONSTANTS.Width60 }]}>
+                        style={[Styles.paddingVertical16, Styles.backgroundColorPrimary, Styles.borderRadius16, Styles.marginTop24, { marginHorizontal: CONSTANTS.Width60 }]}>
                         <Text style={[Styles.manropeBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
                             {button}
                         </Text>

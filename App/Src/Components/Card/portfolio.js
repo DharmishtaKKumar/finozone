@@ -148,7 +148,7 @@ function PortfolioCard(props) {
                     </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={[Styles.flexTwo, Styles.borderRadius10, Styles.paddingVertical8, Styles.backgroundColorButton]}
+                <TouchableOpacity style={[Styles.flexTwo, Styles.borderRadius10, Styles.paddingVertical8, Styles.backgroundColorPrimary]}
                     activeOpacity={CONSTANTS.activeOpacity}
                     disabled= {true}
                     onPress={() => _handleInvest()}>

@@ -293,7 +293,7 @@ export default function Reports() {
                         onSetEndDate={_handleSetCGEndDate} />
 
                     {/* primary button for capital gain */}
-                    <TouchableOpacity style={[Styles.backgroundColorButton, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
+                    <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
                         activeOpacity={CONSTANTS.activeOpacity}
                         disabled={cgLoader}
                         onPress={() => _handleCg()}>
@@ -321,7 +321,7 @@ export default function Reports() {
                             onSetEndDate={_handleSetTransactionEndDate} />
 
                         {/* primary button for transaction */}
-                        <TouchableOpacity style={[Styles.backgroundColorButton, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
+                        <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             disabled={transactionLoader}
                             onPress={() => _handleTransaction()}>
@@ -346,7 +346,7 @@ export default function Reports() {
                         </Text>
 
                         {/* primary button for holding data */}
-                        <TouchableOpacity style={[Styles.backgroundColorButton, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
+                        <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             disabled={holdingsLoader}
                             onPress={() => _handleHolding()}>
