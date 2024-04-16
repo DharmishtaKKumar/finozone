@@ -34,6 +34,82 @@ const TABS_DATA = [
     }
 ];
 
+const ACTIVE_SIPS = [
+    {
+        "sip_id": 517,
+        "goal_id": 579,
+        "name": "ICICI Prudential Nifty Next 50 Index Fund - Growth",
+        "amount": 5000.0,
+        "date": 1,
+        "next_sip_date": "01 May 2024",
+        "sip_date": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
+        "edit_sip_amount_enabled": false
+    },
+    {
+        "sip_id": 489,
+        "goal_id": 575,
+        "name": "Invest for emergency funds",
+        "amount": 50000.0,
+        "date": 1,
+        "next_sip_date": "01 December 2024",
+        "sip_date": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
+        "edit_sip_amount_enabled": false
+    },
+    {
+        "sip_id": 490,
+        "goal_id": 576,
+        "name": "Invest for buying your dream home",
+        "amount": 5000.0,
+        "date": 1,
+        "next_sip_date": "01 December 2024",
+        "sip_date": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
+        "edit_sip_amount_enabled": false
+    }
+];
+
+const EXECUTED_SIPS = [
+    {
+        "order_id": 1361,
+        "name": "Invest for buying your dream home",
+        "amount": 5000.0,
+        "executed_date": "29 Feb 2024",
+        "status": "Processing",
+        "edit_sip_amount_enabled": false
+    },
+    {
+        "order_id": 1363,
+        "name": "Invest for buying your dream home",
+        "amount": 5000.0,
+        "executed_date": "29 Feb 2024",
+        "status": "Processing",
+        "edit_sip_amount_enabled": false
+    },
+    {
+        "order_id": 1362,
+        "name": "Invest for emergency funds",
+        "amount": 50000.0,
+        "executed_date": "29 Feb 2024",
+        "status": "Processing",
+        "edit_sip_amount_enabled": false
+    },
+    {
+        "order_id": 1364,
+        "name": "Nippon India Banking & Financial Services Fund-Growth Plan-Growth Option",
+        "amount": 7000.0,
+        "executed_date": "29 Feb 2024",
+        "status": "Processing",
+        "edit_sip_amount_enabled": false
+    },
+    {
+        "order_id": 1314,
+        "name": "ICICI Prudential Nifty Next 50 Index Fund - Growth",
+        "amount": 5000.0,
+        "executed_date": "31 Jan 2024",
+        "status": "Success",
+        "edit_sip_amount_enabled": false
+    }
+];
+
 export default function Sip() {
 
     // navigation declaration
@@ -65,6 +141,16 @@ export default function Sip() {
 
     // API - api to get the sip list
     const _getSIPList = async () => {
+
+
+        if ( activeTab == 1){
+            setActiveSIPs(ACTIVE_SIPS);
+        } else {
+            setProcessedSIPs(EXECUTED_SIPS);
+        }
+        setScreenLoading(false);
+        return;
+
         let is_get = true;
         let api = activeTab == 1 ? 'sip/active-list' : 'sip/processed-list';
 

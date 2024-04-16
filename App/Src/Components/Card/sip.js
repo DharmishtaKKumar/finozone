@@ -146,6 +146,7 @@ function SIPCard(props) {
 
                     {/* cancel button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        disabled= {true}
                         onPress={() => _openWarningModal()}>
                         <Text style={[Styles.fontSize14, Styles.paddingTop8, Styles.lineHeight24, Styles.manropeBold, Styles.colorDarkerGrey]}>
                             Cancel SIP
@@ -157,8 +158,8 @@ function SIPCard(props) {
                         // data.edit_sip_amount_enabled == true &&
                         <PrimaryButton type={3}
                             label={'Edit SIP'}
-                            onPress={_handleEditSIP}
-                            btnStyle={[Styles.marginLeft16]} />
+                            btnStyle={[Styles.marginLeft16]}
+                            onPress={_handleEditSIP} />
                     }
                 </View>
             }

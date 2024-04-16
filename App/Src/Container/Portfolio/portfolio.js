@@ -39,6 +39,194 @@ CATEGORIES = [
     },
 ];
 
+const ALL_DATA =  [
+    {
+        "mf_id": 19,
+        "scheme_code": "21826",
+        "sip_available": true,
+        "lumpsum_available": true,
+        "type": "Fund",
+        "name": "ICICI Prudential Nifty Next 50 Index Fund - Growth",
+        "invested_amount": 0.0,
+        "invested_amount_text": "₹0.0",
+        "current_amount": 0.0,
+        "current_amount_text": "₹0.0",
+        "returns_amount": 0.0,
+        "returns_amount_text": "₹0.0",
+        "returns_percentage": 0.0,
+        "returns_percentage_text": "0.0%",
+        "monthly_sip": "₹5000.0",
+        "achieved": null,
+        "icon": "https://zappa-9dc5cpgcl.s3.ap-south-1.amazonaws.com/public/amc-images/icici_groww.png"
+    },
+    {
+        "goal_id": 576,
+        "type": "Goal",
+        "name": "Invest for buying your dream home",
+        "invested_amount": 48978.1,
+        "invested_amount_text": "₹48978.1",
+        "current_amount": 50152.83,
+        "current_amount_text": "₹50152.83",
+        "returns_amount": 1174.74,
+        "returns_amount_text": "₹1174.74",
+        "returns_percentage": 2.4,
+        "returns_percentage_text": "2.4%",
+        "monthly_sip": "₹5000.0",
+        "achieved": "5.45%",
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png"
+    },
+    {
+        "goal_id": 575,
+        "type": "Goal",
+        "name": "Invest for emergency funds",
+        "invested_amount": 250000.0,
+        "invested_amount_text": "₹250000.0",
+        "current_amount": 255879.03,
+        "current_amount_text": "₹255879.03",
+        "returns_amount": 5879.03,
+        "returns_amount_text": "₹5879.03",
+        "returns_percentage": 2.35,
+        "returns_percentage_text": "2.35%",
+        "monthly_sip": "₹50000.0",
+        "achieved": "2.93%",
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/emergency.png"
+    },
+    {
+        "goal_id": 574,
+        "type": "Goal",
+        "name": "Invest for buying your dream home",
+        "invested_amount": 80000.0,
+        "invested_amount_text": "₹80000.0",
+        "current_amount": 81881.28,
+        "current_amount_text": "₹81881.28",
+        "returns_amount": 1881.28,
+        "returns_amount_text": "₹1881.28",
+        "returns_percentage": 2.35,
+        "returns_percentage_text": "2.35%",
+        "monthly_sip": null,
+        "achieved": "8.38%",
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png"
+    }
+];
+
+const GOAL_DATA = [
+    {
+        "goal_id": 576,
+        "type": "Goal",
+        "name": "Invest for buying your dream home",
+        "invested_amount": 48978.1,
+        "invested_amount_text": "₹48978.1",
+        "current_amount": 50152.83,
+        "current_amount_text": "₹50152.83",
+        "returns_amount": 1174.74,
+        "returns_amount_text": "₹1174.74",
+        "returns_percentage": 2.4,
+        "returns_percentage_text": "2.4%",
+        "monthly_sip": "₹5000.0",
+        "achieved": "5.45%",
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png"
+    },
+    {
+        "goal_id": 575,
+        "type": "Goal",
+        "name": "Invest for emergency funds",
+        "invested_amount": 250000.0,
+        "invested_amount_text": "₹250000.0",
+        "current_amount": 255879.03,
+        "current_amount_text": "₹255879.03",
+        "returns_amount": 5879.03,
+        "returns_amount_text": "₹5879.03",
+        "returns_percentage": 2.35,
+        "returns_percentage_text": "2.35%",
+        "monthly_sip": "₹50000.0",
+        "achieved": "2.93%",
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/emergency.png"
+    },
+    {
+        "goal_id": 574,
+        "type": "Goal",
+        "name": "Invest for buying your dream home",
+        "invested_amount": 80000.0,
+        "invested_amount_text": "₹80000.0",
+        "current_amount": 81881.28,
+        "current_amount_text": "₹81881.28",
+        "returns_amount": 1881.28,
+        "returns_amount_text": "₹1881.28",
+        "returns_percentage": 2.35,
+        "returns_percentage_text": "2.35%",
+        "monthly_sip": null,
+        "achieved": "8.38%",
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png"
+    }
+];
+
+const MF_DATA = [
+    {
+        "mf_id": 19,
+        "scheme_code": "21826",
+        "sip_available": true,
+        "lumpsum_available": true,
+        "type": "Fund",
+        "name": "ICICI Prudential Nifty Next 50 Index Fund - Growth",
+        "invested_amount": 0.0,
+        "invested_amount_text": "₹0.0",
+        "current_amount": 0.0,
+        "current_amount_text": "₹0.0",
+        "returns_amount": 0.0,
+        "returns_amount_text": "₹0.0",
+        "returns_percentage": 0.0,
+        "returns_percentage_text": "0.0%",
+        "monthly_sip": "₹5000.0",
+        "achieved": null,
+        "icon": "https://zappa-9dc5cpgcl.s3.ap-south-1.amazonaws.com/public/amc-images/icici_groww.png"
+    }
+];
+
+const PORTFOLIO_DATA = {
+    "summary": {
+        "invested_amount": 378978.1,
+        "invested_amount_text": "₹3,78,978.1",
+        "current_amount": 387913.15,
+        "current_amount_text": "₹3,87,913.15",
+        "returns_amount": 8935,
+        "returns_amount_text": "₹8,935",
+        "returns_percentage": 2.36,
+        "returns_percentage_text": "2.36%",
+        "processing_amount": {
+            "total": 67000.0,
+            "total_text": "₹67,000.0",
+            "purchase_amount": 67000.0,
+            "purchase_amount_text": "₹67,000.0",
+            "withdraw_amount": 0.0,
+            "withdraw_amount_text": "₹0.0"
+        },
+        "xirr": 29.44,
+        "xirr_text": "29.44%"
+    },
+    "asset_allocation": [
+        {
+            "asset_class": "Debt",
+            "percentage": 30.0,
+            "color": "#1329E6"
+        },
+        {
+            "asset_class": "Other",
+            "percentage": 0.0,
+            "color": "#644DEC"
+        },
+        {
+            "asset_class": "Equity",
+            "percentage": 39.99,
+            "color": "#8C65EC"
+        },
+        {
+            "asset_class": "Hybrid",
+            "percentage": 30.00999999999999,
+            "color": "#9A87F1"
+        }
+    ]
+};
+
 export default function Portfolio() {
 
     // navigation declaration
@@ -74,11 +262,15 @@ export default function Portfolio() {
         return unSubscribe;
     }, [navigation]);
 
+    // useEffect(() => {
+    //     if (initialRender.current == false) {
+    //         _getDashboardHoldings();
+    //     }
+    // }, [holdingsTypeId, screenLoader]);
     useEffect(() => {
-        if (initialRender.current == false) {
-            _getDashboardHoldings();
-        }
-    }, [holdingsTypeId, screenLoader]);
+        _getDashboardHoldings();
+    }, []);
+
 
     useEffect(() => {
         if (USER_TOKEN == null) {
@@ -117,6 +309,12 @@ export default function Portfolio() {
 
     // API - get dashboard
     async function _getDashboard() {
+
+        
+        setPortfolio(PORTFOLIO_DATA);
+        setScreenLoader(false);
+        return;
+
         let get = true;
         let api = 'dashboard/get';
         let params = null;
@@ -141,6 +339,17 @@ export default function Portfolio() {
 
     // API - get holdings of selected type
     async function _getDashboardHoldings() {
+        if (holdingsTypeId == null) {
+            setHoldingData(ALL_DATA);
+        } else if (holdingsTypeId == 1) {
+            setHoldingData(GOAL_DATA);
+        } else {
+            setHoldingData(MF_DATA);
+        }
+        setHoldingsLoader(false);
+        
+        return;
+
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
@@ -173,7 +382,7 @@ export default function Portfolio() {
 
             {/* tab header */}
             {
-                (signupProgress == 'INVESTED') ?
+                (signupProgress == 'INVESTED' || true) ?
                     <View style={[Styles.padding16]}>
                         <TabHeader title={'Portfolio'}
                             type={1} />
@@ -200,7 +409,7 @@ export default function Portfolio() {
                             (USER_TOKEN != null) ?
                                 (
                                     // invested in any goals or funds, view invested cards, processing amount cards, scheme distribution or else view empty component
-                                    (signupProgress != 'INVESTED') ?
+                                    (signupProgress != 'INVESTED' && false) ?
                                         <View style={[Styles.paddingTop182]}>
                                             <ListEmptyComponent type={1}
                                                 image={require("../../../Assets/images/empty.png")}

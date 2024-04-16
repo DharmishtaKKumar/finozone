@@ -174,6 +174,14 @@ export default function EditSip(props) {
 
         if (is_valid == true) {
             Keyboard.dismiss();
+
+            Toast.show({ type: 'success', text1: 'SIP updated successfully' });
+            setTimeout(()=> {
+                navigation.goBack();
+            }, 2000);
+            
+            return;
+
             let is_get = false;
             let api = 'sip/edit';
             let params = {
@@ -350,6 +358,7 @@ export default function EditSip(props) {
                 <View style={[Styles.marginBottom8]}>
                     <PrimaryButton label={'Save'}
                         loading={apiLoading}
+
                         type={2}
                         onPress={_handlePrimaryButton} />
                 </View>
