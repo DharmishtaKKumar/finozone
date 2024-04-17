@@ -18,13 +18,13 @@ import { AuthContext } from "../../../Navigator/router";
 
 export default function Introduction() {
 
-    // context decelaration
+    // context declaration
     const { oldUer } = React.useContext(AuthContext);
 
     // useState variables
     const [apiLoader, setApiLoader] = useState(false);
 
-    // hide splash screne
+    // hide splash screen
     useEffect(() => {
         SplashScreen.hide();
     }, []);

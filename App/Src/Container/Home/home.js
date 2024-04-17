@@ -277,7 +277,7 @@ const Home = () => {
         )
     };
 
-    // INLINE COMPONENT - component to swith the kyc card
+    // INLINE COMPONENT - component to switch the kyc card
     const KycCards = (kyc_props) => {
         // let temp_data = {
         //     "status": 3,

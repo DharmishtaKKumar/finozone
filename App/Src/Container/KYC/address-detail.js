@@ -280,7 +280,7 @@ export default function AddressDetail() {
         setIsKycCompleted(data.is_kyc_compliant);
     };
 
-    // clear the correspondance address
+    // clear the correspondence address
     function _clearCorresAddress() {
         setCorresAddressline1('');
         setCorresAddressline2('');

@@ -23,7 +23,7 @@ import { Store } from "../../../Store";
 
 export default function Fund(props) {
 
-    // refernece declarations
+    // reference declarations
     const searchRef = useRef(false);
     const initialRender = useRef(true);
 

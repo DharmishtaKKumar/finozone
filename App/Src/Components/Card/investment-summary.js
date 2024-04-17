@@ -33,7 +33,7 @@ export default function InvestmentSummaryCard(props) {
                         Invested amount
                     </Text>
                     <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginTop8]}>
-                        {data.summary.invested_amount_text}
+                        {data?.summary?.invested_amount_text}
                     </Text>
                 </ImageBackground>
 
@@ -44,8 +44,8 @@ export default function InvestmentSummaryCard(props) {
                         Current value
                     </Text>
 
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.marginTop8, data.summary.returns_percentage >= 0 ? Styles.colorBlackTheme : Styles.colorRed]}>
-                        {data.summary.current_amount_text}
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.marginTop8, data?.summary?.returns_percentage >= 0 ? Styles.colorBlackTheme : Styles.colorRed]}>
+                        {data?.summary?.current_amount_text}
                     </Text>
                 </ImageBackground>
             </View>
@@ -59,10 +59,10 @@ export default function InvestmentSummaryCard(props) {
                     <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite]}>
                         P&L
                     </Text>
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.returns_amount >= 0 ? Styles.colorWhite : Styles.colorErrorRed]]}>
-                        {data.summary.returns_amount_text}
-                        <Text style={[(data.summary.returns_percentage >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]}>
-                            ({data.summary.returns_percentage_text})
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data?.summary?.returns_amount >= 0 ? Styles.colorWhite : Styles.colorErrorRed]]}>
+                        {data?.summary?.returns_amount_text}
+                        <Text style={[(data?.summary?.returns_percentage >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]}>
+                            ({data?.summary?.returns_percentage_text})
                         </Text>
                     </Text>
                 </View>
@@ -72,8 +72,8 @@ export default function InvestmentSummaryCard(props) {
                     <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite]}>
                         XIRR
                     </Text>
-                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data.summary.xirr >= 0 ? Styles.colorWhite : Styles.colorErrorRed]]}>
-                        {data.summary.xirr_text}
+                    <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, [data?.summary?.xirr >= 0 ? Styles.colorWhite : Styles.colorErrorRed]]}>
+                        {data?.summary?.xirr_text}
                     </Text>
                 </View>
             </LinearGradient>

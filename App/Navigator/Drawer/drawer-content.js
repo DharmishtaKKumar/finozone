@@ -52,7 +52,7 @@ export default function DrawerContent({ navigation }) {
     const _logout = async () => {
         await EncryptedStorage.clear();
         Store.dispatch({ type: 'RESET' });
-        await EncryptedStorage.setItem('@NEW_USER', 'true'); // resteting back to introduction screen status
+        await EncryptedStorage.setItem('@NEW_USER', 'true'); // resetting back to introduction screen status
         navigation.navigate('home');
     }
 
@@ -97,8 +97,8 @@ export default function DrawerContent({ navigation }) {
                 <View style={[Styles.rowCenter]}>
                     <Icon name={props.icon}
                         size={CONSTANTS.Width24}
-                        color={COLORS.THEME_BLACK} 
-                        style={props.style}/>
+                        color={COLORS.THEME_BLACK}
+                        style={props.style} />
 
                     <View style={[Styles.marginLeft8]}>
                         <Text style={[Styles.manropeMedium, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight22]}>
@@ -192,7 +192,7 @@ export default function DrawerContent({ navigation }) {
                         <DrawerItem label={'About'}
                             screen={'about-us'}
                             icon={'note'}
-                            style={[Styles.transForm180]}/>
+                            style={[Styles.transForm180]} />
 
                         {/* {Logout} */}
                         {
@@ -222,18 +222,6 @@ export default function DrawerContent({ navigation }) {
                                 Terms & Conditions
                             </Text>
                         </TouchableOpacity>
-
-
-
-                        {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.marginBottom40]}
-                            onPress={() => _openUrl('https://mira.money/terms-conditions')}>
-                            <Text style={[Styles.regular, Styles.fontSize12, Styles.lineHeight18, Styles.colorPrimary, Styles.underLine]}>
-                                Terms & Conditions
-                            </Text>
-                        </TouchableOpacity> */}
-
-
 
                     </View>
                 </View>
