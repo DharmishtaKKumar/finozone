@@ -76,7 +76,6 @@ export default function ConfigurePin(props) {
         return true;
     };
 
-
     // configure-pin API
     async function _handlePrimaryButton() {
         let valid = _validatePins();
@@ -92,7 +91,7 @@ export default function ConfigurePin(props) {
 
             try {
                 let response = await Service(get, api, params, authToken);
-                // console.log('configurepin response', response);
+                console.log(api, response);
                 if (response.status_code == 200) {
                     try {
                         // navigation.popToTop();

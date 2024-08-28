@@ -85,6 +85,7 @@ export default function ForgotPin(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
+           console.log(api, 'RESET PIN', response, params);
            
             if (response.status_code == 200) {
                 navigation.navigate('verifyOtp', {

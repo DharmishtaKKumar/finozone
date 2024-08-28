@@ -41,15 +41,17 @@ const Home = () => {
 
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(false);
+    const [homeData, setHomeData] = useState({});
     const [goalsList, setGoalsList] = useState([]);
-    const [investmentData, setInvestmentData] = useState({});
+    const [investmentData, setInvestmentData] = useState(null);
     const [mfData, setMfData] = useState([]);
     const [amcList, setAmcList] = useState([]);
     const [bannersData, setBannersData] = useState([]);
     const [bannerIndex, setBannerIndex] = useState(0);
     const [notificationCount, setNotificationCount] = useState(0);
     const [kyc, setKyc] = useState({});
-    const [errors, setErrors] = useState([]);
+    const [homeHomeBanner, setHomeBanner] = useState({});
+
 
     useEffect(() => {
         SplashScreen.hide();
@@ -66,23 +68,22 @@ const Home = () => {
         const unSubscribe = navigation.addListener('focus', () => {
             if (USER_TOKEN != null) {
                 _getHomeData();
+                _homeBanner();
                 _getProfile();
                 if (Platform.OS == 'android') {
                     _checkPermission();
                 }
             }
         });
-
         return unSubscribe;
     }, [navigation, USER_TOKEN]);
 
     useEffect(() => {
         if (USER_TOKEN == null) {
             _getHomeData();
+            _homeBanner();
         }
     }, [USER_TOKEN]);
-
-
 
     // permission check
     const _checkPermission = async () => {
@@ -165,36 +166,17 @@ const Home = () => {
             setScreenLoading(true);
             var response = await Service(is_get, api, params);
 
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
+            
             if (response.status_code == 200) {
+                setHomeData(response.data);
                 setGoalsList(response.data.goal);
-                // setSignupProgress(response.data.signup_progress);
                 // setInvestmentData(response.data.investment_data);
-                setAmcList(response.data.amc_list);
-                setMfData(response.data.mf_categories);
+                // setAmcList(response.data.amc_list);
+                // setMfData(response.data.mf_categories);
                 setBannersData(response.data.banner_data)
-                // setNotificationCount(response.data.notification_count);
-                // setKyc(response.data.kyc);
-                setInvestmentData({
-                    "invested_amount": 378978.1,
-                    "invested_amount_text": "₹3,78,978.1",
-                    "current_amount": 387913.15,
-                    "current_amount_text": "₹3,87,913.15",
-                    "returns_amount": 8935,
-                    "returns_amount_text": "₹8,935",
-                    "returns_percentage": 2.36,
-                    "returns_percentage_text": "2.36%",
-                    "xirr": 29.44,
-                    "xirr_text": "29.44%"
-                });
-                setNotificationCount(5);
-                setKyc({
-                    "status": 6,
-                    "status_text": "INVESTED",
-                    "reason": "Your KYC application has been successfully approved by KRA.",
-                    "errors": []
-                });
-                setErrors(response.data.kyc.errors);
+                setNotificationCount(response.data.notification_count);
+                setKyc(response.data.kyc);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -205,6 +187,26 @@ const Home = () => {
         }
     };
 
+    //API - to get the banner data
+    const _homeBanner = async () => {
+        let api ='home/get-banners';
+        let is_get = true;
+        let params = null ;
+
+        try {
+            var response = await Service(is_get, api, params);
+            console.log('banner response -->', response);
+            if (response.status_code == 200) {
+                setHomeBanner(response.data);
+            }else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log(api + ' error |', error);
+            setScreenLoading(false);
+        }
+    }
 
     // API - api to send the notification player id to backend
     const _savePlayerId = async () => {
@@ -256,7 +258,7 @@ const Home = () => {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _navigateToExplore(item.amc_code, 2)}
-                style={[Styles.height84, Styles.Width72, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.center, index == amcList.length - 1 ? Styles.marginRight16 : Styles.marginRight8]}>
+                style={[Styles.height84, Styles.Width72, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.center, index == homeData.amc_list.length - 1 ? Styles.marginRight16 : Styles.marginRight8]}>
 
                 <Image source={{ uri: item.image }}
                     style={[Styles.heightWidth32]}
@@ -362,41 +364,41 @@ const Home = () => {
                         {/* banner */}
                         {
                             false && bannersData.length != 0 &&
-                                <View style={[Styles.marginTop16]}>
-                                    <Carousel loop={bannersData.length > 1}
-                                        autoPlayInterval={2000}
-                                        width={CONSTANTS.Width}
-                                        height={CONSTANTS.Width178}
-                                        autoPlay={bannersData.length > 1}
-                                        // autoPlay={false}
-                                        data={bannersData}
-                                        scrollAnimationDuration={500}
-                                        onSnapToItem={(index) => setBannerIndex(index)}
-                                        ref={bannerRef}
-                                        autoFillData={false}
-                                        renderItem={({ item, index }) => (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
-                                                // onPress={() => _handleBannerPress(item.redirection_url)}
-                                                style={[Styles.flexOne, Styles.alignItemsCenter]}>
-                                                <Image source={{ uri: item.image_url }}
-                                                    style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
-                                            </TouchableOpacity>
-                                        )} />
-                                    {
-                                        bannersData.length > 1 &&
-                                        <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTopMinus20]}>
-                                            {
-                                                bannersData.map((_, index) => {
-                                                    return (
-                                                        <View key={index}
-                                                            style={[Styles.borderRadius8, Styles.marginRight4, index == bannerIndex ? [Styles.heightWidth8, Styles.backgroundColorWhite] : [Styles.heightWidth5, Styles.backgroundColorGreyWhite]]} />
-                                                    )
-                                                })
-                                            }
-                                        </View>
-                                    }
-                                </View>
+                            <View style={[Styles.marginTop16]}>
+                                <Carousel loop={bannersData.length > 1}
+                                    autoPlayInterval={2000}
+                                    width={CONSTANTS.Width}
+                                    height={CONSTANTS.Width178}
+                                    autoPlay={bannersData.length > 1}
+                                    // autoPlay={false}
+                                    data={bannersData}
+                                    scrollAnimationDuration={500}
+                                    onSnapToItem={(index) => setBannerIndex(index)}
+                                    ref={bannerRef}
+                                    autoFillData={false}
+                                    renderItem={({ item, index }) => (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
+                                            // onPress={() => _handleBannerPress(item.redirection_url)}
+                                            style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                                            <Image source={{ uri: item.image_url }}
+                                                style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
+                                        </TouchableOpacity>
+                                    )} />
+                                {
+                                    bannersData.length > 1 &&
+                                    <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTopMinus20]}>
+                                        {
+                                            bannersData.map((_, index) => {
+                                                return (
+                                                    <View key={index}
+                                                        style={[Styles.borderRadius8, Styles.marginRight4, index == bannerIndex ? [Styles.heightWidth8, Styles.backgroundColorWhite] : [Styles.heightWidth5, Styles.backgroundColorGreyWhite]]} />
+                                                )
+                                            })
+                                        }
+                                    </View>
+                                }
+                            </View>
                         }
 
                         {/* goal list */}
@@ -413,7 +415,7 @@ const Home = () => {
                                 </TouchableOpacity>
                             </View>
 
-                            <FlatList data={goalsList}
+                            <FlatList data={homeData.goal}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 showsVerticalScrollIndicator={false}
@@ -431,22 +433,27 @@ const Home = () => {
 
                             {/* Investments */}
                             {
-                                investmentData != null && USER_TOKEN != null ?
-                                    <View style={[Styles.marginBottom8]}>
-                                        <View style={[Styles.row, Styles.spaceBetween]}>
-                                            <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
-                                                My investments
-                                            </Text>
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _handleViewMore('portfolio-stack')}>
-                                                <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>View details</Text>
-                                            </TouchableOpacity>
+                                // (USER_TOKEN != null) &&
+                                <View>
+                                    {
+                                        (homeData.investment_data != null) &&
+                                        <View style={[Styles.marginBottom8]}>
+                                            <View style={[Styles.row, Styles.spaceBetween]}>
+                                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
+                                                    My investments
+                                                </Text>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _handleViewMore('portfolio-stack')}>
+                                                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>View details</Text>
+                                                </TouchableOpacity>
+                                            </View>
+
+                                            <InvestmentSummaryCard data={{ 'summary': homeData.investment_data }} />
                                         </View>
 
-                                        <InvestmentSummaryCard data={{ 'summary': investmentData }} />
-                                    </View>
-                                    :
-                                    null
+                                    }
+                                </View>
+
                             }
 
                             {/* mutual fund */}
@@ -455,7 +462,7 @@ const Home = () => {
                                     Explore mutual funds
                                 </Text>
 
-                                <FlatList data={mfData}
+                                <FlatList data={homeData.mf_categories}
                                     style={[Styles.paddingTop24]}
                                     bounces={false}
                                     overScrollMode={'never'}
@@ -487,7 +494,7 @@ const Home = () => {
                                     Explore funds of top AMC's
                                 </Text>
                             </View>
-                            <FlatList data={amcList}
+                            <FlatList data={homeData.amc_list}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 showsHorizontalScrollIndicator={false}

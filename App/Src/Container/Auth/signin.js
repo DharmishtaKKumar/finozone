@@ -98,11 +98,13 @@ export default function Login(props) {
         let params = {
             country_code: country_code,
             phone_number: phone,
-            type: props.route.params?.token
+            // type: props.route.params?.token
+            type: null,
         };
 
         try {
             let response = await Service(get, api, params, token, true);
+            console.log(api ,'SIGNIN', response, params);
 
             if (response.status_code == 200) {
                 navigation.navigate('verifyOtp', {
@@ -204,7 +206,7 @@ export default function Login(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-            
+
             {/* toast component */}
             <ToastView />
         </SafeAreaView>

@@ -38,7 +38,7 @@ export default function Unlock(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [goBackStatus, setGoBackNavigation] = useState(false);
     const [authToken, setAuthToken] = useState(props.route.params?.token ? props.route.params?.token : null);
-
+    
     useEffect(() => {
         let refresh_token = props.route.params.token;
         _validateRefreshToken(refresh_token);
@@ -96,13 +96,11 @@ export default function Unlock(props) {
 
     //handle forgot pin
     const _handleForgotPin = async () => {
-
         setGoBackNavigation(true);
         // await EncryptedStorage.clear();
         // Store.dispatch({ type: 'RESET' });
         navigation.navigate('forgotPin', { isReset: true });
     };
-
 
     //handing go back
     const _goBack = () => {
@@ -113,9 +111,7 @@ export default function Unlock(props) {
 
     //handling button
     const _handlePrimaryButton = () => {
-
         let valid = _validatePin();
-
         if (valid) {
             setApiLoading(true);
             _confirmPIN();
@@ -131,7 +127,7 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            // console.log(api, 'response |', response);
+            console.log(api, 'response |', response);
 
             if (response.status_code == 200) {
                 setAuthToken(refresh_token);
@@ -157,6 +153,7 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log(api, response, params);
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'AUTH', payload: response.data.access_token });
@@ -183,7 +180,6 @@ export default function Unlock(props) {
             setApiLoading(false);
         }
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

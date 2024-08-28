@@ -36,7 +36,7 @@ export default function VerifyOtp(props) {
     const [phone, setPhone] = useState(props.route.params.phone);
     const [resend, setResend] = useState(false);
     const [invalidPin, setInvalidPin] = useState(false);        //? //? boolean-variable => handle clear pin-Input-field
-
+    
     useEffect(() => {
         setOtpError('');
         if (otp.length == 4) {
@@ -134,6 +134,8 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log(api, 'VERIFY OTP', response, params);
+            
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP has send successfully' })
             } else {
@@ -159,6 +161,7 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log(api, 'VERIFY OTP', response , params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP has send successfully' })
             } else {
@@ -185,6 +188,8 @@ export default function VerifyOtp(props) {
         };
         try {
             let response = await Service(get, api, params, token, true);
+            console.log('verify phone otp --->', response, params);
+            
             // let refresh_token = response.data.refresh_token;
             if (response.status_code == 200) {
                 if (response.data.is_auth_configured == true) {
@@ -216,7 +221,6 @@ export default function VerifyOtp(props) {
             setApiLoading(false);
         }
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
