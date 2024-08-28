@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, Linking, ActivityIndicator, ImageBackground } from "react-native";
+import { View, Text, Image, SafeAreaView, ActivityIndicator, ImageBackground } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -123,7 +123,7 @@ export default function Profile() {
                                         Phone number
                                     </Text>
 
-                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight22, Styles.colorBlackTheme,Styles.paddingLeft4]}>
+                                    <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight22, Styles.colorBlackTheme, Styles.paddingLeft4]}>
                                         {userData.phone.country_code != null ? userData.phone.country_code : '-'} {userData.phone.number != null ? userData.phone.number : '-'}
                                     </Text>
                                 </View>

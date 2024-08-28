@@ -87,7 +87,7 @@ export default function Login(props) {
     }
 
     /*
-     * if the number is not registerd with us, will navigate to 'signUp' screen from else block
+     * if the number is not registered with us, will navigate to 'signUp' screen from else block
      */
     // API - Get OTP
     async function _getOTP() {
@@ -166,7 +166,7 @@ export default function Login(props) {
                         {/* auth banner */}
                         <Authbanner image={require('../../../Assets/images/login-banner.png')}
                             title='Welcome'
-                            description='Invest through Finvesto and stride to your wealth creation.'
+                            description='Invest through MFnxt and stride to your wealth creation.'
                             imageResizMode={'contain'}
                             navigationEnabled={false} />
 
@@ -192,7 +192,7 @@ export default function Login(props) {
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.justifyCenter, Styles.marginTop16]}>
                         <View style={[Styles.row, Styles.marginRight4]}>
                             <Text style={[Styles.colorBlackTheme, Styles.fontSize12, Styles.manropeBold, Styles.lineHeight26]}>
-                                New to Finvesto?
+                                New to MFnxt?
                             </Text>
                         </View>
                         <TouchableOpacity style={[Styles.row]}

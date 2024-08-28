@@ -18,13 +18,13 @@ import { AuthContext } from "../../../Navigator/router";
 
 export default function Introduction() {
 
-    // context decelaration
+    // context declaration
     const { oldUer } = React.useContext(AuthContext);
 
     // useState variables
     const [apiLoader, setApiLoader] = useState(false);
 
-    // hide splash screne
+    // hide splash screen
     useEffect(() => {
         SplashScreen.hide();
     }, []);
@@ -61,7 +61,7 @@ export default function Introduction() {
                 </View>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.heightWidth56, Styles.backgroundColorButton, Styles.borderRadius30, Styles.center]}
+                    style={[Styles.heightWidth56, Styles.backgroundColorPrimary, Styles.borderRadius30, Styles.center]}
                     onPress={() => _handleNext()}>
                     {
                         apiLoader == true ? (

@@ -14,7 +14,7 @@ import { CONSTANTS, Styles } from "../../../Theme";
 // export default memo(FilterChip);
 export default function FilterChip(props) {
 
-    //useState varibles
+    //useState variables
     const [chip, setChip] = useState(props.chip);
     const [isActive, setIsActive] = useState(false);
 

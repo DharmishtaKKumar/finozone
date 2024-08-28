@@ -158,7 +158,7 @@ export default function ConfigurePin(props) {
                     </View>
 
                 </ScrollView>
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom66]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
 
                     {/* continue button  */}
                     <PrimaryButton label='Continue'

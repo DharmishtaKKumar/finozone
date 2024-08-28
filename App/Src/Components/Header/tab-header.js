@@ -42,11 +42,12 @@ export default function TabHeader(props) {
                                 color={COLORS.THEME_BLACK} />
                         </TouchableOpacity>
 
-                        <Image source={require('../../../Assets/images/logo.png')}
-                            style={[Styles.width100, Styles.height32]}
+                        <Image source={require("../../../Assets/images/mfnxt-logo.png")}
+                            style={[Styles.width100, Styles.height28]}
                             resizeMode='cover' />
 
-                        <View style={[Styles.row]}>
+
+                        <View style={[Styles.row, Styles.paddingRight6]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => navigation.navigate('notificationList')}
                                 hitSlop={Styles.hitSlop5}>
@@ -58,7 +59,7 @@ export default function TabHeader(props) {
 
                             {
                                 props.notificationCount > 0 &&
-                                <View style={[Styles.borderRadius20, Styles.backgroundColorPrimary, Styles.marginTopMinus8, Styles.heightWidth22, Styles.marginLeftMinus10]}>
+                                <View style={[Styles.borderRadius20, Styles.backgroundColorPrimary, Styles.marginTopMinus8, Styles.heightWidth22, Styles.marginLeft14, Styles.position]}>
                                     <Text style={[Styles.colorWhite, Styles.manropeMedium, Styles.fontSize10, Styles.lineHeight18, Styles.alignSelfCenter, Styles.paddingTop2]}>
                                         {
                                             (props.notificationCount <= 99) ? (props.notificationCount) : '99+'

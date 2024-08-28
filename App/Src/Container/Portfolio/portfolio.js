@@ -430,7 +430,7 @@ export default function Portfolio() {
 
                                                 {/* processing amount card */}
                                                 {
-                                                    portfolio.summary.processing_amount.total > 0 &&
+                                                    portfolio?.summary?.processing_amount.total > 0 &&
 
                                                     <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius8, assetsAllocationData.length != 0 && Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16, Styles.paddingBottom8]}>

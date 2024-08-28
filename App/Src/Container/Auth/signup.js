@@ -163,7 +163,7 @@ export default function SignUp(props) {
                         {/* auth banner */}
                         <Authbanner image={require('../../../Assets/images/login-banner.png')}
                             title='Welcome'
-                            description='Create your Investo account'
+                            description='Create your MFnxt account'
                             imageResizMode={'contain'}
                             navigationEnabled={true} />
 

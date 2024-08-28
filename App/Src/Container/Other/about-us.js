@@ -44,7 +44,7 @@ export default function AboutUs() {
 
                 <View style={[Styles.paddingTop16]}>
                     <Text style={[Styles.fontSize16, Styles.manropeRegular, Styles.lineHeight24, Styles.colorRaisinBlack]}>
-                        The Finvesto app provides goal-based investment, SIP or Lumpsum investment amount recommendation, portfolio rebalancing, and e-KYC to smoothen the clients' investment journey. In addition, it provides features for individual investors to explore various mutual fund schemes based on their life goals and perform direct investments.
+                        The MFnxt app provides goal-based investment, SIP or Lumpsum investment amount recommendation, portfolio rebalancing, and e-KYC to smoothen the clients' investment journey. In addition, it provides features for individual investors to explore various mutual fund schemes based on their life goals and perform direct investments.
                     </Text>
                 </View>
 

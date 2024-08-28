@@ -1,4 +1,4 @@
-package com.finozone;
+package com.mfnxt;
 
 import android.app.Application;
 import com.facebook.react.PackageList;

@@ -75,13 +75,13 @@ function FundCard(props) {
         navigation.navigate('fundDetail', { can_invest: true, mf_id: data.mf_id });
     }
 
-    
+
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             style={[Styles.fullWidth, Styles.backgroundColorWhite, Styles.borderRadius13, Styles.padding16, Styles.row, Styles.alignItemsCenter, Styles.marginBottom8, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}
             onPress={() => _handleFund()}>
 
-            <View style={[Styles.heightWidth69,  Styles.center, Styles.padding7]}>
+            <View style={[Styles.heightWidth69, Styles.center, Styles.padding7]}>
                 <Image source={{ uri: data.image }}
                     // defaultSource={{ uri: data.image }}
                     style={[Styles.heightWidth40, Styles.borderRadius8]}
@@ -106,9 +106,11 @@ function FundCard(props) {
                         </View>
                     </View>
 
-                    <Chip name={data.scheme_category}
-                        type={1}
-                        disabled={true} />
+                    <View style={[Styles.marginLeft4]}>
+                        <Chip name={data.scheme_category}
+                            type={1}
+                            disabled={true} />
+                    </View>
                 </View>
             </View>
         </TouchableOpacity >

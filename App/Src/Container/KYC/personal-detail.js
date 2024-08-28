@@ -207,7 +207,7 @@ export default function PersonalDetail() {
                 Keyboard.dismiss();
                 setApiLoading(true);
                 var response = await Service(isGet, api, params);
-                // console.log(api + ' response |', response, params);
+                console.log(api + ' response |', response, params);
                 if (response.status_code == 200) {
                     await _getSignupProgress();
                     let progress = Store.getState().Reducer.SIGNUP_PROGRESS;

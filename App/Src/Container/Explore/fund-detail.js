@@ -513,7 +513,7 @@ export default function FundDetail(props) {
                     </View>
 
                     <ScrollView horizontal={true}
-                        showsHorizontalScrollIndicator={false}
+                        showsHorizontalScrollIndicator={true}
                         bounces={false}
                         overScrollMode={'never'}>
                         {
