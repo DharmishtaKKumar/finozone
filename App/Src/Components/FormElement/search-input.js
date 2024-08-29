@@ -23,6 +23,7 @@ export default function SearchTextInput(props) {
     }, [props.list]);
 
     const _handleQuery = (val) => {
+        console.log('handle query===>');
         props.onChange(val);
     }
 
@@ -72,10 +73,10 @@ export default function SearchTextInput(props) {
                 renderItem: ({ item, index }) => {
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleFund(item.mf_id)}>
+                            onPress={() => _handleFund(item.id)}>
                             <Text style={[Styles.manropeMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlackTheme, index != fundsData.length - 1 && Styles.marginBottom16]}
                             numberOfLines={2}>
-                                {item.scheme_name}
+                                {item.fund_name}
                             </Text>
                         </TouchableOpacity>
                     )

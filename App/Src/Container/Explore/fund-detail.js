@@ -279,13 +279,13 @@ export default function FundDetail(props) {
         let api = 'scheme/detail';
         let params = {
             mf_id: mfId,
-            // is_in: null
+            is_in: null
         };
 
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', JSON.stringify(response), params);
+            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let data = response.data;
                 setFundData(data);
