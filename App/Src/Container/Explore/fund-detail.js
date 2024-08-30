@@ -17,7 +17,7 @@ import Toast from 'react-native-toast-message';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { AreaChart } from "../../Components/Charts";
 import { Slider } from '../../Components/FormElement';
-import { PrimaryButton } from "../../Components/Button";
+import { LineButton, PrimaryButton } from "../../Components/Button";
 import { CustomNavBar } from "../../Components/Header";
 import { Chip } from "../../Components/Chip";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
@@ -51,6 +51,7 @@ export default function FundDetail(props) {
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoader, setApiLoader] = useState(false);
+    const [sipLoader, setSipLoader] = useState(false);
     const [chartLoading, setChartLoading] = useState(true);
     const [mfId, setMfId] = useState(props.route.params.mf_id);
     const [canInvest, setCanInvest] = useState(props.route.params.can_invest);
@@ -84,6 +85,7 @@ export default function FundDetail(props) {
     const [chartData, setChartData] = useState([]);
     const [comparisonFilterId, setComparisonFilterId] = useState(null);
     const [investDisabled, setInvestDisabled] = useState(false);
+    const [sipDisable, setSipDisable] = useState(false);
 
     useEffect(() => {
         _getFundDetails();
@@ -104,9 +106,10 @@ export default function FundDetail(props) {
     }, [showMore, selectedPortfolio]);
 
     useEffect(() => {
-        if (initialRender.current == false) {
-            _getFundPerformance();
-        }
+        // if (initialRender.current == false) {
+        setChartLoading(true);
+        _getFundPerformance();
+        // }
     }, [chartFilterId]);
 
     useEffect(() => {
@@ -233,8 +236,48 @@ export default function FundDetail(props) {
         setLumpsum(value);
     }
 
+    //handle sip button 
+    const _handleSipInvest = async () => {
+        setSipLoader(true);
+        let user_status = await _getProfile();
+
+        if (user_status.status == false) {
+            setSipLoader(false);
+            navigation.navigate('signIn');
+            return;
+        }
+
+        let kyc_status = await _checkKycStatus();
+
+        // if (kyc_status == 1) {
+        if (kyc_status == 4) {  // for just testing investment 
+            let data = {
+                id: mfId,
+                type: null,
+                available_investments: {
+                    sip_invest: fundData.sip_available,
+                    lumpsum_invest: fundData.lumpsum_available,
+                }
+            }
+            navigation.navigate('direct-investment', {
+                data: data,
+                activeTab: 1
+            });
+            // } else if (kyc_status == 2) {
+            //     Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
+            // } else if (kyc_status == 3) {
+            //     Toast.show({ type: 'success', text1: 'Please complete E-sign' });
+            // } else if (kyc_status == 4) {
+            //     navigation.navigate('personalDetail');
+            // }
+        }
+        setSipLoader(false);
+
+    }
     //  handling primary button
-    const _handlePrimaryButton = async () => {
+    const _handleLumpsumInvest = async () => {
+        console.log('_handleLumpsumInvest');
+
         setApiLoader(true);
         let user_status = await _getProfile();
 
@@ -245,7 +288,10 @@ export default function FundDetail(props) {
         }
 
         let kyc_status = await _checkKycStatus();
-        if (kyc_status == 1) {
+        console.log('kyc_status --->', kyc_status);
+
+        // if (kyc_status == 1) {
+        if (kyc_status == 4) {  // for investment purpose 
             let data = {
                 id: mfId,
                 type: null,
@@ -254,13 +300,17 @@ export default function FundDetail(props) {
                     lumpsum_invest: fundData.lumpsum_available,
                 }
             }
-            navigation.navigate('direct-investment', { data: data });
-        } else if (kyc_status == 2) {
-            Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-        } else if (kyc_status == 3) {
-            Toast.show({ type: 'success', text1: 'Please complete E-sign' });
-        } else if (kyc_status == 4) {
-            navigation.navigate('personalDetail');
+            navigation.navigate('direct-investment', {
+                data: data,
+                activeTab: 2
+            });
+            // } else if (kyc_status == 2) {
+            //     Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
+            // } else if (kyc_status == 3) {
+            //     Toast.show({ type: 'success', text1: 'Please complete E-sign' });
+            // } else if (kyc_status == 4) {
+            //     navigation.navigate('personalDetail');
+            // }
         }
         setApiLoader(false);
     }
@@ -279,6 +329,7 @@ export default function FundDetail(props) {
         let api = 'scheme/detail';
         let params = {
             mf_id: mfId,
+            // mf_id: 1118,
             is_in: null
         };
 
@@ -319,8 +370,10 @@ export default function FundDetail(props) {
                 setChartFilterId(fund_perf_filters[fund_perf_filters.length - 1].filter_type);
 
                 // if both sip and lumpsum investments are false then disabling the invest button
-                if (data.sip_available == false && data.lumpsum_available == false) {
+                if (data.lumpsum_available == false) {
                     setInvestDisabled(true);
+                } else if (data.sip_available == false) {
+                    setSipDisable(true);
                 }
             }
             initialRender.current = false;
@@ -373,7 +426,6 @@ export default function FundDetail(props) {
     const FundDetailItem = (props) => {
         return (
             <View>
-
                 {/* label */}
                 <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight22]}>
                     {props.label}:
@@ -620,7 +672,7 @@ export default function FundDetail(props) {
                             ref={scrollRef}
                             scrollToOverflowEnabled={true}
                             onScroll={_handleScroll}
-                            contentContainerStyle={[activeSection.length == 0 && canInvest == true && Styles.paddingBottom80]}
+                            contentContainerStyle={[activeSection.length == 0 && canInvest == true && Styles.paddingBlottom80]}
                             overScrollMode={'never'}>
 
 
@@ -647,16 +699,21 @@ export default function FundDetail(props) {
 
                                         {/* fund types */}
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.flexWrap]}>
-                                            <View style={[Styles.marginRight8]}>
-                                                <Chip name={fundData.asset_category}
-                                                    type={2}
-                                                    disabled={true} />
-                                            </View>
-                                            <View style={[Styles.marginRight8]}>
+                                            {
+                                                (fundData.asset_category != null) &&
+                                                <View style={[Styles.marginRight8]}>
+                                                    <Chip name={fundData.asset_category}
+                                                        type={2}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+                                            {
+                                                (fundData.option_name != null) &&
                                                 <Chip name={fundData.option_name}
                                                     type={2}
                                                     disabled={true} />
-                                            </View>
+                                            }
+
                                         </View>
                                     </View>
                                 </View>
@@ -672,7 +729,7 @@ export default function FundDetail(props) {
                                 <View style={[Styles.marginTop24]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                         <View style={[Styles.flexTwo]}>
-                                            <FundDetailItem label={`NAV (${fundData.nav_date})`}
+                                            <FundDetailItem label={`NAV (${(fundData.nav_date)})`}
                                                 data={`₹${fundData.nav}`} />
                                         </View>
                                         <View style={[Styles.flexTwo]}>
@@ -684,18 +741,18 @@ export default function FundDetail(props) {
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Min. SIP Invest'
-                                                data={`₹${_formatToRupees(fundData.min_investment.min_invest_sip)}`} />
+                                                data={`₹${_formatToRupees(fundData.min_investment?.min_invest_sip)}`} />
                                         </View>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Min. lumpsum Invest'
-                                                data={`₹${_formatToRupees(fundData.min_investment.min_invest)}`} />
+                                                data={`₹${_formatToRupees(fundData.min_investment?.min_invest)}`} />
                                         </View>
                                     </View>
 
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Risk'
-                                                data={fundData.risk} />
+                                                data={fundData.risk_profile} />
                                         </View>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Expense ratio'
@@ -738,7 +795,7 @@ export default function FundDetail(props) {
                                                         return (
                                                             <View>
                                                                 {
-                                                                    portfolioData.holdings.length > 5 &&
+                                                                    portfolioData?.holdings?.length > 5 &&
                                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                         onPress={() => setShowMore(!showMore)}
                                                                         style={[Styles.center]}>
@@ -826,12 +883,21 @@ export default function FundDetail(props) {
                         {/* primary button */}
                         {
                             canInvest == true &&
-                            <View style={[Styles.position, Styles.width, Styles.paddingHorizontal16, Styles.bottom16]}>
-                                <PrimaryButton label='Invest Now'
-                                    loading={apiLoader}
-                                    disabled={investDisabled}
-                                    type={2}
-                                    onPress={() => _handlePrimaryButton()} />
+                            <View style={[Styles.positikon, Styles.backgroundColorWhite, Styles.row, Styles.width, Styles.paddingHorizontal16, Styles.marginVertical16]}>
+                                <View style={[Styles.flexTwo, Styles.marginRight8]}>
+                                    <LineButton label={'Start SIP'}
+                                        disabled={sipDisable}
+                                        loading={sipLoader}
+                                        color={COLORS.PRIMARY_COLOR}
+                                        onPress={() => _handleSipInvest()} />
+                                </View>
+                                <View style={[Styles.flexTwo, Styles.marginRight8]}>
+                                    <PrimaryButton label='LUMPSUM'
+                                        loading={apiLoader}
+                                        disabled={investDisabled}
+                                        type={2}
+                                        onPress={() => _handleLumpsumInvest()} />
+                                </View>
                             </View>
                         }
                     </View>

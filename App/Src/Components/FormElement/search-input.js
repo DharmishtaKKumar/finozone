@@ -76,7 +76,7 @@ export default function SearchTextInput(props) {
                             onPress={() => _handleFund(item.id)}>
                             <Text style={[Styles.manropeMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlackTheme, index != fundsData.length - 1 && Styles.marginBottom16]}
                             numberOfLines={2}>
-                                {item.fund_name}
+                                {item.scheme_name}
                             </Text>
                         </TouchableOpacity>
                     )

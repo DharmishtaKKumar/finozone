@@ -20,6 +20,7 @@ import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { InvestSuccessModal } from "../../Components/Modal";
+import Toast from "react-native-toast-message";
 
 const TABS_DATA = [
     {
@@ -44,7 +45,8 @@ export default function DirectInvestment(props) {
     const lumpsumRef = useRef();
 
     // useState variables
-    const [activeTab, setActiveTab] = useState(1);
+    const [activeTab, setActiveTab] = useState(props.route.params.activeTab ? props.route.params.activeTab : 1);
+    const [data, setData] = useState(props.route.params?.data);
     const [screenLoading, setScreenLoading] = useState(false);
     const [apiLoading, setApiLoading] = useState(false)
     const [fundData, setFundData] = useState({});
@@ -58,15 +60,19 @@ export default function DirectInvestment(props) {
     });
     const [lumpsum, setLumpsum] = useState(0);
     const [lumpsumError, setLumpsumError] = useState('');
+    const [mandateStatus, setMandateStatus] = useState(false);
+
+    useEffect(() => {
+        setData(props.route.params?.data);
+    }, [props.route.params.data]);
 
     useEffect(() => {
         let available_investments = props.route.params.data.available_investments;
         TABS_DATA[0].disabled = !available_investments.sip_invest;
         TABS_DATA[1].disabled = !available_investments.lumpsum_invest;
-        if (available_investments.sip_invest == false) {
-            setActiveTab(2);
-        }
-
+        // if (available_investments.sip_invest == false) {
+        //     setActiveTab(2);
+        // }
         _getFundInvestmentSummary();
     }, []);
 
@@ -100,22 +106,31 @@ export default function DirectInvestment(props) {
         navigation.navigate('orders')
     }
 
-
     // inputs validation
     const _validateFields = () => {
-        // if (activeTab == 1) {
-        //     if (sip == 0) {
-        //         setSipError('SIP is required');
-        //         sipRef.current.focus();
-        //         return false;
-        //     }
-        // } else {
-        if (lumpsum == 0) {
-            setLumpsumError('Lumpsum is required');
-            lumpsumRef.current.focus();
-            return false;
+        if (data.available_investments.sip_invest == true && activeTab == 1) {
+            if (sip == 0) {
+                setSipError('Sip is required');
+                sipRef.current.focus();
+                return false;
+            } else if (sip < fundData.min_investments.sip) {
+                setSipError('SIP amount should be greater than min investment');
+                sipRef.current.focus();
+                return false;
+            }
         }
-        // }
+        if (data.available_investments.lumpsum_invest == true && activeTab == 2) {
+            if (lumpsum == 0) {
+                setLumpsumError('Lumpsum is required');
+                lumpsumRef.current.focus();
+                return false;
+            } else if (lumpsum < fundData.min_investments.lumpsum) {
+                setLumpsumError('Lumpsum amount should be greater than min investment');
+                lumpsumRef.current.focus();
+                return false;
+            }
+
+        }
         return true;
     }
 
@@ -124,20 +139,23 @@ export default function DirectInvestment(props) {
         let is_valid = _validateFields();
 
         if (is_valid == true) {
-
-            setModalVisible(true);
-            // let data = {
-            //     id: fundData.id,
-            //     type: props.route.params.data.type,
-            //     name: fundData.name,
-            //     lumpsum: activeTab == 1 ? null : { amount: lumpsum },
-            //     sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
-            //     sip_dates: fundData.sip_dates
-            // };
-            // navigation.navigate('invest', {
-            //     from: 'mf',
-            //     data: data
-            // });
+            // _getFundInvestmentSummary();
+            // setModalVisible(true);
+            let data = {
+                id: fundData.id,
+                type: props.route.params.data.type,
+                name: fundData.name,
+                lumpsum : {amount: lumpsum},
+                sip: {amount: sip, step_sip: stepSIP},
+                // lumpsum: activeTab == 1 ? null : { amount: lumpsum },
+                // sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
+                sip_dates: fundData.sip_dates
+            };
+            navigation.navigate('invest', {
+                from: 'mf',
+                data: data, 
+                mandate_status: mandateStatus
+            });
         }
     }
 
@@ -153,7 +171,7 @@ export default function DirectInvestment(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api, 'response |', response);
+            console.log(api, 'response |', response, params);
             if (response.status_code == 200) {
                 let { data } = response;
 
@@ -169,9 +187,11 @@ export default function DirectInvestment(props) {
                     type: props.route.params.data.type,
                     image: data.image,
                     nav: data.nav,
-                    sip_dates: sip_dates_format
+                    sip_dates: sip_dates_format,
+                    min_investments: data.min_investment
                 };
                 setFundData(mf_data);
+                setMandateStatus(data.mandate_status);
             }
             setScreenLoading(false);
         } catch (error) {
@@ -237,76 +257,66 @@ export default function DirectInvestment(props) {
                                 </View>
 
                                 {/*  select tab bar  */}
-                                {/* <View style={[Styles.marginVertical16]}>
-                                <CustomTab activeTab={activeTab}
-                                    data={TABS_DATA}
-                                    disabled={screenLoading}
-                                    onSelectTab={_handleSelectTab} />
-                            </View> */}
-
-                                <View style={[Styles.padding16]}>
-                                    {/* <Text style={[Styles.fontSize14, Styles.alignSelfCenter, Styles.lineHeight20, Styles.textAlignCenter, Styles.paddingBottom8, Styles.manropeSemiBold, Styles.colorBlackTheme]}>
-                                    Lumpsum
-                                </Text> */}
-                                    {
-                                        // activeTab == 1 ? (
-
-                                        //     // sip
-                                        //     <View>
-                                        //         <AmountTextInput label='SIP amount'
-                                        //             labelColor={COLORS.THEME_BLACK}
-                                        //             placeHolder='5,000'
-                                        //             value={sip}
-                                        //             error={sipError}
-                                        //             inputRef={sipRef}
-                                        //             keyboardType={'number-pad'}
-                                        //             maxLength={7}
-                                        //             returnKeyType={'done'}
-                                        //             isMandatory={true}
-                                        //             onSubmitEditing={() => sipRef.current.blur()}
-                                        //             onChangeText={(value) => {
-                                        //                 setSip(value);
-                                        //             }} />
-
-                                        //         {/* SIP slider */}
-                                        //         <View style={[Styles.rowCenter]}>
-                                        //             <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey, Styles.marginTop16]}>
-                                        //                 Increase my SIP annually
-                                        //                 <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                                        //                     {''} {stepSIP}%
-                                        //                 </Text>
-                                        //             </Text>
-                                        //         </View>
-                                        //         <Slider min={stepSIPSlider['min']}
-                                        //             max={stepSIPSlider['max']}
-                                        //             values={[stepSIP]}
-                                        //             step={1}
-                                        //             type={3}
-                                        //             sliderLength={CONSTANTS.Width328}
-                                        //             onValuesChange={(value) => _handleSlider(value)} />
-                                        //     </View>
-                                        // ) :
-                                        (
-
-                                            // lumpsum
-                                            <AmountTextInput label='Lumpsum amount'
-                                                labelColor={COLORS.THEME_BLACK}
-                                                placeHolder='5,000'
-                                                value={lumpsum}
-                                                error={lumpsumError}
-                                                inputRef={lumpsumRef}
-                                                keyboardType={'number-pad'}
-                                                maxLength={7}
-                                                returnKeyType={'done'}
-                                                isMandatory={true}
-                                                onSubmitEditing={() => lumpsumRef.current.blur()}
-                                                onChangeText={(value) => {
-                                                    setLumpsum(value);
-                                                }} />
-                                        )
-                                    }
+                                <View style={[Styles.marginVertical16]}>
+                                    <CustomTab activeTab={activeTab}
+                                        data={TABS_DATA}
+                                        disabled={screenLoading}
+                                        onSelectTab={_handleSelectTab} />
                                 </View>
 
+                                {
+                                    (data.available_investments.sip_invest == true && activeTab == 1) &&
+                                    <View style={[Styles.padding16]}>
+                                        <AmountTextInput label='SIP amount'
+                                            labelColor={COLORS.THEME_BLACK}
+                                            placeHolder='5,000'
+                                            value={sip}
+                                            error={sipError}
+                                            inputRef={sipRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={7}
+                                            returnKeyType={'done'}
+                                            isMandatory={true}
+                                            onSubmitEditing={() => sipRef.current.blur()}
+                                            onChangeText={(value) => {
+                                                setSip(value);
+                                            }} />
+                                        <View style={[Styles.rowCenter]}>
+                                            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorGunSmokeGrey, Styles.marginTop16]}>
+                                                Increase my SIP annually
+                                                <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                    {''} {stepSIP}%
+                                                </Text>
+                                            </Text>
+                                        </View>
+                                        <Slider min={stepSIPSlider['min']}
+                                            max={stepSIPSlider['max']}
+                                            values={[stepSIP]}
+                                            step={1}
+                                            type={3}
+                                            sliderLength={CONSTANTS.Width328}
+                                            onValuesChange={(value) => _handleSlider(value)} />
+                                    </View>
+                                }
+                                {
+                                    (data.available_investments.lumpsum_invest == true && activeTab == 2) &&
+                                    <View style={[Styles.padding16]}>
+                                        <AmountTextInput label='Lumpsum amount'
+                                            labelColor={COLORS.THEME_BLACK}
+                                            placeHolder='5,000'
+                                            value={lumpsum}
+                                            error={lumpsumError}
+                                            inputRef={lumpsumRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={7}
+                                            returnKeyType={'done'}
+                                            isMandatory={true}
+                                            onSubmitEditing={() => lumpsumRef.current.blur()}
+                                            onChangeText={(value) => {
+                                                setLumpsum(value);
+                                            }} />
+                                    </View>
+                                }
 
                             </ScrollView>
                             <View style={[Styles.margin16]}>

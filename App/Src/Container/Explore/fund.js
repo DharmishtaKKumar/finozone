@@ -47,8 +47,6 @@ export default function Fund(props) {
     const [endReached, setEndReached] = useState(false);
     const [fundsList, setFundsList] = useState([]);
     const [filtersLength, setFiltersLength] = useState(0);
-    const [searchAmc, setSearchAmc] = useState(null);
-    const [amcFundList, setAmcFundList] = useState([]);
 
     useEffect(() => {
         _getFilterData();
@@ -61,7 +59,6 @@ export default function Fund(props) {
             let selected_amcs = filter_data.amc_code;
             let is_categories_changed = _isDifferentArrays(selected_categories, categorySelections);
             let is_amcs_changed = _isDifferentArrays(selected_amcs, fundHouseSelections);
-            setAmcFundList([]);
             setSearchResults([]);
             setSearchQuery(null);
             if (is_categories_changed || is_amcs_changed) {
@@ -77,14 +74,6 @@ export default function Fund(props) {
         });
         return subscribe;
     }, [isFocused]);
-
-    useEffect(() => {
-        if (searchAmc != null && searchAmc.length != 0) {
-            _amcSearch();
-        } else if (searchAmc == null || searchAmc == '') {
-            setAmcFundList([]);
-        }
-    }, [searchAmc]);
 
     useEffect(() => {
         if (initialRender.current == false) {
@@ -109,7 +98,7 @@ export default function Fund(props) {
 
     useEffect(() => {
         _handleSearchFund();
-    }, [searchQuery, searchAmc]);
+    }, [searchQuery]);
 
     // function to check the filter changes
     function _isDifferentArrays(arr1, arr2) {
@@ -149,19 +138,10 @@ export default function Fund(props) {
             setSearchResults([]);
         } else if (searchQuery != null && searchQuery.length != 0) {
             _getFundsList(true);
-        } else if (searchAmc == null) {
-            setAmcFundList([]);
-        } else if (searchAmc != null && searchAmc == '') {
-            console.log('2');
-            setSearchAmc([]);
-            setAmcFundList([]);
-        } else if (searchAmc != null || searchAmc.length != 0) {
-            console.log('1');
-            _amcSearch();
         } else {
             setSearchResults([]);
         }
-    }, [searchQuery, searchRef.current, searchAmc]);
+    }, [searchQuery, searchRef.current]);
 
     // handling the pagination
     const _handlepagination = () => {
@@ -177,26 +157,26 @@ export default function Fund(props) {
     }
 
     // API - api to get the amc search 
-    const _amcSearch = async () => {
-        let is_get = false;
-        let api = 'amc/search';
-        let params = {
-            search_text: searchAmc
-        };
-        try {
-            setFilterLoading(true);
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                setAmcFundList(response.data.data.amc);
-            } else if (response.status_code == 400) {
-                console.log('error');
-            }
-            setFilterLoading(false);
-        } catch (error) {
-            setFilterLoading(false);
-            // console.log(api + ' error |', error);
-        }
-    }
+    // const _amcSearch = async () => {
+    //     let is_get = false;
+    //     let api = 'amc/search';
+    //     let params = {
+    //         search_text: searchAmc
+    //     };
+    //     try {
+    //         setFilterLoading(true);
+    //         let response = await Service(is_get, api, params);
+    //         if (response.status_code == 200) {
+    //             setAmcFundList(response.data.data.amc);
+    //         } else if (response.status_code == 400) {
+    //             console.log('error');
+    //         }
+    //         setFilterLoading(false);
+    //     } catch (error) {
+    //         setFilterLoading(false);
+    //         // console.log(api + ' error |', error);
+    //     }
+    // }
 
     // API - api to get the filter data
     const _getFilterData = async () => {
@@ -302,12 +282,11 @@ export default function Fund(props) {
                         scrollEnabled={searchQuery != null ? false : true}>
 
                         {/* search button */}
-                        <View style={[Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.position, amcFundList.length > 0 && Styles.activeZindex]}>
+                        <View style={[Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.position, searchResults.length > 0 && Styles.activeZindex]}>
                             <View style={[Styles.paddingBottom16]}>
                                 <SearchTextInput value={searchQuery}
-                                    onChange={(val) => setSearchAmc(val)}
-                                    // list={searchResults}
-                                    list={amcFundList}
+                                    onChange={(val) => setSearchQuery(val)}
+                                    list={searchResults}
                                     onPressFund={_handleFund} />
                             </View>
                         </View>

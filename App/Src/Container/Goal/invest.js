@@ -46,7 +46,7 @@ export default function Invest(props) {
 
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
-    const [from, setFrom] = useState(props.route.params.from);
+    const [investFrom, setInvestFrom] = useState(props.route.params.from);
     const [paymentId, setPaymentId] = useState(RADIO_DATA[0].id);
     const [investData, setInvestData] = useState({});
     const [timer, setTimer] = useState(30);
@@ -65,10 +65,11 @@ export default function Invest(props) {
     const [amountType, setAmountType] = useState('');
     const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
     const [modalVisible, setModalVisible] = useState(false);
-
+    
     useEffect(() => {
-        console.log('from', from);
-    }, [props.route.params.from])
+        setInvestFrom(props.route.params.from);
+    }, [props.route.params.from]);
+
     useEffect(() => {
         let today = new Date();
         let date_today = today.getDate();
@@ -92,7 +93,7 @@ export default function Invest(props) {
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             setMandateStatus(false);
-            if (from == 'goal') {
+            if (investFrom == 'goal') {
                 if (props.route.params.data.type == null) {
                     _getInvestmentSummary();
                 } else {
@@ -119,6 +120,7 @@ export default function Invest(props) {
                     }
                 }
             } else {
+                _getMfOtp();
                 let invest_data = {
                     name: props.route.params.data.name,
                     id: props.route.params.data.id,
@@ -143,6 +145,7 @@ export default function Invest(props) {
         return unsubscribe;
     }, [navigation]);
 
+
     useEffect(() => {
         // setInvestData(props.route.params.data);
         if (investData.sip != null && investData.lumpsum != null) {
@@ -162,7 +165,7 @@ export default function Invest(props) {
     }, [timer]);
 
     useEffect(() => {
-        if (from == 'mf') {
+        if (investFrom == 'mf') {
             return;
         }
         switch (investData.investment_style_id) {
@@ -196,7 +199,7 @@ export default function Invest(props) {
     useEffect(() => {
         if (mandateStatus == true) {
             let params = {
-                type: from == 'goal' ? 'Goal' : 'MF'
+                type: investFrom == 'goal' ? 'Goal' : 'MF'
             }
             _sendAuthenticationOtp(params);
         }
@@ -225,7 +228,7 @@ export default function Invest(props) {
 
     //handling close invest modal
     const _closeModal = () => {
-        let type = from;
+        let type = investFrom;
         setModalVisible(false);
         if (type == 'goal') {
             navigation.navigate('life-goals');
@@ -245,7 +248,7 @@ export default function Invest(props) {
         setTimer(30);
         // _getOTP(true);
         let params = {
-            type: from == 'goal' ? 'Goal' : 'MF'
+            type: investFrom == 'goal' ? 'Goal' : 'MF'
         }
         let otp_response = await _sendAuthenticationOtp(params);
         if (otp_response.status == true) {
@@ -278,15 +281,35 @@ export default function Invest(props) {
     const _validateFields = () => {
         if (otp.length == 0) {
             setOtpError('Please enter otp');
-            otpRef.current.focus();
+            // otpRef.current.focus();
             return false;
         }
         if (otp.length != 4) {
             setOtpError('Otp must be of 4 digit');
-            otpRef.current.focus();
+            // otpRef.current.focus();
             return false;
         }
         return true;
+    }
+
+    //API - to get the otp for mf fund invest 
+    const _getMfOtp = async () => {
+        let is_get = true;
+        let api = 'mf/generate-2fa';
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api,'response --->', response);
+            
+            if (response.status_code == 200) {
+            Toast.show({ type: 'success', text1: 'OTP is send successfully' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log(api + ' error |', error);
+        }
     }
 
     // API - investment summary api
@@ -346,7 +369,7 @@ export default function Invest(props) {
         //     setModalVisible(true);
         // }
         if (is_valid == true) {
-            let api = from == 'goal' ? 'goal/invest' : 'mf/invest';
+            let api = investFrom == 'goal' ? 'goal/invest' : 'mf/invest';
             let is_get = false;
             let params = {
                 type: props.route.params.data.type,
@@ -363,7 +386,7 @@ export default function Invest(props) {
                 }
             }
 
-            if (from == 'goal') {
+            if (investFrom == 'goal') {
                 params.goal_id = investData.id
                 if (investData.sip != null) {
                     params.sip = {
@@ -389,22 +412,21 @@ export default function Invest(props) {
                 console.log(' response |', params, JSON.stringify(response));
                 if (response.status_code == 200) {
                     setModalVisible(true);
-                    // let payment_url = response.data.payment_url;
-                    // if (payment_url != null && payment_url.length != 0) {
-                    //     navigation.navigate('webview', {
-                    //         url: payment_url,
-                    //         title: 'Payment',
-                    //         type: 3,
-                    //         from: from,
-                    //         paramsData: params,
-                    //         amountType: amountType
-                    //     });
-                    // }
+                    let payment_url = response.data.payment_url;
+                    if (payment_url != null && payment_url.length != 0) {
+                        navigation.navigate('webview', {
+                            url: payment_url,
+                            title: 'Payment',
+                            type: 3,
+                            from: investFrom,
+                            paramsData: params,
+                            amountType: amountType
+                        });
+                    }
                     setApiLoading(false);
                 } else {
-                     setModalVisible(true);
-                     console.log('failure');
-                    // Toast.show({ type: 'failure', text1: response.message });
+                    // setModalVisible(true);
+                    Toast.show({ type: 'failure', text1: response.message });
                     setApiLoading(false);
                 }
             } catch (error) {
@@ -437,7 +459,7 @@ export default function Invest(props) {
                             url: response.data.mandate_url,
                             title: 'Create Mandate',
                             type: 1,
-                            from: from,
+                            from: investFrom,
                             paramsData: investData
                         });
                     } else {
@@ -555,7 +577,7 @@ export default function Invest(props) {
 
                                 {/* investment style */}
                                 {
-                                    from == 'goal' &&
+                                    investFrom == 'goal' &&
                                     <View style={[Styles.marginTop16, Styles.padding16, Styles.borderRadius8, Styles.rowSpaceCenter, Styles.borderWidth1, { borderColor: investColor }]}>
                                         <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
                                             Investment style
