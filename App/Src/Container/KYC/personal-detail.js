@@ -23,6 +23,7 @@ import { _getAge } from "../../../Helper/converter";
 import { Service } from "../../../Service";
 import { _getSignupProgress, _getGeneralData } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
+import { PhoneTextInput } from "../../Components/FormElement";
 
 export default function PersonalDetail() {
 
@@ -34,6 +35,7 @@ export default function PersonalDetail() {
     const panRef = useRef();
     const dateOfBirthRef = useRef();
     const emailRef = useRef();
+    const phoneRef = useRef();
 
     // useState declarations
     const [apiLoading, setApiLoading] = useState(false);
@@ -45,6 +47,8 @@ export default function PersonalDetail() {
     const [nameError, setNameError] = useState('');
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
+    const [phone, setPhone] = useState('');
+    const [phoneError, setPhoneError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [minorStatus, setMinorStatus] = useState(false);
@@ -84,12 +88,24 @@ export default function PersonalDetail() {
     }, [panNumber]);
 
     useEffect(() => {
+        setPhoneError('');
+    }, [phone]);
+
+    useEffect(() => {
         setEmailError('');
     }, [email]);
 
     useEffect(() => {
         setGenderIdError('');
     }, [genderId]);
+
+    //handling phone number
+    const _handlePhone = (value) => {
+        if (value.length == 10) {
+            phoneRef.current.blur();
+        }
+        setPhone(value);
+    };
 
     // updating signup progress details
     const _updateDetails = async () => {
@@ -138,16 +154,17 @@ export default function PersonalDetail() {
     // validating all the fields
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
-        if (name.length == 0) {
-            setNameError('Name is required');
-            nameRef.current.focus();
-            return false;
-        }
-        if (/^[a-zA-Z .]+$/.test(name) == false) {
-            setNameError('Enter a valid name')
-            nameRef.current.focus();
-            return false;
-        }
+        let phone_regex = /^[6-9]\d{9}$/gi;
+        // if (name.length == 0) {
+        //     setNameError('Name is required');
+        //     nameRef.current.focus();
+        //     return false;
+        // }
+        // if (/^[a-zA-Z .]+$/.test(name) == false) {
+        //     setNameError('Enter a valid name')
+        //     nameRef.current.focus();
+        //     return false;
+        // }
         if (panNumber.length == 0) {
             setPanNumberError('PAN number is required');
             panRef.current.focus();
@@ -163,18 +180,30 @@ export default function PersonalDetail() {
             panRef.current.focus();
             return false;
         }
-        if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth is required');
+        if (phone.length == 0) {
+            setPhoneError('Mobile number is required');
             return false;
         }
-        if (genderId == null) {
-            setGenderIdError('Gender is required');
+        if (phone.length != 10) {
+            setPhoneError('Enter a valid mobile number');
             return false;
         }
-        if (minorStatus == true) {
-            setDateOfBirthError('Age must be minimum of 18 years');
+        if (phone_regex.test(phone) == false) {
+            setPhoneError('Enter a valid mobile number');
             return false;
         }
+        // if (dateOfBirth.length == 0) {
+        //     setDateOfBirthError('Date of birth is required');
+        //     return false;
+        // }
+        // if (genderId == null) {
+        //     setGenderIdError('Gender is required');
+        //     return false;
+        // }
+        // if (minorStatus == true) {
+        //     setDateOfBirthError('Age must be minimum of 18 years');
+        //     return false;
+        // }
         if (email.length == 0) {
             setEmailError('Email is required');
             emailRef.current.focus();
@@ -191,36 +220,45 @@ export default function PersonalDetail() {
     // API - api to save the details entered
     const _handlePrimaryButton = async () => {
         const is_valid = validateFields();
-
         if (is_valid == true) {
-            let api = 'kyc/save-personal-data';
-            let isGet = false;
-            let params = {
-                name: name,
-                pan: panNumber,
-                dob: dateOfBirth,
-                email: email,
-                gender_id: genderId
-            }
-
-            try {
-                Keyboard.dismiss();
-                setApiLoading(true);
-                var response = await Service(isGet, api, params);
-                console.log(api + ' response |', response, params);
-                if (response.status_code == 200) {
-                    await _getSignupProgress();
-                    let progress = Store.getState().Reducer.SIGNUP_PROGRESS;
-                    navigation.navigate('addressDetail');
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });
+            navigation.navigate('kyc-status', {
+                kycStatus: 'success',
+                data: {
+                    panNumber : panNumber,
+                    email: email,
+                    phone: phone
                 }
-                setApiLoading(false);
-            } catch (error) {
-                setApiLoading(false);
-                // console.log(api + 'error |', error);
-            }
+            });
         }
+        // if (is_valid == true) {
+        //     let api = 'kyc/save-personal-data';
+        //     let isGet = false;
+        //     let params = {
+        //         name: name,
+        //         pan: panNumber,
+        //         dob: dateOfBirth,
+        //         email: email,
+        //         gender_id: genderId
+        //     }
+
+        //     try {
+        //         Keyboard.dismiss();
+        //         setApiLoading(true);
+        //         var response = await Service(isGet, api, params);
+        //         console.log(api + ' response |', response, params);
+        //         if (response.status_code == 200) {
+        //             await _getSignupProgress();
+        //             let progress = Store.getState().Reducer.SIGNUP_PROGRESS;
+        //             navigation.navigate('addressDetail');
+        //         } else {
+        //             Toast.show({ type: 'failure', text1: response.message });
+        //         }
+        //         setApiLoading(false);
+        //     } catch (error) {
+        //         setApiLoading(false);
+        //         // console.log(api + 'error |', error);
+        //     }
+        // }
     };
 
     return (
@@ -228,7 +266,7 @@ export default function PersonalDetail() {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} 
+            <StatusBar barStyle={'dark-content'}
                 backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
@@ -257,9 +295,9 @@ export default function PersonalDetail() {
                                 overScrollMode={'never'}>
 
                                 {/* progress indicator */}
-                                <KYCStepsCard step={1}
+                                {/* <KYCStepsCard step={1}
                                     isKycCompleted={isKycCompleted}
-                                    initialSteps={isInitialStep} />
+                                    initialSteps={isInitialStep} /> */}
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                     Personal details
@@ -271,23 +309,8 @@ export default function PersonalDetail() {
                                     </Text>
                                 </View>
 
-                                {/* name input */}
-                                <CustomTextInput label='Name (Must be same as the PAN)'
-                                    value={name}
-                                    error={nameError}
-                                    inputRef={nameRef}
-                                    isMandatory={true}
-                                    keyboardType={'default'}
-                                    returnKeyType={'next'}
-                                    placeHolder='John Honai'
-                                    autoCapitalize={'words'}
-                                    onSubmitEditing={() => panRef.current.focus()}
-                                    onChangeText={val => {
-                                        setName(val);
-                                    }} />
-
                                 {/* pan card number input */}
-                                <CustomTextInput label='Pan card number'
+                                <CustomTextInput label='PAN'
                                     value={panNumber}
                                     error={panNumberError}
                                     inputRef={panRef}
@@ -302,8 +325,47 @@ export default function PersonalDetail() {
                                         setPanNumber(val);
                                     }} />
 
+                                <PhoneTextInput label={'Enter phone number linked with PAN'}
+                                value={phone}
+                                    isMandatory={true}
+                                    inputRef={phoneRef}
+                                    placeholder={'9876543210'}
+                                    error={phoneError}
+                                    onChangeValue={_handlePhone} />
+
+                                {/* name input */}
+                                {/* <CustomTextInput label='Name (Must be same as the PAN)'
+                                    value={name}
+                                    error={nameError}
+                                    inputRef={nameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'next'}
+                                    placeHolder='John Honai'
+                                    autoCapitalize={'words'}
+                                    onSubmitEditing={() => panRef.current.focus()}
+                                    onChangeText={val => {
+                                        setName(val);
+                                    }} /> */}
+
+                                {/* pan card number input */}
+                                {/* <CustomTextInput label='Pan card number'
+                                    value={panNumber}
+                                    error={panNumberError}
+                                    inputRef={panRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    placeHolder='ANFJS1231J'
+                                    autoCapitalize={'characters'}
+                                    maxLength={10}
+                                    onSubmitEditing={() => panRef.current.blur()}
+                                    onChangeText={val => {
+                                        setPanNumber(val);
+                                    }} /> */}
+
                                 {/* date of birth picker */}
-                                <CustomDatePicker label='Date of birth'
+                                {/* <CustomDatePicker label='Date of birth'
                                     type={1}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
@@ -313,15 +375,15 @@ export default function PersonalDetail() {
                                     icon={'calendar'}
                                     placeHolder='DD-MM-YYYY'
                                     maxDate={maxDate}
-                                    onConfirm={_handleUpdateDOB} />
+                                    onConfirm={_handleUpdateDOB} /> */}
 
                                 {/* gender selection */}
-                                <RadioGroup data={genderData}
+                                {/* <RadioGroup data={genderData}
                                     isMandatory={true}
                                     label={'Gender'}
                                     selectedId={genderId}
                                     error={genderIdError}
-                                    onChange={_handleGenderSelection} />
+                                    onChange={_handleGenderSelection} /> */}
 
                                 {/* email Id input */}
                                 <CustomTextInput label='Email ID'
@@ -338,15 +400,25 @@ export default function PersonalDetail() {
                                         setEmail(val);
                                     }} />
 
-                                {
+                                {/* {
                                     isEmailVerified == false &&
                                     <Text numberOfLines={2}
                                         style={[Styles.manropeRegular, Styles.colorSecondary, Styles.fontSize12, Styles.lineHeight18]}>
                                         We will send an OTP to the email for the verification purpose.
                                     </Text>
-                                }
+                                } */}
 
                                 {/* fixed height to avoid button from blocking */}
+
+                                <View style={[Styles.row, Styles.center, Styles.backgroundColorDarkerGreen, Styles.paddingVertical12, Styles.paddingHorizontal20, Styles.borderRadius8]}>
+                                    <Icon name={'confirm'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.WHITE}
+                                        style={[Styles.paddingRight8]} />
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.manropeMedium, Styles.colorWhite, Styles.flexOne]}>
+                                        To proceed, you'll be redirected to the NSE account opening process. This step is required to start investing through our platform.
+                                    </Text>
+                                </View>
                                 <View style={[Styles.marginBottom16]} />
                             </ScrollView>
 

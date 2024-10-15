@@ -154,6 +154,7 @@ export default {
   Width130: width * (130 / 360),
   Width132: width * (132 / 360),
   Width133: width * (133 / 360),
+  Width134: width * (134 / 360),
   Width136: width * (136 / 360),
   Width138: width * (138 / 360),
   Width141: width * (141 / 360),

@@ -256,6 +256,9 @@ export default StyleSheet.create({
   backgroundColorWhite: {
     backgroundColor: COLOURS.WHITE,
   },
+  backgroundColorDarkerGreen: {
+    backgroundColor: COLOURS.DARKER_GREEN,
+  },
   backgroundColorWhiteSmoke: {
     backgroundColor: COLOURS.WHITE_SMOKE,
   },
@@ -760,6 +763,9 @@ export default StyleSheet.create({
   },
   colorBlackTheme: {
     color: COLOURS.THEME_BLACK,
+  },
+  colorLightishBlack: {
+    color: COLOURS.LIGHTISH_BLACK,
   },
   colorLightBlack: {
     color: COLOURS.LIGHT_BLACK,
@@ -1899,6 +1905,9 @@ export default StyleSheet.create({
   },
   Width133: {
     width: CONSTANTS.Width133,
+  },
+  Width134: {
+    width: CONSTANTS.Width134,
   },
   Width132: {
     width: CONSTANTS.Width132,

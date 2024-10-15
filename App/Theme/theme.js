@@ -310,6 +310,9 @@ export default StyleSheet.create({
     backgroundColorWhite: {
         ...BASE.backgroundColorWhite,
     },
+    backgroundColorDarkerGreen: {
+        ...BASE.backgroundColorDarkerGreen,
+    },
     backgroundColorWhiteSmoke: {
         ...BASE.backgroundColorWhiteSmoke,
     },
@@ -831,6 +834,9 @@ export default StyleSheet.create({
     },
     colorBlackTheme: {
         ...BASE.colorBlackTheme,
+    },
+    colorLightishBlack: {
+        ...BASE.colorLightishBlack,
     },
     colorLightBlack: {
         ...BASE.colorLightBlack,
@@ -1891,6 +1897,9 @@ export default StyleSheet.create({
     },
     Width133: {
         ...BASE.Width133,
+    },
+    Width134: {
+        ...BASE.Width134,
     },
     Width146: {
         ...BASE.Width146,

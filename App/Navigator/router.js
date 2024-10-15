@@ -29,6 +29,7 @@ import { DirectInvestment, Fund, FundDetail } from '../Src/Container/Explore';
 import { Invest, LifeGoals, Retirement, House, DreamCar, Education, EmergencyFund, Custom, InvestMoreGoal } from '../Src/Container/Goal';
 import DrawerContent from './Drawer/drawer-content';
 import { OrderDetail, Orders } from '../Src/Container/Order';
+import { KycPersonalDetailStatus } from '../Src/Components/KYC_status';
 import { AddressDetail, BankDetail, Documents, IpvVideo, PersonalDetail } from '../Src/Container/KYC';
 import { Profile, UpdateBank } from '../Src/Container/Profile';
 import { EditSip, Sip } from '../Src/Container/Sip';
@@ -224,6 +225,12 @@ function SignedIn() {
                 }} />
             <Stack.Screen name='orders'
                 component={Orders}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='kyc-status'
+                component={KycPersonalDetailStatus}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

@@ -78,13 +78,6 @@ const Home = () => {
         return unSubscribe;
     }, [navigation, USER_TOKEN]);
 
-    useEffect(() => {
-        if (USER_TOKEN == null) {
-            _getHomeData();
-            _homeBanner();
-        }
-    }, [USER_TOKEN]);
-
     // permission check
     const _checkPermission = async () => {
         let permission_check = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
@@ -167,7 +160,7 @@ const Home = () => {
             var response = await Service(is_get, api, params);
 
             console.log(api, 'response |', JSON.stringify(response));
-            
+
             if (response.status_code == 200) {
                 setHomeData(response.data);
                 setGoalsList(response.data.goal);
@@ -189,16 +182,16 @@ const Home = () => {
 
     //API - to get the banner data
     const _homeBanner = async () => {
-        let api ='home/get-banners';
+        let api = 'home/get-banners';
         let is_get = true;
-        let params = null ;
+        let params = null;
 
         try {
             var response = await Service(is_get, api, params);
             console.log('banner response -->', response);
             if (response.status_code == 200) {
                 setHomeBanner(response.data);
-            }else {
+            } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
             setScreenLoading(false);
