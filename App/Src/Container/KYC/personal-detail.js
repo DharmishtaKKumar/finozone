@@ -39,7 +39,7 @@ export default function PersonalDetail() {
 
     // useState declarations
     const [apiLoading, setApiLoading] = useState(false);
-    const [screenLoading, setScreenLoading] = useState(true);
+    const [screenLoading, setScreenLoading] = useState(false);
     const [isKycCompleted, setIsKycCompleted] = useState(null);
     const [isInitialStep, setIsInitialStep] = useState(false);
     const [maxDate, setMaxDate] = useState('');
@@ -47,8 +47,7 @@ export default function PersonalDetail() {
     const [nameError, setNameError] = useState('');
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
-    const [phone, setPhone] = useState('');
-    const [phoneError, setPhoneError] = useState('');
+    const [phone, setPhone] = useState('8989898989');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [minorStatus, setMinorStatus] = useState(false);
@@ -88,10 +87,6 @@ export default function PersonalDetail() {
     }, [panNumber]);
 
     useEffect(() => {
-        setPhoneError('');
-    }, [phone]);
-
-    useEffect(() => {
         setEmailError('');
     }, [email]);
 
@@ -99,17 +94,10 @@ export default function PersonalDetail() {
         setGenderIdError('');
     }, [genderId]);
 
-    //handling phone number
-    const _handlePhone = (value) => {
-        if (value.length == 10) {
-            phoneRef.current.blur();
-        }
-        setPhone(value);
-    };
 
     // updating signup progress details
     const _updateDetails = async () => {
-        setScreenLoading(true);
+        setScreenLoading(false);
         let general_data = await _getGeneralData();
         if (general_data.status == true) {
             setGenderData(general_data.data.genders);
@@ -180,18 +168,6 @@ export default function PersonalDetail() {
             panRef.current.focus();
             return false;
         }
-        if (phone.length == 0) {
-            setPhoneError('Mobile number is required');
-            return false;
-        }
-        if (phone.length != 10) {
-            setPhoneError('Enter a valid mobile number');
-            return false;
-        }
-        if (phone_regex.test(phone) == false) {
-            setPhoneError('Enter a valid mobile number');
-            return false;
-        }
         // if (dateOfBirth.length == 0) {
         //     setDateOfBirthError('Date of birth is required');
         //     return false;
@@ -224,7 +200,7 @@ export default function PersonalDetail() {
             navigation.navigate('kyc-status', {
                 kycStatus: 'success',
                 data: {
-                    panNumber : panNumber,
+                    panNumber: panNumber,
                     email: email,
                     phone: phone
                 }
@@ -260,6 +236,7 @@ export default function PersonalDetail() {
         //     }
         // }
     };
+    
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -326,12 +303,11 @@ export default function PersonalDetail() {
                                     }} />
 
                                 <PhoneTextInput label={'Enter phone number linked with PAN'}
-                                value={phone}
+                                    value={phone}
+                                    editable={false}
                                     isMandatory={true}
                                     inputRef={phoneRef}
-                                    placeholder={'9876543210'}
-                                    error={phoneError}
-                                    onChangeValue={_handlePhone} />
+                                    onChangeStatus={false} />
 
                                 {/* name input */}
                                 {/* <CustomTextInput label='Name (Must be same as the PAN)'
@@ -410,7 +386,7 @@ export default function PersonalDetail() {
 
                                 {/* fixed height to avoid button from blocking */}
 
-                                <View style={[Styles.row, Styles.center, Styles.backgroundColorDarkerGreen, Styles.paddingVertical12, Styles.paddingHorizontal20, Styles.borderRadius8]}>
+                                <View style={[Styles.row, Styles.center, Styles.backgroundColorDarkerGreen, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.borderRadius8]}>
                                     <Icon name={'confirm'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.WHITE}
@@ -424,7 +400,7 @@ export default function PersonalDetail() {
 
                             {/* primary button */}
                             <View style={[Styles.padding16]}>
-                                <PrimaryButton label={'Continue'}
+                                <PrimaryButton label={'Continue to NSE'}
                                     loading={apiLoading}
                                     type={2}
                                     onPress={_handlePrimaryButton} />

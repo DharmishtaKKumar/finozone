@@ -38,9 +38,9 @@ const Home = () => {
 
     // useSelector variables
     const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
-
+    
     // useStates declaration
-    const [screenLoading, setScreenLoading] = useState(false);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [homeData, setHomeData] = useState({});
     const [goalsList, setGoalsList] = useState([]);
     const [investmentData, setInvestmentData] = useState(null);
@@ -50,8 +50,7 @@ const Home = () => {
     const [bannerIndex, setBannerIndex] = useState(0);
     const [notificationCount, setNotificationCount] = useState(0);
     const [kyc, setKyc] = useState({});
-    const [homeHomeBanner, setHomeBanner] = useState({});
-
+    // const [homeHomeBanner, setHomeBanner] = useState({});
 
     useEffect(() => {
         SplashScreen.hide();
@@ -66,17 +65,24 @@ const Home = () => {
 
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
-            if (USER_TOKEN != null) {
-                _getHomeData();
-                _homeBanner();
-                _getProfile();
-                if (Platform.OS == 'android') {
-                    _checkPermission();
-                }
+        if (USER_TOKEN != null) {
+            _getHomeData();
+                // _homeBanner();
+            _getProfile();
+            if (Platform.OS == 'android') {
+                _checkPermission();
             }
-        });
+        }
+    });
         return unSubscribe;
     }, [navigation, USER_TOKEN]);
+
+    useEffect(() => {
+        if (USER_TOKEN == null) {
+            _getHomeData();
+            // _homeBanner();
+        }
+    }, [USER_TOKEN]);
 
     // permission check
     const _checkPermission = async () => {
@@ -100,8 +106,6 @@ const Home = () => {
     // handling navigation
     const _handleGoalPress = async (id, screen) => {
         let user_status = await _getProfile();
-        // console.log('user_status || ', user_status);
-
         if (user_status.status == true) {
             navigation.navigate(screen, { goal_id: id });
         } else {
@@ -181,25 +185,25 @@ const Home = () => {
     };
 
     //API - to get the banner data
-    const _homeBanner = async () => {
-        let api = 'home/get-banners';
-        let is_get = true;
-        let params = null;
+    // const _homeBanner = async () => {
+    //     let api = 'home/get-banners';
+    //     let is_get = true;
+    //     let params = null;
 
-        try {
-            var response = await Service(is_get, api, params);
-            console.log('banner response -->', response);
-            if (response.status_code == 200) {
-                setHomeBanner(response.data);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-            setScreenLoading(false);
-        } catch (error) {
-            // console.log(api + ' error |', error);
-            setScreenLoading(false);
-        }
-    }
+    //     try {
+    //         var response = await Service(is_get, api, params);
+    //         console.log('banner response -->', response);
+    //         if (response.status_code == 200) {
+    //             setHomeBanner(response.data);
+    //         } else {
+    //             Toast.show({ type: 'failure', text1: response.message });
+    //         }
+    //         setScreenLoading(false);
+    //     } catch (error) {
+    //         // console.log(api + ' error |', error);
+    //         setScreenLoading(false);
+    //     }
+    // }
 
     // API - api to send the notification player id to backend
     const _savePlayerId = async () => {

@@ -13,9 +13,9 @@ import { View, Text, TextInput, TouchableOpacity, Platform, KeyboardAvoidingView
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
 export default function PhoneTextInput(props) {
-    
+
     // useState variables
-    const [value, setValue] = useState(props.value? props.value : '');
+    const [value, setValue] = useState(props.value ? props.value : '');
     const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
     useEffect(() => {
@@ -39,8 +39,10 @@ export default function PhoneTextInput(props) {
     }, []);
 
     useEffect(() => {
-        props.onChangeValue(value);
-    }, [value])
+        if (props.onChangeStatus == true) {
+            props.onChangeValue(value);
+        }
+    }, [value]);
 
     return (
         <View>
@@ -57,7 +59,7 @@ export default function PhoneTextInput(props) {
             }
             <View style={[Styles.backgroundColorWhite, Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorLiteDarkGreyish]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    disabled={props.editable == true}
+                    disabled={props.editable}
                     style={[Styles.borderRadius5, Styles.row, Styles.center]}
                     onPress={() => props.onPressIcon ? props.onPressIcon() : null}>
 
@@ -76,18 +78,20 @@ export default function PhoneTextInput(props) {
                         style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne, Styles.paddingRight24, Styles.height56]}
                         ref={props.inputRef}
                         maxLength={10}
+                        editable={props.editable}
                         keyboardType={'number-pad'}
                         returnKeyType={'done'}
                         cursorColor={COLORS.PRIMARY_COLOR}
                         placeholder={props.placeholder}
                         placeholderTextColor={COLORS.LIGHT_SILVER}
                         autoFocus={false}
+                        onChangeStatus={props.onChangeStatus}
                         onChangeText={(val) => setValue(val)} />
                 </TouchableOpacity>
             </View>
             <View style={[Styles.height24]}>
                 {
-                    props.error.length != 0 &&
+                    props.error && props.error.length != 0 &&
                     <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
                         numberOfLines={1}>
                         {'* '}{props.error}

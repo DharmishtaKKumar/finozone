@@ -310,11 +310,6 @@ export default function Portfolio() {
     // API - get dashboard
     async function _getDashboard() {
 
-        
-        setPortfolio(PORTFOLIO_DATA);
-        setScreenLoader(false);
-        return;
-
         let get = true;
         let api = 'dashboard/get';
         let params = null;
@@ -339,16 +334,6 @@ export default function Portfolio() {
 
     // API - get holdings of selected type
     async function _getDashboardHoldings() {
-        if (holdingsTypeId == null) {
-            setHoldingData(ALL_DATA);
-        } else if (holdingsTypeId == 1) {
-            setHoldingData(GOAL_DATA);
-        } else {
-            setHoldingData(MF_DATA);
-        }
-        setHoldingsLoader(false);
-        
-        return;
 
         let get = false;
         let api = 'dashboard/holdings';
@@ -359,7 +344,7 @@ export default function Portfolio() {
         try {
             setHoldingsLoader(true);
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHoldingData(response.data);
             } else if (response.status_code == 400) {
@@ -574,7 +559,7 @@ export default function Portfolio() {
                                                                     <View style={[Styles.marginVertical16, Styles.center]}>
                                                                         <ListEmptyComponent
                                                                             image={require("../../../Assets/images/empty.png")}
-                                                                            text='No result found'
+                                                                            text='No data found'
                                                                             description='There is nothing to show right now ' />
                                                                     </View>
                                                                 )

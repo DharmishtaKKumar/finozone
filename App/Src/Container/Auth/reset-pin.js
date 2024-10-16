@@ -134,9 +134,11 @@ export default function ForgotPin(props) {
                             {/* phone input */}
                             <PhoneTextInput label={'Mobile number'}
                                 isMandatory={true}
+                                editable={true}
                                 inputRef={phoneRef}
                                 placeholder={'9876543210'}
                                 error={phoneError}
+                                onChangeStatus={true}
                                 onChangeValue={_handlePhone} />
                         </View>
                     </View>

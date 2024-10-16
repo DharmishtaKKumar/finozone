@@ -327,15 +327,6 @@ export default function Orders(props) {
     // API - api to get the orders
     const _getOrders = async () => {
 
-        if (selectedTab == 1) {
-            setSectionsData(GOAL_ORDERS);
-        } else {
-            setSectionsData(MF_ORDERS);
-        }
-        setScreenLoading(false);
-
-        return;
-        
         let is_get = false;
         let api = 'order/list';
         let params = {

@@ -50,6 +50,8 @@ export default function DrawerContent({ navigation }) {
 
     // handling logout
     const _logout = async () => {
+        console.log('logout');
+        
         await EncryptedStorage.clear();
         Store.dispatch({ type: 'RESET' });
         await EncryptedStorage.setItem('@NEW_USER', 'true'); // resetting back to introduction screen status

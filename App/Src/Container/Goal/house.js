@@ -85,11 +85,13 @@ export default function House(props) {
     // handling investment style change
     const _handleInvestmentStyleChange = (id) => {
         setInvestmentStyleId(id);
-        if (Object.keys(returnsData).length != 0) {
-            setFundsList(returnsData[id.toString()].fund_list);
-            setReturnsPercentage(returnsData[id.toString()].finvesto);
-            setFdReturnsPercentage(returnsData[id.toString()].fd);
-        }
+        if (returnsData != null) {
+            if (Object.keys(returnsData).length != 0) {
+                setFundsList(returnsData[id.toString()].fund_list);
+                setReturnsPercentage(returnsData[id.toString()].finvesto);
+                setFdReturnsPercentage(returnsData[id.toString()].fd);
+            }
+        }  
     };
 
     // handle slider change
@@ -138,7 +140,7 @@ export default function House(props) {
 
             try {
                 let response = await _setGoalDetails(params);
-                // console.log('response |', JSON.stringify(response));
+                console.log('response |', JSON.stringify(response));
                 if (response.status == true) {
 
                     // first saving the goal data and checking for kyc status and
@@ -179,7 +181,7 @@ export default function House(props) {
 
         try {
             let response = await _getGoalDetails(params);
-            // console.log('response |', JSON.stringify(response));
+            console.log('response |', JSON.stringify(response));
             if (response.status == true) {
                 let data = response.data;
                 let returns = data.returns;

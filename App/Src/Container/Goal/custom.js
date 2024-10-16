@@ -101,10 +101,12 @@ export default function Custom(props) {
     // handling investment style change
     const _handleInvestmentStyleChange = (id) => {
         setInvestmentStyleId(id);
-        if (Object.keys(returnsData).length != 0) {
-            setFundsData(returnsData[id.toString()].fund_list);
-            setReturnsPercentage(returnsData[id.toString()].finvesto);
-            setFdReturnsPercentage(returnsData[id.toString()].fd);
+        if (returnsData != null) {
+            if (Object.keys(returnsData).length != 0) {
+                setFundsData(returnsData[id.toString()].fund_list);
+                setReturnsPercentage(returnsData[id.toString()].finvesto);
+                setFdReturnsPercentage(returnsData[id.toString()].fd);
+            }
         }
     }
 
@@ -154,7 +156,7 @@ export default function Custom(props) {
 
             try {
                 let response = await _setGoalDetails(params);
-                // console.log('valid |', JSON.stringify(response));
+                console.log('valid |', JSON.stringify(response));
                 if (response.status == true) {
 
                     // first saving the goal data and checking for kyc status and

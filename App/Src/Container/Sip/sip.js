@@ -141,16 +141,6 @@ export default function Sip() {
 
     // API - api to get the sip list
     const _getSIPList = async () => {
-
-
-        if ( activeTab == 1){
-            setActiveSIPs(ACTIVE_SIPS);
-        } else {
-            setProcessedSIPs(EXECUTED_SIPS);
-        }
-        setScreenLoading(false);
-        return;
-
         let is_get = true;
         let api = activeTab == 1 ? 'sip/active-list' : 'sip/processed-list';
 

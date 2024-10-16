@@ -39,7 +39,7 @@ export default function GoalCard(props) {
             case 5:
                 props.onPress(id, 'emergencyFundGoal');
                 break;
-            case 15:
+            case 6:
                 props.onPress(id, 'customGoal');
                 break;
             default:

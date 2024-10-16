@@ -191,9 +191,11 @@ export default function SignUp(props) {
                             <PhoneTextInput label={'Mobile number'}
                                 isMandatory={true}
                                 value={phone}
+                                editable={true}
                                 inputRef={phoneRef}
                                 placeholder={'9876543210'}
                                 error={phoneError}
+                                onChangeStatus={true}
                                 onChangeValue={_handlePhone} />
                         </View>
                     </View>

@@ -46,7 +46,6 @@ function InvestmentStyle(props) {
 
     // handling button press
     const _handlePress = (id) => {
-        console.log('djncdjcd', id);
         props.onChange(id);
     }
 

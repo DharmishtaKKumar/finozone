@@ -92,10 +92,12 @@ export default function EmergencyFund(props) {
     //handling investment style change
     const _handleInvestmentStyleChange = (id) => {
         setInvestmentStyleId(id);
-        if (Object.keys(returnsData).length != 0) {
-            setFundsList(returnsData[id.toString()].fund_list);
-            setReturnsPercentage(returnsData[id.toString()].finvesto);
-            setFdReturnsPercentage(returnsData[id.toString()].fd);
+        if (returnsData != null) {
+            if (Object.keys(returnsData).length != 0) {
+                setFundsList(returnsData[id.toString()].fund_list);
+                setReturnsPercentage(returnsData[id.toString()].finvesto);
+                setFdReturnsPercentage(returnsData[id.toString()].fd);
+            }
         }
     }
 
@@ -212,7 +214,8 @@ export default function EmergencyFund(props) {
             }
             setScreenLoading(false);
         } catch (error) {
-            // console.log('goal details error |', error);
+            console.log('goal details error |', error);
+            setScreenLoading(false);
         }
     }
 

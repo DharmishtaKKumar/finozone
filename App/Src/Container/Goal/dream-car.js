@@ -93,10 +93,12 @@ export default function DreamCar(props) {
     // handling investment style change
     const _handleInvestmentStyleChange = (id) => {
         setInvestmentStyleId(id);
-        if (Object.keys(returnsData).length != 0) {
-            setFundsList(returnsData[id].fund_list);
-            setReturnsPercentage(returnsData[id].finvesto);
-            setFdReturnsPercentage(returnsData[id].fd);
+        if (returnsData != null) {
+            if (Object.keys(returnsData).length != 0) {
+                setFundsList(returnsData[id].fund_list);
+                setReturnsPercentage(returnsData[id].finvesto);
+                setFdReturnsPercentage(returnsData[id].fd);
+            }
         }
     }
 

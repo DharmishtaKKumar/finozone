@@ -135,7 +135,6 @@ export default function VerifyOtp(props) {
         try {
             let response = await Service(get, api, params, token);
             console.log(api, 'VERIFY OTP', response, params);
-            
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP has send successfully' })
             } else {

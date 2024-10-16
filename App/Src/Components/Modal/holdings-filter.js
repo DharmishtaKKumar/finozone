@@ -43,8 +43,8 @@ export default function HoldingsFilterModal(props) {
     }
 
     //handling clear 
-    const _clearAll = () => {
-        setSelectedId(null);
+    const _clearAll = (id) => {
+        setSelectedId(id);
     }
 
     //applying filter
@@ -74,7 +74,7 @@ export default function HoldingsFilterModal(props) {
                             Filter
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _clearAll}>
+                            onPress={() => _clearAll(null)}>
                             <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize14, Styles.lineHeight24]}>
                                 Clear all
                             </Text>

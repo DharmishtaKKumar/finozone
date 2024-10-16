@@ -25,7 +25,7 @@ export default function LifeGoals() {
     const navigation = useNavigation();
 
     // useState variables
-    const [loader, setLoader] = useState(false);
+    const [loader, setLoader] = useState(true);
     const [goalsList, setGoalsList] = useState([]);
 
     useEffect(() => {

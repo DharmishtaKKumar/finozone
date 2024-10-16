@@ -9,9 +9,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, StatusBar, Platform, KeyboardAvoidingView, Keyboard, ScrollView } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
-import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
@@ -28,8 +27,12 @@ export default function EditSip(props) {
     const sipRef = useRef();
     const otpRef = useRef();
 
+    //useIsFocused
+    const isFocused = useIsFocused();
+
     // navigation declaration
     const navigation = useNavigation();
+
 
     // useState variables
     const [editData, setEditData] = useState(props.route.params.data);
@@ -46,12 +49,13 @@ export default function EditSip(props) {
     const [modalVisible, setModalVisible] = useState(false);
 
     useEffect(() => {
-        let params = {
-            type: 'Edit SIP'
-        }
-        _sendAuthenticationOtp(params);
-        // _getOTP(false);
-    }, []);
+        const subscribe = navigation.addListener('focus', () => {
+            // _sendAuthenticationOtp('Edit SIP');
+            _handleOTP();
+        });
+        return subscribe;
+    }, [isFocused])
+
 
     // resend timer
     useEffect(() => {
@@ -154,9 +158,8 @@ export default function EditSip(props) {
     }
 
     // API - api to resend the 2fa otp
-    const _handleResendOTP = async () => {
+    const _handleOTP = async () => {
         setTimer(30);
-        // _getOTP(true);
         let params = {
             type: 'Edit SIP'           //   "MF", "Goal"
         }
@@ -176,10 +179,10 @@ export default function EditSip(props) {
             Keyboard.dismiss();
 
             Toast.show({ type: 'success', text1: 'SIP updated successfully' });
-            setTimeout(()=> {
+            setTimeout(() => {
                 navigation.goBack();
             }, 2000);
-            
+
             return;
 
             let is_get = false;
@@ -208,29 +211,6 @@ export default function EditSip(props) {
                 setApiLoading(false);
                 // console.log(api + ' error |', error);
             }
-        }
-    }
-
-    // API - api to get the otp
-    const _getOTP = async (is_resend) => {
-        let api = 'consent/generate-2fa';
-        let is_get = false;
-        let params = {
-            type: 'Edit SIP'           //   "MF", "Goal"
-        }
-
-        try {
-            let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', response, params);
-            if (response.status_code == 200) {
-                if (is_resend == true) {
-                    Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
-                }
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            // console.log(api + ' error |', error);
         }
     }
 
@@ -340,7 +320,7 @@ export default function EditSip(props) {
                         <View style={[Styles.row, Styles.justifyFlexEnd]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={timer > 0}
-                                onPress={() => _handleResendOTP()}>
+                                onPress={() => _handleOTP()}>
                                 <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize14, Styles.lineHeight24]}>
                                     Resend OTP
                                 </Text>
