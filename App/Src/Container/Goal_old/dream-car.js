@@ -18,7 +18,7 @@ import { CustomNavBar } from '../../Components/Header';
 import { AmountTextInput, Slider } from '../../Components/FormElement';
 import { InvestmentStyle, GoalFunds } from '../../Components/Card';
 import { _formatToRupees } from '../../../Helper/converter';
-import { GoalRetrunsChart } from '../../Components/Charts';
+import { GoalReturnsChart } from '../../Components/Charts';
 import { PrimaryButton } from '../../Components/Button';
 import { _checkAuthStatus, _getCorpus, _getFdReturns, _getFinvestoReturns, _getGoalDetails, _getProfile, _setGoalDetails } from '../../../Helper';
 import { ToastView } from '../../Components/Toast';
@@ -344,7 +344,7 @@ export default function DreamCar(props) {
                                 {/* investment value and returns chart */}
                                 {
                                     corpus > 0 &&
-                                    <GoalRetrunsChart data={{
+                                    <GoalReturnsChart data={{
                                         fd: fdValue,
                                         finvesto: targetValue,
                                         corpus: corpus,

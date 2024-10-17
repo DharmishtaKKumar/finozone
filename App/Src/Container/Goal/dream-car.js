@@ -18,11 +18,12 @@ import { CustomNavBar } from '../../Components/Header';
 import { AmountTextInput, Slider } from '../../Components/FormElement';
 import { InvestmentStyle, GoalFunds } from '../../Components/Card';
 import { _formatToRupees } from '../../../Helper/converter';
-import { GoalRetrunsChart } from '../../Components/Charts';
+import { GoalReturnsChart } from '../../Components/Charts';
 import { PrimaryButton } from '../../Components/Button';
 import { _checkKycStatus, _getCorpus, _getFdReturns, _getFinvestoReturns, _getGoalDetails, _setGoalDetails } from '../../../Helper';
 import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
+import { VerifyOtpModal } from '../../Components/Modal';
 
 export default function DreamCar(props) {
 
@@ -55,7 +56,10 @@ export default function DreamCar(props) {
     const [corpus, setCorpus] = useState(0);
     const [fdValue, setFdValue] = useState(0);
     const [targetValue, setTargetValue] = useState(0);
+    const [otpModalVisible, setOtpModalVisible] = useState(false);
 
+    console.log('lumpsum  ::::', typeof(lumpsum));
+    
     useEffect(() => {
         _getDetails();
     }, []);
@@ -191,7 +195,7 @@ export default function DreamCar(props) {
         }
         try {
             let response = await _getGoalDetails(params);
-            // console.log('goal details response |', JSON.stringify(response));
+            console.log('goal details response |', JSON.stringify(response), params);
             if (response.status == true) {
                 let data = response.data;
                 let returns = data.returns;
@@ -354,7 +358,7 @@ export default function DreamCar(props) {
                                 {/* investment value and returns chart */}
                                 {
                                     corpus > 0 &&
-                                    <GoalRetrunsChart data={{
+                                    <GoalReturnsChart data={{
                                         fd: fdValue,
                                         finvesto: targetValue,
                                         corpus: corpus,
@@ -376,6 +380,13 @@ export default function DreamCar(props) {
                     )
                 }
             </KeyboardAvoidingView>
+
+            {
+                otpModalVisible == true &&
+                <VerifyOtpModal show={otpModalVisible}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    onSubmit={_handleSubmitOtp()} />
+            }
 
             {/* toaster */}
             <ToastView />

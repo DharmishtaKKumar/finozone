@@ -7,6 +7,6 @@
  */
 
 import AreaChart from "./area";
-import GoalRetrunsChart from './goal-returns';
+import GoalReturnsChart from './goal-returns';
 
-export { AreaChart, GoalRetrunsChart };
+export { AreaChart, GoalReturnsChart };

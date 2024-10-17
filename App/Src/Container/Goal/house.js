@@ -17,7 +17,7 @@ import { CustomNavBar } from '../../Components/Header';
 import { AmountTextInput, Slider } from '../../Components/FormElement';
 import { InvestmentStyle, GoalFunds } from '../../Components/Card';
 import { _formatToRupees } from '../../../Helper/converter';
-import { GoalRetrunsChart } from '../../Components/Charts';
+import { GoalReturnsChart } from '../../Components/Charts';
 import { PrimaryButton } from '../../Components/Button';
 import { ActivityIndicator } from 'react-native';
 import { ToastView } from "../../Components/Toast";
@@ -181,7 +181,7 @@ export default function House(props) {
 
         try {
             let response = await _getGoalDetails(params);
-            console.log('response |', JSON.stringify(response));
+            console.log('response |', JSON.stringify(response), params);
             if (response.status == true) {
                 let data = response.data;
                 let returns = data.returns;
@@ -341,7 +341,7 @@ export default function House(props) {
                                 {/* investment value and returns chart */}
                                 {
                                     corpus > 0 &&
-                                    <GoalRetrunsChart data={{
+                                    <GoalReturnsChart data={{
                                         fd: fdValue,
                                         finvesto: targetValue,
                                         corpus: corpus,

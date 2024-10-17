@@ -13,8 +13,8 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
 
-export default memo(GoalRetrunsChart);
-function GoalRetrunsChart(props) {
+export default memo(GoalReturnsChart);
+function GoalReturnsChart(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);

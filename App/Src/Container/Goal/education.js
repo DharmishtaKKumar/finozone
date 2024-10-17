@@ -19,7 +19,7 @@ import { AmountTextInput, Slider } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
 import { InvestmentStyle, GoalFunds } from '../../Components/Card';
-import { GoalRetrunsChart } from '../../Components/Charts';
+import { GoalReturnsChart } from '../../Components/Charts';
 import { _checkKycStatus, _getCorpus, _getFdReturns, _getFinvestoReturns, _getGoalDetails, _setGoalDetails } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
@@ -395,7 +395,7 @@ export default function Education(props) {
                                 {/* investment value and returns chart */}
                                 {
                                     corpus > 0 &&
-                                    <GoalRetrunsChart data={{
+                                    <GoalReturnsChart data={{
                                         fd: fdValue,
                                         finvesto: targetValue,
                                         corpus: corpus,
