@@ -124,7 +124,7 @@ export default function Retirement(props) {
         setInvestmentStyleId(id);
         if (Object.keys(returnsData).length != 0) {
             setFundsList(returnsData[id.toString()].fund_list);
-            setReturnsPercentage(returnsData[id.toString()].finvesto);
+            setReturnsPercentage(returnsData[id.toString()].finozone);
             setFdReturnsPercentage(returnsData[id.toString()].fd);
         }
     }
@@ -233,7 +233,7 @@ export default function Retirement(props) {
                 setReturnsData(returns);
                 setInvestmentStyleId(data.investment_style);
                 setFundsList(returns[data.investment_style.toString()].fund_list);
-                setReturnsPercentage(returns[data.investment_style.toString()].finvesto);
+                setReturnsPercentage(returns[data.investment_style.toString()].finozone);
                 setFdReturnsPercentage(returns[data.investment_style.toString()].fd);
                 if (data.is_configured) {
                     let configuration = data.user_configured;

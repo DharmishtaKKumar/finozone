@@ -24,6 +24,7 @@ import { Service } from "../../../Service";
 import { _getSignupProgress, _getGeneralData } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
 import { PhoneTextInput } from "../../Components/FormElement";
+import { VerifyOtpModal } from "../../Components/Modal";
 
 export default function PersonalDetail() {
 
@@ -57,6 +58,8 @@ export default function PersonalDetail() {
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
     const [isEmailVerified, setIsEmailVerified] = useState(false);
+    const [otpModalVisible, setOtpModalVisible] = useState(false);
+    const [emailOtp, setEmailOtp] = useState('');
 
     useEffect(() => {
         let today = new Date();
@@ -143,16 +146,6 @@ export default function PersonalDetail() {
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         let phone_regex = /^[6-9]\d{9}$/gi;
-        // if (name.length == 0) {
-        //     setNameError('Name is required');
-        //     nameRef.current.focus();
-        //     return false;
-        // }
-        // if (/^[a-zA-Z .]+$/.test(name) == false) {
-        //     setNameError('Enter a valid name')
-        //     nameRef.current.focus();
-        //     return false;
-        // }
         if (panNumber.length == 0) {
             setPanNumberError('PAN number is required');
             panRef.current.focus();
@@ -168,18 +161,6 @@ export default function PersonalDetail() {
             panRef.current.focus();
             return false;
         }
-        // if (dateOfBirth.length == 0) {
-        //     setDateOfBirthError('Date of birth is required');
-        //     return false;
-        // }
-        // if (genderId == null) {
-        //     setGenderIdError('Gender is required');
-        //     return false;
-        // }
-        // if (minorStatus == true) {
-        //     setDateOfBirthError('Age must be minimum of 18 years');
-        //     return false;
-        // }
         if (email.length == 0) {
             setEmailError('Email is required');
             emailRef.current.focus();
@@ -196,48 +177,57 @@ export default function PersonalDetail() {
     // API - api to save the details entered
     const _handlePrimaryButton = async () => {
         const is_valid = validateFields();
+        Keyboard.dismiss();
         if (is_valid == true) {
-            navigation.navigate('kyc-status', {
-                kycStatus: 'success',
-                data: {
-                    panNumber: panNumber,
-                    email: email,
-                    phone: phone
-                }
-            });
+            _checkPan();
+            // navigation.navigate('kyc-status', {
+            //     kycStatus: 'success',
+            //     data: {
+            //         panNumber: panNumber,
+            //         email: email,
+            //         phone: phone
+            //     }
+            // });
         }
-        // if (is_valid == true) {
-        //     let api = 'kyc/save-personal-data';
-        //     let isGet = false;
-        //     let params = {
-        //         name: name,
-        //         pan: panNumber,
-        //         dob: dateOfBirth,
-        //         email: email,
-        //         gender_id: genderId
-        //     }
-
-        //     try {
-        //         Keyboard.dismiss();
-        //         setApiLoading(true);
-        //         var response = await Service(isGet, api, params);
-        //         console.log(api + ' response |', response, params);
-        //         if (response.status_code == 200) {
-        //             await _getSignupProgress();
-        //             let progress = Store.getState().Reducer.SIGNUP_PROGRESS;
-        //             navigation.navigate('addressDetail');
-        //         } else {
-        //             Toast.show({ type: 'failure', text1: response.message });
-        //         }
-        //         setApiLoading(false);
-        //     } catch (error) {
-        //         setApiLoading(false);
-        //         // console.log(api + 'error |', error);
-        //     }
-        // }
     };
-    
 
+    const _handleCloseOtpModal = (status) => {
+        setOtpModalVisible(status);
+    }
+
+    // API - Api to check the kyc pan
+    const _checkPan = async () => {
+        let api = 'kyc/check-pan';
+        let is_get = false;
+        let params = {
+            pan: panNumber,
+            email: email
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                if (response.data.is_email_verified == false) {
+                    setOtpModalVisible(true);
+                    console.log('success');
+                } else {
+                    navigation.navigate('webview', {
+                        url: response.data.kyc_registration_url,
+                        type: 2,
+                    });
+                }
+                setApiLoading(false);
+            } else {
+                console.log('failure');
+                setApiLoading(false);
+            }
+        }
+        catch (error) {
+            console.log('error ::', error);
+            setApiLoading(false);
+
+        }
+    }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -309,58 +299,6 @@ export default function PersonalDetail() {
                                     inputRef={phoneRef}
                                     onChangeStatus={false} />
 
-                                {/* name input */}
-                                {/* <CustomTextInput label='Name (Must be same as the PAN)'
-                                    value={name}
-                                    error={nameError}
-                                    inputRef={nameRef}
-                                    isMandatory={true}
-                                    keyboardType={'default'}
-                                    returnKeyType={'next'}
-                                    placeHolder='John Honai'
-                                    autoCapitalize={'words'}
-                                    onSubmitEditing={() => panRef.current.focus()}
-                                    onChangeText={val => {
-                                        setName(val);
-                                    }} /> */}
-
-                                {/* pan card number input */}
-                                {/* <CustomTextInput label='Pan card number'
-                                    value={panNumber}
-                                    error={panNumberError}
-                                    inputRef={panRef}
-                                    isMandatory={true}
-                                    keyboardType={'default'}
-                                    returnKeyType={'done'}
-                                    placeHolder='ANFJS1231J'
-                                    autoCapitalize={'characters'}
-                                    maxLength={10}
-                                    onSubmitEditing={() => panRef.current.blur()}
-                                    onChangeText={val => {
-                                        setPanNumber(val);
-                                    }} /> */}
-
-                                {/* date of birth picker */}
-                                {/* <CustomDatePicker label='Date of birth'
-                                    type={1}
-                                    value={dateOfBirth}
-                                    error={dateOfBirthError}
-                                    inputRef={dateOfBirthRef}
-                                    isMandatory={true}
-                                    editable={false}
-                                    icon={'calendar'}
-                                    placeHolder='DD-MM-YYYY'
-                                    maxDate={maxDate}
-                                    onConfirm={_handleUpdateDOB} /> */}
-
-                                {/* gender selection */}
-                                {/* <RadioGroup data={genderData}
-                                    isMandatory={true}
-                                    label={'Gender'}
-                                    selectedId={genderId}
-                                    error={genderIdError}
-                                    onChange={_handleGenderSelection} /> */}
-
                                 {/* email Id input */}
                                 <CustomTextInput label='Email ID'
                                     value={email}
@@ -409,6 +347,16 @@ export default function PersonalDetail() {
                     )
                 }
             </KeyboardAvoidingView>
+
+            {
+                otpModalVisible == true &&
+                <VerifyOtpModal show={otpModalVisible}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    emailId={email}
+                    // onResendOtp={() => _handleResendOtp()}
+                    onSubmit={() => _verifyEmail()}
+                    />
+            }
 
             {/* toast */}
             <ToastView />

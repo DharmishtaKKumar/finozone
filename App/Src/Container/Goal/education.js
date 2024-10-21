@@ -124,7 +124,7 @@ export default function Education(props) {
         if (returnsData != null) {
             if (Object.keys(returnsData).length != 0) {
                 setFundsList(returnsData[id.toString()].fund_list);
-                setReturnsPercentage(returnsData[id.toString()].finvesto);
+                setReturnsPercentage(returnsData[id.toString()].finozone);
                 setFdReturnsPercentage(returnsData[id.toString()].fd);
             }
         }
@@ -237,7 +237,7 @@ export default function Education(props) {
                 setReturnsData(returns);
                 setInvestmentStyleId(data.investment_style);
                 setFundsList(returns[data.investment_style.toString()].fund_list);
-                setReturnsPercentage(returns[data.investment_style.toString()].finvesto);
+                setReturnsPercentage(returns[data.investment_style.toString()].finozone);
                 setFdReturnsPercentage(returns[data.investment_style.toString()].fd);
 
                 if (data.is_configured) {

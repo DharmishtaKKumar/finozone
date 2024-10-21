@@ -8,14 +8,20 @@
 
 import React, { useState, useEffect, createRef } from "react";
 import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { OtpInput } from "../FormElement";
 import { LineButton, PrimaryButton } from "../Button";
+import { Service } from "../../../Service";
+import Toast from "react-native-toast-message";
 
 export default function VerifyOtpModal(props) {
 
+        // navigation declarations
+        const navigation = useNavigation();
+        
     //create Ref variable
     const otpRef = createRef();
 
@@ -73,6 +79,7 @@ export default function VerifyOtpModal(props) {
     //Function to handle the resend button
     const _handleResend = () => {
         setSecond(30);
+        _handleResendOtp();
     }
 
     //Function to validate the otp
@@ -90,12 +97,63 @@ export default function VerifyOtpModal(props) {
     }
 
     //Function to submit the otp button
-    const _handleSubmitOtp = (otp) => {
+    const _handleSubmitOtp = (status) => {
+        if (status == true) {
         let valid = _validateFields();
         if(valid == true) {
-            props.onSubmit(otp);
+            Keyboard.dismiss();
+            _verifyEmail(otp);
+                // props.onSubmit(otp);
+            }
         }
     }
+
+    // API - Api to verify the email
+    const _verifyEmail = async (otp) => {
+        let api = 'kyc/verify-email';
+        let is_get = false;
+        let params = {
+            email_otp: otp
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setVisible(false);
+                navigation.navigate('webview', {
+                    url: response.data.kyc_registration_url,
+                    type: 2,
+                });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                // console.log('failure');
+            }
+        }
+        catch (error) {
+            console.log('error ::', error);
+        }
+    }
+
+       // API - Api to resend the otp
+    const _handleResendOtp = async () => {
+        let api = 'kyc/resend-otp';
+        let is_get = false;
+        let params = {
+            email: props.emailId
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('error ', error);
+        }
+    }
+
 
     return (
         <Modal animationType={'fade'}
@@ -169,7 +227,7 @@ export default function VerifyOtpModal(props) {
                         <View style={[Styles.flexOne, Styles.marginlRight8]}>
                             <PrimaryButton label='Submit'
                                 type={2}
-                                onPress={() => _handleSubmitOtp()} />
+                                onPress={() => _handleSubmitOtp(true)} />
                         </View>
                     </View>
                 </View>

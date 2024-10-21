@@ -57,8 +57,6 @@ export default function DreamCar(props) {
     const [fdValue, setFdValue] = useState(0);
     const [targetValue, setTargetValue] = useState(0);
     const [otpModalVisible, setOtpModalVisible] = useState(false);
-
-    console.log('lumpsum  ::::', typeof(lumpsum));
     
     useEffect(() => {
         _getDetails();
@@ -100,7 +98,7 @@ export default function DreamCar(props) {
         if (returnsData != null) {
             if (Object.keys(returnsData).length != 0) {
                 setFundsList(returnsData[id].fund_list);
-                setReturnsPercentage(returnsData[id].finvesto);
+                setReturnsPercentage(returnsData[id].finozone);
                 setFdReturnsPercentage(returnsData[id].fd);
             }
         }
@@ -155,7 +153,7 @@ export default function DreamCar(props) {
 
             try {
                 let response = await _setGoalDetails(params);
-                // console.log('response |', JSON.stringify(response), params);
+                console.log('response |', JSON.stringify(response), params);
                 if (response.status == true) {
 
                     // first saving the goal data and checking for kyc status and
@@ -199,7 +197,6 @@ export default function DreamCar(props) {
             if (response.status == true) {
                 let data = response.data;
                 let returns = data.returns;
-
                 setAdminData(data.admin_configured);
                 setUserData(data.user_configured);
                 setTenureSlider({
@@ -214,7 +211,7 @@ export default function DreamCar(props) {
                 setReturnsData(returns);
                 setInvestmentStyleId(data.investment_style);
                 setFundsList(returns[data.investment_style.toString()].fund_list);
-                setReturnsPercentage(returns[data.investment_style.toString()].finvesto);
+                setReturnsPercentage(returns[data.investment_style.toString()].finozone);
                 setFdReturnsPercentage(returns[data.investment_style.toString()].fd);
 
                 if (data.is_configured) {
