@@ -19,7 +19,6 @@ export default function OtpInput(props) {
     const [error, setError] = useState(props.error);
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
-
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
             'keyboardDidShow',
@@ -46,6 +45,12 @@ export default function OtpInput(props) {
     }, [props.error]);
 
     useEffect(() => {
+        if (props.pinInvalid) {
+            setValue("")
+        }
+    }, [props.pinInvalid]);
+    
+    useEffect(() => {
         if (value.length > 3) {
             props.onChangeValue(true, value);
         } else {
@@ -63,6 +68,7 @@ export default function OtpInput(props) {
         }
     });
 
+    //Function to focus
     const _onFocus = () => {
         props.onFocus && props.onFocus();
     }

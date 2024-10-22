@@ -60,7 +60,8 @@ export default function PersonalDetail() {
     const [isEmailVerified, setIsEmailVerified] = useState(false);
     const [otpModalVisible, setOtpModalVisible] = useState(false);
     const [emailOtp, setEmailOtp] = useState('');
-
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    
     useEffect(() => {
         let today = new Date();
         let year = today.getFullYear() - 18;
@@ -180,6 +181,7 @@ export default function PersonalDetail() {
         Keyboard.dismiss();
         if (is_valid == true) {
             _checkPan();
+            // setOtpModalVisible(true);
             // navigation.navigate('kyc-status', {
             //     kycStatus: 'success',
             //     data: {
@@ -209,7 +211,6 @@ export default function PersonalDetail() {
             if (response.status_code == 200) {
                 if (response.data.is_email_verified == false) {
                     setOtpModalVisible(true);
-                    console.log('success');
                 } else {
                     navigation.navigate('webview', {
                         url: response.data.kyc_registration_url,
@@ -218,7 +219,7 @@ export default function PersonalDetail() {
                 }
                 setApiLoading(false);
             } else {
-                console.log('failure');
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
         }
@@ -226,6 +227,55 @@ export default function PersonalDetail() {
             console.log('error ::', error);
             setApiLoading(false);
 
+        }
+    }
+
+    // API - Api to verify the email
+    const _verifyEmail = async (otp) => {
+        setEmailOtp(otp);
+        let api = 'kyc/verify-email';
+        let is_get = false;
+        let params = {
+            email_otp: emailOtp
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setOtpModalVisible(false);
+                navigation.navigate('webview', {
+                    url: response.data.kyc_registration_url,
+                    type: 2,
+                });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setEmailOtp('');
+            }
+            setApiLoading(false);
+        }
+        catch (error) {
+            console.log('error ::', error);
+            setApiLoading(false);
+        }
+    }
+
+    // API - Api to resend the otp
+    const _handleResendOtp = async () => {
+        let api = 'kyc/resend-otp';
+        let is_get = false;
+        let params = {
+            email: email
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP sent successfully' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('error ', error);
         }
     }
     return (
@@ -348,17 +398,17 @@ export default function PersonalDetail() {
                 }
             </KeyboardAvoidingView>
 
+
             {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
                     onClose={() => _handleCloseOtpModal(false)}
-                    emailId={email}
-                    // onResendOtp={() => _handleResendOtp()}
-                    onSubmit={() => _verifyEmail()}
-                    />
+                    onResendOtp={() => _handleResendOtp()}
+                    onSubmit={_verifyEmail}
+                />
             }
 
-            {/* toast */}
+            {/* Toast view */}
             <ToastView />
         </SafeAreaView>
     )

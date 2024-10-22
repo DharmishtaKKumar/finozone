@@ -18,8 +18,9 @@ import OneSignal from 'react-native-onesignal';
 import Config from 'react-native-config';
 import CodePush from 'react-native-code-push';
 import { Provider as ReduxProvider } from 'react-redux';
+import Toast, { BaseToast } from 'react-native-toast-message';
 
-import { CONSTANTS, COLORS } from '../Theme';
+import { CONSTANTS, COLORS, Styles } from '../Theme';
 import { Home, NotificationList } from '../Src/Container/Home';
 import { FundInvestmentDetail, GoalDetail, Portfolio } from '../Src/Container/Portfolio';
 import icoMoonConfig from '../Assets/icomoon/selection.json'
@@ -53,6 +54,43 @@ const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
 
+export const toastConfig = {
+    success: (props) => (
+        <View style={[Styles.row, Styles.backgroundColorPrimary, Styles.borderRadius8, Styles.margin8, Styles.height48]}>
+            <BaseToast {...props}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorPrimary]}
+                contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorPrimary]}
+                text1Style={[Styles.fontSize12, Styles.manropeRegular, Styles.lineHeight22, Styles.colorWhite]}
+                text1NumberOfLines={10}
+                renderTrailingIcon={() =>
+                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorPrimary, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8]}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE} />
+                    </View>
+                } />
+        </View>
+    ),
+    failure: (props) => (
+        <View style={[Styles.row, Styles.backgroundColorErrRed, Styles.borderRadius8, Styles.margin8, Styles.height48]}>
+                <BaseToast {...props}
+                    style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorErrRed]}
+                    contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorErrRed]}
+                    text1Style={[Styles.fontSize12, Styles.manropeRegular, Styles.lineHeight22, Styles.colorWhite]}
+                    text1NumberOfLines={10}
+                    renderTrailingIcon={() =>
+                        <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorErrRed, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8]}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.WHITE} />
+                        </View>
+                    } />
+        </View>
+    ),
+    null: (props) => (
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorErrRed]} />
+    )
+};
 
 // drawer
 function DrawerScreen({ navigation }) {
@@ -627,6 +665,12 @@ export default function App() {
                                 null
                         }
                     </NavigationContainer>
+                    
+                    <Toast position='bottom'
+                        bottomOffset={20}
+                        config={toastConfig}
+                        autoHide={true}
+                        onPress={() => Toast.hide()} />
                 </SafeAreaProvider>
             </AuthContext.Provider>
         </ReduxProvider>
