@@ -101,7 +101,7 @@ export default function VerifyOtpModal(props) {
     }
 
     //Function to submit the otp button
-    const _handleSubmitOtp = (status) => {
+    const _handleSubmitOtp = (status, otp) => {
         let valid = _validateFields();
         if (status == true) {
             if (valid == true) {
@@ -119,7 +119,7 @@ export default function VerifyOtpModal(props) {
             visible={visible}
             onRequestClose={() => null}>
 
-            <TouchableWithoutFeedback>
+            <TouchableWithoutFeedback onPress={() => _onClose(true)}>
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorModal]} />
             </TouchableWithoutFeedback>
 
@@ -185,7 +185,7 @@ export default function VerifyOtpModal(props) {
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton label='Submit'
                                     type={2}
-                                    onPress={() => _handleSubmitOtp(true)} />
+                                    onPress={() => _handleSubmitOtp(true, otp)} />
                             </View>
                         </View>
                     </View>

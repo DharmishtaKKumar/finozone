@@ -30,7 +30,9 @@ export default function PersonalDetail() {
 
     // navigation declarations
     const navigation = useNavigation();
-
+    
+    const USER_DETAIL = Store.getState().Reducer.USER_DATA;
+    
     // reference declarations
     const nameRef = useRef();
     const panRef = useRef();
@@ -48,7 +50,7 @@ export default function PersonalDetail() {
     const [nameError, setNameError] = useState('');
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
-    const [phone, setPhone] = useState('8989898989');
+    const [phone, setPhone] = useState(USER_DETAIL.phone.number ? USER_DETAIL.phone.number : '');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [minorStatus, setMinorStatus] = useState(false);
@@ -232,11 +234,11 @@ export default function PersonalDetail() {
 
     // API - Api to verify the email
     const _verifyEmail = async (otp) => {
-        setEmailOtp(otp);
+        console.log('_verifyEmail ::', otp);
         let api = 'kyc/verify-email';
         let is_get = false;
         let params = {
-            email_otp: emailOtp
+            email_otp: otp
         }
         try {
             var response = await Service(is_get, api, params);
