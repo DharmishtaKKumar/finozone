@@ -38,7 +38,7 @@ const Home = () => {
 
     // useSelector variables
     const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
-    
+
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
     const [homeData, setHomeData] = useState({});
@@ -65,15 +65,15 @@ const Home = () => {
 
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
-        if (USER_TOKEN != null) {
-            _getHomeData();
+            if (USER_TOKEN != null) {
+                _getHomeData();
                 // _homeBanner();
-            _getProfile();
-            if (Platform.OS == 'android') {
-                _checkPermission();
+                _getProfile();
+                if (Platform.OS == 'android') {
+                    _checkPermission();
+                }
             }
-        }
-    });
+        });
         return unSubscribe;
     }, [navigation, USER_TOKEN]);
 
@@ -234,9 +234,11 @@ const Home = () => {
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.flexOne, Styles.width160, Styles.backgroundColorGreyWhite, Styles.borderRadius16, Styles.marginBottom8, Styles.borderWidth1, Styles.borderColorGreyWhite]}
                 onPress={() => _navigateToExplore(item.category_code, 1)}>
-                <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
+                <View style={[Styles.paddingHorizontal16, Styles.backgroundColorClhartGreen, Styles.paddingVertical14]}>
                     <Image source={{ uri: item.icon }}
-                        style={[Styles.heightWidth32, Styles.marginBottom4]} />
+                        style={[Styles.Width44, Styles.height34, Styles.marginBottom4]} 
+                        resizeMode='cover'
+                        />
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
                             {item.name}

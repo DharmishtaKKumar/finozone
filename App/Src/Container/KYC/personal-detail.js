@@ -30,9 +30,9 @@ export default function PersonalDetail() {
 
     // navigation declarations
     const navigation = useNavigation();
-    
+
     const USER_DETAIL = Store.getState().Reducer.USER_DATA;
-    
+
     // reference declarations
     const nameRef = useRef();
     const panRef = useRef();
@@ -63,7 +63,7 @@ export default function PersonalDetail() {
     const [otpModalVisible, setOtpModalVisible] = useState(false);
     const [emailOtp, setEmailOtp] = useState('');
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-    
+
     useEffect(() => {
         let today = new Date();
         let year = today.getFullYear() - 18;
@@ -244,11 +244,17 @@ export default function PersonalDetail() {
             var response = await Service(is_get, api, params);
             console.log(api, 'response :::', JSON.stringify(response), params);
             if (response.status_code == 200) {
-                setOtpModalVisible(false);
-                navigation.navigate('webview', {
-                    url: response.data.kyc_registration_url,
-                    type: 2,
-                });
+                if (response.data.kyc_registration_url != null) {
+                    setOtpModalVisible(false);
+                    navigation.navigate('webview', {
+                        url: response.data.kyc_registration_url,
+                        type: 2,
+                    });
+                } else {
+                    setOtpModalVisible(false);
+                    console.log(' kyc_registration_url is null :::');
+                }
+
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setEmailOtp('');

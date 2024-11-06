@@ -396,7 +396,7 @@ export default function FundDetail(props) {
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', JSON.stringify(response), params);
+            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let x_axis_data = response.data.labels;
                 let y_axis_data = response.data.datasets;
@@ -719,11 +719,15 @@ export default function FundDetail(props) {
                                 </View>
 
                                 {/* area chart */}
-                                <AreaChart filterId={chartFilterId}
-                                    filterData={chartFilterData}
-                                    loading={chartLoading || screenLoading}
-                                    data={chartData}
-                                    handleFilter={_handleChartFilter} />
+                                {
+                                    chartFilterData != undefined &&
+                                    <AreaChart filterId={chartFilterId}
+                                        filterData={chartFilterData}
+                                        loading={chartLoading || screenLoading}
+                                        data={chartData}
+                                        handleFilter={_handleChartFilter} />
+                                }
+
 
                                 {/* fund detail section */}
                                 <View style={[Styles.marginTop24]}>

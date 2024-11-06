@@ -153,7 +153,10 @@ export default function Fund(props) {
 
     // handling fund navigation
     const _handleFund = (id) => {
-        navigation.navigate('fundDetail', { can_invest: true, mf_id: id })
+        if (id != undefined) {
+            navigation.navigate('fundDetail', { can_invest: true, mf_id: id })
+        }
+     
     }
 
     // API - api to get the amc search 
@@ -225,7 +228,7 @@ export default function Fund(props) {
                 setPageLoading(true);
             }
             let response = await Service(is_get, api, is_search == true ? search_params : params);
-            // console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data.funds
                 if (is_search == true) {

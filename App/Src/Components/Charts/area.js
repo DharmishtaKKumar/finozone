@@ -20,9 +20,9 @@ function AreaChart(props) {
     
     // useStates variables
     const [filterData, setFilterData] = useState(props.filterData);
-    const [tenureCode, setTenureCode] = useState(props.filterData[0].period);
+    const [tenureCode, setTenureCode] = useState(props.filterData[0]?.period);
     const [chartData, setChartData] = useState(props.data);
-    const [returnsPercentage, setReturnsPercentage] = useState(props.filterData[0].returns_percentage);
+    const [returnsPercentage, setReturnsPercentage] = useState(props.filterData[0]?.returns_percentage);
     const [xMax, setXMax] = useState(null);
     const [yMax, setYMax] = useState(null);
     const [permissableX, setPermissableX] = useState(0);
