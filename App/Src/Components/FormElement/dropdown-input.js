@@ -30,7 +30,7 @@ function DropdownList(props) {
             setLabel(props.label);
             setValue('');
         } else {
-            let index = props.data.findIndex((item, ind) => item.id == props.selectedId);
+            let index = props?.data.findIndex((item, ind) => item.id == props.selectedId);
             if (index != -1) {
                 setLabel(props.data[index].display_name);
                 setValue(props.data[index].display_name);

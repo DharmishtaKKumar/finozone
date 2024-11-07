@@ -15,13 +15,13 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { AmountTextInput, CountriesDropdown, CustomTextInput, RadioGroup } from "../../Components/FormElement";
+import { AmountTextInput, CountriesDropdown, CustomDatePicker, CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { CustomNavBar } from "../../Components/Header";
 import { KYCStepsCard } from "../../Components/Card";
 import { DropdownList } from "../../Components/FormElement";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
-import { _getSignupProgress } from "../../../Helper";
+import { _getAge, _getSignupProgress, _getGeneralData } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
 
 const YES_NO_DATA = [
@@ -54,6 +54,9 @@ export default function AddressDetail() {
     const corresStateRef = useRef();
     const corresCityRef = useRef();
     const corresPincodeRef = useRef();
+    const dateOfBirthRef = useRef();
+    const birthPlaceRef = useRef();
+    const taxProofNumberRef = useRef();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -68,13 +71,21 @@ export default function AddressDetail() {
     const [isKycCompleted, setIsKycCompleted] = useState(false);
     const [emailTimer, setEmailTimer] = useState(30);
     const [martialStatusData, setMartialStatusData] = useState(Store.getState().Reducer.GENERAL_DATA.marital_statuses);
-    const [martialId, setMartialId] = useState(Store.getState().Reducer.GENERAL_DATA.marital_statuses[0].id);
+    // const [martialId, setMartialId] = useState(Store.getState().Reducer.GENERAL_DATA.marital_statuses[0].id);
     const [martialStatusError, setMartialStatusError] = useState('');
     const [citizenId, setCitizenId] = useState(YES_NO_DATA[0].id);
     const [citizenIdError, setCitizenIdError] = useState('');
+    const [maxDate, setMaxDate] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [minorStatus, setMinorStatus] = useState(false);
     const [taxId, setTaxId] = useState(YES_NO_DATA[1].id);
     const [taxIdError, setTaxIdError] = useState('');
-    const [taxPayerError, setTaxPayerError] = useState('');
+    const [taxProof, setTaxProof] = useState(Store.getState().Reducer.GENERAL_DATA.individual_identity_proof);
+    const [taxProofId, setTaxProofId] = useState(null);
+    const [taxProofIdError, setTaxProofIdError] = useState('');
+    const [taxProofNumber, setTaxProofNumber] = useState('');
+    const [taxProofNumberError, setTaxProofNumberError] = useState('');
     const [emailOtp, setEmailOtp] = useState('');
     const [emailOtpError, setEmailOtpError] = useState('');
     const [aadhar, setAadhar] = useState('');
@@ -83,12 +94,16 @@ export default function AddressDetail() {
     const [fatherNameError, setFatherNameError] = useState('');
     const [motherName, setMotherName] = useState('');
     const [motherNameError, setMotherNameError] = useState('');
+    const [birthPlace, setBirthPlace] = useState('');
+    const [birthPlaceError, setBirthPlaceError] = useState('');
+    const [birthCountry, setBirthCountry] = useState(null);
+    const [birthCountryError, setBirthCountryError] = useState('');
     const [addressline1, setAddressline1] = useState('');
     const [addressline1Error, setAddressline1Error] = useState('');
     const [addressline2, setAddressline2] = useState('');
     const [addressline2Error, setAddressline2Error] = useState('');
     const [countries, setCountries] = useState([]);
-    const [countryId, setCountryId] = useState(251);     // assigned india as default, 251 is india id hardcoded in the backend
+    const [countryId, setCountryId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
     const [countryError, setCountryError] = useState('');
 
     const [states, setStates] = useState([]);
@@ -107,7 +122,8 @@ export default function AddressDetail() {
     const [incomeSourceData, setIncomeSourceData] = useState(Store.getState().Reducer.GENERAL_DATA.source_of_wealths);
     const [incomeSource, setIncomeSource] = useState(null);
     const [incomeSourceError, setIncomeSourceError] = useState('');
-    const [annualIncome, setAnnualIncome] = useState('');
+    const [annualIncome, setAnnualIncome] = useState(Store.getState().Reducer.GENERAL_DATA.annual_income);
+    const [annualIncomeId, setAnnualIncomeId] = useState(null);
     const [annualIncomeError, setAnnualIncomeError] = useState('');
     const [occupationData, setOccupationData] = useState(Store.getState().Reducer.GENERAL_DATA.occupation);
     const [occupation, setOccupation] = useState(null);
@@ -117,7 +133,8 @@ export default function AddressDetail() {
     const [corresAddressline1Error, setCorresAddressline1Error] = useState('');
     const [corresAddressline2, setCorresAddressline2] = useState('');
     const [corresAddressline2Error, setCorresAddressline2Error] = useState('');
-    const [corresCountryId, setCorresCountryId] = useState(251);     // assigned india as default, 251 is india id hardcoded in the backend
+    const [corresCountries, setCorresCountries] = useState([]);
+    const [corresCountryId, setCorresCountryId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
     const [corresCountryError, setCorresCountryError] = useState('');
 
     const [corresStateId, setCorresStateId] = useState(null);
@@ -132,18 +149,32 @@ export default function AddressDetail() {
     const [corresPincode, setCorresPincode] = useState('');
     const [corresPincodeError, setCorresPincodeError] = useState('');
 
+
     // cities list
     useEffect(() => {
-        if (stateId != null && countryId == 251) {
+        if (stateId != null && countryId == 12) {
             _getCities(1);
         }
     }, [stateId]);
 
     useEffect(() => {
-        if (corresStateId != null && corresCountryId == 251) {
+        if (corresStateId != null && corresCountryId == 12) {
             _getCities(2);
         }
     }, [corresStateId]);
+
+    useEffect(() => {
+        let today = new Date();
+        let year = today.getFullYear() - 18;
+        let month = today.getMonth();
+        let day = today.getDate();
+        var hours = today.getHours() - 6;
+        var min = today.getMinutes() - 30;
+        var sec = today.getSeconds();
+        let max_date = new Date(year, month, day, ' ', hours, min, sec);
+        setMaxDate(max_date);
+    }, []);
+
 
     // email timer
     useEffect(() => {
@@ -164,9 +195,10 @@ export default function AddressDetail() {
         }
     }, [differentAddress]);
 
+
     useEffect(() => {
-        const subscribe = navigation.addListener('focus', async () => {
-            await _getCountries();
+        const subscribe = navigation.addListener('focus', () => {
+            _getCountries();
             _updateDetails();
         });
         return subscribe;
@@ -188,6 +220,22 @@ export default function AddressDetail() {
     useEffect(() => {
         setMotherNameError('');
     }, [motherName]);
+
+    useEffect(() => {
+        setTaxProofIdError('');
+    }, [taxProofId]);
+
+    useEffect(() => {
+        setTaxProofNumberError('');
+    }, [taxProofNumber]);
+
+    useEffect(() => {
+        setBirthCountryError('');
+    }, [birthCountry]);
+
+    useEffect(() => {
+        setBirthPlaceError('');
+    }, [birthPlace]);
 
     useEffect(() => {
         setAddressline1Error('');
@@ -231,22 +279,77 @@ export default function AddressDetail() {
 
     useEffect(() => {
         setAnnualIncomeError('');
-    }, [annualIncome]);
+    }, [annualIncomeId]);
 
     // updating signup progress details
-    const _updateDetails = () => {
+    // const _updateDetails = () => {
+    //     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
+    //     // console.log('data |', data);
+    //     if (data['status'] != 'OTP_REQUESTED') {
+    //         setAadhar(data.aadhaar_card_number);
+    //         setFatherName(data.father_name);
+    //         setMotherName(data.mother_name);
+    //         setMartialId(data.marital_status_id);
+    //         let permanent_address = data.address.permanent_address;
+    //         setAddressline1(permanent_address.address_line1);
+    //         setAddressline2(permanent_address.address_line2);
+    //         setCountryId(permanent_address.country_id);  
+    //         if (permanent_address.country_id == 12) {
+    //             setStateId(permanent_address.state_id);
+    //             setCityId(permanent_address.city_id);
+    //         } else {
+    //             setState(permanent_address.state);
+    //             setCity(permanent_address.city);
+    //         }
+    //         setPincode(permanent_address.pincode);
+    //         // setDifferentAddress(!data.is_same_corresponding_address);
+    //         // if (data.is_same_corresponding_address == false) {
+    //         let corresponding_address = data.address.corresponding_address;
+    //         setCorresAddressline1(corresponding_address.address_line1);
+    //         setCorresAddressline2(corresponding_address.address_line2);
+    //         setCorresCountryId(corresponding_address.country_id);
+    //         if (corresponding_address.country_id == 12) {
+    //             setCorresStateId(corresponding_address.state_id);
+    //             setCorresCityId(corresponding_address.city_id);
+    //         } else {
+    //             setCorresState(corresponding_address.state);
+    //             setCorresCity(corresponding_address.city);
+    //         }
+    //         setCorresPincode(corresponding_address.pincode);
+    //         // }
+    //         setCitizenId(data.is_indian_citizen == true ? 1 : 2);
+    //         setTaxId(data.is_indian_tax_payer == true ? 1 : 2);
+    //         setOccupation(data.occupation_id);
+    //         setIncomeSource(data.income_source_id);
+    //         setAnnualIncome(`${data.anual_income}`);
+    //     }
+    //     setEmail(data.email != null ? data.email : '');
+    //     setIsEmailVerified(data.is_email_verified);
+    //     setIsKycCompleted(data.is_kyc_compliant);
+    // };
+
+    const _updateDetails = async () => {
+        setScreenLoader(true);
+        let general_data = await _getGeneralData();
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-        // console.log('data |', data);
-        if (data['status'] != 'OTP_REQUESTED') {
-            setAadhar(data.aadhaar_card_number);
+        console.log('data:::', data);
+
+        if (data.status == 'PERSONAL_DETAIL_ADDED' || data.status == 'BANK_DETAIL_ADDED') {
             setFatherName(data.father_name);
             setMotherName(data.mother_name);
-            setMartialId(data.marital_status_id);
+            setDateOfBirth(data.dob);
+            setBirthCountry(data.country_code);
+            setBirthPlace(data.place_of_birth);
+            setTaxId(data.is_indian_tax_payer == false ? 1 : 2);
+            if (data.is_indian_tax_payer == false) {
+                setTaxProofId(data.reference_proof_id);
+                setTaxProofNumber(data.tax_reference_number);
+            }
             let permanent_address = data.address.permanent_address;
             setAddressline1(permanent_address.address_line1);
             setAddressline2(permanent_address.address_line2);
             setCountryId(permanent_address.country_id);
-            if (permanent_address.country_id == 251) {
+            if (permanent_address.country_id == 12) {
                 setStateId(permanent_address.state_id);
                 setCityId(permanent_address.city_id);
             } else {
@@ -254,37 +357,27 @@ export default function AddressDetail() {
                 setCity(permanent_address.city);
             }
             setPincode(permanent_address.pincode);
-            setDifferentAddress(!data.is_same_corresponding_address);
-            if (data.is_same_corresponding_address == false) {
-                let corresponding_address = data.address.corresponding_address;
-                setCorresAddressline1(corresponding_address.address_line1);
-                setCorresAddressline2(corresponding_address.address_line2);
-                setCorresCountryId(corresponding_address.country_id);
-                if (corresponding_address.country_id == 251) {
-                    setCorresStateId(corresponding_address.state_id);
-                    setCorresCityId(corresponding_address.city_id);
-                } else {
-                    setCorresState(corresponding_address.state);
-                    setCorresCity(corresponding_address.city);
-                }
-                setCorresPincode(corresponding_address.pincode);
-            }
+            let overseas_address = data.address.overseas_address;
+            setCorresAddressline1(overseas_address.address_line1);
+            setCorresAddressline2(overseas_address.address_line2);
+            setCorresCountryId(overseas_address.country_id);
+            setCorresState(overseas_address.state);
+            setCorresCity(overseas_address.city);
+            setCorresPincode(overseas_address.pincode);
             setCitizenId(data.is_indian_citizen == true ? 1 : 2);
             setTaxId(data.is_indian_tax_payer == true ? 1 : 2);
             setOccupation(data.occupation_id);
             setIncomeSource(data.income_source_id);
-            setAnnualIncome(`${data.anual_income}`);
+            setAnnualIncomeId(data.annual_income_id);
         }
-        setEmail(data.email != null ? data.email : '');
-        setIsEmailVerified(data.is_email_verified);
-        setIsKycCompleted(data.is_kyc_compliant);
-    };
+        setScreenLoader(false);
+    }
 
     // clear the correspondence address
     function _clearCorresAddress() {
         setCorresAddressline1('');
         setCorresAddressline2('');
-        setCorresCountryId(251);
+        setCorresCountryId(null);
         setCorresState('');
         setCorresStateId(null);
         setCorresCity('');
@@ -292,13 +385,26 @@ export default function AddressDetail() {
         setCorresPincode('');
     };
 
+    // confirmation of date
+    const _handleUpdateDOB = (type, data) => {
+        setDateOfBirthError('');
+        setDateOfBirth(data.string);
+
+        let age = _getAge(data.date);  // checking minor status
+        if (age < 18) {
+            setMinorStatus(true)
+        } else {
+            setMinorStatus(false);
+        }
+    }
+
     // handling all the dropdowns
     const _handleDropdowns = (id, status, type) => {
         if (status == true) {
             if (type == 1) {
                 setCountryId(id);
                 setCountryError('');
-                if (id != 251) {
+                if (id != 12) {
                     setState('');
                     setCity('');
                 }
@@ -314,14 +420,13 @@ export default function AddressDetail() {
             } else if (type == 4) {
                 setCorresCountryId(id);
                 setCorresCountryError('');
-                if (id != 251) {
+                if (id != 12) {
                     setCorresState('');
                     setCorresCity('');
                 }
             } else if (type == 5) {
                 setCorresStateId(id);
                 setCorresStateIdError('');
-
                 // making city unselected everytime changing the state
                 setCorresCityId(null);
             } else if (type == 6) {
@@ -333,36 +438,59 @@ export default function AddressDetail() {
             } else if (type == 8) {
                 setIncomeSource(id);
                 setIncomeSourceError('');
+            } else if (type == 9) {
+                setBirthCountry(id);
+                setBirthCountryError('');
+            } else if (type == 10) {
+                setAnnualIncomeId(id);
+                setAnnualIncomeError('');
+            } else if (type == 11) {
+                setTaxProofId(id);
+                setTaxProofIdError('');
             }
         }
     };
 
     // validating 
     const _validateFields = () => {
-        if (isEmailVerified == false) {
-            if (/^\d{4}$/.test(emailOtp) == false) {
-                setEmailOtpError('Invalid OTP');
-                emailOtpRef.current.focus();
+        if (/^[a-zA-Z ]+$/.test(fatherName) == false) {
+            setFatherNameError('Father name cannot be empty');
+            fatherNameRef.current.focus();
+            return false;
+        }
+        if (/^[a-zA-Z ]+$/.test(motherName) == false) {
+            setMotherNameError('Mother name cannot be empty');
+            motherNameRef.current.focus();
+            return false;
+        }
+        if (dateOfBirth.length == 0) {
+            setDateOfBirthError('Date of birth is required');
+            return false;
+        }
+        if (minorStatus == true) {
+            setDateOfBirthError('Age must be minimum of 18 years');
+            return false;
+        }
+        if (taxId == 1) {
+            if (taxProofId == null) {
+                setTaxProofIdError('Please select the proof');
+                return false;
+            }
+            if (taxProofNumber.length == 0) {
+                setTaxProofNumberError('Please enter the tax proof number');
+                taxProofNumberRef.current.focus();
                 return false;
             }
         }
-        if (isKycCompleted == false) {
-            if (/^\d{4}$/.test(aadhar) == false) {
-                setAadharError('Invalid aadhaar');
-                aadharRef.current.focus();
-                return false;
-            }
-            if (/^[a-zA-Z ]+$/.test(fatherName) == false) {
-                setFatherNameError('Father name cannot be empty');
-                fatherNameRef.current.focus();
-                return false;
-            }
-            if (/^[a-zA-Z ]+$/.test(motherName) == false) {
-                setMotherNameError('Mother name cannot be empty');
-                motherNameRef.current.focus();
-                return false;
-            }
+        if (birthCountry == null) {
+            setBirthCountryError('Birth country name is required');
+            return false;
         }
+        if (birthPlace.length == 0) {
+            setBirthPlaceError('Birth place name is required');
+            return false;
+        }
+
         if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressline1) == false) {
             setAddressline1Error('Address cannot be empty');
             addressline1Ref.current.focus();
@@ -377,7 +505,7 @@ export default function AddressDetail() {
             setCountryError('Country name is required');
             return false;
         }
-        if (countryId == 251) {
+        if (countryId == 12) {
             if (stateId == null) {
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setStateIdError('State name is required');
@@ -410,7 +538,7 @@ export default function AddressDetail() {
                 return false;
             }
         }
-        if (countryId == 251) {
+        if (countryId == 12) {
             if (/^[1-9][0-9]{5}$/.test(pincode) == false) {
                 setPincodeError('Enter a valid pincode');
                 pincodeRef.current.focus();
@@ -423,12 +551,7 @@ export default function AddressDetail() {
                 return false;
             }
         }
-        // if (countryId == 251 ? /^[1-9][0-9]{5}$/.test(pincode) == false : /^[1-9][0-9]{4}$/.test(pincode) == false) {
-        //     setPincodeError(countryId == 251 ? 'Enter pincode' : 'Enter zipcode');
-        //     pincodeRef.current.focus();
-        //     return false;
-        // }
-        if (differentAddress == true) {
+        if (taxId == 1) {
             if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressline1) == false) {
                 setCorresAddressline1Error('Address line 1 cannot be empty');
                 corresAddressline1Ref.current.focus();
@@ -443,58 +566,36 @@ export default function AddressDetail() {
                 setCorresCountryError('Country name is required');
                 return false;
             }
-            if (corresCountryId == 251) {
-                if (corresStateId == null) {
-                    Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
-                    setCorresStateIdError('State name is required');
-
-                    return false;
-                }
-                if (corresCityId == null) {
-                    Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
-                    setCorresCityIdError('City name is required');
-                    return false;
-                }
-            } else {
-                if (corresState == '') {
-                    setCorresStateError('State name is required');
-                    corresStateRef.current.focus();
-                    return false;
-                }
-                if (/^[a-zA-Z\- ]+$/.test(corresState) == false) {
-                    setCorresStateError('Please enter a valid state');
-                    corresStateRef.current.focus();
-                    return false;
-                }
-                if (corresCity == '') {
-                    setCorresCityError('City name is required');
-                    corresCityRef.current.focus();
-                    return false;
-                }
-                if (/^[a-zA-Z\- ]+$/.test(corresCity) == false) {
-                    setCorresCityError('Please enter a valid city');
-                    corresCityRef.current.focus();
-                    return false;
-                }
+            if (corresState == '') {
+                setCorresStateError('State name is required');
+                corresStateRef.current.focus();
+                return false;
             }
-            if (corresCountryId == 251) {
-                if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
-                    setCorresPincodeError('Enter a valid pincode');
-                    corresPincodeRef.current.focus();
-                    return false;
-                }
-            } else {
-                if (/^[1-9][0-9]{4}$/.test(corresPincode) == false) {
-                    setCorresPincodeError('Enter a valid zipcode');
-                    corresPincodeRef.current.focus();
-                    return false;
-                }
+            if (/^[a-zA-Z\- ]+$/.test(corresState) == false) {
+                setCorresStateError('Please enter a valid state');
+                corresStateRef.current.focus();
+                return false;
             }
-            // if (corresCountryId == 251 ? /^[1-9][0-9]{5}$/.test(corresPincode) == false : /^[1-9][0-9]{4}$/.test(corresPincode) == false) {
-            //     setCorresPincodeError(countryId == 251 ? 'Enter pincode' : 'Enter zipcode');
+            if (corresCity == '') {
+                setCorresCityError('City name is required');
+                corresCityRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z\- ]+$/.test(corresCity) == false) {
+                setCorresCityError('Please enter a valid city');
+                corresCityRef.current.focus();
+                return false;
+            }
+            // if (/^[1-9][0-9]{4}$/.test(corresPincode) == false) {
+            //     setCorresPincodeError('Enter a valid zipcode');
             //     corresPincodeRef.current.focus();
             //     return false;
             // }
+            if (corresPincode.length == 0) {
+                setCorresPincodeError('Enter a valid zipcode');
+                corresPincodeRef.current.focus();
+                return false;
+            }
         }
         if (occupation == null) {
             Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
@@ -506,24 +607,13 @@ export default function AddressDetail() {
             setIncomeSourceError('Source of income is required');
             return false;
         }
-
-        if (annualIncome.length == 0) {
+        if (annualIncomeId == null) {
             setAnnualIncomeError('Annual income cannot be empty');
-            annualIncomeRef.current.focus();
-            return false;
-        }
-        if (annualIncome == 0) {
-            setAnnualIncomeError('Annual income cannot be empty');
-            annualIncomeRef.current.focus();
-            return false;
-        }
-        if (/^[0-9]{4,45}$/.test(annualIncome) == false) {
-            setAnnualIncomeError('Annual income should have atleast 4 digit');
-            annualIncomeRef.current.focus();
+            // annualIncomeRef.current.focus();
             return false;
         }
         return true;
-    };
+    }
 
     // API - handling primary button and api to save the details
     const _handlePrimaryButton = async () => {
@@ -535,7 +625,7 @@ export default function AddressDetail() {
             permanent_address.address_line2 = addressline2;
             permanent_address.country_id = countryId;
             permanent_address.pincode = pincode;
-            if (countryId == 251) {
+            if (countryId == 12) {
                 permanent_address.state_id = stateId;
                 permanent_address.city_id = cityId;
             } else {
@@ -543,55 +633,55 @@ export default function AddressDetail() {
                 permanent_address.city = city;
             }
 
-            let corresponding_address = {};
-            if (differentAddress == true) {
-                corresponding_address.address_line1 = corresAddressline1;
-                corresponding_address.address_line2 = corresAddressline2;
-                corresponding_address.country_id = corresCountryId;
-                corresponding_address.pincode = corresPincode;
-                if (corresCountryId == 251) {
-                    corresponding_address.state_id = corresStateId;
-                    corresponding_address.city_id = corresCityId;
-                } else {
-                    corresponding_address.state_name = corresState;
-                    corresponding_address.city = corresCity;
-                }
+            let overseas_address = {};
+            // if (differentAddress == true) {
+            overseas_address.address_line1 = corresAddressline1;
+            overseas_address.address_line2 = corresAddressline2;
+            overseas_address.country_id = corresCountryId;
+            overseas_address.pincode = corresPincode;
+            if (corresCountryId == 12) {
+                overseas_address.state_id = corresStateId;
+                overseas_address.city_id = corresCityId;
+            } else {
+                overseas_address.state_name = corresState;
+                overseas_address.city = corresCity;
+                // }
             }
 
             let api = 'kyc/verify-personal-data';
             let isGet = false;
             let params = {
-                email_otp: isEmailVerified == false ? emailOtp : null,
-                marital_status_id: martialId,
-                is_same_corresponding_address: !differentAddress,
+                title: 62,
+                father_name: fatherName,
+                mother_name: motherName,
+                dob: dateOfBirth,
+                // is_same_corresponding_address: !differentAddress,
                 is_indian_citizen: citizenId == 1 ? true : false,
-                // is_indian_tax_payer: taxId == 1 ? true : false,
-                is_indian_tax_payer: true,
+                is_indian_tax_payer: taxId == 1 ? false : true,
                 occupation_id: occupation,
                 income_source_id: incomeSource,
-                annual_income: annualIncome,
+                annual_income: annualIncomeId,
                 address: {
                     permanent_address: permanent_address,
-                    corresponding_address: corresponding_address
+                    overseas_address: taxId == 1 ? overseas_address : null
                 },
-                country_code: null,
-                reference_proof_id: null,
-                tax_reference_number: null,
-                tax_country_id: null
+                country_code: countryId,
+                reference_proof_id: taxId == 1 ? taxProofId : null,
+                tax_reference_number: taxId == 1 ? taxProofNumber : null,
+                tax_country_id: taxId == 1 ? corresCountryId : null,
+                place_of_birth: birthPlace,
+                country_of_birth: birthCountry
             }
 
-            if (isKycCompleted == false) {
-                params.aadhaar_card_number = aadhar;
-                params.father_name = fatherName;
-                params.mother_name = motherName;
-            }
 
             try {
                 Keyboard.dismiss();
                 setApiLoader(true);
                 var response = await Service(isGet, api, params);
-                // console.log(api + ' response |', response, params);
+                console.log(api + ' response |', response, params);
                 if (response.status_code == 200) {
+                    console.log('success');
+
                     await _getSignupProgress();
                     navigation.navigate('bankDetail');
                 } else {
@@ -607,17 +697,19 @@ export default function AddressDetail() {
 
     // API - api to get the countries list
     const _getCountries = async () => {
-        let api = 'general/countries';
         let isGet = true;
+        let api = 'general/countries';
         let params = null;
 
         try {
             setScreenLoader(true);
             var response = await Service(isGet, api, params);
-            // console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
-                let data = response.data.countries_for_address;
+                let data = response.data.countries;
+                let exclude_india_data = data.filter((item) => item.id != 12);
                 setCountries(data);
+                setCorresCountries(exclude_india_data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -638,7 +730,7 @@ export default function AddressDetail() {
         try {
             setScreenLoader(true);
             var response = await Service(isGet, api, params);
-            // console.log(api + ' response |', response);
+            console.log(api + ' response |', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let states_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
@@ -687,24 +779,24 @@ export default function AddressDetail() {
     };
 
     // API - api to resend the otp
-    const _handleResendOtp = async () => {
-        setEmailTimer(30);
-        let api = 'kyc/resend-otp';
-        let isGet = false;
-        let params = { email: email }
+    // const _handleResendOtp = async () => {
+    //     setEmailTimer(30);
+    //     let api = 'kyc/resend-otp';
+    //     let isGet = false;
+    //     let params = { email: email }
 
-        try {
-            var response = await Service(isGet, api, params);
+    //     try {
+    //         var response = await Service(isGet, api, params);
 
-            if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'OTP sent successfully' });
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            // console.log(api + ' error |', error);
-        }
-    };
+    //         if (response.status_code == 200) {
+    //             Toast.show({ type: 'success', text1: 'OTP sent successfully' });
+    //         } else {
+    //             Toast.show({ type: 'failure', text1: response.message });
+    //         }
+    //     } catch (error) {
+    //         // console.log(api + ' error |', error);
+    //     }
+    // };
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -740,112 +832,120 @@ export default function AddressDetail() {
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 overScrollMode={'never'}>
 
+                                <CustomTextInput label="Father's full name"
+                                    value={fatherName}
+                                    error={fatherNameError}
+                                    inputRef={fatherNameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'next'}
+                                    autoCapitalize={'words'}
+                                    placeHolder="Enter father's name"
+                                    onSubmitEditing={() => motherNameRef.current.focus()}
+                                    onChangeText={val => {
+                                        setFatherName(val);
+                                    }} />
 
-                                {/* progress indicator */}
-                                <KYCStepsCard step={2}
-                                    isKycCompleted={isKycCompleted} />
+                                <CustomTextInput label="Mother's full name"
+                                    value={motherName}
+                                    error={motherNameError}
+                                    inputRef={motherNameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    autoCapitalize={'words'}
+                                    placeHolder="Enter mother's name"
+                                    onSubmitEditing={() => motherNameRef.current.blur()}
+                                    onChangeText={val => {
+                                        setMotherName(val);
+                                    }} />
+
+                                <CustomDatePicker label='Date of birth'
+                                    type={1}
+                                    value={dateOfBirth}
+                                    error={dateOfBirthError}
+                                    inputRef={dateOfBirthRef}
+                                    isMandatory={true}
+                                    editable={false}
+                                    icon={'calendar'}
+                                    placeHolder='DD-MM-YYYY'
+                                    maxDate={maxDate}
+                                    onConfirm={_handleUpdateDOB} />
+
+                                <RadioGroup data={YES_NO_DATA}
+                                    isMandatory={true}
+                                    label={'Are you a tax-paying resident in any other country?'}
+                                    selectedId={taxId}
+                                    error={taxIdError}
+                                    onChange={(id) => setTaxId(id)} />
 
                                 {
-                                    isEmailVerified == false &&
-                                    <Fragment>
-                                        <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
-                                            OTP verification
-                                        </Text>
-
-                                        <View style={[Styles.marginTop4, Styles.marginBottom16]}>
-                                            <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
-                                                Please check your email for OTP.
-                                            </Text>
-                                        </View>
-                                    </Fragment>
-                                }
-                                {/* Email otp */}
-                                {
-                                    isEmailVerified == false &&
-                                    <CustomTextInput label='Email OTP'
-                                        text={'Resend OTP'}
-                                        onPressText={_handleResendOtp}
-                                        value={emailOtp}
-                                        error={emailOtpError}
-                                        inputRef={emailOtpRef}
-                                        maxLength={4}
+                                    taxId == 1 &&
+                                    <DropdownList name={'Tax reference'}
+                                        label={'Select your id proof'}
+                                        error={taxProofIdError}
                                         isMandatory={true}
-                                        keyboardType="numeric"
-                                        returnKeyType={isKycCompleted == true ? 'done' : 'next'}
-                                        placeHolder='5812'
-                                        disableButton={emailTimer != 0}
-                                        onSubmitEditing={() => isKycCompleted == true ? emailOtpRef.current.blur() : aadharRef.current.focus()}
+                                        data={taxProof}
+                                        selectedId={taxProofId}
+                                        onSelect={(id, status) => _handleDropdowns(id, status, 11)} />
+                                }
+
+
+                                {
+                                    taxProofId != null &&
+                                    <CustomTextInput label='Tax proof number'
+                                        value={taxProofNumber}
+                                        error={taxProofNumberError}
+                                        inputRef={taxProofNumberRef}
+                                        isMandatory={true}
+                                        keyboardType={'default'}
+                                        returnKeyType={'next'}
+                                        autoCapitalize={'sentences'}
+                                        placeHolder='Enter the tax proof number'
+                                        onSubmitEditing={() => birthPlace.current.focus()}
                                         onChangeText={val => {
-                                            setEmailOtp(val);
+                                            setTaxProofNumber(val);
                                         }} />
                                 }
 
-                                {
-                                    isKycCompleted == false &&
-                                    <Fragment>
-                                        {/* 4 digit aadhaar */}
-                                        <CustomTextInput label='Last 4 digit of your aadhaar'
-                                            value={aadhar}
-                                            error={aadharError}
-                                            inputRef={aadharRef}
-                                            maxLength={4}
-                                            isMandatory={true}
-                                            keyboardType="numeric"
-                                            returnKeyType={'next'}
-                                            placeHolder='5768'
-                                            onSubmitEditing={() => fatherNameRef.current.focus()}
-                                            onChangeText={val => {
-                                                setAadhar(val);
-                                            }} />
 
-                                        {/* Father's name */}
-                                        <CustomTextInput label="Father's full name"
-                                            value={fatherName}
-                                            error={fatherNameError}
-                                            inputRef={fatherNameRef}
-                                            isMandatory={true}
-                                            keyboardType={'default'}
-                                            returnKeyType={'next'}
-                                            autoCapitalize={'words'}
-                                            placeHolder="Enter father's name"
-                                            onSubmitEditing={() => motherNameRef.current.focus()}
-                                            onChangeText={val => {
-                                                setFatherName(val);
-                                            }} />
-
-                                        {/* Mother's name */}
-                                        <CustomTextInput label="Mother's full name"
-                                            value={motherName}
-                                            error={motherNameError}
-                                            inputRef={motherNameRef}
-                                            isMandatory={true}
-                                            keyboardType={'default'}
-                                            returnKeyType={'done'}
-                                            autoCapitalize={'words'}
-                                            placeHolder="Enter mother's name"
-                                            onSubmitEditing={() => motherNameRef.current.blur()}
-                                            onChangeText={val => {
-                                                setMotherName(val);
-                                            }} />
-                                    </Fragment>
-                                }
-
-                                {/* Martial selection */}
-                                <RadioGroup data={martialStatusData}
+                                <CountriesDropdown name={'Country of Birth'}
+                                    label={'Select your birth country'}
+                                    error={birthCountryError}
                                     isMandatory={true}
-                                    label={'Martial status'}
-                                    selectedId={martialId}
-                                    error={martialStatusError}
-                                    onChange={(id) => setMartialId(id)} />
+                                    data={countries}
+                                    selectedId={birthCountry}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 9)} />
 
-                                {/* Permanent address */}
+                                <CustomTextInput label='Birth place'
+                                    value={birthPlace}
+                                    error={birthPlaceError}
+                                    inputRef={birthPlaceRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'next'}
+                                    autoCapitalize={'sentences'}
+                                    placeHolder='Enter your place of birth'
+                                    onSubmitEditing={() => addressline1.current.focus()}
+                                    onChangeText={val => {
+                                        setBirthPlace(val);
+                                    }} />
+
+                                <View style={[Styles.paddingTop16]}>
+                                    <RadioGroup data={YES_NO_DATA}
+                                        isMandatory={true}
+                                        label={'Are you an Indian citizen'}
+                                        selectedId={citizenId}
+                                        error={citizenIdError}
+                                        onChange={(id) => setCitizenId(id)} />
+                                </View>
+
                                 <View>
                                     <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
                                         Permanent Address
                                     </Text>
                                 </View>
 
-                                {/* Address line1 */}
                                 <CustomTextInput label='Address line 1'
                                     value={addressline1}
                                     error={addressline1Error}
@@ -860,7 +960,6 @@ export default function AddressDetail() {
                                         setAddressline1(val);
                                     }} />
 
-                                {/* Address line 2 */}
                                 <CustomTextInput label='Address line 2'
                                     value={addressline2}
                                     error={addressline2Error}
@@ -875,7 +974,7 @@ export default function AddressDetail() {
                                         setAddressline2(val);
                                     }} />
 
-                                {/* country selection */}
+
                                 <CountriesDropdown name={'Country'}
                                     label={'Select your country'}
                                     error={countryError}
@@ -886,9 +985,9 @@ export default function AddressDetail() {
 
                                 {
                                     countryId != null && (
-                                        countryId == 251 ? (
+                                        countryId == 12 ? (
                                             <View>
-                                                {/* Selection of state */}
+
                                                 <DropdownList name={'State'}
                                                     label={'Select your state'}
                                                     error={stateIdError}
@@ -899,7 +998,7 @@ export default function AddressDetail() {
                                             </View>
                                         ) : (
                                             <View>
-                                                {/* state input */}
+
                                                 <CustomTextInput label='State'
                                                     value={state}
                                                     error={stateError}
@@ -920,9 +1019,9 @@ export default function AddressDetail() {
 
                                 {
                                     countryId != null && (
-                                        countryId == 251 ? (
+                                        countryId == 12 ? (
                                             <View>
-                                                {/* Selection of city */}
+
                                                 <DropdownList name={'City'}
                                                     label={'Select your city'}
                                                     error={cityIdError}
@@ -935,7 +1034,7 @@ export default function AddressDetail() {
                                             </View>
                                         ) : (
                                             <View>
-                                                {/* city inpput */}
+
                                                 <CustomTextInput label='City'
                                                     value={city}
                                                     error={cityError}
@@ -954,8 +1053,7 @@ export default function AddressDetail() {
                                     )
                                 }
 
-                                {/* Enter pincode */}
-                                <CustomTextInput label={countryId == 251 ? 'Pincode' : 'Zipcode'}
+                                <CustomTextInput label={countryId == 12 ? 'Pincode' : 'Zipcode'}
                                     value={pincode}
                                     error={pincodeError}
                                     inputRef={pincodeRef}
@@ -963,27 +1061,19 @@ export default function AddressDetail() {
                                     maxLength={6}
                                     keyboardType="numeric"
                                     returnKeyType={'done'}
-                                    placeHolder={countryId == 251 ? 'Enter your Pincode' : 'Enter your Zipcode'}
+                                    placeHolder={countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
                                     onSubmitEditing={() => pincodeRef.current.blur()}
                                     onChangeText={val => {
                                         setPincode(val);
                                     }} />
 
-                                {/* correspondence address */}
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => setDifferentAddress(!differentAddress)}
-                                    // onPress={() => _handleDelete()}
-                                    style={[Styles.rowCenter, Styles.paddingLeft4, Styles.marginBottom8]}>
-                                    <Icon name={differentAddress == true ? 'box-checked' : 'box-unchecked'}
-                                        size={CONSTANTS.Width24}
-                                        color={COLORS.PRIMARY_COLOR}
-                                        style={[Styles.marginRight8]} />
-                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>I have different correspondence  address</Text>
-                                </TouchableOpacity>
-
                                 {
-                                    differentAddress == true &&
+                                    (taxId == 1) &&
                                     <View>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
+                                            Overseas Address
+                                        </Text>
+
                                         <CustomTextInput label='Address line 1'
                                             value={corresAddressline1}
                                             error={corresAddressline1Error}
@@ -1010,18 +1100,18 @@ export default function AddressDetail() {
                                                 setCorresAddressline2(val);
                                             }} />
 
-                                        {/* correspondence address country selection */}
+
                                         <CountriesDropdown name={'Country'}
                                             label={'Select your country'}
                                             error={corresCountryError}
                                             isMandatory={true}
-                                            data={countries}
+                                            data={corresCountries}
                                             selectedId={corresCountryId}
                                             onSelect={(id, status) => _handleDropdowns(id, status, 4)} />
 
                                         {
                                             corresCountryId != null && (
-                                                corresCountryId == 251 ? (
+                                                corresCountryId == 12 ? (
                                                     <View>
                                                         <DropdownList name={'State'}
                                                             label={'Select your state'}
@@ -1079,7 +1169,7 @@ export default function AddressDetail() {
                                             )
                                         }
 
-                                        <CustomTextInput label={corresCountryId == 251 ? 'Pincode' : 'Zipcode'}
+                                        <CustomTextInput label={'Zipcode'}
                                             value={corresPincode}
                                             error={corresPincodeError}
                                             inputRef={corresPincodeRef}
@@ -1087,7 +1177,420 @@ export default function AddressDetail() {
                                             maxLength={6}
                                             keyboardType="numeric"
                                             returnKeyType={'done'}
-                                            placeHolder={corresCountryId == 251 ? 'Enter your Pincode' : 'Enter your Zipcode'}
+                                            placeHolder={'Enter your Zipcode'}
+                                            onSubmitEditing={() => corresPincodeRef.current.blur()}
+                                            onChangeText={val => {
+                                                setCorresPincode(val);
+                                            }} />
+                                    </View>
+                                }
+
+
+                                <DropdownList name={'Occupation'}
+                                    label={'Select your occupation'}
+                                    error={occupationError}
+                                    isMandatory={true}
+                                    data={occupationData}
+                                    selectedId={occupation}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 7)} />
+
+                                <DropdownList name={'Source of income'}
+                                    label={'Select your source of income'}
+                                    error={incomeSourceError}
+                                    isMandatory={true}
+                                    data={incomeSourceData}
+                                    selectedId={incomeSource}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 8)} />
+
+                                {/* <AmountTextInput label='Annual income'
+                                    placeHolder='Enter your annual income'
+                                    value={annualIncome}
+                                    error={annualIncomeError}
+                                    inputRef={annualIncomeRef}
+                                    isMandatory={true}
+                                    keyboardType={'number-pad'}
+                                    maxLength={9}
+                                    returnKeyType={'done'}
+                                    onSubmitEditing={() => annualIncomeRef.current.blur()}
+                                    onChangeText={(value) => {
+                                        setAnnualIncome(value);
+                                    }} /> */}
+
+                                <DropdownList name={'Annual income'}
+                                    label={'Select your annual income'}
+                                    error={annualIncomeError}
+                                    isMandatory={true}
+                                    data={annualIncome}
+                                    selectedId={annualIncomeId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 10)} />
+
+                            </ScrollView>
+                            {/* <ScrollView style={[Styles.flexOne, Styles.paddingHorizontal16]}
+                                keyboardShouldPersistTaps={'always'}
+                                bounces={false}
+                                showsVerticalScrollIndicator={false}
+                                contentContainerStyle={[Styles.flexGrowOne]}
+                                overScrollMode={'never'}>
+
+
+                                <KYCStepsCard step={2}
+                                    isKycCompleted={isKycCompleted} />
+
+                                {
+                                    isEmailVerified == false &&
+                                    <Fragment>
+                                        <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
+                                            OTP verification
+                                        </Text>
+
+                                        <View style={[Styles.marginTop4, Styles.marginBottom16]}>
+                                            <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
+                                                Please check your email for OTP.
+                                            </Text>
+                                        </View>
+                                    </Fragment>
+                                }
+                                
+                                {
+                                    isEmailVerified == false &&
+                                    <CustomTextInput label='Email OTP'
+                                        text={'Resend OTP'}
+                                        onPressText={_handleResendOtp}
+                                        value={emailOtp}
+                                        error={emailOtpError}
+                                        inputRef={emailOtpRef}
+                                        maxLength={4}
+                                        isMandatory={true}
+                                        keyboardType="numeric"
+                                        returnKeyType={isKycCompleted == true ? 'done' : 'next'}
+                                        placeHolder='5812'
+                                        disableButton={emailTimer != 0}
+                                        onSubmitEditing={() => isKycCompleted == true ? emailOtpRef.current.blur() : aadharRef.current.focus()}
+                                        onChangeText={val => {
+                                            setEmailOtp(val);
+                                        }} />
+                                }
+
+                                {
+                                    isKycCompleted == false &&
+                                    <Fragment>
+                                       
+                                        <CustomTextInput label='Last 4 digit of your aadhaar'
+                                            value={aadhar}
+                                            error={aadharError}
+                                            inputRef={aadharRef}
+                                            maxLength={4}
+                                            isMandatory={true}
+                                            keyboardType="numeric"
+                                            returnKeyType={'next'}
+                                            placeHolder='5768'
+                                            onSubmitEditing={() => fatherNameRef.current.focus()}
+                                            onChangeText={val => {
+                                                setAadhar(val);
+                                            }} />
+
+                                        
+                                        <CustomTextInput label="Father's full name"
+                                            value={fatherName}
+                                            error={fatherNameError}
+                                            inputRef={fatherNameRef}
+                                            isMandatory={true}
+                                            keyboardType={'default'}
+                                            returnKeyType={'next'}
+                                            autoCapitalize={'words'}
+                                            placeHolder="Enter father's name"
+                                            onSubmitEditing={() => motherNameRef.current.focus()}
+                                            onChangeText={val => {
+                                                setFatherName(val);
+                                            }} />
+
+                                       
+                                        <CustomTextInput label="Mother's full name"
+                                            value={motherName}
+                                            error={motherNameError}
+                                            inputRef={motherNameRef}
+                                            isMandatory={true}
+                                            keyboardType={'default'}
+                                            returnKeyType={'done'}
+                                            autoCapitalize={'words'}
+                                            placeHolder="Enter mother's name"
+                                            onSubmitEditing={() => motherNameRef.current.blur()}
+                                            onChangeText={val => {
+                                                setMotherName(val);
+                                            }} />
+                                    </Fragment>
+                                }
+
+                                
+                                <RadioGroup data={martialStatusData}
+                                    isMandatory={true}
+                                    label={'Martial status'}
+                                    selectedId={martialId}
+                                    error={martialStatusError}
+                                    onChange={(id) => setMartialId(id)} />
+
+                                    
+                                <CustomDatePicker label='Date of birth'
+                                    type={1}
+                                    value={dateOfBirth}
+                                    error={dateOfBirthError}
+                                    inputRef={dateOfBirthRef}
+                                    isMandatory={true}
+                                    editable={false}
+                                    icon={'calendar'}
+                                    placeHolder='DD-MM-YYYY'
+                                    maxDate={maxDate}
+                                    onConfirm={_handleUpdateDOB} />
+
+                                
+                                <View>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
+                                        Permanent Address
+                                    </Text>
+                                </View>
+
+                              
+                                <CustomTextInput label='Address line 1'
+                                    value={addressline1}
+                                    error={addressline1Error}
+                                    inputRef={addressline1Ref}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'next'}
+                                    autoCapitalize={'sentences'}
+                                    placeHolder='Enter the address'
+                                    onSubmitEditing={() => addressline2Ref.current.focus()}
+                                    onChangeText={val => {
+                                        setAddressline1(val);
+                                    }} />
+
+                              
+                                <CustomTextInput label='Address line 2'
+                                    value={addressline2}
+                                    error={addressline2Error}
+                                    inputRef={addressline2Ref}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    autoCapitalize={'sentences'}
+                                    placeHolder='Enter the address'
+                                    onSubmitEditing={() => addressline2Ref.current.blur()}
+                                    onChangeText={val => {
+                                        setAddressline2(val);
+                                    }} />
+
+                              
+                                <CountriesDropdown name={'Country'}
+                                    label={'Select your country'}
+                                    error={countryError}
+                                    isMandatory={true}
+                                    data={countries}
+                                    selectedId={countryId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 1)} />
+
+                                {
+                                    countryId != null && (
+                                        countryId == 12 ? (
+                                            <View>
+                                               
+                                                <DropdownList name={'State'}
+                                                    label={'Select your state'}
+                                                    error={stateIdError}
+                                                    isMandatory={true}
+                                                    data={states}
+                                                    selectedId={stateId}
+                                                    onSelect={(id, status) => _handleDropdowns(id, status, 2)} />
+                                            </View>
+                                        ) : (
+                                            <View>
+                                              
+                                                <CustomTextInput label='State'
+                                                    value={state}
+                                                    error={stateError}
+                                                    inputRef={stateRef}
+                                                    isMandatory={true}
+                                                    keyboardType={'default'}
+                                                    returnKeyType={'next'}
+                                                    autoCapitalize={'sentences'}
+                                                    placeHolder='Enter the state'
+                                                    onSubmitEditing={() => cityRef.current.focus()}
+                                                    onChangeText={val => {
+                                                        setState(val);
+                                                    }} />
+                                            </View>
+                                        )
+                                    )
+                                }
+
+                                {
+                                    countryId != null && (
+                                        countryId == 12 ? (
+                                            <View>
+                                              
+                                                <DropdownList name={'City'}
+                                                    label={'Select your city'}
+                                                    error={cityIdError}
+                                                    isMandatory={true}
+                                                    loader={citiesLoader}
+                                                    disabled={stateId == null || cities.length == 0}
+                                                    data={cities}
+                                                    selectedId={cityId}
+                                                    onSelect={(id, status) => _handleDropdowns(id, status, 3)} />
+                                            </View>
+                                        ) : (
+                                            <View>
+                                              
+                                                <CustomTextInput label='City'
+                                                    value={city}
+                                                    error={cityError}
+                                                    inputRef={cityRef}
+                                                    isMandatory={true}
+                                                    keyboardType={'default'}
+                                                    returnKeyType={'next'}
+                                                    autoCapitalize={'sentences'}
+                                                    placeHolder='Enter the city'
+                                                    onSubmitEditing={() => pincodeRef.current.focus()}
+                                                    onChangeText={val => {
+                                                        setCity(val);
+                                                    }} />
+                                            </View>
+                                        )
+                                    )
+                                }
+
+                                
+                                <CustomTextInput label={countryId == 12 ? 'Pincode' : 'Zipcode'}
+                                    value={pincode}
+                                    error={pincodeError}
+                                    inputRef={pincodeRef}
+                                    isMandatory={true}
+                                    maxLength={6}
+                                    keyboardType="numeric"
+                                    returnKeyType={'done'}
+                                    placeHolder={countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
+                                    onSubmitEditing={() => pincodeRef.current.blur()}
+                                    onChangeText={val => {
+                                        setPincode(val);
+                                    }} />
+
+                               
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => setDifferentAddress(!differentAddress)}
+                                    style={[Styles.rowCenter, Styles.paddingLeft4, Styles.marginBottom8]}>
+                                    <Icon name={differentAddress == true ? 'box-checked' : 'box-unchecked'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.PRIMARY_COLOR}
+                                        style={[Styles.marginRight8]} />
+                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>I have different correspondence  address</Text>
+                                </TouchableOpacity>
+
+                                {
+                                    differentAddress == true &&
+                                    <View>
+                                        <CustomTextInput label='Address line 1'
+                                            value={corresAddressline1}
+                                            error={corresAddressline1Error}
+                                            inputRef={corresAddressline1Ref}
+                                            isMandatory={true}
+                                            keyboardType={'default'}
+                                            returnKeyType={'next'}
+                                            placeHolder='Enter the address'
+                                            onSubmitEditing={() => corresAddressline2Ref.current.focus()}
+                                            onChangeText={val => {
+                                                setCorresAddressline1(val);
+                                            }} />
+
+                                        <CustomTextInput label='Address line 2'
+                                            value={corresAddressline2}
+                                            error={corresAddressline2Error}
+                                            inputRef={corresAddressline2Ref}
+                                            isMandatory={true}
+                                            keyboardType={'default'}
+                                            returnKeyType={'done'}
+                                            placeHolder='Enter the address'
+                                            onSubmitEditing={() => corresAddressline2Ref.current.blur()}
+                                            onChangeText={val => {
+                                                setCorresAddressline2(val);
+                                            }} />
+
+                                        
+                                        <CountriesDropdown name={'Country'}
+                                            label={'Select your country'}
+                                            error={corresCountryError}
+                                            isMandatory={true}
+                                            data={countries}
+                                            selectedId={corresCountryId}
+                                            onSelect={(id, status) => _handleDropdowns(id, status, 4)} />
+
+                                        {
+                                            corresCountryId != null && (
+                                                corresCountryId == 12 ? (
+                                                    <View>
+                                                        <DropdownList name={'State'}
+                                                            label={'Select your state'}
+                                                            error={corresStateIdError}
+                                                            isMandatory={true}
+                                                            data={states}
+                                                            selectedId={corresStateId}
+                                                            onSelect={(id, status) => _handleDropdowns(id, status, 5)} />
+
+                                                        <DropdownList name={'City'}
+                                                            label={'Select your city'}
+                                                            error={corresCityIdError}
+                                                            isMandatory={true}
+                                                            loader={corresCitiesLoader}
+                                                            disabled={corresStateId == null || corresCities.length == 0}
+                                                            data={corresCities}
+                                                            selectedId={corresCityId}
+                                                            onSelect={(id, status) => _handleDropdowns(id, status, 6)} />
+                                                    </View>
+
+                                                ) : (
+                                                    <View>
+                                                        <CustomTextInput label='State'
+                                                            value={corresState}
+                                                            error={corresStateError}
+                                                            inputRef={corresStateRef}
+                                                            isMandatory={true}
+                                                            keyboardType={'default'}
+                                                            returnKeyType={'next'}
+                                                            autoCapitalize={'sentences'}
+                                                            placeHolder='Enter the state'
+                                                            onSubmitEditing={() => corresCityRef.current.focus()}
+                                                            onChangeText={val => {
+                                                                setCorresState(val);
+                                                            }} />
+
+                                                        {
+                                                            corresState != null &&
+                                                            <CustomTextInput label='City'
+                                                                value={corresCity}
+                                                                error={corresCityError}
+                                                                inputRef={corresCityRef}
+                                                                isMandatory={true}
+                                                                keyboardType={'default'}
+                                                                returnKeyType={'next'}
+                                                                autoCapitalize={'sentences'}
+                                                                placeHolder='Enter the city'
+                                                                onSubmitEditing={() => corresPincodeRef.current.focus()}
+                                                                onChangeText={val => {
+                                                                    setCorresCity(val);
+                                                                }} />
+                                                        }
+                                                    </View>
+                                                )
+                                            )
+                                        }
+
+                                        <CustomTextInput label={corresCountryId == 12 ? 'Pincode' : 'Zipcode'}
+                                            value={corresPincode}
+                                            error={corresPincodeError}
+                                            inputRef={corresPincodeRef}
+                                            isMandatory={true}
+                                            maxLength={6}
+                                            keyboardType="numeric"
+                                            returnKeyType={'done'}
+                                            placeHolder={corresCountryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
                                             onSubmitEditing={() => corresPincodeRef.current.blur()}
                                             onChangeText={val => {
                                                 setCorresPincode(val);
@@ -1099,7 +1602,7 @@ export default function AddressDetail() {
                                     <Text style={[Styles.fontSize16, Styles.paddingTop20, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>Nationality, Tax and source</Text>
                                 </View>
 
-                                {/* citizen selection */}
+                               
                                 <View style={[Styles.paddingTop16]}>
                                     <RadioGroup data={YES_NO_DATA}
                                         isMandatory={true}
@@ -1109,15 +1612,7 @@ export default function AddressDetail() {
                                         onChange={(id) => setCitizenId(id)} />
                                 </View>
 
-                                {/* tax selection */}
-                                {/* <RadioGroup data={YES_NO_DATA}
-                                    isMandatory={true}
-                                    label={'Are you a tax-paying resident in any other country?'}
-                                    selectedId={taxId}
-                                    error={taxIdError}
-                                    onChange={(id) => setTaxId(id)} /> */}
-
-                                {/* Occupation input */}
+                                
                                 <DropdownList name={'Occupation'}
                                     label={'Select your occupation'}
                                     error={occupationError}
@@ -1126,7 +1621,7 @@ export default function AddressDetail() {
                                     selectedId={occupation}
                                     onSelect={(id, status) => _handleDropdowns(id, status, 7)} />
 
-                                {/* Enter income source */}
+                               
                                 <DropdownList name={'Source of income'}
                                     label={'Select your source of income'}
                                     error={incomeSourceError}
@@ -1135,7 +1630,7 @@ export default function AddressDetail() {
                                     selectedId={incomeSource}
                                     onSelect={(id, status) => _handleDropdowns(id, status, 8)} />
 
-                                {/* Annual Income */}
+                               
                                 <AmountTextInput label='Annual income'
                                     placeHolder='Enter your annual income'
                                     value={annualIncome}
@@ -1150,7 +1645,7 @@ export default function AddressDetail() {
                                         setAnnualIncome(value);
                                     }} />
 
-                            </ScrollView>
+                            </ScrollView> */}
 
                             {/* primary button */}
                             <View style={[Styles.padding16]}>

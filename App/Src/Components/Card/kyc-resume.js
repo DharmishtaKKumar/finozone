@@ -20,7 +20,7 @@ export default function KYCResume() {
 
     // handling primary button
     const _resumeKYC = () => {
-        navigation.navigate('personalDetail');
+        navigation.navigate('addressDetail');
     }
 
     return (

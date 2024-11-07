@@ -13,13 +13,12 @@ import { Store } from "../Store";
 export async function _getGeneralData() {
     return new Promise(async (resolve, reject) => {
 
-        let api = 'general/get';
         let isGet = true;
-        let parameters = null;
+        let api = 'general/get';
 
         try {
-            var response = await Service(isGet, api, parameters);
-            // console.log(api + ' response |', JSON.stringify(response));
+            var response = await Service(isGet, api);
+            // console.log('api, get api  response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'UPDATE_GENERAL_DATA', payload: response.data });
                 resolve({ 'status': true, 'data': response.data });
@@ -30,7 +29,8 @@ export async function _getGeneralData() {
             console.log(err);
             resolve({ 'status': false, 'data': null });
         }
-    });
+    }
+    )
 }
 
 // api for otp in investment
@@ -173,7 +173,7 @@ export async function _getSignupProgress() {
 
         try {
             var response = await Service(isGet, api, parameters);
-            // console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS_DATA', payload: response.data });
                 resolve({

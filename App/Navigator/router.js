@@ -31,7 +31,7 @@ import { Invest, LifeGoals, Retirement, House, DreamCar, Education, EmergencyFun
 import DrawerContent from './Drawer/drawer-content';
 import { OrderDetail, Orders } from '../Src/Container/Order';
 import { KycPersonalDetailStatus } from '../Src/Components/KYC_status';
-import { AddressDetail, BankDetail, Documents, IpvVideo, PersonalDetail } from '../Src/Container/KYC';
+import { AddressDetail, BankDetail, Documents, IpvVideo, nomineeDetails, PersonalDetail } from '../Src/Container/KYC';
 import { Profile, UpdateBank } from '../Src/Container/Profile';
 import { EditSip, Sip } from '../Src/Container/Sip';
 import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update } from '../Src/Container/Other';
@@ -73,18 +73,18 @@ export const toastConfig = {
     ),
     failure: (props) => (
         <View style={[Styles.row, Styles.backgroundColorErrRed, Styles.borderRadius8, Styles.margin8, Styles.height48]}>
-                <BaseToast {...props}
-                    style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorErrRed]}
-                    contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorErrRed]}
-                    text1Style={[Styles.fontSize12, Styles.manropeRegular, Styles.lineHeight22, Styles.colorWhite]}
-                    text1NumberOfLines={10}
-                    renderTrailingIcon={() =>
-                        <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorErrRed, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8]}>
-                            <Icon name={'close'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.WHITE} />
-                        </View>
-                    } />
+            <BaseToast {...props}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorErrRed]}
+                contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorErrRed]}
+                text1Style={[Styles.fontSize12, Styles.manropeRegular, Styles.lineHeight22, Styles.colorWhite]}
+                text1NumberOfLines={10}
+                renderTrailingIcon={() =>
+                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorErrRed, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8]}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE} />
+                    </View>
+                } />
         </View>
     ),
     null: (props) => (
@@ -177,7 +177,7 @@ function HomeStackScreen({ navigation }) {
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
-                }}/>
+                }} />
         </Stack.Navigator>
     );
 }
@@ -389,6 +389,12 @@ function SignedIn() {
                 }} />
             <Stack.Screen name='bankDetail'
                 component={BankDetail}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='nominee-details'
+                component={nomineeDetails}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
@@ -665,7 +671,7 @@ export default function App() {
                                 null
                         }
                     </NavigationContainer>
-                    
+
                     <Toast position='bottom'
                         bottomOffset={20}
                         config={toastConfig}

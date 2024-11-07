@@ -146,6 +146,8 @@ const Home = () => {
     // handling account creation navigation
     const _handleAccountNavigation = async () => {
         let user_status = await _getProfile();
+        console.log('user_status:::', user_status);
+        
         if (user_status.status == true) {
             navigation.navigate('personalDetail');
         } else {
@@ -236,9 +238,9 @@ const Home = () => {
                 onPress={() => _navigateToExplore(item.category_code, 1)}>
                 <View style={[Styles.paddingHorizontal16, Styles.backgroundColorClhartGreen, Styles.paddingVertical14]}>
                     <Image source={{ uri: item.icon }}
-                        style={[Styles.Width44, Styles.height34, Styles.marginBottom4]} 
+                        style={[Styles.Width44, Styles.height34, Styles.marginBottom4]}
                         resizeMode='cover'
-                        />
+                    />
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
                             {item.name}
@@ -324,7 +326,8 @@ const Home = () => {
         } else if (data.status == 4) {
             return (<KycVerification data={kyc} />)
         } else if (data.status == 5) {
-            return (<KYCSuccess data={kyc} />)
+            // return (<KYCSuccess data={kyc} />)   // for now
+            return (<KYCResume />)
         }
     }
 

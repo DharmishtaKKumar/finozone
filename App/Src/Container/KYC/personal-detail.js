@@ -228,7 +228,6 @@ export default function PersonalDetail() {
         catch (error) {
             console.log('error ::', error);
             setApiLoading(false);
-
         }
     }
 
@@ -246,12 +245,14 @@ export default function PersonalDetail() {
             if (response.status_code == 200) {
                 if (response.data.kyc_registration_url != null) {
                     setOtpModalVisible(false);
-                    navigation.navigate('webview', {
-                        url: response.data.kyc_registration_url,
-                        type: 2,
-                    });
+                    // navigation.navigate('webview', {
+                    //     url: response.data.kyc_registration_url,
+                    //     type: 2,
+                    // });
+                    navigation.navigate('addressDetail');
                 } else {
                     setOtpModalVisible(false);
+                    navigation.navigate('addressDetail');
                     console.log(' kyc_registration_url is null :::');
                 }
 
@@ -396,7 +397,8 @@ export default function PersonalDetail() {
 
                             {/* primary button */}
                             <View style={[Styles.padding16]}>
-                                <PrimaryButton label={'Continue to NSE'}
+                                <PrimaryButton label={'Continue'}
+                                // label={'Continue to NSE'}
                                     loading={apiLoading}
                                     type={2}
                                     onPress={_handlePrimaryButton} />
