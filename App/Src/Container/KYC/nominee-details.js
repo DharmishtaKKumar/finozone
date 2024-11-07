@@ -1,5 +1,5 @@
 /*
- *   File : nominee-details.js
+ *   File : bank-detail.js
  *   Author URI : https://evoqins.com
  *   Description : bank and nominees details screen
  *   Integrations : react-native-toast-message
@@ -50,20 +50,18 @@ const EMPTY_NOMINEE = [
     }
 ];
 
-export default function NomineeDetails() {
+export default function BankDetail() {
+
+    // reference declaration
+    const nomineeRef = useRef([]);
 
     // navigation declaration
     const navigation = useNavigation();
-
-    const nomineeRef = useRef();
 
     // useStates declaration
     const [apiLoading, setApiLoading] = useState(false);
     const [isKycCompleted, setIsKycCompleted] = useState(null);
     const [kycModalVisible, setKycModalVisible] = useState(false);
-    const [accountTypeId, setAccountTypeId] = useState(null);
-    const [IFSCCode, setIFSCCode] = useState('');
-    const [IFSCCodeError, setIFSCCodeError] = useState('');
     const [optInId, setOptInId] = useState(YES_NO_DATA[0].id);
     const [optInIdError, setOptInIdError] = useState('');
     const [nomineeData, setNomineeData] = useState(EMPTY_NOMINEE);
@@ -72,13 +70,14 @@ export default function NomineeDetails() {
     const [nomineeErrors, setNomineeErrors] = useState([]);
 
     useEffect(() => {
-        const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus',async () => {
             _updateDetails();
+           await _getSignupProgress();
         });
         return subscribe;
     }, [navigation]);
 
-  
+
     useEffect(() => {
         setOptInIdError('');
     }, [optInId]);
@@ -86,8 +85,7 @@ export default function NomineeDetails() {
     // updating signup progress details
     const _updateDetails = () => {
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-        // console.log('data |', data);
-        
+        if (data['status'] != 'PERSONAL_DETAIL_ADDED') {
             if (data.nominee.length != 0) {
                 setOptInId(1);
                 let nominees = data.nominee.map(({
@@ -107,44 +105,31 @@ export default function NomineeDetails() {
             } else {
                 setOptInId(2);
             }
-        
+        }
         setIsKycCompleted(data.is_kyc_compliant);
     }
 
+    // handling account type dropdown data
+    const _handleAccountType = (id, status) => {
+        if (status == true) {
+            setAccountTypeId(id);
+            setAccountTypeError('');
+        }
+    }
 
     // bank details validations
-    // const _bankValidations = () => {
-    //     let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
-    //     if (accountNumber.length == 0) {
-    //         setAccountNumberError('Account number cannot be empty');
-    //         accountNumberRef.current.focus();
-    //         return false;
-    //     } if (accountTypeId == null || accountTypeId.length == 0) {
-    //         setAccountTypeError('Bank account type is required');
-    //         return false;
-    //     } if (accountHolderName.length == 0) {
-    //         setAccountHolderNameError('Account holder name is required');
-    //         accountHolderNameRef.current.focus();
-    //         return false;
-    //     } if (/^[a-zA-Z ]+$/.test(accountHolderName) == false) {
-    //         setAccountHolderNameError('Enter a valid account holder name');
-    //         accountHolderNameRef.current.focus();
-    //         return false;
-    //     } if (IFSC_Regex.test(IFSCCode) == false) {
-    //         setIFSCCodeError('Enter a valid IFSC code');
-    //         IFSCCodeRef.current.focus();
-    //         return false;
-    //     } if (optInId.length == 0) {
-    //         setOptInIdError('Please select the nominee option');
-    //         return false;
-    //     } if (optInId == 1) {
-    //         if (nomineeData.length == 0) {
-    //             setOptInIdError('Please add nominees');
-    //             return false;
-    //         }
-    //     }
-    //     return true;
-    // }
+    const _bankValidations = () => {
+        if (optInId.length == 0) {
+            setOptInIdError('Please select the nominee option');
+            return false;
+        } if (optInId == 1) {
+            if (nomineeData.length == 0) {
+                setOptInIdError('Please add nominees');
+                return false;
+            }
+        }
+        return true;
+    }
 
     // handling nominee option selection
     const _handleOptNomineeSelection = (id) => {
@@ -177,14 +162,17 @@ export default function NomineeDetails() {
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
         let temp_data = nomineeRef.current;
-        console.log('temp_data:::', temp_data);
-        
-        // temp_data[index] = data;
-        // nomineeRef.current = [...temp_data];
+        temp_data[index] = data;
+        nomineeRef.current = [...temp_data];
     };
 
     // handling primary button and nominee validations
     const _handlePrimaryButton = () => {
+        let is_bank_valid = _bankValidations();
+
+        if (is_bank_valid == false) {
+            return;
+        }
 
         if (optInId == 2) {
             _proceedToApi();  // if nominee option is 'NO', then directly calling api
@@ -192,10 +180,12 @@ export default function NomineeDetails() {
         }
 
         let local_nominees = [...nomineeRef.current];
+        console.log('local_nominees :::', local_nominees);
+        
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
-        for (let i = 0; i < local_nominees.length; i++) {
+        for (let i = 0; i < (local_nominees.length); i++) {
             nominee_errors = {};
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
@@ -252,12 +242,25 @@ export default function NomineeDetails() {
         navigation.navigate('home');
     }
 
+    // const _saveBankDetail = async () => {
+    //     let api = 'kyc/save-additional-data';
+    //     let isGet = false;
+    //     let params = {
+    //         // bank_details: {
+    //         //     account_number: accountNumber,
+    //         //     account_holder_name: accountHolderName,
+    //         //     account_type: accountTypeId,
+    //         //     ifsc: IFSCCode
+    //         // },
+    //     }
+    // }
+
     // API - api to save the data
     const _proceedToApi = async () => {
         let api = 'kyc/save-nominee';
         let isGet = false;
         let params = {
-            skip_nominee: optInId == 2 ? false: true,
+            skip_nominee: optInId == 2 ? true: false,
             nominee: []
         }
         if (optInId == 1) {
@@ -278,7 +281,7 @@ export default function NomineeDetails() {
             Keyboard.dismiss();
             setApiLoading(true);
             var response = await Service(isGet, api, params);
-            console.log('nominee response', JSON.stringify(response), params)
+            console.log('response', JSON.stringify(response),params)
             if (response.status_code == 200) {
                 await _getSignupProgress();
                 if (isKycCompleted == true) {
@@ -325,10 +328,9 @@ export default function NomineeDetails() {
                     <KYCStepsCard step={3}
                         isKycCompleted={isKycCompleted} />
 
-
-
-
-                  
+                    <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
+                        Bank details
+                    </Text>
 
                     {/* Opt-in nominee */}
                     <RadioGroup data={YES_NO_DATA}

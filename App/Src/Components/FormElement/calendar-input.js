@@ -37,8 +37,8 @@ function CalendarInput(props) {
     // programmatically selecting the date if the selected date is available
     useEffect(() => {
         var date = props.dateSelected;
-        if (date.length != 0) {
-            var parts = date.split('-');
+        if (date?.length != 0) {
+            var parts = date?.split('-');
             var hours = new Date().getHours();
             var min = new Date().getMinutes();
             var sec = new Date().getSeconds();

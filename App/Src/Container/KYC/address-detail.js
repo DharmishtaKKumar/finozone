@@ -329,12 +329,14 @@ export default function AddressDetail() {
     // };
 
     const _updateDetails = async () => {
-        setScreenLoader(true);
+        // setScreenLoader(true);
         let general_data = await _getGeneralData();
-        let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-        console.log('data:::', data);
 
-        if (data.status == 'PERSONAL_DETAIL_ADDED' || data.status == 'BANK_DETAIL_ADDED') {
+        let data = Store.getState().Reducer.SIGNUP_PROGRESS;
+        console.log('data:::',data);
+
+        // if (data.status != 'OTP_REQUESTED' || data.status != 'EMAIL_VERIFIED') {
+        if (data.status == 'PERSONAL_DETAIL_ADDED' || data.status =='BANK_DETAIL_ADDED') {
             setFatherName(data.father_name);
             setMotherName(data.mother_name);
             setDateOfBirth(data.dob);
@@ -370,7 +372,7 @@ export default function AddressDetail() {
             setIncomeSource(data.income_source_id);
             setAnnualIncomeId(data.annual_income_id);
         }
-        setScreenLoader(false);
+        // setScreenLoader(false);
     }
 
     // clear the correspondence address
@@ -453,6 +455,11 @@ export default function AddressDetail() {
 
     // validating 
     const _validateFields = () => {
+        if (fatherName.length == 0) {
+            setFatherNameError('Father name cannot be empty');
+            fatherNameRef.current.focus();
+            return false;
+        }
         if (/^[a-zA-Z ]+$/.test(fatherName) == false) {
             setFatherNameError('Father name cannot be empty');
             fatherNameRef.current.focus();
@@ -618,7 +625,8 @@ export default function AddressDetail() {
     // API - handling primary button and api to save the details
     const _handlePrimaryButton = async () => {
         const is_valid = _validateFields();
-
+        console.log('is_valid::', is_valid);
+        // navigation.navigate('bankDetail');
         if (is_valid == true) {
             let permanent_address = {};
             permanent_address.address_line1 = addressline1;
@@ -704,7 +712,7 @@ export default function AddressDetail() {
         try {
             setScreenLoader(true);
             var response = await Service(isGet, api, params);
-            console.log(api + ' response |', JSON.stringify(response));
+            // console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data.countries;
                 let exclude_india_data = data.filter((item) => item.id != 12);
@@ -730,7 +738,7 @@ export default function AddressDetail() {
         try {
             setScreenLoader(true);
             var response = await Service(isGet, api, params);
-            console.log(api + ' response |', response);
+            // console.log(api + ' response |', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let states_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
