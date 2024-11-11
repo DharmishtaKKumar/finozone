@@ -139,7 +139,7 @@ function PortfolioCard(props) {
             <View style={[Styles.rowCenter]}>
                 <TouchableOpacity style={[Styles.flexTwo, Styles.borderColorButton, Styles.borderWidth1, Styles.borderRadius10, Styles.marginRight16, Styles.paddingVertical8, data.current_amount <= 0 && Styles.opacity50]}
                     activeOpacity={CONSTANTS.activeOpacity}
-                    disabled= {true}
+                    // disabled= {true}
                     onPress={() => _handleRedeem()}
                     // disabled={data.current_amount <= 0}
                     >
@@ -150,7 +150,7 @@ function PortfolioCard(props) {
 
                 <TouchableOpacity style={[Styles.flexTwo, Styles.borderRadius10, Styles.paddingVertical8, Styles.backgroundColorPrimary]}
                     activeOpacity={CONSTANTS.activeOpacity}
-                    disabled= {true}
+                    // disabled= {true}
                     onPress={() => _handleInvest()}>
                     <Text style={[Styles.manropeBold, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>
                         Invest more

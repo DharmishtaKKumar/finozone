@@ -336,7 +336,7 @@ export default function Orders(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setSectionsData(response.data);
             } else if (response.status_code == 400) {

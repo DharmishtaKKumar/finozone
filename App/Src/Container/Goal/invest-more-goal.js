@@ -121,28 +121,25 @@ export default function InvestMoreGoal(props) {
     const _handlePrimaryButton = async () => {
         let is_valid = _validateFields();
         if (is_valid == true) {
-            setModalVisible(true);
-        }
-        // if (is_valid == true) {
-        //     Keyboard.dismiss();
-        //     let sip_dates = goalData.sip_dates.split(',');
-        //     let sip_dates_format = sip_dates.map((item) => Number(item));
+            Keyboard.dismiss();
+            let sip_dates = goalData.sip_dates.split(',');
+            let sip_dates_format = sip_dates.map((item) => Number(item));
 
-        //     let data = {
-        //         id: props.route.params.id,
-        //         type: 'REINVEST',
-        //         name: goalData.name,
-        //         lumpsum: lumpsum > 0 ? { amount: lumpsum } : null,
-        //         sip: sip > 0 ? { amount: sip, step_sip: stepSIP } : null,
-        //         tenure: goalData.tenure,
-        //         investment_style_id: goalData.investment_style_id,
-        //         sip_dates: sip_dates_format
-        //     };
-        //     navigation.navigate('invest', {
-        //         from: 'goal',
-        //         data: data
-        //     });
-        // }
+            let data = {
+                id: props.route.params.id,
+                type: 'REINVEST',
+                name: goalData.name,
+                lumpsum: lumpsum > 0 ? { amount: lumpsum } : null,
+                sip: sip > 0 ? { amount: sip, step_sip: stepSIP } : null,
+                tenure: goalData.tenure,
+                investment_style_id: goalData.investment_style_id,
+                sip_dates: sip_dates_format
+            };
+            navigation.navigate('invest', {
+                from: 'goal',
+                data: data
+            });
+        }
     }
 
     // API - api to get the goal details
@@ -157,7 +154,7 @@ export default function InvestMoreGoal(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', JSON.stringify(response), params);
+            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let { data } = response;
                 let goal_data = {

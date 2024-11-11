@@ -19,9 +19,10 @@ import { LineButton, PrimaryButton } from "../../Components/Button";
 import { ListEmptyComponent } from "../../Components/ListEmptyComponent";
 import { _getAge } from "../../../Helper/converter";
 import NomineeDetail from "../../Components/Card/nominee";
-import { _getProfile } from "../../../Helper";
+import { _getProfile, _sendAuthenticationOtp } from "../../../Helper";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
+import { VerifyOtpModal } from "../../Components/Modal";
 
 const EMPTY_NOMINEE = {
     allocation: null,
@@ -50,7 +51,10 @@ export default function ManageNominee(props) {
     const [allocationsMismatching, setAllocationsMismatching] = useState(false);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [nomineeActiveSections, setNomineeActiveSections] = useState([0]);
+    const [otpModalVisible, setOtpModalVisible] = useState(false);
+    const [timer, setTimer] = useState(30);
 
+ 
     useEffect(() => {
         let data = props.route.params.data.map((item) => {
             return {
@@ -59,7 +63,15 @@ export default function ManageNominee(props) {
             }
         });
         setNomineeData(data);
+        
     }, [props.route.params.data]);
+
+     // resend timer
+     useEffect(() => {
+        if (timer > 0) {
+            setTimeout(() => setTimer(timer - 1), 1000);
+        }
+    }, [timer]);
     
     //handling the statusbar
     function FocusAwareStatusBar(props) {
@@ -162,7 +174,12 @@ export default function ManageNominee(props) {
         let has_errors = nominee_validation.map((item) => Object.keys(item).length);
         let non_zero_index = has_errors.findIndex((item) => item != 0);
         if (non_zero_index == -1 && Number(allocation_percentage) == 100) {
-            _updateNominee();
+            if (nomineeData === nomineeData) {
+                setOtpModalVisible(true);
+                _getMfOtp();
+            }else {
+                navigation.goBack();
+            }
         }
     };
 
@@ -170,12 +187,34 @@ export default function ManageNominee(props) {
     function _handleCancelButton() {
         navigation.goBack();
     };
+    
+    const _handleCloseOtpModal = (status) => {
+        setOtpModalVisible(status);
+    }
+    
+    // handle resend otp
+    const _getMfOtp = async () => {
+        setTimer(30);
+        // _getOTP(true);
+        let params = {
+            type: 'Nominee'
+        }
+        let otp_response = await _sendAuthenticationOtp(params);
+        console.log('otp response ::::', JSON.stringify(otp_response));
+        if (otp_response.status == true) {
+            Toast.show({ type: 'success', text1: 'otp has sent successfully' });
+        } else {
+            Toast.show({ type: 'failure', text1: otp_response.message });
+        }
+    }
 
     // API - update bank details
-    async function _updateNominee() {
+    async function _updateNominee(otp) {
         let api = 'profile/upsert-nominee';
         let get = false;
         let params = {
+            is_nominee_available : (nomineeData.length > 0),
+            otp: otp,
             nominee: []
         }
 
@@ -195,7 +234,7 @@ export default function ManageNominee(props) {
         try {
             setApiLoading(true);
             let response = await Service(get, api, params);
-            // console.log('response updatenominee....', response)
+            console.log('response updatenominee....', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 // _getProfile();
                 navigation.navigate('settings');
@@ -210,6 +249,22 @@ export default function ManageNominee(props) {
         }
     };
 
+    // handle resend otp
+    const _handleResendOTP = async () => {
+        setTimer(30);
+        // _getOTP(true);
+        let params = {
+            type: 'Nominee'
+        }
+        let otp_response = await _sendAuthenticationOtp(params);
+        console.log('resend otp ::::', JSON.stringify(otp_response));
+        
+        if (otp_response.status == true) {
+            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
+        } else {
+            Toast.show({ type: 'failure', text1: otp_response.message });
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, { backgroundColor: 'transparent' }]}
@@ -303,6 +358,15 @@ export default function ManageNominee(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+            {
+                otpModalVisible == true &&
+                <VerifyOtpModal show={otpModalVisible}
+                    // apiLoader={modalLoader}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    onResendOtp={() => _handleResendOTP()}
+                    onSubmit={_updateNominee}
+                />
+            }
 
             {/* toaster */}
             <ToastView />

@@ -26,9 +26,9 @@ import { ToastView } from "../../Components/Toast";
 export default function Settings() {
 
     // useRef variables
-    const currentpinRef = useRef();
-    const newpinRef = useRef();
-    const repeatpinRef = useRef();
+    const currentPinRef = useRef();
+    const newPinRef = useRef();
+    const repeatPinRef = useRef();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -36,26 +36,26 @@ export default function Settings() {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    const [currentpin, setCurrentpin] = useState('');
-    const [currentpinError, setCurrentpinError] = useState('');
-    const [newpin, setNewpin] = useState('');
-    const [newpinError, setNewpinError] = useState('');
-    const [repeatpin, setRepeatpin] = useState('');
-    const [repeatpinError, setRepeatpinError] = useState('');
+    const [currentPin, setCurrentPin] = useState('');
+    const [currentPinError, setCurrentPinError] = useState('');
+    const [newPin, setNewPin] = useState('');
+    const [newPinError, setNewPinError] = useState('');
+    const [repeatPin, setRepeatPin] = useState('');
+    const [repeatPinError, setRepeatPinError] = useState('');
     const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     // clearing issues
     useEffect(() => {
-        setCurrentpinError('');
-    }, [currentpin]);
+        setCurrentPinError('');
+    }, [currentPin]);
 
     useEffect(() => {
-        setNewpinError('');
-    }, [newpin]);
+        setNewPinError('');
+    }, [newPin]);
 
     useEffect(() => {
-        setRepeatpinError('');
-    }, [repeatpin]);
+        setRepeatPinError('');
+    }, [repeatPin]);
 
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
@@ -93,41 +93,41 @@ export default function Settings() {
 
     // handling clearing of pins
     function _clearPin() {
-        setCurrentpin('');
-        setNewpin('');
-        setRepeatpin('');
+        setCurrentPin('');
+        setNewPin('');
+        setRepeatPin('');
     }
 
     // validating update pin
     const _validate = () => {
-        if (currentpin.length == 0) {
-            setCurrentpinError('Enter current PIN');
-            currentpinRef.current.focus();
+        if (currentPin.length == 0) {
+            setCurrentPinError('Enter current PIN');
+            currentPinRef.current.focus();
             return false;
         }
-        if (currentpin.length != 4) {
-            setCurrentpinError('Invalid current PIN');
-            currentpinRef.current.focus();
+        if (currentPin.length != 4) {
+            setCurrentPinError('Invalid current PIN');
+            currentPinRef.current.focus();
             return false;
         }
-        if (newpin.length == 0) {
-            setNewpinError('Enter new PIN');
-            newpinRef.current.focus();
+        if (newPin.length == 0) {
+            setNewPinError('Enter new PIN');
+            newPinRef.current.focus();
             return false;
         }
-        if (/^[0-9]+$/.test(newpin) == false) {
-            setNewpinError('PIN must be of numbers');
-            newpinRef.current.focus();
+        if (/^[0-9]+$/.test(newPin) == false) {
+            setNewPinError('PIN must be of numbers');
+            newPinRef.current.focus();
             return false;
         }
-        if (newpin.length != 4) {
-            setNewpinError('Invalid new PIN');
-            newpinRef.current.focus();
+        if (newPin.length != 4) {
+            setNewPinError('Invalid new PIN');
+            newPinRef.current.focus();
             return false;
         }
-        if (newpin != repeatpin) {
-            setRepeatpinError('New PIN and repeat new PIN should be same');
-            repeatpinRef.current.focus();
+        if (newPin != repeatPin) {
+            setRepeatPinError('New PIN and repeat new PIN should be same');
+            repeatPinRef.current.focus();
             return false;
         }
         return true;
@@ -138,14 +138,14 @@ export default function Settings() {
         let get = false;
         let api = 'profile/update-pin';
         let params = {
-            current_pin: currentpin,
-            new_pin: newpin
+            current_pin: currentPin,
+            new_pin: newPin
         };
 
         try {
             setApiLoading(true)
             let response = await Service(get, api, params);
-            // console.log('response //', response);
+            console.log('response //', response);
             if (response.status_code == 200) {
                 navigation.navigate('home');
                 Toast.show({ type: 'success', text1: 'PIN updated successfully' });
@@ -300,50 +300,50 @@ export default function Settings() {
 
                                 {/* current pin */}
                                 <CustomTextInput label='Current PIN'
-                                    value={currentpin}
-                                    error={currentpinError}
-                                    inputRef={currentpinRef}
+                                    value={currentPin}
+                                    error={currentPinError}
+                                    inputRef={currentPinRef}
                                     keyboardType={'number-pad'}
                                     placeHolder='Current PIN'
                                     isMandatory={true}
                                     maxLength={4}
                                     returnKeyType={Platform.OS == 'android' ? 'next' : 'done'}
-                                    onSubmitEditing={() => newpinRef.current.focus()}
+                                    onSubmitEditing={() => newPinRef.current.focus()}
                                     onChangeText={val => {
-                                        setCurrentpinError('');
-                                        setCurrentpin(val);
+                                        setCurrentPinError('');
+                                        setCurrentPin(val);
                                     }} />
 
                                 {/* new pin */}
                                 <CustomTextInput label='New PIN'
-                                    value={newpin}
-                                    error={newpinError}
-                                    inputRef={newpinRef}
+                                    value={newPin}
+                                    error={newPinError}
+                                    inputRef={newPinRef}
                                     keyboardType={'number-pad'}
                                     placeHolder='New PIN'
                                     returnKeyType={Platform.OS == 'android' ? 'next' : 'done'}
                                     maxLength={4}
                                     isMandatory={true}
-                                    onSubmitEditing={() => repeatpinRef.current.focus()}
+                                    onSubmitEditing={() => repeatPinRef.current.focus()}
                                     onChangeText={val => {
-                                        setNewpinError('');
-                                        setNewpin(val);
+                                        setNewPinError('');
+                                        setNewPin(val);
                                     }} />
 
                                 {/* repeat pin */}
                                 <CustomTextInput label='Repeat New PIN'
-                                    value={repeatpin}
-                                    error={repeatpinError}
-                                    inputRef={repeatpinRef}
+                                    value={repeatPin}
+                                    error={repeatPinError}
+                                    inputRef={repeatPinRef}
                                     keyboardType={'number-pad'}
                                     placeHolder='Repeat new PIN'
                                     returnKeyType={'done'}
                                     maxLength={4}
                                     isMandatory={true}
-                                    onSubmitEditing={() => repeatpinRef.current.blur()}
+                                    onSubmitEditing={() => repeatPinRef.current.blur()}
                                     onChangeText={val => {
-                                        setRepeatpinError('');
-                                        setRepeatpin(val);
+                                        setRepeatPinError('');
+                                        setRepeatPin(val);
                                     }} />
 
                                 {/* update button */}

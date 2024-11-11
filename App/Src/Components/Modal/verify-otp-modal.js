@@ -33,8 +33,6 @@ export default function VerifyOtpModal(props) {
     const [second, setSecond] = useState(0);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
-    console.log('otp :::', otp);
-    
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
