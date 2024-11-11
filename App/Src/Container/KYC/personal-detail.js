@@ -34,47 +34,25 @@ export default function PersonalDetail() {
     const USER_DETAIL = Store.getState().Reducer.USER_DATA;
 
     // reference declarations
-    const nameRef = useRef();
     const panRef = useRef();
-    const dateOfBirthRef = useRef();
     const emailRef = useRef();
     const phoneRef = useRef();
 
     // useState declarations
     const [apiLoading, setApiLoading] = useState(false);
-    const [screenLoading, setScreenLoading] = useState(false);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [isKycCompleted, setIsKycCompleted] = useState(null);
     const [isInitialStep, setIsInitialStep] = useState(false);
-    const [maxDate, setMaxDate] = useState('');
-    const [name, setName] = useState('');
-    const [nameError, setNameError] = useState('');
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
     const [phone, setPhone] = useState(USER_DETAIL.phone.number ? USER_DETAIL.phone.number : '');
-    const [dateOfBirth, setDateOfBirth] = useState('');
-    const [dateOfBirthError, setDateOfBirthError] = useState('');
-    const [minorStatus, setMinorStatus] = useState(false);
-    const [genderData, setGenderData] = useState([]);
-    const [genderId, setGenderId] = useState(null);
-    const [genderIdError, setGenderIdError] = useState('');
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
     const [isEmailVerified, setIsEmailVerified] = useState(false);
     const [otpModalVisible, setOtpModalVisible] = useState(false);
+    const [modalLoader, setModalLoader] = useState(false);
     const [emailOtp, setEmailOtp] = useState('');
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-
-    useEffect(() => {
-        let today = new Date();
-        let year = today.getFullYear() - 18;
-        let month = today.getMonth();
-        let day = today.getDate();
-        var hours = today.getHours() - 6;
-        var min = today.getMinutes() - 30;
-        var sec = today.getSeconds();
-        let max_date = new Date(year, month, day, ' ', hours, min, sec);
-        setMaxDate(max_date);
-    }, []);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -82,11 +60,6 @@ export default function PersonalDetail() {
         });
         return subscribe;
     }, [navigation]);
-
-    // clearing errors
-    useEffect(() => {
-        setNameError('');
-    }, [name]);
 
     useEffect(() => {
         setPanNumberError('');
@@ -96,29 +69,16 @@ export default function PersonalDetail() {
         setEmailError('');
     }, [email]);
 
-    useEffect(() => {
-        setGenderIdError('');
-    }, [genderId]);
-
-
     // updating signup progress details
     const _updateDetails = async () => {
-        setScreenLoading(false);
-        let general_data = await _getGeneralData();
-        if (general_data.status == true) {
-            setGenderData(general_data.data.genders);
-            setGenderId(general_data.data.genders[0].id);
-        }
+        // setScreenLoading(false);
 
         await _getSignupProgress();
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
         if (data['status'] != 'LOGGED_IN') {
             setPanNumber(data.pan != null ? data.pan : '');
-            setDateOfBirth(data.dob != null ? data.dob : '');
-            setGenderId(data.gender_id != null ? data.gender_id : genderData[0].id);
             setEmail(data.email != null ? data.email : '');
         }
-        setName(data.name);
         setIsKycCompleted(data.is_kyc_compliant != null ? data.is_kyc_compliant : false);
         setIsInitialStep(data.pan == null ? true : false);
         setIsEmailVerified(data.is_email_verified);
@@ -127,23 +87,7 @@ export default function PersonalDetail() {
         setScreenLoading(false);
     };
 
-    // handling gender selection
-    const _handleGenderSelection = (id) => {
-        setGenderId(id);
-    }
 
-    // confirmation of date
-    const _handleUpdateDOB = (type, data) => {
-        setDateOfBirthError('');
-        setDateOfBirth(data.string);
-
-        let age = _getAge(data.date);  // checking minor status
-        if (age < 18) {
-            setMinorStatus(true)
-        } else {
-            setMinorStatus(false);
-        }
-    }
 
     // validating all the fields
     const validateFields = () => {
@@ -201,6 +145,7 @@ export default function PersonalDetail() {
 
     // API - Api to check the kyc pan
     const _checkPan = async () => {
+        setApiLoading(true);
         let api = 'kyc/check-pan';
         let is_get = false;
         let params = {
@@ -233,7 +178,9 @@ export default function PersonalDetail() {
 
     // API - Api to verify the email
     const _verifyEmail = async (otp) => {
-        console.log('_verifyEmail ::', otp);
+        console.log('otp :::::', otp);
+
+        setModalLoader(true);
         let api = 'kyc/verify-email';
         let is_get = false;
         let params = {
@@ -245,31 +192,35 @@ export default function PersonalDetail() {
             if (response.status_code == 200) {
                 if (response.data.kyc_registration_url != null) {
                     setOtpModalVisible(false);
+                    
+                    setModalLoader(false);
                     // navigation.navigate('webview', {
                     //     url: response.data.kyc_registration_url,
                     //     type: 2,
                     // });
-                    navigation.navigate('addressDetail');
+                    navigation.replace('addressDetail');
                 } else {
                     setOtpModalVisible(false);
-                    navigation.navigate('addressDetail');
+                    navigation.replace('addressDetail');
                     console.log(' kyc_registration_url is null :::');
                 }
 
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setEmailOtp('');
+                setModalLoader(false);
             }
             setApiLoading(false);
         }
         catch (error) {
             console.log('error ::', error);
             setApiLoading(false);
+            setModalLoader(false);
         }
     }
 
     // API - Api to resend the otp
-    const _handleResendOtp = async () => {
+    const _handleResendOtp = async (status) => {
         let api = 'kyc/resend-otp';
         let is_get = false;
         let params = {
@@ -277,7 +228,7 @@ export default function PersonalDetail() {
         }
         try {
             var response = await Service(is_get, api, params);
-            console.log(api, 'response :::', JSON.stringify(response), params);
+            console.log(api, 'resend otp response :::', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP sent successfully' });
             } else {
@@ -321,9 +272,9 @@ export default function PersonalDetail() {
                                 overScrollMode={'never'}>
 
                                 {/* progress indicator */}
-                                {/* <KYCStepsCard step={1}
+                                <KYCStepsCard step={1}
                                     isKycCompleted={isKycCompleted}
-                                    initialSteps={isInitialStep} /> */}
+                                    initialSteps={isInitialStep} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                     Personal details
@@ -398,7 +349,7 @@ export default function PersonalDetail() {
                             {/* primary button */}
                             <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Continue'}
-                                // label={'Continue to NSE'}
+                                    // label={'Continue to NSE'}
                                     loading={apiLoading}
                                     type={2}
                                     onPress={_handlePrimaryButton} />
@@ -412,6 +363,7 @@ export default function PersonalDetail() {
             {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
+                    apiLoader={modalLoader}
                     onClose={() => _handleCloseOtpModal(false)}
                     onResendOtp={() => _handleResendOtp()}
                     onSubmit={_verifyEmail}

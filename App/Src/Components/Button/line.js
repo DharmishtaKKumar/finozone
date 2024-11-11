@@ -14,7 +14,7 @@ import { Styles, CONSTANTS, COLORS} from '../../../Theme';
 
 export default function LineButton(props) {
     return (
-        <TouchableOpacity style={[Styles.borderRadius16, Styles.center, Styles.height56, Styles.backgroundColorWhite, { borderColor: props.color }, props.btnStyle && props.btnStyle, (props.border != true) && Styles.borderWidth1]}
+        <TouchableOpacity style={[(props.disabled) && Styles.opacity50, Styles.borderRadius16, Styles.center, Styles.height56, Styles.backgroundColorWhite, { borderColor: props.color }, props.btnStyle && props.btnStyle, (props.border != true) && Styles.borderWidth1]}
             activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.disabled || props.loading}
             onPress={() => props.onPress()}>

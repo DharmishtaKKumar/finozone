@@ -33,6 +33,8 @@ export default function VerifyOtpModal(props) {
     const [second, setSecond] = useState(0);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
+    console.log('otp :::', otp);
+    
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
@@ -63,9 +65,11 @@ export default function VerifyOtpModal(props) {
 
     //Function to handle the otp
     const _handleOtp = (status, data) => {
+        console.log('data L:::', data);
+        
         setOtpError('');
         if (status == true) {
-            setOtp(data);
+                setOtp(data);
         } else {
             setOtp('');
         }
@@ -78,11 +82,8 @@ export default function VerifyOtpModal(props) {
 
     //Function to handle the resend button
     const _handleResend = (status) => {
-        Keyboard.dismiss();
+        // Keyboard.dismiss();
         setSecond(30);
-        if (status == false){
-            setInvalidOtp(true);
-        }
         props.onResendOtp(status);
     }
 
@@ -102,15 +103,15 @@ export default function VerifyOtpModal(props) {
 
     //Function to submit the otp button
     const _handleSubmitOtp = (status, otp) => {
+        Keyboard.dismiss();
         let valid = _validateFields();
         if (status == true) {
             if (valid == true) {
-                Keyboard.dismiss();
+            
                 props.onSubmit(otp);
             }
         }
     }
-
 
     return (
         <Modal animationType={'fade'}
@@ -151,8 +152,9 @@ export default function VerifyOtpModal(props) {
                             isMandatory={true}
                             error={otpError}
                             inputRef={otpRef}
+                            onFocus={false}
                             autoFocus={true}
-                            pinInvalid={invalidOtp} 
+                            pinInvalid={invalidOtp}
                             onChangeValue={_handleOtp} />
 
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
@@ -185,6 +187,7 @@ export default function VerifyOtpModal(props) {
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton label='Submit'
                                     type={2}
+                                    loading={props.apiLoader}
                                     onPress={() => _handleSubmitOtp(true, otp)} />
                             </View>
                         </View>

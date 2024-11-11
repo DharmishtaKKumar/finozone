@@ -21,6 +21,7 @@ import { OtpInput } from "../../Components/FormElement";
 import { ToastView } from "../../Components/Toast";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
+import { _getSignupProgress } from "../../../Helper";
 
 export default function Unlock(props) {
 
@@ -159,6 +160,7 @@ export default function Unlock(props) {
                 Store.dispatch({ type: 'AUTH', payload: response.data.access_token });
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOKEN', payload: authToken });
                 await EncryptedStorage.setItem('@USER_TOKEN', authToken);
+                await _getSignupProgress();
                 if (props.route.params?.from == 'noInternet') {
                     navigation.navigate('home')
                 } else {

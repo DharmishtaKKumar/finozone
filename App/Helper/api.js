@@ -173,7 +173,7 @@ export async function _getSignupProgress() {
 
         try {
             var response = await Service(isGet, api, parameters);
-            console.log(api + ' response |', JSON.stringify(response));
+            // console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS_DATA', payload: response.data });
                 resolve({
@@ -212,13 +212,23 @@ export const _checkKycStatus = async () => {
             let kyc = response.data.kyc;
             let status = kyc.status;
 
+            // if (status == 5 || status == 6) {                           // account created or invested
+            //     kyc_status = 1;
+            // } else if (status == 4) {                                   // kyc submitted wait for approval
+            //     kyc_status = 2;
+            // } else if (status == 2) {                                   // e-sign required
+            //     kyc_status = 3;
+            // } else if (status == 3 || status == 1 || status == 0) {     // kyc steps in progress
+            //     kyc_status = 4;
+            // }
+
             if (status == 5 || status == 6) {                           // account created or invested
                 kyc_status = 1;
-            } else if (status == 4) {                                   // kyc submitted wait for approval
+            } else if (status == 4) {                                   // kyc verified
                 kyc_status = 2;
-            } else if (status == 2) {                                   // e-sign required
+            } else if (status == 3) {                                   // kyc submitted
                 kyc_status = 3;
-            } else if (status == 3 || status == 1 || status == 0) {     // kyc steps in progress
+            } else if (status == 2 || status == 1 || status == 0) {     // kyc steps in progress
                 kyc_status = 4;
             }
         }

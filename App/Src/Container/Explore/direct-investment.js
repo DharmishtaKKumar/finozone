@@ -37,6 +37,8 @@ const TABS_DATA = [
 
 export default function DirectInvestment(props) {
 
+    const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
+    
     // navigation declaration
     const navigation = useNavigation();
 
@@ -136,29 +138,27 @@ export default function DirectInvestment(props) {
 
     // handling primary button
     const _handlePrimaryButton = async () => {
-        console.log('invest now is not possible until we have done the kyc');
-        
-        // let is_valid = _validateFields();
+        let is_valid = _validateFields();
 
-        // if (is_valid == true) {
-        //     // _getFundInvestmentSummary();
-        //     // setModalVisible(true);
-        //     let data = {
-        //         id: fundData.id,
-        //         type: props.route.params.data.type,
-        //         name: fundData.name,
-        //         lumpsum : {amount: lumpsum},
-        //         sip: {amount: sip, step_sip: stepSIP},
-        //         // lumpsum: activeTab == 1 ? null : { amount: lumpsum },
-        //         // sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
-        //         sip_dates: fundData.sip_dates
-        //     };
-        //     navigation.navigate('invest', {
-        //         from: 'mf',
-        //         data: data, 
-        //         mandate_status: mandateStatus
-        //     });
-        // }
+        if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status =='VERIFIED')) {
+            // _getFundInvestmentSummary();
+            // setModalVisible(true);
+            let data = {
+                id: fundData.id,
+                type: props.route.params.data.type,
+                name: fundData.name,
+                lumpsum : {amount: lumpsum},
+                sip: {amount: sip, step_sip: stepSIP},
+                // lumpsum: activeTab == 1 ? null : { amount: lumpsum },
+                // sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
+                sip_dates: fundData.sip_dates
+            };
+            navigation.navigate('invest', {
+                from: 'mf',
+                data: data, 
+                mandate_status: mandateStatus
+            });
+        }
     }
 
     // API - api to get the fund details;

@@ -116,6 +116,7 @@ export default function BankDetail() {
             return false;
         } if (accountTypeId == null || accountTypeId.length == 0) {
             setAccountTypeError('Bank account type is required');
+            Keyboard.dismiss();
             return false;
         } if (accountHolderName.length == 0) {
             setAccountHolderNameError('Account holder name is required');

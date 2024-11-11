@@ -25,7 +25,7 @@ function DropdownList(props) {
     useEffect(() => {
         setData(props.data);
         setSelectedId(props.selectedId);
-        // console.log( props.name + ' ids |', props.selectedId);
+        console.log('props.selectedId:::', props.selectedId);
         if (props.selectedId == null) {
             setLabel(props.label);
             setValue('');
@@ -41,7 +41,6 @@ function DropdownList(props) {
     //close modal
     const _onClose = () => {
         setShowModal(false);
-        // props.onSelect(null, false);
     }
 
     const _handleSelect = (item) => {
@@ -159,3 +158,5 @@ function DropdownList(props) {
     );
 }
 
+
+// create default props for data and selectedId

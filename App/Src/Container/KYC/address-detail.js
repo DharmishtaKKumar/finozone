@@ -37,6 +37,8 @@ const YES_NO_DATA = [
 
 export default function AddressDetail() {
 
+    const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
+
     // reference declaration
     const firstRun = useRef(true);
     const emailOtpRef = useRef();
@@ -63,7 +65,7 @@ export default function AddressDetail() {
 
     // useStates declaration
     const [apiLoader, setApiLoader] = useState(false);
-    const [screenLoader, setScreenLoader] = useState(false);
+    const [screenLoader, setScreenLoader] = useState(true);
     const [citiesLoader, setCitiesLoader] = useState(false);
     const [corresCitiesLoader, setCorresCitiesLoader] = useState(false);
     const [email, setEmail] = useState('');
@@ -149,6 +151,48 @@ export default function AddressDetail() {
     const [corresPincode, setCorresPincode] = useState('');
     const [corresPincodeError, setCorresPincodeError] = useState('');
 
+    useEffect(() => {
+        if (PROGRESS_DATA != null) {
+            if (PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED' || PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' || PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+                setFatherName(PROGRESS_DATA.father_name);
+                setMotherName(PROGRESS_DATA.mother_name);
+                setDateOfBirth(PROGRESS_DATA.dob);
+                setBirthCountry(PROGRESS_DATA.country_code);
+                setBirthPlace(PROGRESS_DATA.place_of_birth);
+                setTaxId(PROGRESS_DATA.is_indian_tax_payer == false ? 1 : 2);
+                if (PROGRESS_DATA.is_indian_tax_payer == false) {
+                    setTaxProofId(PROGRESS_DATA.reference_proof_id);
+                    setTaxProofNumber(PROGRESS_DATA.tax_reference_number);
+                }
+                let permanent_address = PROGRESS_DATA.address.permanent_address;
+                setAddressline1(permanent_address.address_line1);
+                setAddressline2(permanent_address.address_line2);
+                setCountryId(permanent_address.country_id);
+                if (permanent_address.country_id == 12) {
+                    setStateId(permanent_address.state_id);
+                    setCityId(permanent_address.city_id);
+                } else {
+                    setState(permanent_address.state);
+                    setCity(permanent_address.city);
+                }
+                setPincode(permanent_address.pincode);
+                let overseas_address = PROGRESS_DATA.address.overseas_address;
+                if (overseas_address != null) {
+                    setCorresAddressline1(overseas_address.address_line1);
+                    setCorresAddressline2(overseas_address.address_line2);
+                    setCorresCountryId(overseas_address.country_id);
+                    setCorresState(overseas_address.state);
+                    setCorresCity(overseas_address.city);
+                    setCorresPincode(overseas_address.pincode);
+                }
+                setCitizenId(PROGRESS_DATA.is_indian_citizen == true ? 1 : 2);
+                setTaxId(PROGRESS_DATA.is_indian_tax_payer == true ? 2 : 1);
+                setOccupation(PROGRESS_DATA.occupation_id);
+                setIncomeSource(PROGRESS_DATA.income_source_id);
+                setAnnualIncomeId(PROGRESS_DATA.annual_income_id);
+            }
+        }
+    }, [PROGRESS_DATA]);
 
     // cities list
     useEffect(() => {
@@ -195,14 +239,14 @@ export default function AddressDetail() {
         }
     }, [differentAddress]);
 
-
     useEffect(() => {
-        const subscribe = navigation.addListener('focus', () => {
-            _getCountries();
+        const subscribe = navigation.addListener('focus', async () => {
+            await _getCountries();
             _updateDetails();
         });
         return subscribe;
     }, [navigation]);
+
 
     // clearing errors
     useEffect(() => {
@@ -281,98 +325,12 @@ export default function AddressDetail() {
         setAnnualIncomeError('');
     }, [annualIncomeId]);
 
-    // updating signup progress details
-    // const _updateDetails = () => {
-    //     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-    //     // console.log('data |', data);
-    //     if (data['status'] != 'OTP_REQUESTED') {
-    //         setAadhar(data.aadhaar_card_number);
-    //         setFatherName(data.father_name);
-    //         setMotherName(data.mother_name);
-    //         setMartialId(data.marital_status_id);
-    //         let permanent_address = data.address.permanent_address;
-    //         setAddressline1(permanent_address.address_line1);
-    //         setAddressline2(permanent_address.address_line2);
-    //         setCountryId(permanent_address.country_id);  
-    //         if (permanent_address.country_id == 12) {
-    //             setStateId(permanent_address.state_id);
-    //             setCityId(permanent_address.city_id);
-    //         } else {
-    //             setState(permanent_address.state);
-    //             setCity(permanent_address.city);
-    //         }
-    //         setPincode(permanent_address.pincode);
-    //         // setDifferentAddress(!data.is_same_corresponding_address);
-    //         // if (data.is_same_corresponding_address == false) {
-    //         let corresponding_address = data.address.corresponding_address;
-    //         setCorresAddressline1(corresponding_address.address_line1);
-    //         setCorresAddressline2(corresponding_address.address_line2);
-    //         setCorresCountryId(corresponding_address.country_id);
-    //         if (corresponding_address.country_id == 12) {
-    //             setCorresStateId(corresponding_address.state_id);
-    //             setCorresCityId(corresponding_address.city_id);
-    //         } else {
-    //             setCorresState(corresponding_address.state);
-    //             setCorresCity(corresponding_address.city);
-    //         }
-    //         setCorresPincode(corresponding_address.pincode);
-    //         // }
-    //         setCitizenId(data.is_indian_citizen == true ? 1 : 2);
-    //         setTaxId(data.is_indian_tax_payer == true ? 1 : 2);
-    //         setOccupation(data.occupation_id);
-    //         setIncomeSource(data.income_source_id);
-    //         setAnnualIncome(`${data.anual_income}`);
-    //     }
-    //     setEmail(data.email != null ? data.email : '');
-    //     setIsEmailVerified(data.is_email_verified);
-    //     setIsKycCompleted(data.is_kyc_compliant);
-    // };
 
     const _updateDetails = async () => {
         // setScreenLoader(true);
         let general_data = await _getGeneralData();
-
-        let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-        console.log('data:::',data);
-
-        // if (data.status != 'OTP_REQUESTED' || data.status != 'EMAIL_VERIFIED') {
-        if (data.status == 'PERSONAL_DETAIL_ADDED' || data.status =='BANK_DETAIL_ADDED') {
-            setFatherName(data.father_name);
-            setMotherName(data.mother_name);
-            setDateOfBirth(data.dob);
-            setBirthCountry(data.country_code);
-            setBirthPlace(data.place_of_birth);
-            setTaxId(data.is_indian_tax_payer == false ? 1 : 2);
-            if (data.is_indian_tax_payer == false) {
-                setTaxProofId(data.reference_proof_id);
-                setTaxProofNumber(data.tax_reference_number);
-            }
-            let permanent_address = data.address.permanent_address;
-            setAddressline1(permanent_address.address_line1);
-            setAddressline2(permanent_address.address_line2);
-            setCountryId(permanent_address.country_id);
-            if (permanent_address.country_id == 12) {
-                setStateId(permanent_address.state_id);
-                setCityId(permanent_address.city_id);
-            } else {
-                setState(permanent_address.state);
-                setCity(permanent_address.city);
-            }
-            setPincode(permanent_address.pincode);
-            let overseas_address = data.address.overseas_address;
-            setCorresAddressline1(overseas_address.address_line1);
-            setCorresAddressline2(overseas_address.address_line2);
-            setCorresCountryId(overseas_address.country_id);
-            setCorresState(overseas_address.state);
-            setCorresCity(overseas_address.city);
-            setCorresPincode(overseas_address.pincode);
-            setCitizenId(data.is_indian_citizen == true ? 1 : 2);
-            setTaxId(data.is_indian_tax_payer == true ? 1 : 2);
-            setOccupation(data.occupation_id);
-            setIncomeSource(data.income_source_id);
-            setAnnualIncomeId(data.annual_income_id);
-        }
-        // setScreenLoader(false);
+        console.log('general_data::', general_data);
+        
     }
 
     // clear the correspondence address
@@ -468,10 +426,12 @@ export default function AddressDetail() {
         if (/^[a-zA-Z ]+$/.test(motherName) == false) {
             setMotherNameError('Mother name cannot be empty');
             motherNameRef.current.focus();
+           
             return false;
         }
         if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
+            Keyboard.dismiss();
             return false;
         }
         if (minorStatus == true) {
@@ -481,6 +441,7 @@ export default function AddressDetail() {
         if (taxId == 1) {
             if (taxProofId == null) {
                 setTaxProofIdError('Please select the proof');
+                Keyboard.dismiss();
                 return false;
             }
             if (taxProofNumber.length == 0) {
@@ -491,10 +452,12 @@ export default function AddressDetail() {
         }
         if (birthCountry == null) {
             setBirthCountryError('Birth country name is required');
+            Keyboard.dismiss();
             return false;
         }
         if (birthPlace.length == 0) {
             setBirthPlaceError('Birth place name is required');
+            birthPlaceRef.current.focus();
             return false;
         }
 
@@ -510,17 +473,20 @@ export default function AddressDetail() {
         }
         if (countryId == null) {
             setCountryError('Country name is required');
+            Keyboard.dismiss();
             return false;
         }
         if (countryId == 12) {
             if (stateId == null) {
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setStateIdError('State name is required');
+                Keyboard.dismiss();
                 return false;
             }
             if (cityId == null) {
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setCityIdError('City name is required');
+                Keyboard.dismiss();
                 return false;
             }
         } else {
@@ -552,7 +518,12 @@ export default function AddressDetail() {
                 return false;
             }
         } else {
-            if (/^[1-9][0-9]{4}$/.test(pincode) == false) {
+            // if (/^[1-9][0-9]{4}$/.test(pincode) == false) {
+            //     setPincodeError('Enter a valid zipcode');
+            //     pincodeRef.current.focus();
+            //     return false;
+            // }
+            if (pincode.length == 0) {
                 setPincodeError('Enter a valid zipcode');
                 pincodeRef.current.focus();
                 return false;
@@ -571,6 +542,7 @@ export default function AddressDetail() {
             }
             if (corresCountryId == null) {
                 setCorresCountryError('Country name is required');
+                Keyboard.dismiss();
                 return false;
             }
             if (corresState == '') {
@@ -606,16 +578,19 @@ export default function AddressDetail() {
         }
         if (occupation == null) {
             Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+            Keyboard.dismiss();
             setOccupationError('Occupation is required');
             return false;
         }
         if (incomeSource == null) {
             Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+            Keyboard.dismiss();
             setIncomeSourceError('Source of income is required');
             return false;
         }
         if (annualIncomeId == null) {
             setAnnualIncomeError('Annual income cannot be empty');
+            Keyboard.dismiss();
             // annualIncomeRef.current.focus();
             return false;
         }
@@ -625,7 +600,6 @@ export default function AddressDetail() {
     // API - handling primary button and api to save the details
     const _handlePrimaryButton = async () => {
         const is_valid = _validateFields();
-        console.log('is_valid::', is_valid);
         // navigation.navigate('bankDetail');
         if (is_valid == true) {
             let permanent_address = {};
@@ -642,7 +616,6 @@ export default function AddressDetail() {
             }
 
             let overseas_address = {};
-            // if (differentAddress == true) {
             overseas_address.address_line1 = corresAddressline1;
             overseas_address.address_line2 = corresAddressline2;
             overseas_address.country_id = corresCountryId;
@@ -653,7 +626,6 @@ export default function AddressDetail() {
             } else {
                 overseas_address.state_name = corresState;
                 overseas_address.city = corresCity;
-                // }
             }
 
             let api = 'kyc/verify-personal-data';
@@ -663,7 +635,6 @@ export default function AddressDetail() {
                 father_name: fatherName,
                 mother_name: motherName,
                 dob: dateOfBirth,
-                // is_same_corresponding_address: !differentAddress,
                 is_indian_citizen: citizenId == 1 ? true : false,
                 is_indian_tax_payer: taxId == 1 ? false : true,
                 occupation_id: occupation,

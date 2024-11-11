@@ -193,12 +193,14 @@ export default function BankDetail() {
                 nominee_errors = { 'name': 'Enter a valid name' };
             } else if (local_nominees[i]['relationId'] == null) {
                 nominee_errors = { 'relationId': 'Relation is required' };
+                Keyboard.dismiss();
             } else if (local_nominees[i]['allocation'].length == 0) {
                 nominee_errors = { 'allocation': 'Allocation is required' };
             } else if (/[^0-9]/g.test(local_nominees[i]['allocation'])) {
                 nominee_errors = { 'allocation': 'Allocation must be number' };
             } else if (local_nominees[i]['dateofbirth'] == null || local_nominees[i]['dateofbirth'].length == 0) {
                 nominee_errors = { 'dateofbirth': 'Date of birth is required' }
+                Keyboard.dismiss();
             } else if (local_nominees[i]['isMinor'] == true) {
                 if (local_nominees[i]['guardianName'].length == 0) {
                     nominee_errors = { 'guardianName': 'Guardian name is required' };
@@ -206,6 +208,7 @@ export default function BankDetail() {
                     nominee_errors = { 'guardianName': 'Enter a valid guardian name' };
                 } else if (local_nominees[i]['guardianRelationId'] == null) {
                     nominee_errors = { 'guardianRelationId': 'Relation is required' };
+                    Keyboard.dismiss();
                 }
             }
 
@@ -241,19 +244,6 @@ export default function BankDetail() {
         navigation.popToTop();
         navigation.navigate('home');
     }
-
-    // const _saveBankDetail = async () => {
-    //     let api = 'kyc/save-additional-data';
-    //     let isGet = false;
-    //     let params = {
-    //         // bank_details: {
-    //         //     account_number: accountNumber,
-    //         //     account_holder_name: accountHolderName,
-    //         //     account_type: accountTypeId,
-    //         //     ifsc: IFSCCode
-    //         // },
-    //     }
-    // }
 
     // API - api to save the data
     const _proceedToApi = async () => {

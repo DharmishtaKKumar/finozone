@@ -23,7 +23,7 @@ import { GoalCard, KYCEsign, KYCResume, KYCSuccess, KycFailed, KycVerification }
 import { _formatToRupees } from "../../../Helper/converter";
 import { Service } from "../../../Service";
 import { Store } from '../../../Store';
-import { _getProfile } from "../../../Helper";
+import { _getProfile, _getSignupProgress } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
 import { useSelector } from "react-redux";
 import InvestmentSummaryCard from "../../Components/Card/investment-summary";
@@ -38,6 +38,7 @@ const Home = () => {
 
     // useSelector variables
     const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
+    const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
 
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
@@ -147,7 +148,6 @@ const Home = () => {
     const _handleAccountNavigation = async () => {
         let user_status = await _getProfile();
         console.log('user_status:::', user_status);
-        
         if (user_status.status == true) {
             navigation.navigate('personalDetail');
         } else {
@@ -281,7 +281,8 @@ const Home = () => {
     };
 
     // INLINE COMPONENT - component to switch the kyc card
-    const KycCards = (kyc_props) => {
+    const KycCards =  (kyc_props) => {
+
         // let temp_data = {
         //     "status": 3,
         //     "status_text": "VERIFIED",
@@ -292,8 +293,7 @@ const Home = () => {
         // }
         let data = kyc_props.data;
         // let data = temp_data;  //tempt data
-        // console.log('kyc data', data);
-        if (data.status == 0) {
+        if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {
             return (
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleAccountNavigation()}>
@@ -326,8 +326,8 @@ const Home = () => {
         } else if (data.status == 4) {
             return (<KycVerification data={kyc} />)
         } else if (data.status == 5) {
-            // return (<KYCSuccess data={kyc} />)   // for now
-            return (<KYCResume />)
+            return (<KYCSuccess data={kyc} />)   // for now
+            // return (<KYCResume />)
         }
     }
 

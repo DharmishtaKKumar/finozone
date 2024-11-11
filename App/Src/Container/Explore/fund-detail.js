@@ -250,7 +250,7 @@ export default function FundDetail(props) {
         let kyc_status = await _checkKycStatus();
 
         // if (kyc_status == 1) {
-        if (kyc_status == 4) {  // for just testing investment 
+        if (kyc_status == 1) {  // for just testing investment 
             let data = {
                 id: mfId,
                 type: null,
@@ -263,21 +263,18 @@ export default function FundDetail(props) {
                 data: data,
                 activeTab: 1
             });
-            // } else if (kyc_status == 2) {
-            //     Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-            // } else if (kyc_status == 3) {
-            //     Toast.show({ type: 'success', text1: 'Please complete E-sign' });
-            // } else if (kyc_status == 4) {
-            //     navigation.navigate('personalDetail');
-            // }
+        } else if (kyc_status == 2) {
+            Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
+        } else if (kyc_status == 3) {
+            Toast.show({ type: 'success', text1: 'Please complete E-sign' });
+        } else if (kyc_status == 4) {
+            navigation.navigate('personalDetail');
         }
         setSipLoader(false);
 
     }
     //  handling primary button
     const _handleLumpsumInvest = async () => {
-        console.log('_handleLumpsumInvest');
-
         setApiLoader(true);
         let user_status = await _getProfile();
 
@@ -291,7 +288,7 @@ export default function FundDetail(props) {
         console.log('kyc_status --->', kyc_status);
 
         // if (kyc_status == 1) {
-        if (kyc_status == 4) {  // for investment purpose 
+        if (kyc_status == 1) {  // for investment purpose 
             let data = {
                 id: mfId,
                 type: null,
@@ -304,14 +301,14 @@ export default function FundDetail(props) {
                 data: data,
                 activeTab: 2
             });
-            // } else if (kyc_status == 2) {
-            //     Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-            // } else if (kyc_status == 3) {
-            //     Toast.show({ type: 'success', text1: 'Please complete E-sign' });
-            // } else if (kyc_status == 4) {
-            //     navigation.navigate('personalDetail');
-            // }
+        } else if (kyc_status == 2) {
+            Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
+        } else if (kyc_status == 3) {
+            Toast.show({ type: 'success', text1: 'Please complete E-sign' });
+        } else if (kyc_status == 4) {
+            navigation.navigate('personalDetail');
         }
+
         setApiLoader(false);
     }
 
@@ -336,7 +333,7 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api + ' response |', JSON.stringify(response), params);
+            // console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let data = response.data;
                 setFundData(data);
@@ -396,7 +393,7 @@ export default function FundDetail(props) {
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api + ' response |', JSON.stringify(response), params);
+            // console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let x_axis_data = response.data.labels;
                 let y_axis_data = response.data.datasets;
