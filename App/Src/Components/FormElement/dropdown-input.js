@@ -14,7 +14,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default memo(DropdownList);
 function DropdownList(props) {
-    
+
     // useState variables
     const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);
@@ -30,13 +30,15 @@ function DropdownList(props) {
             setLabel(props.label);
             setValue('');
         } else {
-            let index = props?.data.findIndex((item, ind) => item.id == props.selectedId);
-            if (index != -1) {
-                setLabel(props.data[index].display_name);
-                setValue(props.data[index].display_name);
+            let index = props?.data?.findIndex((item, ind) => item.id == props.selectedId);
+            if (index != undefined) {
+                if (index != -1) {
+                    setLabel(props?.data[index].display_name);
+                    setValue(props?.data[index].display_name);
+                }
             }
         }
-    }, [props.selectedId, props.data]);
+    }, [props.selectedId, props?.data]);
 
     //close modal
     const _onClose = () => {

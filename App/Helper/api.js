@@ -193,6 +193,35 @@ export async function _getSignupProgress() {
     });
 }
 
+// get notification count 
+export async function _getNotificationCount() {
+    return new Promise(async (resolve, reject) => {
+        let get = true;
+        let api = 'notification/count';
+        let params = null;
+
+        try {
+
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                console.log(api,'response ::',JSON.stringify(response));
+                
+                let count = response.data.notification_count;
+                resolve({ count: count, status: 'true' })
+                Store.dispatch({ type: 'NOTIFICATION', payload: count });
+            } else {
+                resolve({
+                    'status': 'error'
+                });
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
+
 // function to check the kyc status
 export const _checkKycStatus = async () => {
     let api = 'home/get';

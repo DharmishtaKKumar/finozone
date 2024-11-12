@@ -27,6 +27,7 @@ import { _getProfile, _getSignupProgress } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
 import { useSelector } from "react-redux";
 import InvestmentSummaryCard from "../../Components/Card/investment-summary";
+import { _getNotificationCount } from "../../../Helper/api";
 
 const Home = () => {
 
@@ -70,6 +71,7 @@ const Home = () => {
                 _getHomeData();
                 // _homeBanner();
                 _getProfile();
+                _notificationCount();
                 if (Platform.OS == 'android') {
                     _checkPermission();
                 }
@@ -113,6 +115,11 @@ const Home = () => {
             navigation.navigate('signIn');
         }
     }
+
+       // handle  notification count
+       const _notificationCount = async () => {
+        await _getNotificationCount();
+    };
 
     // handle navigation to view more
     const _handleViewMore = (screen) => {

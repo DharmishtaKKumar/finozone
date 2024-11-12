@@ -43,6 +43,7 @@ const EMPTY_NOMINEE = [
         dob: null,
         guardian_name: null,
         guardian_relationship_id: null,
+        pan_number: null,
         name: null,
         nominee_id: null,
         relation_id: null,
@@ -70,9 +71,9 @@ export default function BankDetail() {
     const [nomineeErrors, setNomineeErrors] = useState([]);
 
     useEffect(() => {
-        const subscribe = navigation.addListener('focus',async () => {
+        const subscribe = navigation.addListener('focus', async () => {
             _updateDetails();
-           await _getSignupProgress();
+            await _getSignupProgress();
         });
         return subscribe;
     }, [navigation]);
@@ -93,12 +94,14 @@ export default function BankDetail() {
                     dob: dateofbirth,
                     guardian_name: guardianName,
                     guardian_relationship_id: guardianRelationId,
+                    guardian_pan: panNumber,
                     ...rest
                 }) => ({
                     relationId,
                     dateofbirth,
                     guardianName,
                     guardianRelationId,
+                    panNumber,
                     ...rest
                 }));
                 setNomineeData(nominees);
@@ -181,11 +184,12 @@ export default function BankDetail() {
 
         let local_nominees = [...nomineeRef.current];
         console.log('local_nominees :::', local_nominees);
-        
+
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
         for (let i = 0; i < (local_nominees.length); i++) {
+            const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
@@ -209,6 +213,12 @@ export default function BankDetail() {
                 } else if (local_nominees[i]['guardianRelationId'] == null) {
                     nominee_errors = { 'guardianRelationId': 'Relation is required' };
                     Keyboard.dismiss();
+                } else if (local_nominees[i]['panNumber'] == null) {
+                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                } else if (local_nominees[i]['panNumber'].length != 10) {
+                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
+                    nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
                 }
             }
 
@@ -250,7 +260,7 @@ export default function BankDetail() {
         let api = 'kyc/save-nominee';
         let isGet = false;
         let params = {
-            skip_nominee: optInId == 2 ? true: false,
+            skip_nominee: optInId == 2 ? true : false,
             nominee: []
         }
         if (optInId == 1) {
@@ -261,7 +271,8 @@ export default function BankDetail() {
                     dob: item.dateofbirth,
                     allocation: Number(item.allocation),
                     guardian_name: item.guardianName ? item.guardianName : null,
-                    guardian_relationship_id: item.guardianRelationId ? item.guardianRelationId : null
+                    guardian_relationship_id: item.guardianRelationId ? item.guardianRelationId : null,
+                    guardian_pan: item.panNumber ? item.panNumber : null
                 }
             });
             params.nominee = nominees;
@@ -271,7 +282,7 @@ export default function BankDetail() {
             Keyboard.dismiss();
             setApiLoading(true);
             var response = await Service(isGet, api, params);
-            console.log('response', JSON.stringify(response),params)
+            console.log('response', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 await _getSignupProgress();
                 if (isKycCompleted == true) {
@@ -319,7 +330,7 @@ export default function BankDetail() {
                         isKycCompleted={isKycCompleted} />
 
                     <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
-                        Bank details
+                        Nominee details
                     </Text>
 
                     {/* Opt-in nominee */}

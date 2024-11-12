@@ -13,6 +13,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import Config from 'react-native-config';
 import Toast from 'react-native-toast-message';
 import NetInfo from "@react-native-community/netinfo";
+import VersionInfo from 'react-native-version-info';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../Theme";
@@ -212,7 +213,8 @@ export default function DrawerContent({ navigation }) {
                         {/* app version */}
                         <View style={[Styles.row, Styles.marginBottom10]}>
                             <Text style={[Styles.medium, Styles.fontSize12, Styles.lineHeight18, Styles.colorPrimary]}>
-                                Version - {Platform.OS == 'ios' ? Config.APP_VERSION_IOS : Config.APP_VERSION_ANDROID}
+                                {/* Version - {Platform.OS == 'ios' ? Config.APP_VERSION_IOS : Config.APP_VERSION_ANDROID} */}
+                                Version - {VersionInfo.appVersion}
                             </Text>
                         </View>
 

@@ -73,6 +73,19 @@ function* _fundsFilter(data) {
         // console.log(error);
     }
 }
+// get notification count
+function* _notificationStatus(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'NOTIFICATION',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
 
 function* _resetData(data) {
     try {
@@ -114,6 +127,12 @@ export function* watchSignupProgress() {
 // Generator: Watch funds filter
 export function* watchFundsFilter() {
     yield takeEvery('FUNDS_FILTER', _fundsFilter);
+}
+
+// Generator: Watch notifStatus
+export function* watchNotifStatus() {
+    // Take Every Action
+    yield takeEvery('NOTIFICATION_COUNT', _notificationStatus);
 }
 
 // Generator: to reset

@@ -19,84 +19,6 @@ import { _formatToRupees } from "../../../Helper/converter";
 import { Chip } from "../../Components/Chip";
 import { Service } from "../../../Service";
 
-const ORDER_DETAILS = {
-    "summary": {
-        "order_id": 1371,
-        "order_no": "FINVESTO-PN-2370",
-        "name": "Invest for buying your dream home",
-        "order_date": "05 Mar 2024",
-        "amount": 511.51,
-        "amount_text": "₹511.51",
-        "type": "Withdrawal",
-        "payment_status": "Success",
-        "order_status": "Success",
-        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png",
-        "is_goal": true
-    },
-    "funds": [
-        {
-            "order_detail_id": 2514,
-            "finvesto_order_id": "FINVESTO-MFPN-3539",
-            "folio_no": "YWQ25SYEWHWSC",
-            "fund_name": "Nippon India Floating Rate Fund - Growth Plan-Growth Option",
-            "mf_id": 30,
-            "amc": "Nippon Life India Asset Management Limited",
-            "units": 3.736,
-            "amount": 151.19,
-            "amount_text": "₹151.19",
-            "order_status": "Success",
-            "transaction_id": "88165",
-            "payment_date": "05 Mar 2024",
-            "payment_received": "05 Mar 2024",
-            "order_accepted": "05 Mar 2024",
-            "portfolio_updated": "05 Mar 2024",
-            "nav_date": "05 Mar 2024",
-            "nav_value": 40.47,
-            "nav_value_text": "₹40.47"
-        },
-        {
-            "order_detail_id": 2513,
-            "finvesto_order_id": "FINVESTO-MFPN-3538",
-            "folio_no": "LQGIGAMVGTZ3X",
-            "fund_name": "Nippon India Hybrid Bond Fund-Growth Plan",
-            "mf_id": 25,
-            "amc": "Nippon Life India Asset Management Limited",
-            "units": 2.937,
-            "amount": 151.74,
-            "amount_text": "₹151.74",
-            "order_status": "Success",
-            "transaction_id": "88164",
-            "payment_date": "05 Mar 2024",
-            "payment_received": "05 Mar 2024",
-            "order_accepted": "05 Mar 2024",
-            "portfolio_updated": "05 Mar 2024",
-            "nav_date": "05 Mar 2024",
-            "nav_value": 51.67,
-            "nav_value_text": "₹51.67"
-        },
-        {
-            "order_detail_id": 2512,
-            "finvesto_order_id": "FINVESTO-MFPN-3537",
-            "folio_no": "6VIUOBSVTN4CW",
-            "fund_name": "Nippon India Banking & Financial Services Fund-Growth Plan-Growth Option",
-            "mf_id": 42,
-            "amc": "Nippon Life India Asset Management Limited",
-            "units": 0.403,
-            "amount": 208.57,
-            "amount_text": "₹208.57",
-            "order_status": "Success",
-            "transaction_id": "88163",
-            "payment_date": "05 Mar 2024",
-            "payment_received": "05 Mar 2024",
-            "order_accepted": "05 Mar 2024",
-            "portfolio_updated": "05 Mar 2024",
-            "nav_date": "05 Mar 2024",
-            "nav_value": 517.56,
-            "nav_value_text": "₹517.56"
-        }
-    ]
-};
-     
 
 export default function OrderDetail(props) {
 
@@ -124,10 +46,10 @@ export default function OrderDetail(props) {
 
     // API - api to get the order details
     const _getOrderDetails = async () => {
-        setOrderDetails(ORDER_DETAILS.summary);
-        setFundsData(ORDER_DETAILS.funds);
-        setScreenLoading(false);
-        return;
+        // setOrderDetails(ORDER_DETAILS.summary);
+        // setFundsData(ORDER_DETAILS.funds);
+        // setScreenLoading(false);
+        // return;
         let is_get = false;
         let api = 'order/detail';
         let params = {
@@ -136,7 +58,7 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setOrderDetails(response.data.summary);
                 let is_goal = response.data.summary.is_goal;
@@ -178,7 +100,7 @@ export default function OrderDetail(props) {
     // INLINE-COMPONENT fund card
     const FundStatusCard = ({ data, paymentStatus }) => {
         return (
-            <View style={[Styles.backgroundColorWhite,Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16]}>
+            <View style={[Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16]}>
                 {/* name of the fund */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _navigateToFund(data.mf_id)}

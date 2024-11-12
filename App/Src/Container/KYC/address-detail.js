@@ -327,10 +327,13 @@ export default function AddressDetail() {
 
 
     const _updateDetails = async () => {
-        // setScreenLoader(true);
+        setScreenLoader(true);
         let general_data = await _getGeneralData();
         console.log('general_data::', general_data);
-        
+        setOccupationData(Store.getState().Reducer.GENERAL_DATA.occupation);
+        setAnnualIncome(Store.getState().Reducer.GENERAL_DATA.annual_income);
+        setIncomeSourceData(Store.getState().Reducer.GENERAL_DATA.source_of_wealths);
+        // setScreenLoader(false);
     }
 
     // clear the correspondence address
@@ -426,7 +429,7 @@ export default function AddressDetail() {
         if (/^[a-zA-Z ]+$/.test(motherName) == false) {
             setMotherNameError('Mother name cannot be empty');
             motherNameRef.current.focus();
-           
+
             return false;
         }
         if (dateOfBirth.length == 0) {
@@ -794,6 +797,7 @@ export default function AddressDetail() {
                     <CustomNavBar navigationEnabled={true}
                         title={'Account setup'}
                         rightIcon={null} />
+
                 </View>
 
                 {
@@ -804,12 +808,20 @@ export default function AddressDetail() {
                         </View>
                     ) : (
                         <View style={[Styles.flexOne]}>
+
                             <ScrollView style={[Styles.flexOne, Styles.paddingHorizontal16]}
                                 keyboardShouldPersistTaps={'always'}
                                 bounces={false}
                                 showsVerticalScrollIndicator={false}
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 overScrollMode={'never'}>
+                                {/* progress indicator */}
+                                <KYCStepsCard step={2}
+                                    isKycCompleted={isKycCompleted} />
+
+                                <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
+                                    Personal details
+                                </Text>
 
                                 <CustomTextInput label="Father's full name"
                                     value={fatherName}

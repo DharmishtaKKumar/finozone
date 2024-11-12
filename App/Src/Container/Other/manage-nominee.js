@@ -23,6 +23,7 @@ import { _getProfile, _sendAuthenticationOtp } from "../../../Helper";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { VerifyOtpModal } from "../../Components/Modal";
+import { Store } from "../../../Store";
 
 const EMPTY_NOMINEE = {
     allocation: null,
@@ -45,6 +46,8 @@ export default function ManageNominee(props) {
     // navigation declaration
     const navigation = useNavigation();
 
+    const SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
+
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [nomineeData, setNomineeData] = useState([]);
@@ -53,8 +56,9 @@ export default function ManageNominee(props) {
     const [nomineeActiveSections, setNomineeActiveSections] = useState([0]);
     const [otpModalVisible, setOtpModalVisible] = useState(false);
     const [timer, setTimer] = useState(30);
+    const [modalLoader, setModalLoader] = useState(false);
+    const [updateNominee, setUpdateNominee] = useState([]);
 
- 
     useEffect(() => {
         let data = props.route.params.data.map((item) => {
             return {
@@ -63,22 +67,21 @@ export default function ManageNominee(props) {
             }
         });
         setNomineeData(data);
-        
     }, [props.route.params.data]);
 
-     // resend timer
-     useEffect(() => {
-        if (timer > 0) {
-            setTimeout(() => setTimer(timer - 1), 1000);
-        }
-    }, [timer]);
-    
     //handling the statusbar
     function FocusAwareStatusBar(props) {
         const isFocused = useIsFocused();
 
         return isFocused ? <StatusBar {...props} /> : null;
     }
+
+    // resend timer
+    useEffect(() => {
+        if (timer > 0) {
+            setTimeout(() => setTimer(timer - 1), 1000);
+        }
+    }, [timer]);
 
     // handling nominees
     function _addNewNominee() {
@@ -104,6 +107,8 @@ export default function ManageNominee(props) {
 
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
+        let update_nominee = data;
+        setUpdateNominee([update_nominee]);
         let temp_data = nomineeRef.current;
         temp_data[index] = data;
         nomineeRef.current = [...temp_data];
@@ -122,13 +127,13 @@ export default function ManageNominee(props) {
 
     //handling save button
     async function _handleSaveButton() {
-
         let local_nominees = [...nomineeRef.current];
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
 
         for (let i = 0; i < local_nominees.length; i++) {
+            const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
@@ -143,12 +148,19 @@ export default function ManageNominee(props) {
             } else if (local_nominees[i]['dob'] == null || local_nominees[i]['dob'].length == 0) {
                 nominee_errors = { 'dob': 'Date of birth is required' }
             } else if (local_nominees[i]['is_minor'] == true) {
+                console.log('setNomineeErrors is minor::::');
                 if (local_nominees[i]['guardian_name'].length == 0) {
                     nominee_errors = { 'guardian_name': 'Guardian name is required' };
                 } else if (/^(?! )[A-Za-z\s]+$/.test(local_nominees[i]['guardian_name']) == false) {
                     nominee_errors = { 'guardian_name': 'Enter a valid guardian name' };
                 } else if (local_nominees[i]['guardian_relationship_id'] == null) {
                     nominee_errors = { 'guardian_relationship_id': 'Relation is required' };
+                } else if (local_nominees[i]['panNumber'] == null) {
+                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                } else if (local_nominees[i]['panNumber'].length != 10) {
+                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
+                    nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
                 }
             }
             nominee_validation.push(nominee_errors);
@@ -174,28 +186,39 @@ export default function ManageNominee(props) {
         let has_errors = nominee_validation.map((item) => Object.keys(item).length);
         let non_zero_index = has_errors.findIndex((item) => item != 0);
         if (non_zero_index == -1 && Number(allocation_percentage) == 100) {
-            if (nomineeData === nomineeData) {
-                setOtpModalVisible(true);
-                _getMfOtp();
-            }else {
-                navigation.goBack();
+            let actual_data = props.route.params.data;
+            const compareData = (actual_data, updateNominee) => {
+                for (let i = 0; i < actual_data.length; i++) {
+                    for (let key in actual_data[i]) {
+                        if (String(actual_data[i][key]) !== String(updateNominee[i][key])) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
             }
-        }
+            if (compareData(actual_data, updateNominee)) {
+                navigation.goBack();
+            } else {
+                setOtpModalVisible(true);
+                _getNomineeOtp();
+            }
+        };
     };
 
     // handling cancel button
     function _handleCancelButton() {
         navigation.goBack();
     };
-    
+
+    //Function to handle the otp modal
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
     }
-    
+
     // handle resend otp
-    const _getMfOtp = async () => {
+    const _getNomineeOtp = async () => {
         setTimer(30);
-        // _getOTP(true);
         let params = {
             type: 'Nominee'
         }
@@ -208,12 +231,30 @@ export default function ManageNominee(props) {
         }
     }
 
+    // handle resend otp
+    const _handleResendOTP = async () => {
+        setTimer(30);
+        // _getOTP(true);
+        let params = {
+            type: 'Nominee'
+        }
+        let otp_response = await _sendAuthenticationOtp(params);
+        console.log('resend otp ::::', JSON.stringify(otp_response));
+
+        if (otp_response.status == true) {
+            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
+        } else {
+            Toast.show({ type: 'failure', text1: otp_response.message });
+        }
+    }
+
     // API - update bank details
     async function _updateNominee(otp) {
+        setModalLoader(true);
         let api = 'profile/upsert-nominee';
         let get = false;
         let params = {
-            is_nominee_available : (nomineeData.length > 0),
+            is_nominee_available: (nomineeData.length > 0),
             otp: otp,
             nominee: []
         }
@@ -226,7 +267,8 @@ export default function ManageNominee(props) {
                 dob: item.dob,
                 allocation: Number(item.allocation),
                 guardian_name: item.guardian_name ? item.guardian_name : null,
-                guardian_relationship_id: item.guardian_relationship_id ? item.guardian_relationship_id : null
+                guardian_relationship_id: item.guardian_relationship_id ? item.guardian_relationship_id : null,
+                guardian_pan: item.guardian_pan ? item.guardian_pan : null
             }
         });
         params.nominee = nominees;
@@ -239,32 +281,18 @@ export default function ManageNominee(props) {
                 // _getProfile();
                 navigation.navigate('settings');
                 Toast.show({ type: 'success', text1: response.message });
+                setModalLoader(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setModalLoader(false);
             }
             setApiLoading(false);
         } catch (err) {
             // console.log('err', err);
             setApiLoading(false);
+            setModalLoader(false);
         }
     };
-
-    // handle resend otp
-    const _handleResendOTP = async () => {
-        setTimer(30);
-        // _getOTP(true);
-        let params = {
-            type: 'Nominee'
-        }
-        let otp_response = await _sendAuthenticationOtp(params);
-        console.log('resend otp ::::', JSON.stringify(otp_response));
-        
-        if (otp_response.status == true) {
-            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
-        } else {
-            Toast.show({ type: 'failure', text1: otp_response.message });
-        }
-    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, { backgroundColor: 'transparent' }]}
@@ -361,7 +389,7 @@ export default function ManageNominee(props) {
             {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
-                    // apiLoader={modalLoader}
+                    apiLoader={modalLoader}
                     onClose={() => _handleCloseOtpModal(false)}
                     onResendOtp={() => _handleResendOTP()}
                     onSubmit={_updateNominee}

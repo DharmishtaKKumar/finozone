@@ -20,6 +20,15 @@ import { Store } from "../../../Store";
 
 export default function NomineeDetail(props) {
 
+    // reference declarations
+    const nameRef = useRef();
+    const allocationRef = useRef();
+    const dateofbirthRef = useRef();
+    const relationRef = useRef();
+    const guardianNameRef = useRef();
+    const panRef = useRef();
+
+
     // useState variables
     const [calendarVisible, setCalendarVisible] = useState(false);
     const [relationData, setRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.kyc_relationship);
@@ -30,6 +39,7 @@ export default function NomineeDetail(props) {
     const [nameError, setNameError] = useState('');
     const [relationId, setRelationId] = useState('');
     const [relationIdError, setRelationIdError] = useState('');
+    const [relationIdName, setRelationIdName] = useState('');
     const [allocation, setAllocation] = useState('');
     const [allocationError, setAllocationError] = useState('');
     const [dateofbirth, setDateofbirth] = useState('');
@@ -39,15 +49,11 @@ export default function NomineeDetail(props) {
     const [guardianNameError, setGuardianNameError] = useState('');
     const [guardianRelationId, setGuardianRelationId] = useState('');
     const [guardianRelationIdError, setGuardianRelationIdError] = useState('');
+    const [guardianRelationIdName, setGuardianRelationIdName] = useState('');
     const [allocationMismatch, setAllocationMismatch] = useState(props.isAllocationMismatched);
     const [nomineeErrors, setNomineeErrors] = useState([]);
-
-    // reference declarations
-    const nameRef = useRef();
-    const allocationRef = useRef();
-    const dateofbirthRef = useRef();
-    const relationRef = useRef();
-    const guardianNameRef = useRef();
+    const [panNumber, setPanNumber] = useState('');
+    const [panNumberError, setPanNumberError] = useState('');
 
     //initial callback 
     useEffect(() => {
@@ -55,11 +61,14 @@ export default function NomineeDetail(props) {
         setNomineeId(data.nominee_id);
         setName(data.name != null ? data.name : '');
         setRelationId(data.relation_id && data.relation_id);
+        setRelationIdName(data.relation_name ? data.relation_name : '');
         setAllocation(data.allocation != null ? `${data.allocation}` : '');
         setDateofbirth(data.dob != null ? data.dob : '');
         setIsMinor(data.is_minor);
         setGuardianName(data.guardian_name != null ? data.guardian_name : '');
         setGuardianRelationId(data.guardian_relationship_id && data.guardian_relationship_id);
+        setGuardianRelationIdName(data.guardian_relationship_name ? data.guardian_relationship_name : '');
+        setPanNumber(data.guardian_pan != null ? data.guardian_pan : '');
     }, [props.data]);
 
     //date picker
@@ -92,6 +101,7 @@ export default function NomineeDetail(props) {
             setDateofBirthError('');
             setGuardianNameError('');
             setGuardianRelationIdError('');
+            setPanNumberError('');
         } else if (nomineeErrors != undefined) {
             if (nomineeErrors.name) {
                 setNameError(nomineeErrors.name);
@@ -109,6 +119,8 @@ export default function NomineeDetail(props) {
                 guardianNameRef.current.focus();
             } else if (nomineeErrors.guardian_relationship_id) {
                 setGuardianRelationIdError(nomineeErrors.guardian_relationship_id);
+            } else if (nomineeErrors.panNumber) {
+                setPanNumberError(nomineeErrors.panNumber);
             }
         }
     }, [nomineeErrors]);
@@ -120,10 +132,12 @@ export default function NomineeDetail(props) {
             dob: dateofbirth,
             allocation: allocation,
             relation_id: relationId,
+            relation_name: relationIdName,
             guardian_name: guardianName,
             guardian_relationship_id: guardianRelationId,
+            guardian_relationship_name: guardianRelationIdName,
             nominee_id: nomineeId,
-            is_minor: isMinor
+            guardian_pan: panNumber,
         }
         props.dataCallback(data, props.index);
     }
@@ -158,6 +172,11 @@ export default function NomineeDetail(props) {
         setGuardianRelationIdError('');
         _updateNominee();
     }, [guardianRelationId]);   // clear guardian relation Error
+
+    useEffect(() => {
+        setPanNumberError('');
+        _updateNominee();
+    }, [panNumber]);
 
     //date picker
     // handle date onSubmit (Nominee date of birth)
@@ -320,6 +339,22 @@ export default function NomineeDetail(props) {
                                     data={minorRelationData}
                                     selectedId={guardianRelationId}
                                     onSelect={(id, status) => _handleRelation(id, status, 2)} />
+
+                                {/* pan card number input */}
+                                <CustomTextInput label='PAN'
+                                    value={panNumber}
+                                    error={panNumberError}
+                                    inputRef={panRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    placeHolder='ANFJS1231J'
+                                    autoCapitalize={'characters'}
+                                    maxLength={10}
+                                    onSubmitEditing={() => panRef.current.blur()}
+                                    onChangeText={val => {
+                                        setPanNumber(val);
+                                    }} />
                             </View>
                         }
                     </View>

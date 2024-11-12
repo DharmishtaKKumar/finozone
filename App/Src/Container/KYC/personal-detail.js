@@ -192,7 +192,7 @@ export default function PersonalDetail() {
             if (response.status_code == 200) {
                 if (response.data.kyc_registration_url != null) {
                     setOtpModalVisible(false);
-                    
+
                     setModalLoader(false);
                     // navigation.navigate('webview', {
                     //     url: response.data.kyc_registration_url,
@@ -277,7 +277,7 @@ export default function PersonalDetail() {
                                     initialSteps={isInitialStep} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
-                                    Personal details
+                                    Verify email
                                 </Text>
 
                                 <View style={[Styles.marginTop4, Styles.marginBottom16]}>

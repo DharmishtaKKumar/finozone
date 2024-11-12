@@ -23,6 +23,7 @@ function NomineeDetailCard(props) {
     const allocationRef = useRef();
     const dateOfBirthRef = useRef();
     const guardianNameRef = useRef();
+    const panRef = useRef();
 
     // useState variables
     const [maxDate, setMaxDate] = useState('');
@@ -43,6 +44,8 @@ function NomineeDetailCard(props) {
     const [guardianRelationIdError, setGuardianRelationIdError] = useState('');
     const [allocationMismatch, setAllocationMismatch] = useState(props.isAllocationMismatched);
     const [nomineeErrors, setNomineeErrors] = useState({});
+    const [panNumber, setPanNumber] = useState('');
+    const [panNumberError, setPanNumberError] = useState('');
 
     // date picker 
     useEffect(() => {
@@ -64,6 +67,7 @@ function NomineeDetailCard(props) {
         setIsMinor(data.guardianRelationId != null ? true : false);
         setGuardianName(data.guardianName != null ? data.guardianName : '');
         setGuardianRelationId(data.guardianRelationId && data.guardianRelationId);
+        setPanNumber(data.panNumber != null ? data.panNumber : null);
     }, [props.data]);
 
     useEffect(() => {
@@ -102,10 +106,16 @@ function NomineeDetailCard(props) {
     }, [guardianRelationId]);
 
     useEffect(() => {
+        setPanNumberError('');
+        _updateNominee();
+    }, [panNumber])
+
+    useEffect(() => {
         setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
     }, [props.error]);
 
     useEffect(() => {
+        const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         if (Object.keys(nomineeErrors).length == 0) {
             setNameError('');
             setRelationIdError('');
@@ -113,6 +123,7 @@ function NomineeDetailCard(props) {
             setDateOfBirthError('');
             setGuardianNameError('');
             setGuardianRelationIdError('');
+            setPanNumberError('');
         } else if (nomineeErrors != undefined) {
             if (nomineeErrors.name) {
                 setNameError(nomineeErrors.name);
@@ -130,6 +141,8 @@ function NomineeDetailCard(props) {
                 guardianNameRef.current.focus();
             } else if (nomineeErrors.guardianRelationId) {
                 setGuardianRelationIdError(nomineeErrors.guardianRelationId);
+            } else if (nomineeErrors.panNumber) {
+                setPanNumberError(nomineeErrors.panNumber);
             }
         }
     }, [nomineeErrors]);
@@ -144,6 +157,7 @@ function NomineeDetailCard(props) {
             isMinor: isMinor,
             guardianName: guardianName,
             guardianRelationId: guardianRelationId,
+            panNumber : panNumber
         }
         props.dataCallback(data, props.index);
     }
@@ -183,6 +197,7 @@ function NomineeDetailCard(props) {
         setDateOfBirthError('');
         setGuardianNameError('');
         setGuardianRelationIdError('');
+        setPanNumberError('');
     }
 
     return (
@@ -201,7 +216,7 @@ function NomineeDetailCard(props) {
             <Text style={[Styles.manropeRegular, Styles.colorCarbonGrey, Styles.fontSize14, Styles.lineHeight24]}>
                 Enter the nominee details below
             </Text>
-            <View style={[Styles.marginTop8, Styles.padding16,Styles.borderWidth1, Styles.borderColorPaleGrey, Styles.boxShadow, Styles.borderRadius16]}>
+            <View style={[Styles.marginTop8, Styles.padding16, Styles.borderWidth1, Styles.borderColorPaleGrey, Styles.boxShadow, Styles.borderRadius16]}>
 
                 {/* nominee name input */}
                 <CustomTextInput label='Name'
@@ -251,8 +266,8 @@ function NomineeDetailCard(props) {
                     editable={false}
                     icon={'calendar'}
                     placeHolder='DD-MM-YYYY'
-                    maxDate= {maxDate}
-                    onConfirm= { _handleUpdateDOB} />
+                    maxDate={maxDate}
+                    onConfirm={_handleUpdateDOB} />
 
                 {/* if nominee is minor need guardian details */}
                 {
@@ -286,6 +301,22 @@ function NomineeDetailCard(props) {
                             selectedId={guardianRelationId}
                             onSelect={(id, status) => {
                                 _handleRelation(id, status, 2);
+                            }} />
+
+                        {/* pan card number input */}
+                        <CustomTextInput label='PAN'
+                            value={panNumber}
+                            error={panNumberError}
+                            inputRef={panRef}
+                            isMandatory={true}
+                            keyboardType={'default'}
+                            returnKeyType={'done'}
+                            placeHolder='ANFJS1231J'
+                            autoCapitalize={'characters'}
+                            maxLength={10}
+                            onSubmitEditing={() => panRef.current.blur()}
+                            onChangeText={val => {
+                                setPanNumber(val);
                             }} />
 
                     </Fragment>

@@ -13,6 +13,7 @@ const initialState = {
     REFRESH_TOKEN: null,
     USER_TOKEN: null,
     SIGNUP_PROGRESS: {},
+    NOTIFICATION_COUNT: null,
     GENERAL_DATA: {},
     FUNDS_FILTER: {
         category_code: [null],
@@ -59,6 +60,12 @@ const Reducer = (state = initialState, action) => {
                 FUNDS_FILTER: action.payload
             }
         }
+        case 'NOTIFICATION': {
+            return {
+                ...state,
+                NOTIFICATION_COUNT: action.payload
+            };
+        }
         case 'RESET': {
             return {
                 ...state,
@@ -66,6 +73,7 @@ const Reducer = (state = initialState, action) => {
                 REFRESH_TOKEN: null,
                 USER_TOKEN: null,
                 SIGNUP_PROGRESS: {},
+                NOTIFICATION_COUNT: null,
                 GENERAL_DATA: {},
                 FUNDS_FILTER: {
                     category_code: [null],

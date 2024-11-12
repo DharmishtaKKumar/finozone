@@ -128,7 +128,7 @@ export default function FundInvestmentDetail(props) {
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
-                    title={'Fund detail'}
+                    title={'Portfolio detail'}
                     rightIcon={null} />
             </View>
 

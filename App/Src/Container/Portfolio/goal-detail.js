@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, ActivityIndicator, Image } from 'react-native';
+import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, ActivityIndicator, Image } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 
@@ -119,7 +119,7 @@ export default function GoalDetail(props) {
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
-                    title={'Goal detail'}
+                    title={'Portfolio detail'}
                     rightIcon={null} />
             </View>
 
@@ -287,21 +287,21 @@ export default function GoalDetail(props) {
                         </ScrollView>
 
                         {/* redeem and invest more buttons */}
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorWhite, Styles.paddingTop16,  Styles.bottom24]}>
-                                <View style={[Styles.flexTwo, Styles.marginRight16]}>
-                                    <LineButton label={'Redeem now'}
-                                        color={COLORS.PRIMARY_COLOR}
-                                        disabled={summary.current_amount <= 0}
-                                        btnTextStyle={[Styles.manropeBold, summary.current_amount <= 0 && Styles.opacity50]}
-                                        onPress={_handleRedeem} />
-                                </View>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorWhite, Styles.paddingTop16, Styles.bottom24]}>
+                            <View style={[Styles.flexTwo, Styles.marginRight16]}>
+                                <LineButton label={'Redeem now'}
+                                    color={COLORS.PRIMARY_COLOR}
+                                    disabled={summary.current_amount <= 0}
+                                    btnTextStyle={[Styles.manropeBold, summary.current_amount <= 0 && Styles.opacity50]}
+                                    onPress={_handleRedeem} />
+                            </View>
 
-                                <View style={[Styles.flexTwo]}>
-                                    <PrimaryButton type={2}
-                                        label='Invest more'
-                                        loading={false}
-                                        onPress={_handleInvestMore} />
-                                </View>
+                            <View style={[Styles.flexTwo]}>
+                                <PrimaryButton type={2}
+                                    label='Invest more'
+                                    loading={false}
+                                    onPress={_handleInvestMore} />
+                            </View>
                         </View>
                     </View>
                 )

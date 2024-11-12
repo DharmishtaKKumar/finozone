@@ -95,7 +95,7 @@ export default function Invest(props) {
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             setMandateStatus(false);
-          
+
             if (props.route.params.from == 'goal') {
                 if (props.route.params.data.type == null) {
                     _getInvestmentSummary();
@@ -429,6 +429,7 @@ export default function Invest(props) {
                 // setModalVisible(true);
                 let payment_url = response.data.payment_url;
                 if (payment_url != null && payment_url.length != 0) {
+                    setOtpModalVisible(false);
                     navigation.navigate('webview', {
                         url: payment_url,
                         title: 'Payment',
