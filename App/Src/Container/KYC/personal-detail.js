@@ -176,68 +176,67 @@ export default function PersonalDetail() {
         }
     }
 
-    // API - Api to verify the email
-    const _verifyEmail = async (otp) => {
-        console.log('otp :::::', otp);
+    // // API - Api to verify the email
+    // const _verifyEmail = async (otp) => {
+    //     console.log('otp :::::', otp);
+    //     setModalLoader(true);
+    //     let api = 'kyc/verify-email';
+    //     let is_get = false;
+    //     let params = {
+    //         email_otp: otp
+    //     }
+    //     try {
+    //         var response = await Service(is_get, api, params);
+    //         console.log(api, 'response :::', JSON.stringify(response), params);
+    //         if (response.status_code == 200) {
+    //             if (response.data.kyc_registration_url != null) {
+    //                 setOtpModalVisible(false);
 
-        setModalLoader(true);
-        let api = 'kyc/verify-email';
-        let is_get = false;
-        let params = {
-            email_otp: otp
-        }
-        try {
-            var response = await Service(is_get, api, params);
-            console.log(api, 'response :::', JSON.stringify(response), params);
-            if (response.status_code == 200) {
-                if (response.data.kyc_registration_url != null) {
-                    setOtpModalVisible(false);
+    //                 setModalLoader(false);
+    //                 // navigation.navigate('webview', {
+    //                 //     url: response.data.kyc_registration_url,
+    //                 //     type: 2,
+    //                 // });
+    //                 navigation.replace('addressDetail');
+    //             } else {
+    //                 setOtpModalVisible(false);
+    //                 navigation.replace('addressDetail');
+    //                 console.log(' kyc_registration_url is null :::');
+    //             }
 
-                    setModalLoader(false);
-                    // navigation.navigate('webview', {
-                    //     url: response.data.kyc_registration_url,
-                    //     type: 2,
-                    // });
-                    navigation.replace('addressDetail');
-                } else {
-                    setOtpModalVisible(false);
-                    navigation.replace('addressDetail');
-                    console.log(' kyc_registration_url is null :::');
-                }
+    //         } else {
+    //             Toast.show({ type: 'failure', text1: response.message });
+    //             setEmailOtp('');
+    //             setModalLoader(false);
+    //         }
+    //         setApiLoading(false);
+    //     }
+    //     catch (error) {
+    //         console.log('error ::', error);
+    //         setApiLoading(false);
+    //         setModalLoader(false);
+    //     }
+    // }
 
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setEmailOtp('');
-                setModalLoader(false);
-            }
-            setApiLoading(false);
-        }
-        catch (error) {
-            console.log('error ::', error);
-            setApiLoading(false);
-            setModalLoader(false);
-        }
-    }
-
-    // API - Api to resend the otp
-    const _handleResendOtp = async (status) => {
-        let api = 'kyc/resend-otp';
-        let is_get = false;
-        let params = {
-            email: email
-        }
-        try {
-            var response = await Service(is_get, api, params);
-            console.log(api, 'resend otp response :::', JSON.stringify(response), params);
-            if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'OTP sent successfully' });
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            console.log('error ', error);
-        }
-    }
+    // // API - Api to resend the otp
+    // const _handleResendOtp = async (status) => {
+    //     let api = 'kyc/resend-otp';
+    //     let is_get = false;
+    //     let params = {
+    //         email: email
+    //     }
+    //     try {
+    //         var response = await Service(is_get, api, params);
+    //         console.log(api, 'resend otp response :::', JSON.stringify(response), params);
+    //         if (response.status_code == 200) {
+    //             Toast.show({ type: 'success', text1: 'OTP sent successfully' });
+    //         } else {
+    //             Toast.show({ type: 'failure', text1: response.message });
+    //         }
+    //     } catch (error) {
+    //         console.log('error ', error);
+    //     }
+    // }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -363,10 +362,12 @@ export default function PersonalDetail() {
             {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
-                    apiLoader={modalLoader}
+                    // apiLoader={modalLoader}
+                    type={'email'}
+                    emailId={email}
                     onClose={() => _handleCloseOtpModal(false)}
-                    onResendOtp={() => _handleResendOtp()}
-                    onSubmit={_verifyEmail}
+                    // onResendOtp={() => _handleResendOtp()}
+                    // onSubmit={_verifyEmail}
                 />
             }
 

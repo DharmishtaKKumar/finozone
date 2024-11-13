@@ -27,11 +27,7 @@ export default function NotificationList() {
     const [notifications, setNotifications] = useState([]);
     const [pageLoading, setPageLoading] = useState(true);
     const [pageEnding, setPageEnding] = useState(false);
-
-    useEffect(() => {
-        _readNotifications();
-    }, []);
-
+    
     useEffect(() => {
         if (loader) {
             setPageLoading(true);
@@ -59,6 +55,7 @@ export default function NotificationList() {
 
     // navigation to orderDetail
     const _handleNotification = (data) => {
+        _readNotifications(data.notification_id);
         navigation.popToTop();
         if (data.is_goal == true) {
             navigation.navigate('orderDetail', { order_id: data.extra_data });
@@ -85,23 +82,23 @@ export default function NotificationList() {
     };
 
     // API - api to read notification
-    async function _readNotifications() {
+    async function _readNotifications(id) {
         let get = false;
         let api = 'notification/read';
         let params = {
-            notification_id: null,
+            notification_id: id,
         };
 
         try {
             let response = await Service(get, api, params);
-            // console.log('read notification', response, params);
+            console.log('read notification', response, params);
             if (response.status_code == 200) {
             } else {
                 if (response.status_code == 400) {
                 }
             }
         } catch (err) {
-            // console.log('err', err);
+            console.log('err', err);
         }
     };
 
@@ -116,8 +113,7 @@ export default function NotificationList() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('notification response', JSON.stringify(response));
-
+            // console.log('notification response', JSON.stringify(response));
             if (response.status_code == 200) {
                 setNotifications([...notifications, ...response.data]);
                 setPageLoading(false);

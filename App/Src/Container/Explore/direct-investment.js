@@ -139,7 +139,6 @@ export default function DirectInvestment(props) {
     // handling primary button
     const _handlePrimaryButton = async () => {
         let is_valid = _validateFields();
-
         if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status =='VERIFIED')) {
             // _getFundInvestmentSummary();
             // setModalVisible(true);

@@ -378,13 +378,6 @@ export default function DreamCar(props) {
                 }
             </KeyboardAvoidingView>
 
-            {
-                otpModalVisible == true &&
-                <VerifyOtpModal show={otpModalVisible}
-                    onClose={() => _handleCloseOtpModal(false)}
-                    onSubmit={_handleSubmitOtp()} />
-            }
-
             {/* toaster */}
             <ToastView />
         </SafeAreaView>

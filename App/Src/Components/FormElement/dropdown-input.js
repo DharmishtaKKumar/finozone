@@ -6,7 +6,7 @@
  *   Integrations : null
  *   Version : v1.1
  */
-import React, { useState, useEffect, memo } from "react";
+import React, { useState, useEffect, memo, useRef } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList, ActivityIndicator, TextInput } from "react-native";
 
 // manual imports
@@ -15,12 +15,17 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 export default memo(DropdownList);
 function DropdownList(props) {
 
+    // reference variables
+    const searchRef = useRef();
+
     // useState variables
     const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [label, setLabel] = useState(props.label);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [isSearchFocused, setIsSearchFocused] = useState(false);
 
     useEffect(() => {
         setData(props.data);
@@ -46,9 +51,32 @@ function DropdownList(props) {
     }
 
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true);
+        props.onSelect(item.id, true );
         setShowModal(false);
     }
+
+    // Function - handling countries search
+    const _handleSearch = (val) => {
+        setSearchQuery(val);
+        if (searchQuery.length < val.length) {
+            let new_text_value = val;
+            const exists = data.some(item => item.display_name === new_text_value);
+            if (!exists) {
+                let created_list = [{ display_name: new_text_value, id: null }];
+                setData(created_list);
+            } else {
+                let filtered_list = data.filter((item) => item.display_name.toLowerCase().includes(new_text_value.toLowerCase()));
+                setData(filtered_list);
+            }
+        }
+
+    }
+
+    // Function - handle query entered
+    const _handleQuery = () => {
+        setSearchQuery('');
+        setData(props.data);
+    };
 
     return (
         <View>
@@ -113,6 +141,47 @@ function DropdownList(props) {
                                     size={CONSTANTS.Width22}
                                     color={COLORS.THEME_BLACK} />
                             </View>
+
+                            {
+                                (props.searchInput == true) &&
+                                <View style={[Styles.rowCenter, Styles.marginHorizontal16, Styles.width328, Styles.height40, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderWidth1, Styles.marginBottom16, isSearchFocused ? [Styles.borderColorDarkerishGrey] : [Styles.borderColorGrey77]]}>
+                                    <Icon name="search"
+                                        size={CONSTANTS.Width14}
+                                        color={COLORS.BLACK} />
+
+                                    <TextInput style={[Styles.flexOne, Styles.height40, Styles.lineHeight17, Styles.marginTop4, Styles.marginLeft8, Styles.fontSize12, Styles.manropeRegular, Styles.colorBlack]}
+                                        allowFontScaling={false}
+                                        value={searchQuery}
+                                        ref={searchRef}
+                                        returnKeyType={'done'}
+                                        keyboardType={'default'}
+                                        placeholder={'Search by city name'}
+                                        selectionColor={COLORS.DARKISH_GREY}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        cursorColor={COLORS.PRIMARY_COLOR}
+                                        onFocus={() => setIsSearchFocused(true)}
+                                        onBlur={() => setIsSearchFocused(false)}
+                                        onSubmitEditing={() => searchRef.current.blur()}
+                                        onChangeText={(val) => _handleSearch(val)} />
+
+                                    {
+                                        (searchQuery != null && searchQuery.length != 0) &&
+                                        <View>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                hitSlop={{
+                                                    bottom: 10, left: 10,
+                                                    right: 10, top: 10
+                                                }}
+                                                onPress={() => _handleQuery('', true)}>
+                                                <Icon name={'close'}
+                                                    size={CONSTANTS.Width14}
+                                                    color={COLORS.BLACK}
+                                                    style={[Styles.marginLeft8]} />
+                                            </TouchableOpacity>
+                                        </View>
+                                    }
+                                </View>
+                            }
 
                             <FlatList data={data}
                                 vertical={true}

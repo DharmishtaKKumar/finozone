@@ -61,7 +61,6 @@ const Home = () => {
                 navigation.push('noInternet');
             }
         });
-
         return unsubscribe;
     }, []);
 
@@ -72,7 +71,7 @@ const Home = () => {
                 // _homeBanner();
                 _getProfile();
                 _notificationCount();
-                if (Platform.OS == 'android') {
+                if (Platform.OS == 'android') { 
                     _checkPermission();
                 }
             }
@@ -116,8 +115,8 @@ const Home = () => {
         }
     }
 
-       // handle  notification count
-       const _notificationCount = async () => {
+    // handle  notification count
+    const _notificationCount = async () => {
         await _getNotificationCount();
     };
 
@@ -288,7 +287,7 @@ const Home = () => {
     };
 
     // INLINE COMPONENT - component to switch the kyc card
-    const KycCards =  (kyc_props) => {
+    const KycCards = (kyc_props) => {
 
         // let temp_data = {
         //     "status": 3,

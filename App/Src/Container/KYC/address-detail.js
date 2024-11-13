@@ -330,6 +330,7 @@ export default function AddressDetail() {
         setScreenLoader(true);
         let general_data = await _getGeneralData();
         console.log('general_data::', general_data);
+        setTaxProof(Store.getState().Reducer.GENERAL_DATA.individual_identity_proof);
         setOccupationData(Store.getState().Reducer.GENERAL_DATA.occupation);
         setAnnualIncome(Store.getState().Reducer.GENERAL_DATA.annual_income);
         setIncomeSourceData(Store.getState().Reducer.GENERAL_DATA.source_of_wealths);
@@ -362,7 +363,7 @@ export default function AddressDetail() {
     }
 
     // handling all the dropdowns
-    const _handleDropdowns = (id, status, type) => {
+    const _handleDropdowns = (id,status,name, type) => {
         if (status == true) {
             if (type == 1) {
                 setCountryId(id);
@@ -379,6 +380,7 @@ export default function AddressDetail() {
                 setCityId(null);
             } else if (type == 3) {
                 setCityId(id);
+                setCity(name);
                 setCityIdError('');
             } else if (type == 4) {
                 setCorresCountryId(id);
@@ -702,7 +704,7 @@ export default function AddressDetail() {
             setScreenLoader(false);
         }
     };
-
+    
     // API - api to get the states list
     const _getStates = async () => {
         let api = 'general/states';
@@ -819,9 +821,11 @@ export default function AddressDetail() {
                                 <KYCStepsCard step={2}
                                     isKycCompleted={isKycCompleted} />
 
-                                <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
-                                    Personal details
-                                </Text>
+                                <View style={[Styles.paddingBottom12]}>
+                                    <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
+                                        Personal details
+                                    </Text>
+                                </View>
 
                                 <CustomTextInput label="Father's full name"
                                     value={fatherName}
@@ -1011,21 +1015,41 @@ export default function AddressDetail() {
                                 {
                                     countryId != null && (
                                         countryId == 12 ? (
-                                            <View>
-
-                                                <DropdownList name={'City'}
-                                                    label={'Select your city'}
-                                                    error={cityIdError}
-                                                    isMandatory={true}
-                                                    loader={citiesLoader}
-                                                    disabled={stateId == null || cities.length == 0}
-                                                    data={cities}
-                                                    selectedId={cityId}
-                                                    onSelect={(id, status) => _handleDropdowns(id, status, 3)} />
-                                            </View>
+                                            // (cityId == null) ?
+                                            //     (
+                                            //         <View>
+                                            //             <CustomTextInput label='City'
+                                            //                 value={city}
+                                            //                 error={cityError}
+                                            //                 inputRef={cityRef}
+                                            //                 isMandatory={true}
+                                            //                 keyboardType={'default'}
+                                            //                 returnKeyType={'next'}
+                                            //                 autoCapitalize={'sentences'}
+                                            //                 placeHolder='Enter the city'
+                                            //                 onSubmitEditing={() => pincodeRef.current.focus()}
+                                            //                 onChangeText={val => {
+                                            //                     setCity(val);
+                                            //                 }} />
+                                            //         </View>
+                                            //     )
+                                            //     :
+                                            
+                                                <View>
+                                                    <DropdownList name={'City'}
+                                                        label={'Select your city'}
+                                                        error={cityIdError}
+                                                        isMandatory={true}
+                                                        loader={citiesLoader}
+                                                        searchInput={true}
+                                                        disabled={stateId == null || cities.length == 0}
+                                                        data={cities}
+                                                        selectedId={cityId == null ? city : cityId}
+                                                        onSelect={(id,status,  name) => _handleDropdowns(id,  status,name, 3)} />
+                                                </View>
+                                            
                                         ) : (
                                             <View>
-
                                                 <CustomTextInput label='City'
                                                     value={city}
                                                     error={cityError}

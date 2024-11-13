@@ -97,10 +97,13 @@ export default function Invest(props) {
             setMandateStatus(false);
 
             if (props.route.params.from == 'goal') {
+                console.log('props.route.params.data.type:', props.route.params.data);
+                
                 if (props.route.params.data.type == null) {
                     _getInvestmentSummary();
                 } else {
                     let data = props.route.params.data;
+                    console.log('data====:', data);
                     let invest_data = {
                         name: data.name,
                         id: props.route.params.data.id,
@@ -116,7 +119,8 @@ export default function Invest(props) {
 
                     // mandate creation is only required if sip is included in the goal
                     if (data.sip != null && data.sip.amount > 0) {
-                        _getCreateMandate(false);
+                        console.log('12');
+                        _getCreateMandate(!false);
                     } else {
                         setMandateStatus(true);
                         setScreenLoading(false);
@@ -134,11 +138,13 @@ export default function Invest(props) {
                     step_sip: props.route.params.data.sip != null ? Number(props.route.params.data.sip.step_sip) : null,
                     type: props.route.params.data.type
                 }
+                
                 setInvestData(invest_data);
                 setSipDatesAllowed(props.route.params.data.sip_dates);
 
-                if (invest_data.sip != null) {
-                    _getCreateMandate(false);
+                if (invest_data.sip != null && props.route.params.mandate_status == false) {
+                    console.log('23');
+                    _getCreateMandate(!false);
                 } else {
                     setMandateStatus(true);
                     setScreenLoading(false);
@@ -232,6 +238,7 @@ export default function Invest(props) {
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
     }
+
     //handling close invest modal
     const _closeModal = () => {
         let type = investFrom;
@@ -325,6 +332,8 @@ export default function Invest(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
+            console.log('_getInvestmentSummary::::', JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 let data = response.data;
                 let invest_data = {
@@ -341,10 +350,12 @@ export default function Invest(props) {
                 let sip_dates = data.sip_dates.split(',');
                 let sip_dates_format = sip_dates.map((item) => Number(item));
                 setSipDatesAllowed(sip_dates_format);
+                setMandateStatus(data.mandate_status);
 
                 // mandate creation is only required if sip is included in the goal
-                if (data.sip != null && data.sip.amount > 0) {
-                    _getCreateMandate(false);
+                if (data.sip != null && data.sip.amount > 0 && data.mandate_status ==false) {
+                    console.log('34');
+                    _getCreateMandate(!false);
                 } else {
                     setMandateStatus(true);
                     setScreenLoading(false);
@@ -357,7 +368,6 @@ export default function Invest(props) {
 
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
-
         if (otp == 0) {
             setOtpModalVisible(true);
             _getMfOtp();
@@ -442,20 +452,24 @@ export default function Invest(props) {
                 setApiLoading(false);
                 setModalLoader(false);
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setModalLoader(false);
-                setApiLoading(false);
+                    Toast.show({ type: 'failure', text1: response.message });
+                    setModalLoader(false);
+                    setApiLoading(false);
+                // }
             }
         } catch (error) {
             setApiLoading(false);
             setModalLoader(false);
-            // console.log(api + ' error |', error);
+            setOtpModalVisible(false);
+            console.log(api + ' error |', error);
         }
 
     }
 
     // API - api to check or create the mandate
     const _getCreateMandate = async (is_create) => {
+        console.log('vnjkcmks');
+        
         let api = 'mandate/check';
         let is_get = false;
         let params = {
@@ -468,10 +482,11 @@ export default function Invest(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', response, params);
+            console.log(api + ' response |', response, params);
             if (response.status_code == 200) {
                 setMandateStatus(response.data.status);
                 if (is_create) {
+                    console.log('fnjdkdnck');
                     if (response.data.mandate_url != null) {
                         navigation.navigate('webview', {
                             url: response.data.mandate_url,
@@ -486,11 +501,13 @@ export default function Invest(props) {
                     setApiLoading(false);
                 }
             } else {
+                console.log('dscnkdscmds');
                 Toast.show({ type: 'failure', text1: response.message });
                 if (is_create) {
                     setApiLoading(false);
                 }
             }
+            setApiLoading(false);
             setScreenLoading(false)
         } catch (error) {
             // console.log(api + ' error |', error);
@@ -702,6 +719,7 @@ export default function Invest(props) {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
                     apiLoader={modalLoader}
+                    type={investFrom == 'goal' ? 'Goal' : 'MF'}
                     onClose={() => _handleCloseOtpModal(false)}
                     onResendOtp={() => _handleResendOTP()}
                     onSubmit={_investApi}

@@ -76,12 +76,12 @@ export default function ManageNominee(props) {
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
-    // resend timer
-    useEffect(() => {
-        if (timer > 0) {
-            setTimeout(() => setTimer(timer - 1), 1000);
-        }
-    }, [timer]);
+    // // resend timer
+    // useEffect(() => {
+    //     if (timer > 0) {
+    //         setTimeout(() => setTimer(timer - 1), 1000);
+    //     }
+    // }, [timer]);
 
     // handling nominees
     function _addNewNominee() {
@@ -201,7 +201,7 @@ export default function ManageNominee(props) {
                 navigation.goBack();
             } else {
                 setOtpModalVisible(true);
-                _getNomineeOtp();
+                // _getNomineeOtp();
             }
         };
     };
@@ -216,37 +216,37 @@ export default function ManageNominee(props) {
         setOtpModalVisible(status);
     }
 
-    // handle resend otp
-    const _getNomineeOtp = async () => {
-        setTimer(30);
-        let params = {
-            type: 'Nominee'
-        }
-        let otp_response = await _sendAuthenticationOtp(params);
-        console.log('otp response ::::', JSON.stringify(otp_response));
-        if (otp_response.status == true) {
-            Toast.show({ type: 'success', text1: 'otp has sent successfully' });
-        } else {
-            Toast.show({ type: 'failure', text1: otp_response.message });
-        }
-    }
+    // // handle resend otp
+    // const _getNomineeOtp = async () => {
+    //     setTimer(30);
+    //     let params = {
+    //         type: 'Nominee'
+    //     }
+    //     let otp_response = await _sendAuthenticationOtp(params);
+    //     console.log('otp response ::::', JSON.stringify(otp_response));
+    //     if (otp_response.status == true) {
+    //         Toast.show({ type: 'success', text1: 'otp has sent successfully' });
+    //     } else {
+    //         Toast.show({ type: 'failure', text1: otp_response.message });
+    //     }
+    // }
 
     // handle resend otp
-    const _handleResendOTP = async () => {
-        setTimer(30);
-        // _getOTP(true);
-        let params = {
-            type: 'Nominee'
-        }
-        let otp_response = await _sendAuthenticationOtp(params);
-        console.log('resend otp ::::', JSON.stringify(otp_response));
+    // const _handleResendOTP = async () => {
+    //     setTimer(30);
+    //     // _getOTP(true);
+    //     let params = {
+    //         type: 'Nominee'
+    //     }
+    //     let otp_response = await _sendAuthenticationOtp(params);
+    //     console.log('resend otp ::::', JSON.stringify(otp_response));
 
-        if (otp_response.status == true) {
-            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
-        } else {
-            Toast.show({ type: 'failure', text1: otp_response.message });
-        }
-    }
+    //     if (otp_response.status == true) {
+    //         Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
+    //     } else {
+    //         Toast.show({ type: 'failure', text1: otp_response.message });
+    //     }
+    // }
 
     // API - update bank details
     async function _updateNominee(otp) {
@@ -283,6 +283,7 @@ export default function ManageNominee(props) {
                 Toast.show({ type: 'success', text1: response.message });
                 setModalLoader(false);
             } else {
+                setOtpModalVisible(false);
                 Toast.show({ type: 'failure', text1: response.message });
                 setModalLoader(false);
             }
@@ -390,14 +391,15 @@ export default function ManageNominee(props) {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
                     apiLoader={modalLoader}
+                    type={'Nominee'}
                     onClose={() => _handleCloseOtpModal(false)}
-                    onResendOtp={() => _handleResendOTP()}
+                    // onResendOtp={() => _handleResendOTP()}
                     onSubmit={_updateNominee}
                 />
             }
 
-            {/* toaster */}
-            <ToastView />
+            {/* Toast view */}
+            <ToastView/>
         </SafeAreaView>
     );
 }

@@ -16,6 +16,8 @@ import { OtpInput } from "../FormElement";
 import { LineButton, PrimaryButton } from "../Button";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "../../../Navigator/router";
+import { _sendAuthenticationOtp } from "../../../Helper";
+import { Service } from "../../../Service";
 
 export default function VerifyOtpModal(props) {
 
@@ -32,6 +34,8 @@ export default function VerifyOtpModal(props) {
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [second, setSecond] = useState(0);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    const [timer, setTimer] = useState(30);
+    const [modalLoader, setModalLoader] = useState(false);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -47,8 +51,21 @@ export default function VerifyOtpModal(props) {
     }, []);
 
     useEffect(() => {
-        setSecond(30);
+        console.log('props.type:::', props.type);
+        if (props.type != 'email') {
+            _getOtp();
+            setSecond(30);
+        } else {
+            setSecond(30);
+        }
     }, []);
+
+    // resend timer
+    useEffect(() => {
+        if (timer > 0) {
+            setTimeout(() => setTimer(timer - 1), 1000);
+        }
+    }, [timer]);
 
     useEffect(() => {
         setVisible(props.show);
@@ -63,11 +80,9 @@ export default function VerifyOtpModal(props) {
 
     //Function to handle the otp
     const _handleOtp = (status, data) => {
-        console.log('data L:::', data);
-        
         setOtpError('');
         if (status == true) {
-                setOtp(data);
+            setOtp(data);
         } else {
             setOtp('');
         }
@@ -80,9 +95,14 @@ export default function VerifyOtpModal(props) {
 
     //Function to handle the resend button
     const _handleResend = (status) => {
-        // Keyboard.dismiss();
+        Keyboard.dismiss();
         setSecond(30);
-        props.onResendOtp(status);
+        if (props.type != 'email') {
+            _handleResendOTP();
+        } else {
+            setSecond(30);
+            _handleResendOtp();
+        }
     }
 
     //Function to validate the otp
@@ -105,9 +125,101 @@ export default function VerifyOtpModal(props) {
         let valid = _validateFields();
         if (status == true) {
             if (valid == true) {
-            
-                props.onSubmit(otp);
+                if (props.type != 'email') {
+                    props.onSubmit(otp);
+                } else {
+                    _verifyEmail(otp);
+                }
             }
+        }
+    }
+
+    // handle resend otp
+    const _getOtp = async () => {
+        setTimer(30);
+        let params = {
+            type: props.type
+        }
+        let otp_response = await _sendAuthenticationOtp(params);
+        console.log('otp response ::::', JSON.stringify(otp_response));
+        if (otp_response.status == true) {
+            Toast.show({ type: 'success', text1: 'otp has sent successfully' });
+        } else {
+            Toast.show({ type: 'failure', text1: otp_response.message });
+        }
+    }
+
+    // handle resend otp
+    const _handleResendOTP = async () => {
+        setTimer(30);
+        let params = {
+            type: props.type
+        }
+        let otp_response = await _sendAuthenticationOtp(params);
+        console.log('resend otp ::::', JSON.stringify(otp_response));
+
+        if (otp_response.status == true) {
+            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
+        } else {
+            Toast.show({ type: 'failure', text1: otp_response.message });
+        }
+    }
+
+    // API - Api to verify the email
+    const _verifyEmail = async (otp) => {
+        console.log('otp :::::', otp);
+        setModalLoader(true);
+        let api = 'kyc/verify-email';
+        let is_get = false;
+        let params = {
+            email_otp: otp
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                if (response.data.kyc_registration_url != null) {
+                    // setOtpModalVisible(false);
+                    setVisible(false);
+                    setModalLoader(false);
+                    // navigation.navigate('webview', {
+                    //     url: response.data.kyc_registration_url,
+                    //     type: 2,
+                    // });
+                    navigation.replace('addressDetail');
+                } else {
+                    navigation.replace('addressDetail');
+                    console.log(' kyc_registration_url is null :::');
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setModalLoader(false);
+            }
+        }
+        catch (error) {
+            console.log('error ::', error);
+            // setApiLoading(false);
+            setModalLoader(false);
+        }
+    }
+
+    // API - Api to resend the otp
+    const _handleResendOtp = async (status) => {
+        let api = 'kyc/resend-otp';
+        let is_get = false;
+        let params = {
+            email: props.emailId
+        }
+        try {
+            var response = await Service(is_get, api, params);
+            console.log(api, 'resend otp response :::', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP sent successfully' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('error ', error);
         }
     }
 
@@ -185,7 +297,7 @@ export default function VerifyOtpModal(props) {
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton label='Submit'
                                     type={2}
-                                    loading={props.apiLoader}
+                                    loading={props.apiLoader ? props.apiLoader : modalLoader}
                                     onPress={() => _handleSubmitOtp(true, otp)} />
                             </View>
                         </View>

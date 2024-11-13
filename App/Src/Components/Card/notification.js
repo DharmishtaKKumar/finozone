@@ -34,7 +34,7 @@ export default function NotificationCard(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={(data.is_general == false && data.notification_type == 1) ? false : true}
                     onPress={() => _handleNotification()}>
-                    <View style={[Styles.borderRadius16, Styles.paddingTop16, Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderWidth1, Styles.boxShadow, Styles.borderColorGreyishWhite]}>
+                    <View style={[Styles.borderRadius16, Styles.paddingTop16, Styles.paddingBottom16, Styles.paddingHorizontal16,(props.data.is_read == true) ? Styles.backgroundColorGreyWhite:Styles.backgroundColorWhite, Styles.borderWidth1, Styles.boxShadow, Styles.borderColorGreyishWhite]}>
 
                         <View style={[Styles.row, Styles.spaceBetween]}>
                             <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight24, Styles.width278, (data.is_general == false && data.notification_type == 1) ? Styles.colorBlackTheme : Styles.colorLiteGrey]}>
@@ -56,7 +56,7 @@ export default function NotificationCard(props) {
                             </View>
                         </View>
 
-                        <View style={[Styles.paddingTop6, Styles.backgroundColorWhite]}>
+                        <View style={[Styles.paddingTop6,(props.data.is_read == true) ? Styles.backgroundColorGreyWhite:Styles.backgroundColorWhite]}>
                             <Text style={[Styles.colorBlack, Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight22, Styles.colorGunSmokeGrey]}>
                                 {data.created}
                             </Text>
