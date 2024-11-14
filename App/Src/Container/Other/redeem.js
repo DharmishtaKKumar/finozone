@@ -115,13 +115,15 @@ export default function Redeem(props) {
             try {
                 setApiLoading(true);
                 let response = await Service(is_get, api, params);
-                // console.log(api, ' response |', response, params);
+                console.log(api, ' response |', response, params);
                 if (response.status_code == 200) {
-                    setRedeemStatus(1);
+                    console.log('success');
+                    // setRedeemStatus(1);
                 } else {
-                    setRedeemStatus(2);
+                    console.log('failure');
+                    // setRedeemStatus(2);
                 }
-                setStatusModalVisible(true);
+                // setStatusModalVisible(true);
                 setApiLoading(false);
             } catch (error) {
                 // console.log(api, ' error |', err);

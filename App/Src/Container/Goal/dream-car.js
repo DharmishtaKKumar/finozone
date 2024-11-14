@@ -27,6 +27,8 @@ import { VerifyOtpModal } from '../../Components/Modal';
 
 export default function DreamCar(props) {
 
+    const USER_DETAIL = Store.getState().Reducer.USER_DATA;
+
     // useRef variables
     const lumpsumRef = useRef();
     const sipRef = useRef();
@@ -57,7 +59,7 @@ export default function DreamCar(props) {
     const [fdValue, setFdValue] = useState(0);
     const [targetValue, setTargetValue] = useState(0);
     const [otpModalVisible, setOtpModalVisible] = useState(false);
-    
+
     useEffect(() => {
         _getDetails();
     }, []);
@@ -172,7 +174,11 @@ export default function DreamCar(props) {
                     } else if (kyc_status == 3) {
                         Toast.show({ type: 'success', text1: 'Please complete E-sign' });
                     } else if (kyc_status == 4) {
-                        navigation.navigate('personalDetail');
+                        if (USER_DETAIL.signup_progress_status == 'EMAIL_VERIFIED') {
+                            navigation.navigate('addressDetail');
+                        } else {
+                            navigation.navigate('personalDetail');
+                        }
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.data });

@@ -25,6 +25,8 @@ import { Store } from '../../../Store';
 
 export default function Custom(props) {
 
+    const USER_DETAIL = Store.getState().Reducer.USER_DATA;
+    
     // navigation declaration
     const navigation = useNavigation();
 
@@ -175,7 +177,11 @@ export default function Custom(props) {
                     } else if (kyc_status == 3) {
                         Toast.show({ type: 'success', text1: 'Please complete E-sign' });
                     } else if (kyc_status == 4) {
-                        navigation.navigate('personalDetail');
+                        if (USER_DETAIL.signup_progress_status == 'EMAIL_VERIFIED') {
+                            navigation.navigate('addressDetail');
+                        } else {
+                            navigation.navigate('personalDetail');
+                        }
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.data });

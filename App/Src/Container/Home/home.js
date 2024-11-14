@@ -40,7 +40,7 @@ const Home = () => {
     // useSelector variables
     const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
     const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
-
+    
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
     const [homeData, setHomeData] = useState({});
@@ -288,15 +288,6 @@ const Home = () => {
 
     // INLINE COMPONENT - component to switch the kyc card
     const KycCards = (kyc_props) => {
-
-        // let temp_data = {
-        //     "status": 3,
-        //     "status_text": "VERIFIED",
-        //     "reason": "Your KYC application has been successfully approved by KRA. You can now start your wealth creation journey.",
-        //     "errors": [
-        //         'The image uploaded is not clear', 'Document do not match user data', 'do not match user data',  'not match user data'
-        //     ]
-        // }
         let data = kyc_props.data;
         // let data = temp_data;  //tempt data
         if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {

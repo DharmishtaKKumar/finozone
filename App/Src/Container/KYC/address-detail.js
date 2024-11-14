@@ -41,8 +41,6 @@ export default function AddressDetail() {
 
     // reference declaration
     const firstRun = useRef(true);
-    const emailOtpRef = useRef();
-    const aadharRef = useRef();
     const fatherNameRef = useRef();
     const motherNameRef = useRef();
     const addressline1Ref = useRef();
@@ -50,7 +48,6 @@ export default function AddressDetail() {
     const stateRef = useRef();
     const cityRef = useRef();
     const pincodeRef = useRef();
-    const annualIncomeRef = useRef();
     const corresAddressline1Ref = useRef();
     const corresAddressline2Ref = useRef();
     const corresStateRef = useRef();
@@ -68,13 +65,7 @@ export default function AddressDetail() {
     const [screenLoader, setScreenLoader] = useState(true);
     const [citiesLoader, setCitiesLoader] = useState(false);
     const [corresCitiesLoader, setCorresCitiesLoader] = useState(false);
-    const [email, setEmail] = useState('');
-    const [isEmailVerified, setIsEmailVerified] = useState(false);
     const [isKycCompleted, setIsKycCompleted] = useState(false);
-    const [emailTimer, setEmailTimer] = useState(30);
-    const [martialStatusData, setMartialStatusData] = useState(Store.getState().Reducer.GENERAL_DATA.marital_statuses);
-    // const [martialId, setMartialId] = useState(Store.getState().Reducer.GENERAL_DATA.marital_statuses[0].id);
-    const [martialStatusError, setMartialStatusError] = useState('');
     const [citizenId, setCitizenId] = useState(YES_NO_DATA[0].id);
     const [citizenIdError, setCitizenIdError] = useState('');
     const [maxDate, setMaxDate] = useState('');
@@ -88,10 +79,6 @@ export default function AddressDetail() {
     const [taxProofIdError, setTaxProofIdError] = useState('');
     const [taxProofNumber, setTaxProofNumber] = useState('');
     const [taxProofNumberError, setTaxProofNumberError] = useState('');
-    const [emailOtp, setEmailOtp] = useState('');
-    const [emailOtpError, setEmailOtpError] = useState('');
-    const [aadhar, setAadhar] = useState('');
-    const [aadharError, setAadharError] = useState('');
     const [fatherName, setFatherName] = useState('');
     const [fatherNameError, setFatherNameError] = useState('');
     const [motherName, setMotherName] = useState('');
@@ -219,16 +206,6 @@ export default function AddressDetail() {
         setMaxDate(max_date);
     }, []);
 
-
-    // email timer
-    useEffect(() => {
-        if (emailTimer > 0) {
-            setTimeout(() => {
-                setEmailTimer(emailTimer - 1);
-            }, 1000);
-        }
-    }, [emailTimer]);
-
     useEffect(() => {
         if (firstRun.current == true) {
             firstRun.current = false
@@ -246,16 +223,6 @@ export default function AddressDetail() {
         });
         return subscribe;
     }, [navigation]);
-
-
-    // clearing errors
-    useEffect(() => {
-        setEmailOtpError('');
-    }, [emailOtp]);
-
-    useEffect(() => {
-        setAadharError('');
-    }, [aadhar]);
 
     useEffect(() => {
         setFatherNameError('');
@@ -363,7 +330,7 @@ export default function AddressDetail() {
     }
 
     // handling all the dropdowns
-    const _handleDropdowns = (id,status,name, type) => {
+    const _handleDropdowns = (id, status, type, name) => {
         if (status == true) {
             if (type == 1) {
                 setCountryId(id);
@@ -488,12 +455,30 @@ export default function AddressDetail() {
                 Keyboard.dismiss();
                 return false;
             }
-            if (cityId == null) {
+            // if (city.length != 0 && cityId == null) {
+            //     console.log('city :::', city.length);
+            //     console.log('setCityId:::', cityId);
+            //     Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+            //     setCityIdError('City dnjckdsck is required');
+            //     Keyboard.dismiss();
+            //     return false;
+            // }  
+            if (cityId == null && city.length == 0) {
+                console.log('dncdskcdmsk');
+                
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setCityIdError('City name is required');
                 Keyboard.dismiss();
                 return false;
-            }
+            } 
+            if (cityId != null && city.length == 0) {
+                console.log('dncdskcdmsk');
+                
+                Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+                setCityIdError('City name is required');
+                Keyboard.dismiss();
+                return false;
+            } 
         } else {
             if (state == '') {
                 setStateError('State name is required');
@@ -596,7 +581,6 @@ export default function AddressDetail() {
         if (annualIncomeId == null) {
             setAnnualIncomeError('Annual income cannot be empty');
             Keyboard.dismiss();
-            // annualIncomeRef.current.focus();
             return false;
         }
         return true;
@@ -605,7 +589,6 @@ export default function AddressDetail() {
     // API - handling primary button and api to save the details
     const _handlePrimaryButton = async () => {
         const is_valid = _validateFields();
-        // navigation.navigate('bankDetail');
         if (is_valid == true) {
             let permanent_address = {};
             permanent_address.address_line1 = addressline1;
@@ -704,7 +687,7 @@ export default function AddressDetail() {
             setScreenLoader(false);
         }
     };
-    
+
     // API - api to get the states list
     const _getStates = async () => {
         let api = 'general/states';
@@ -761,26 +744,6 @@ export default function AddressDetail() {
             // console.log(api + ' error |', error);
         }
     };
-
-    // API - api to resend the otp
-    // const _handleResendOtp = async () => {
-    //     setEmailTimer(30);
-    //     let api = 'kyc/resend-otp';
-    //     let isGet = false;
-    //     let params = { email: email }
-
-    //     try {
-    //         var response = await Service(isGet, api, params);
-
-    //         if (response.status_code == 200) {
-    //             Toast.show({ type: 'success', text1: 'OTP sent successfully' });
-    //         } else {
-    //             Toast.show({ type: 'failure', text1: response.message });
-    //         }
-    //     } catch (error) {
-    //         // console.log(api + ' error |', error);
-    //     }
-    // };
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -1015,39 +978,18 @@ export default function AddressDetail() {
                                 {
                                     countryId != null && (
                                         countryId == 12 ? (
-                                            // (cityId == null) ?
-                                            //     (
-                                            //         <View>
-                                            //             <CustomTextInput label='City'
-                                            //                 value={city}
-                                            //                 error={cityError}
-                                            //                 inputRef={cityRef}
-                                            //                 isMandatory={true}
-                                            //                 keyboardType={'default'}
-                                            //                 returnKeyType={'next'}
-                                            //                 autoCapitalize={'sentences'}
-                                            //                 placeHolder='Enter the city'
-                                            //                 onSubmitEditing={() => pincodeRef.current.focus()}
-                                            //                 onChangeText={val => {
-                                            //                     setCity(val);
-                                            //                 }} />
-                                            //         </View>
-                                            //     )
-                                            //     :
-                                            
-                                                <View>
-                                                    <DropdownList name={'City'}
-                                                        label={'Select your city'}
-                                                        error={cityIdError}
-                                                        isMandatory={true}
-                                                        loader={citiesLoader}
-                                                        searchInput={true}
-                                                        disabled={stateId == null || cities.length == 0}
-                                                        data={cities}
-                                                        selectedId={cityId == null ? city : cityId}
-                                                        onSelect={(id,status,  name) => _handleDropdowns(id,  status,name, 3)} />
-                                                </View>
-                                            
+                                            <View>
+                                                <DropdownList name={'City'}
+                                                    label={'Select your city'}
+                                                    error={cityIdError}
+                                                    isMandatory={true}
+                                                    loader={citiesLoader}
+                                                    searchInput={true}
+                                                    disabled={stateId == null || cities.length == 0}
+                                                    data={cities}
+                                                    selectedId={cityId == null ? city : cityId}
+                                                    onSelect={(id, status, name) => _handleDropdowns(id, status, 3, name)} />
+                                            </View>
                                         ) : (
                                             <View>
                                                 <CustomTextInput label='City'
@@ -1200,7 +1142,6 @@ export default function AddressDetail() {
                                     </View>
                                 }
 
-
                                 <DropdownList name={'Occupation'}
                                     label={'Select your occupation'}
                                     error={occupationError}
@@ -1216,20 +1157,6 @@ export default function AddressDetail() {
                                     data={incomeSourceData}
                                     selectedId={incomeSource}
                                     onSelect={(id, status) => _handleDropdowns(id, status, 8)} />
-
-                                {/* <AmountTextInput label='Annual income'
-                                    placeHolder='Enter your annual income'
-                                    value={annualIncome}
-                                    error={annualIncomeError}
-                                    inputRef={annualIncomeRef}
-                                    isMandatory={true}
-                                    keyboardType={'number-pad'}
-                                    maxLength={9}
-                                    returnKeyType={'done'}
-                                    onSubmitEditing={() => annualIncomeRef.current.blur()}
-                                    onChangeText={(value) => {
-                                        setAnnualIncome(value);
-                                    }} /> */}
 
                                 <DropdownList name={'Annual income'}
                                     label={'Select your annual income'}
@@ -1240,427 +1167,6 @@ export default function AddressDetail() {
                                     onSelect={(id, status) => _handleDropdowns(id, status, 10)} />
 
                             </ScrollView>
-                            {/* <ScrollView style={[Styles.flexOne, Styles.paddingHorizontal16]}
-                                keyboardShouldPersistTaps={'always'}
-                                bounces={false}
-                                showsVerticalScrollIndicator={false}
-                                contentContainerStyle={[Styles.flexGrowOne]}
-                                overScrollMode={'never'}>
-
-
-                                <KYCStepsCard step={2}
-                                    isKycCompleted={isKycCompleted} />
-
-                                {
-                                    isEmailVerified == false &&
-                                    <Fragment>
-                                        <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
-                                            OTP verification
-                                        </Text>
-
-                                        <View style={[Styles.marginTop4, Styles.marginBottom16]}>
-                                            <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
-                                                Please check your email for OTP.
-                                            </Text>
-                                        </View>
-                                    </Fragment>
-                                }
-                                
-                                {
-                                    isEmailVerified == false &&
-                                    <CustomTextInput label='Email OTP'
-                                        text={'Resend OTP'}
-                                        onPressText={_handleResendOtp}
-                                        value={emailOtp}
-                                        error={emailOtpError}
-                                        inputRef={emailOtpRef}
-                                        maxLength={4}
-                                        isMandatory={true}
-                                        keyboardType="numeric"
-                                        returnKeyType={isKycCompleted == true ? 'done' : 'next'}
-                                        placeHolder='5812'
-                                        disableButton={emailTimer != 0}
-                                        onSubmitEditing={() => isKycCompleted == true ? emailOtpRef.current.blur() : aadharRef.current.focus()}
-                                        onChangeText={val => {
-                                            setEmailOtp(val);
-                                        }} />
-                                }
-
-                                {
-                                    isKycCompleted == false &&
-                                    <Fragment>
-                                       
-                                        <CustomTextInput label='Last 4 digit of your aadhaar'
-                                            value={aadhar}
-                                            error={aadharError}
-                                            inputRef={aadharRef}
-                                            maxLength={4}
-                                            isMandatory={true}
-                                            keyboardType="numeric"
-                                            returnKeyType={'next'}
-                                            placeHolder='5768'
-                                            onSubmitEditing={() => fatherNameRef.current.focus()}
-                                            onChangeText={val => {
-                                                setAadhar(val);
-                                            }} />
-
-                                        
-                                        <CustomTextInput label="Father's full name"
-                                            value={fatherName}
-                                            error={fatherNameError}
-                                            inputRef={fatherNameRef}
-                                            isMandatory={true}
-                                            keyboardType={'default'}
-                                            returnKeyType={'next'}
-                                            autoCapitalize={'words'}
-                                            placeHolder="Enter father's name"
-                                            onSubmitEditing={() => motherNameRef.current.focus()}
-                                            onChangeText={val => {
-                                                setFatherName(val);
-                                            }} />
-
-                                       
-                                        <CustomTextInput label="Mother's full name"
-                                            value={motherName}
-                                            error={motherNameError}
-                                            inputRef={motherNameRef}
-                                            isMandatory={true}
-                                            keyboardType={'default'}
-                                            returnKeyType={'done'}
-                                            autoCapitalize={'words'}
-                                            placeHolder="Enter mother's name"
-                                            onSubmitEditing={() => motherNameRef.current.blur()}
-                                            onChangeText={val => {
-                                                setMotherName(val);
-                                            }} />
-                                    </Fragment>
-                                }
-
-                                
-                                <RadioGroup data={martialStatusData}
-                                    isMandatory={true}
-                                    label={'Martial status'}
-                                    selectedId={martialId}
-                                    error={martialStatusError}
-                                    onChange={(id) => setMartialId(id)} />
-
-                                    
-                                <CustomDatePicker label='Date of birth'
-                                    type={1}
-                                    value={dateOfBirth}
-                                    error={dateOfBirthError}
-                                    inputRef={dateOfBirthRef}
-                                    isMandatory={true}
-                                    editable={false}
-                                    icon={'calendar'}
-                                    placeHolder='DD-MM-YYYY'
-                                    maxDate={maxDate}
-                                    onConfirm={_handleUpdateDOB} />
-
-                                
-                                <View>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
-                                        Permanent Address
-                                    </Text>
-                                </View>
-
-                              
-                                <CustomTextInput label='Address line 1'
-                                    value={addressline1}
-                                    error={addressline1Error}
-                                    inputRef={addressline1Ref}
-                                    isMandatory={true}
-                                    keyboardType={'default'}
-                                    returnKeyType={'next'}
-                                    autoCapitalize={'sentences'}
-                                    placeHolder='Enter the address'
-                                    onSubmitEditing={() => addressline2Ref.current.focus()}
-                                    onChangeText={val => {
-                                        setAddressline1(val);
-                                    }} />
-
-                              
-                                <CustomTextInput label='Address line 2'
-                                    value={addressline2}
-                                    error={addressline2Error}
-                                    inputRef={addressline2Ref}
-                                    isMandatory={true}
-                                    keyboardType={'default'}
-                                    returnKeyType={'done'}
-                                    autoCapitalize={'sentences'}
-                                    placeHolder='Enter the address'
-                                    onSubmitEditing={() => addressline2Ref.current.blur()}
-                                    onChangeText={val => {
-                                        setAddressline2(val);
-                                    }} />
-
-                              
-                                <CountriesDropdown name={'Country'}
-                                    label={'Select your country'}
-                                    error={countryError}
-                                    isMandatory={true}
-                                    data={countries}
-                                    selectedId={countryId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 1)} />
-
-                                {
-                                    countryId != null && (
-                                        countryId == 12 ? (
-                                            <View>
-                                               
-                                                <DropdownList name={'State'}
-                                                    label={'Select your state'}
-                                                    error={stateIdError}
-                                                    isMandatory={true}
-                                                    data={states}
-                                                    selectedId={stateId}
-                                                    onSelect={(id, status) => _handleDropdowns(id, status, 2)} />
-                                            </View>
-                                        ) : (
-                                            <View>
-                                              
-                                                <CustomTextInput label='State'
-                                                    value={state}
-                                                    error={stateError}
-                                                    inputRef={stateRef}
-                                                    isMandatory={true}
-                                                    keyboardType={'default'}
-                                                    returnKeyType={'next'}
-                                                    autoCapitalize={'sentences'}
-                                                    placeHolder='Enter the state'
-                                                    onSubmitEditing={() => cityRef.current.focus()}
-                                                    onChangeText={val => {
-                                                        setState(val);
-                                                    }} />
-                                            </View>
-                                        )
-                                    )
-                                }
-
-                                {
-                                    countryId != null && (
-                                        countryId == 12 ? (
-                                            <View>
-                                              
-                                                <DropdownList name={'City'}
-                                                    label={'Select your city'}
-                                                    error={cityIdError}
-                                                    isMandatory={true}
-                                                    loader={citiesLoader}
-                                                    disabled={stateId == null || cities.length == 0}
-                                                    data={cities}
-                                                    selectedId={cityId}
-                                                    onSelect={(id, status) => _handleDropdowns(id, status, 3)} />
-                                            </View>
-                                        ) : (
-                                            <View>
-                                              
-                                                <CustomTextInput label='City'
-                                                    value={city}
-                                                    error={cityError}
-                                                    inputRef={cityRef}
-                                                    isMandatory={true}
-                                                    keyboardType={'default'}
-                                                    returnKeyType={'next'}
-                                                    autoCapitalize={'sentences'}
-                                                    placeHolder='Enter the city'
-                                                    onSubmitEditing={() => pincodeRef.current.focus()}
-                                                    onChangeText={val => {
-                                                        setCity(val);
-                                                    }} />
-                                            </View>
-                                        )
-                                    )
-                                }
-
-                                
-                                <CustomTextInput label={countryId == 12 ? 'Pincode' : 'Zipcode'}
-                                    value={pincode}
-                                    error={pincodeError}
-                                    inputRef={pincodeRef}
-                                    isMandatory={true}
-                                    maxLength={6}
-                                    keyboardType="numeric"
-                                    returnKeyType={'done'}
-                                    placeHolder={countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
-                                    onSubmitEditing={() => pincodeRef.current.blur()}
-                                    onChangeText={val => {
-                                        setPincode(val);
-                                    }} />
-
-                               
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => setDifferentAddress(!differentAddress)}
-                                    style={[Styles.rowCenter, Styles.paddingLeft4, Styles.marginBottom8]}>
-                                    <Icon name={differentAddress == true ? 'box-checked' : 'box-unchecked'}
-                                        size={CONSTANTS.Width24}
-                                        color={COLORS.PRIMARY_COLOR}
-                                        style={[Styles.marginRight8]} />
-                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>I have different correspondence  address</Text>
-                                </TouchableOpacity>
-
-                                {
-                                    differentAddress == true &&
-                                    <View>
-                                        <CustomTextInput label='Address line 1'
-                                            value={corresAddressline1}
-                                            error={corresAddressline1Error}
-                                            inputRef={corresAddressline1Ref}
-                                            isMandatory={true}
-                                            keyboardType={'default'}
-                                            returnKeyType={'next'}
-                                            placeHolder='Enter the address'
-                                            onSubmitEditing={() => corresAddressline2Ref.current.focus()}
-                                            onChangeText={val => {
-                                                setCorresAddressline1(val);
-                                            }} />
-
-                                        <CustomTextInput label='Address line 2'
-                                            value={corresAddressline2}
-                                            error={corresAddressline2Error}
-                                            inputRef={corresAddressline2Ref}
-                                            isMandatory={true}
-                                            keyboardType={'default'}
-                                            returnKeyType={'done'}
-                                            placeHolder='Enter the address'
-                                            onSubmitEditing={() => corresAddressline2Ref.current.blur()}
-                                            onChangeText={val => {
-                                                setCorresAddressline2(val);
-                                            }} />
-
-                                        
-                                        <CountriesDropdown name={'Country'}
-                                            label={'Select your country'}
-                                            error={corresCountryError}
-                                            isMandatory={true}
-                                            data={countries}
-                                            selectedId={corresCountryId}
-                                            onSelect={(id, status) => _handleDropdowns(id, status, 4)} />
-
-                                        {
-                                            corresCountryId != null && (
-                                                corresCountryId == 12 ? (
-                                                    <View>
-                                                        <DropdownList name={'State'}
-                                                            label={'Select your state'}
-                                                            error={corresStateIdError}
-                                                            isMandatory={true}
-                                                            data={states}
-                                                            selectedId={corresStateId}
-                                                            onSelect={(id, status) => _handleDropdowns(id, status, 5)} />
-
-                                                        <DropdownList name={'City'}
-                                                            label={'Select your city'}
-                                                            error={corresCityIdError}
-                                                            isMandatory={true}
-                                                            loader={corresCitiesLoader}
-                                                            disabled={corresStateId == null || corresCities.length == 0}
-                                                            data={corresCities}
-                                                            selectedId={corresCityId}
-                                                            onSelect={(id, status) => _handleDropdowns(id, status, 6)} />
-                                                    </View>
-
-                                                ) : (
-                                                    <View>
-                                                        <CustomTextInput label='State'
-                                                            value={corresState}
-                                                            error={corresStateError}
-                                                            inputRef={corresStateRef}
-                                                            isMandatory={true}
-                                                            keyboardType={'default'}
-                                                            returnKeyType={'next'}
-                                                            autoCapitalize={'sentences'}
-                                                            placeHolder='Enter the state'
-                                                            onSubmitEditing={() => corresCityRef.current.focus()}
-                                                            onChangeText={val => {
-                                                                setCorresState(val);
-                                                            }} />
-
-                                                        {
-                                                            corresState != null &&
-                                                            <CustomTextInput label='City'
-                                                                value={corresCity}
-                                                                error={corresCityError}
-                                                                inputRef={corresCityRef}
-                                                                isMandatory={true}
-                                                                keyboardType={'default'}
-                                                                returnKeyType={'next'}
-                                                                autoCapitalize={'sentences'}
-                                                                placeHolder='Enter the city'
-                                                                onSubmitEditing={() => corresPincodeRef.current.focus()}
-                                                                onChangeText={val => {
-                                                                    setCorresCity(val);
-                                                                }} />
-                                                        }
-                                                    </View>
-                                                )
-                                            )
-                                        }
-
-                                        <CustomTextInput label={corresCountryId == 12 ? 'Pincode' : 'Zipcode'}
-                                            value={corresPincode}
-                                            error={corresPincodeError}
-                                            inputRef={corresPincodeRef}
-                                            isMandatory={true}
-                                            maxLength={6}
-                                            keyboardType="numeric"
-                                            returnKeyType={'done'}
-                                            placeHolder={corresCountryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
-                                            onSubmitEditing={() => corresPincodeRef.current.blur()}
-                                            onChangeText={val => {
-                                                setCorresPincode(val);
-                                            }} />
-                                    </View>
-                                }
-
-                                <View>
-                                    <Text style={[Styles.fontSize16, Styles.paddingTop20, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>Nationality, Tax and source</Text>
-                                </View>
-
-                               
-                                <View style={[Styles.paddingTop16]}>
-                                    <RadioGroup data={YES_NO_DATA}
-                                        isMandatory={true}
-                                        label={'Are you an Indian citizen'}
-                                        selectedId={citizenId}
-                                        error={citizenIdError}
-                                        onChange={(id) => setCitizenId(id)} />
-                                </View>
-
-                                
-                                <DropdownList name={'Occupation'}
-                                    label={'Select your occupation'}
-                                    error={occupationError}
-                                    isMandatory={true}
-                                    data={occupationData}
-                                    selectedId={occupation}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 7)} />
-
-                               
-                                <DropdownList name={'Source of income'}
-                                    label={'Select your source of income'}
-                                    error={incomeSourceError}
-                                    isMandatory={true}
-                                    data={incomeSourceData}
-                                    selectedId={incomeSource}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 8)} />
-
-                               
-                                <AmountTextInput label='Annual income'
-                                    placeHolder='Enter your annual income'
-                                    value={annualIncome}
-                                    error={annualIncomeError}
-                                    inputRef={annualIncomeRef}
-                                    isMandatory={true}
-                                    keyboardType={'number-pad'}
-                                    maxLength={9}
-                                    returnKeyType={'done'}
-                                    onSubmitEditing={() => annualIncomeRef.current.blur()}
-                                    onChangeText={(value) => {
-                                        setAnnualIncome(value);
-                                    }} />
-
-                            </ScrollView> */}
 
                             {/* primary button */}
                             <View style={[Styles.padding16]}>

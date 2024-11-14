@@ -255,8 +255,10 @@ export const _checkKycStatus = async () => {
                 kyc_status = 2;
             } else if (status == 3) {                                   // kyc submitted
                 kyc_status = 3;
-            } else if (status == 2 || status == 1 || status == 0) {     // kyc steps in progress
+            } else if (status == 2 || status == 1 ) {                  // kyc steps in progress
                 kyc_status = 4;
+            } else if (status == 0) {                                  // yet to start
+                kyc_status == 5                             
             }
         }
     } catch (error) {

@@ -65,8 +65,9 @@ export default function SearchTextInput(props) {
                     </View>
                 )
             }}
-            placeholder='Search with fund name '
+            placeholder='Search with fund name'
             placeholderTextColor={COLORS.LIGHT_SILVER}
+            selectionColor={COLORS.LITE_LIGHT_GREY}
             inputContainerStyle={[Styles.borderWidth1, Styles.borderRadius8]}
             flatListProps={{
                 keyExtractor: (_, idx) => idx,

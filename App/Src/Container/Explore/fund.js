@@ -156,30 +156,7 @@ export default function Fund(props) {
         if (id != undefined) {
             navigation.navigate('fundDetail', { can_invest: true, mf_id: id })
         }
-     
     }
-
-    // API - api to get the amc search 
-    // const _amcSearch = async () => {
-    //     let is_get = false;
-    //     let api = 'amc/search';
-    //     let params = {
-    //         search_text: searchAmc
-    //     };
-    //     try {
-    //         setFilterLoading(true);
-    //         let response = await Service(is_get, api, params);
-    //         if (response.status_code == 200) {
-    //             setAmcFundList(response.data.data.amc);
-    //         } else if (response.status_code == 400) {
-    //             console.log('error');
-    //         }
-    //         setFilterLoading(false);
-    //     } catch (error) {
-    //         setFilterLoading(false);
-    //         // console.log(api + ' error |', error);
-    //     }
-    // }
 
     // API - api to get the filter data
     const _getFilterData = async () => {
@@ -228,7 +205,7 @@ export default function Fund(props) {
                 setPageLoading(true);
             }
             let response = await Service(is_get, api, is_search == true ? search_params : params);
-            console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let data = response.data.funds
                 if (is_search == true) {

@@ -268,7 +268,7 @@ export default function FundDetail(props) {
         } else if (kyc_status == 3) {
             Toast.show({ type: 'success', text1: 'Please complete E-sign' });
         } else if (kyc_status == 4) {
-            navigation.navigate('personalDetail');
+            navigation.navigate('addressDetail');
         }
         setSipLoader(false);
 
@@ -306,7 +306,7 @@ export default function FundDetail(props) {
         } else if (kyc_status == 3) {
             Toast.show({ type: 'success', text1: 'Please complete E-sign' });
         } else if (kyc_status == 4) {
-            navigation.navigate('personalDetail');
+            navigation.navigate('addressDetail');
         }
 
         setApiLoader(false);

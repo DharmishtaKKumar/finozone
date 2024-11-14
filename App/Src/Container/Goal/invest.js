@@ -118,13 +118,14 @@ export default function Invest(props) {
                     setSipDatesAllowed(props.route.params.data.sip_dates);
 
                     // mandate creation is only required if sip is included in the goal
-                    if (data.sip != null && data.sip.amount > 0) {
-                        console.log('12');
-                        _getCreateMandate(!false);
-                    } else {
-                        setMandateStatus(true);
-                        setScreenLoading(false);
-                    }
+                    // if (data.sip != null && data.sip.amount > 0) {
+                    //     console.log('12');
+                    //     _getCreateMandate(!false);
+                    // } else {
+                    //     setMandateStatus(true);
+                    //     setScreenLoading(false);
+                    // }
+                    setScreenLoading(false);
                 }
             } else {
                 // _getMfOtp();
@@ -142,13 +143,14 @@ export default function Invest(props) {
                 setInvestData(invest_data);
                 setSipDatesAllowed(props.route.params.data.sip_dates);
 
-                if (invest_data.sip != null && props.route.params.mandate_status == false) {
-                    console.log('23');
-                    _getCreateMandate(!false);
-                } else {
-                    setMandateStatus(true);
-                    setScreenLoading(false);
-                }
+                // if (invest_data.sip != null && props.route.params.mandate_status == false) {
+                //     console.log('23');
+                //     _getCreateMandate(!false);
+                // } else {
+                //     setMandateStatus(true);
+                //     setScreenLoading(false);
+                // }
+                setScreenLoading(false);
             }
         });
 
@@ -353,13 +355,14 @@ export default function Invest(props) {
                 setMandateStatus(data.mandate_status);
 
                 // mandate creation is only required if sip is included in the goal
-                if (data.sip != null && data.sip.amount > 0 && data.mandate_status ==false) {
-                    console.log('34');
-                    _getCreateMandate(!false);
-                } else {
-                    setMandateStatus(true);
-                    setScreenLoading(false);
-                }
+                // if (data.sip != null && data.sip.amount > 0 && data.mandate_status ==false) {
+                //     console.log('34');
+                //     _getCreateMandate(!false);
+                // } else {
+                //     setMandateStatus(true);
+                //     setScreenLoading(false);
+                // }
+                setScreenLoading(false);
             }
         } catch (error) {
             // console.log(api + ' error |', error);
@@ -368,16 +371,16 @@ export default function Invest(props) {
 
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
-        if (otp == 0) {
+      console.log('primary button', investData, mandateStatus);
+        Keyboard.dismiss();
+        if (investData.sip != 0 && mandateStatus == false) {
+            console.log('2');
+            _getCreateMandate(true);
+            return;
+        } else if (otp == 0) {
             setOtpModalVisible(true);
             _getMfOtp();
         }
-        Keyboard.dismiss();
-        // if (investData.sip != null && mandateStatus == false) {
-        //     console.log('2');
-        //     _getCreateMandate(true);
-        //     return;
-        // }
 
         let is_valid = _validateFields();
         if (is_valid == true) {
@@ -404,7 +407,6 @@ export default function Invest(props) {
                 amount: investData.lumpsum
             }
         }
-
 
         if (investFrom == 'goal') {
             params.goal_id = investData.id
@@ -463,13 +465,11 @@ export default function Invest(props) {
             setOtpModalVisible(false);
             console.log(api + ' error |', error);
         }
-
     }
 
     // API - api to check or create the mandate
     const _getCreateMandate = async (is_create) => {
-        console.log('vnjkcmks');
-        
+        console.log('mandate/check api called ');
         let api = 'mandate/check';
         let is_get = false;
         let params = {
@@ -486,7 +486,6 @@ export default function Invest(props) {
             if (response.status_code == 200) {
                 setMandateStatus(response.data.status);
                 if (is_create) {
-                    console.log('fnjdkdnck');
                     if (response.data.mandate_url != null) {
                         navigation.navigate('webview', {
                             url: response.data.mandate_url,
@@ -501,7 +500,6 @@ export default function Invest(props) {
                     setApiLoading(false);
                 }
             } else {
-                console.log('dscnkdscmds');
                 Toast.show({ type: 'failure', text1: response.message });
                 if (is_create) {
                     setApiLoading(false);

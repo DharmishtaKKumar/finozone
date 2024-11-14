@@ -34,7 +34,9 @@ function DropdownList(props) {
         if (props.selectedId == null) {
             setLabel(props.label);
             setValue('');
-        } else {
+        }else if (props.selectedId  && typeof(props.selectedId ) === 'string' && props.selectedId .trim() !== '') {
+            setValue(props.selectedId);
+        }else {
             let index = props?.data?.findIndex((item, ind) => item.id == props.selectedId);
             if (index != undefined) {
                 if (index != -1) {
@@ -51,7 +53,8 @@ function DropdownList(props) {
     }
 
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true );
+        console.log('item:::', item);
+        props.onSelect(item.id, true , item.display_name);
         setShowModal(false);
     }
 

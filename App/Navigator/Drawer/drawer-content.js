@@ -142,12 +142,10 @@ export default function DrawerContent({ navigation }) {
                     });
                 };
             };
-
         } catch (err) {
-            // console.log('err@_checkForUpdate();', err);
+            console.log('err', err);
         };
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
