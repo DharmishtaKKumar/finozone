@@ -248,6 +248,7 @@ export default function FundDetail(props) {
         }
 
         let kyc_status = await _checkKycStatus();
+        console.log('kyc_status:: ==>', kyc_status);
 
         // if (kyc_status == 1) {
         if (kyc_status == 1) {  // for just testing investment 
@@ -268,7 +269,7 @@ export default function FundDetail(props) {
         } else if (kyc_status == 3) {
             Toast.show({ type: 'success', text1: 'Please complete E-sign' });
         } else if (kyc_status == 4) {
-            navigation.navigate('addressDetail');
+            navigation.navigate('personalDetail');
         }
         setSipLoader(false);
 
@@ -285,7 +286,7 @@ export default function FundDetail(props) {
         }
 
         let kyc_status = await _checkKycStatus();
-        console.log('kyc_status --->', kyc_status);
+        console.log('kyc_status lumpsum --->', kyc_status);
 
         // if (kyc_status == 1) {
         if (kyc_status == 1) {  // for investment purpose 
@@ -306,9 +307,8 @@ export default function FundDetail(props) {
         } else if (kyc_status == 3) {
             Toast.show({ type: 'success', text1: 'Please complete E-sign' });
         } else if (kyc_status == 4) {
-            navigation.navigate('addressDetail');
+            navigation.navigate('personalDetail');
         }
-
         setApiLoader(false);
     }
 

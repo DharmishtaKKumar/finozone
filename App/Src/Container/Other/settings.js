@@ -74,9 +74,9 @@ export default function Settings() {
     };
 
     // handling edit bank details
-    function _handleEditBank() {
-        navigation.navigate('updateBank', { data: userData.bank });
-    };
+    // function _handleEditBank() {
+    //     navigation.navigate('updateBank', { data: userData.bank });
+    // };
 
     // handling edit nominees
     function _handleEditNominee() {
@@ -193,7 +193,7 @@ export default function Settings() {
                                                 <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                                     Bank details
                                                 </Text>
-                                                {
+                                                {/* {
                                                     (userData.signup_progress_status == 'INVESTED' || userData.signup_progress_status == 'ACCOUNT_CREATED') ?
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                             onPress={() => _handleEditBank()}>
@@ -203,7 +203,7 @@ export default function Settings() {
                                                         </TouchableOpacity>
                                                         :
                                                         null
-                                                }
+                                                } */}
 
                                             </View>
 

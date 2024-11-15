@@ -159,11 +159,11 @@ export default function EmergencyFund(props) {
                     } else if (kyc_status == 3) {
                         Toast.show({ type: 'success', text1: 'Please complete E-sign' });
                     } else if (kyc_status == 4) {
-                        if (USER_DETAIL.signup_progress_status == 'EMAIL_VERIFIED') {
+                        // if (USER_DETAIL.signup_progress_status == 'EMAIL_VERIFIED') {
                             navigation.navigate('addressDetail');
-                        } else {
-                            navigation.navigate('personalDetail');
-                        }
+                        // } else {
+                        //     navigation.navigate('personalDetail');
+                        // }
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.data });

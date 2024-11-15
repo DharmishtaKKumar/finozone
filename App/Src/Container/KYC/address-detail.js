@@ -152,12 +152,14 @@ export default function AddressDetail() {
                     setTaxProofNumber(PROGRESS_DATA.tax_reference_number);
                 }
                 let permanent_address = PROGRESS_DATA.address.permanent_address;
+                console.log('permanent_address:::', permanent_address);
                 setAddressline1(permanent_address.address_line1);
                 setAddressline2(permanent_address.address_line2);
                 setCountryId(permanent_address.country_id);
                 if (permanent_address.country_id == 12) {
                     setStateId(permanent_address.state_id);
                     setCityId(permanent_address.city_id);
+                    setCity(permanent_address.city);
                 } else {
                     setState(permanent_address.state);
                     setCity(permanent_address.city);
@@ -331,6 +333,11 @@ export default function AddressDetail() {
 
     // handling all the dropdowns
     const _handleDropdowns = (id, status, type, name) => {
+        console.log('id :::', id);
+        
+        // console.log('setStateId:::', stateId);
+        
+        // console.log('_handleDropdowns:::', id, status, type, name );
         if (status == true) {
             if (type == 1) {
                 setCountryId(id);
@@ -598,6 +605,7 @@ export default function AddressDetail() {
             if (countryId == 12) {
                 permanent_address.state_id = stateId;
                 permanent_address.city_id = cityId;
+                permanent_address.city = city;
             } else {
                 permanent_address.state_name = state;
                 permanent_address.city = city;
@@ -730,6 +738,8 @@ export default function AddressDetail() {
             if (response.status_code == 200) {
                 let data = response.data;
                 let cities_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
+                console.log('cities_data:::', cities_data);
+                
                 if (type == 1) {
                     setCities(cities_data);
                     setCitiesLoader(false);

@@ -7,7 +7,8 @@
  *   Version : v1.1
  */
 import React, { useState, useEffect, memo, useRef } from "react";
-import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList, ActivityIndicator, TextInput } from "react-native";
+import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, FlatList, Keyboard, ActivityIndicator, TextInput } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 // manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -18,6 +19,9 @@ function DropdownList(props) {
     // reference variables
     const searchRef = useRef();
 
+    // navigation declaration
+    const navigation = useNavigation();
+
     // useState variables
     const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);
@@ -26,35 +30,58 @@ function DropdownList(props) {
     const [showModal, setShowModal] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [isSearchFocused, setIsSearchFocused] = useState(false);
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
     useEffect(() => {
-        setData(props.data);
-        setSelectedId(props.selectedId);
-        console.log('props.selectedId:::', props.selectedId);
-        if (props.selectedId == null) {
-            setLabel(props.label);
-            setValue('');
-        }else if (props.selectedId  && typeof(props.selectedId ) === 'string' && props.selectedId .trim() !== '') {
-            setValue(props.selectedId);
-        }else {
-            let index = props?.data?.findIndex((item, ind) => item.id == props.selectedId);
-            if (index != undefined) {
-                if (index != -1) {
-                    setLabel(props?.data[index].display_name);
-                    setValue(props?.data[index].display_name);
+        const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+        const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
+            setKeyboardOffsetHeight(0);
+        });
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
+    }, []);
+
+    useEffect(() => {
+        props?.data
+    },[]);
+
+    useEffect(() => {
+            setData(props.data);
+            setSelectedId(props.selectedId);
+            // console.log('props.selectedId:::', props.selectedId);
+            if (props.selectedId == null) {
+                setLabel(props.label);
+                setValue('');
+            } else if (props.selectedId && typeof (props.selectedId) === 'string' && props.selectedId.trim() !== '') {
+                setValue(props.selectedId);
+            } else {
+                let index = props?.data?.findIndex((item, ind) => item.id == props.selectedId);
+                if (index != undefined) {
+                    if (index != -1) {
+                        setLabel(props?.data[index].display_name);
+                        setValue(props?.data[index].display_name);
+                    }
                 }
             }
-        }
     }, [props.selectedId, props?.data]);
 
     //close modal
     const _onClose = () => {
         setShowModal(false);
+        setData(props.data);
+        setSearchQuery('');
     }
 
+    //Function to select the item
     const _handleSelect = (item) => {
-        console.log('item:::', item);
-        props.onSelect(item.id, true , item.display_name);
+        console.log('item::::', item);
+        Keyboard.dismiss();
+        props.onSelect(item.id, true, item.display_name);
+        setSearchQuery('');
         setShowModal(false);
     }
 
@@ -72,7 +99,6 @@ function DropdownList(props) {
                 setData(filtered_list);
             }
         }
-
     }
 
     // Function - handle query entered
@@ -83,7 +109,6 @@ function DropdownList(props) {
 
     return (
         <View>
-
             {/* name of the textinput */}
             <View style={[Styles.marginBottom8]}>
                 <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorSecondaryGrey]}>
@@ -131,90 +156,97 @@ function DropdownList(props) {
                         <View style={[Styles.backgroundColorModal, Styles.flexOne]} />
                     </TouchableWithoutFeedback>
 
-                    {/* name of the  dropdown and list*/}
-                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal, Styles.maxHeightFull75]}>
-                        <View style={[Styles.backgroundColorWhite, Styles.paddingTop16, Styles.paddingBottom24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+                        style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                        keyboardShouldPersistTaps={'always'}>
 
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingBottom20]}>
-                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme, Styles.lineHeight24]}>
-                                    {props.name}
-                                </Text>
-                                <Icon name={'close'}
-                                    onPress={() => _onClose()}
-                                    size={CONSTANTS.Width22}
-                                    color={COLORS.THEME_BLACK} />
-                            </View>
+                        {/* name of the  dropdown and list*/}
+                        <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal, Styles.maxHeightkFull75]}>
+                            <View style={[Styles.backgroundColorWhite, Styles.paddingTop16, Styles.paddingBottom24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
-                            {
-                                (props.searchInput == true) &&
-                                <View style={[Styles.rowCenter, Styles.marginHorizontal16, Styles.width328, Styles.height40, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderWidth1, Styles.marginBottom16, isSearchFocused ? [Styles.borderColorDarkerishGrey] : [Styles.borderColorGrey77]]}>
-                                    <Icon name="search"
-                                        size={CONSTANTS.Width14}
-                                        color={COLORS.BLACK} />
-
-                                    <TextInput style={[Styles.flexOne, Styles.height40, Styles.lineHeight17, Styles.marginTop4, Styles.marginLeft8, Styles.fontSize12, Styles.manropeRegular, Styles.colorBlack]}
-                                        allowFontScaling={false}
-                                        value={searchQuery}
-                                        ref={searchRef}
-                                        returnKeyType={'done'}
-                                        keyboardType={'default'}
-                                        placeholder={'Search by city name'}
-                                        selectionColor={COLORS.DARKISH_GREY}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        cursorColor={COLORS.PRIMARY_COLOR}
-                                        onFocus={() => setIsSearchFocused(true)}
-                                        onBlur={() => setIsSearchFocused(false)}
-                                        onSubmitEditing={() => searchRef.current.blur()}
-                                        onChangeText={(val) => _handleSearch(val)} />
-
-                                    {
-                                        (searchQuery != null && searchQuery.length != 0) &&
-                                        <View>
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                hitSlop={{
-                                                    bottom: 10, left: 10,
-                                                    right: 10, top: 10
-                                                }}
-                                                onPress={() => _handleQuery('', true)}>
-                                                <Icon name={'close'}
-                                                    size={CONSTANTS.Width14}
-                                                    color={COLORS.BLACK}
-                                                    style={[Styles.marginLeft8]} />
-                                            </TouchableOpacity>
-                                        </View>
-                                    }
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingBottom20]}>
+                                    <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme, Styles.lineHeight24]}>
+                                        {props.name}
+                                    </Text>
+                                    <Icon name={'close'}
+                                        onPress={() => _onClose()}
+                                        size={CONSTANTS.Width22}
+                                        color={COLORS.THEME_BLACK} />
                                 </View>
-                            }
 
-                            <FlatList data={data}
-                                vertical={true}
-                                showsVerticalScrollIndicator={false}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                renderItem={({ item, index }) => {
-                                    return (
+                                {
+                                    (props.searchInput == true) &&
+                                    <View style={[Styles.rowCenter, Styles.marginHorizontal16, Styles.width328, Styles.height40, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderWidth1, Styles.marginBottom16, isSearchFocused ? [Styles.borderColorDarkerishGrey] : [Styles.borderColorGrey77]]}>
+                                        <Icon name="search"
+                                            size={CONSTANTS.Width14}
+                                            color={COLORS.BLACK} />
 
-                                        //  selection of item
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
-                                            style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorSnowSolid : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
-                                            onPress={() => _handleSelect(item)}>
-                                            <Text style={[Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? [Styles.colorPrimary, Styles.manropeSemiBold] : [Styles.colorGunSmokeGrey, Styles.manropeRegular], Styles.lineHeight24]}>
-                                                {item.display_name}
-                                            </Text>
+                                        <TextInput style={[Styles.flexOne, Styles.height40, Styles.lineHeight17, Styles.marginTop4, Styles.marginLeft8, Styles.fontSize12, Styles.manropeRegular, Styles.colorBlack]}
+                                            allowFontScaling={false}
+                                            value={searchQuery}
+                                            ref={searchRef}
+                                            returnKeyType={'done'}
+                                            keyboardType={'default'}
+                                            placeholder={'Search by city name'}
+                                            selectionColor={COLORS.DARKISH_GREY}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            cursorColor={COLORS.PRIMARY_COLOR}
+                                            onFocus={() => setIsSearchFocused(true)}
+                                            onBlur={() => setIsSearchFocused(false)}
+                                            onSubmitEditing={() => searchRef.current.blur()}
+                                            onChangeText={(val) => _handleSearch(val)} />
 
-                                            {
-                                                (item.id == props.selectedId) &&
-                                                <Icon name="done"
-                                                    style={[Styles.paddingRight16, Styles.paddingTop10]}
-                                                    size={CONSTANTS.Width18}
-                                                    color={COLORS.PRIMARY_COLOR} />
-                                            }
+                                        {
+                                            (searchQuery != null && searchQuery.length != 0) &&
+                                            <View>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    hitSlop={{
+                                                        bottom: 10, left: 10,
+                                                        right: 10, top: 10
+                                                    }}
+                                                    onPress={() => _handleQuery('', true)}>
+                                                    <Icon name={'close'}
+                                                        size={CONSTANTS.Width14}
+                                                        color={COLORS.BLACK}
+                                                        style={[Styles.marginLeft8]} />
+                                                </TouchableOpacity>
+                                            </View>
+                                        }
+                                    </View>
+                                }
 
-                                        </TouchableOpacity>
-                                    )
-                                }} />
+                                <FlatList data={data}
+                                    vertical={true}
+                                    showsVerticalScrollIndicator={false}
+                                    keyboardShouldPersistTaps={'always'}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
 
+                                            //  selection of item
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
+                                                style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorSnowSolid : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
+                                                onPress={() => _handleSelect(item)}>
+                                                <Text style={[Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? [Styles.colorPrimary, Styles.manropeSemiBold] : [Styles.colorGunSmokeGrey, Styles.manropeRegular], Styles.lineHeight24]}>
+                                                    {item.display_name}
+                                                </Text>
+
+                                                {
+                                                    (item.id == props.selectedId) &&
+                                                    <Icon name="done"
+                                                        style={[Styles.paddingRight16, Styles.paddingTop10]}
+                                                        size={CONSTANTS.Width18}
+                                                        color={COLORS.PRIMARY_COLOR} />
+                                                }
+
+                                            </TouchableOpacity>
+                                        )
+                                    }} />
+
+                            </View>
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 </Modal>
             }
 

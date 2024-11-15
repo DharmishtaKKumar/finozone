@@ -289,8 +289,11 @@ const Home = () => {
     // INLINE COMPONENT - component to switch the kyc card
     const KycCards = (kyc_props) => {
         let data = kyc_props.data;
+        console.log('data:::', data);
+        
         // let data = temp_data;  //tempt data
-        if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {
+        // if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {
+        if (data.status == 0){
             return (
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleAccountNavigation()}>

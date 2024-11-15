@@ -170,7 +170,7 @@ export default function VerifyOtpModal(props) {
         console.log('otp :::::', otp);
         setModalLoader(true);
         let api = 'kyc/verify-email';
-        let is_get = false;
+        let is_get = false; 
         let params = {
             email_otp: otp
         }
@@ -186,9 +186,9 @@ export default function VerifyOtpModal(props) {
                     //     url: response.data.kyc_registration_url,
                     //     type: 2,
                     // });
-                    navigation.replace('addressDetail');
+                    navigation.navigate('addressDetail');
                 } else {
-                    navigation.replace('addressDetail');
+                    navigation.navigate('addressDetail');
                     console.log(' kyc_registration_url is null :::');
                 }
             } else {
