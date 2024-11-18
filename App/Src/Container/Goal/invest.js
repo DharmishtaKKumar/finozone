@@ -98,7 +98,7 @@ export default function Invest(props) {
 
             if (props.route.params.from == 'goal') {
                 console.log('props.route.params.data.type:', props.route.params.data);
-                
+
                 if (props.route.params.data.type == null) {
                     _getInvestmentSummary();
                 } else {
@@ -139,7 +139,7 @@ export default function Invest(props) {
                     step_sip: props.route.params.data.sip != null ? Number(props.route.params.data.sip.step_sip) : null,
                     type: props.route.params.data.type
                 }
-                
+
                 setInvestData(invest_data);
                 setSipDatesAllowed(props.route.params.data.sip_dates);
 
@@ -335,7 +335,7 @@ export default function Invest(props) {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
             console.log('_getInvestmentSummary::::', JSON.stringify(response));
-            
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let invest_data = {
@@ -371,7 +371,7 @@ export default function Invest(props) {
 
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
-      console.log('primary button', investData, mandateStatus);
+        console.log('primary button', investData, mandateStatus);
         Keyboard.dismiss();
         if (investData.sip != 0 && mandateStatus == false) {
             console.log('2');
@@ -382,10 +382,10 @@ export default function Invest(props) {
             _getMfOtp();
         }
 
-        let is_valid = _validateFields();
-        if (is_valid == true) {
-            _investApi();
-        }
+        // let is_valid = _validateFields();
+        // if (is_valid == true) {
+        //     _investApi();
+        // }
     }
 
     // API - to invest 
@@ -410,7 +410,7 @@ export default function Invest(props) {
 
         if (investFrom == 'goal') {
             params.goal_id = investData.id
-            if (investData.sip != 0) {
+            if (investData.sip != null) {
                 params.sip = {
                     amount: investData.sip,
                     date: Number(sipDate)
@@ -427,7 +427,7 @@ export default function Invest(props) {
                     step_sip: investData.step_sip,
                     // tenure: investData.tenure
                 }
-            } else {
+            }else {
                 params.sip = null
             }
         }
@@ -435,7 +435,7 @@ export default function Invest(props) {
         try {
             setApiLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api, ' invest api |', params, JSON.stringify(response));
+            console.log(api, ' invest api |', params, JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setModalLoader(false);
                 // setModalVisible(true);
@@ -454,9 +454,9 @@ export default function Invest(props) {
                 setApiLoading(false);
                 setModalLoader(false);
             } else {
-                    Toast.show({ type: 'failure', text1: response.message });
-                    setModalLoader(false);
-                    setApiLoading(false);
+                Toast.show({ type: 'failure', text1: response.message });
+                setModalLoader(false);
+                setApiLoading(false);
                 // }
             }
         } catch (error) {

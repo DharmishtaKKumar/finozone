@@ -325,10 +325,11 @@ const Home = () => {
                     errors={data.errors} />)
         } else if (data.status == 4) {
             return (<KycVerification data={kyc} />)
-        } else if (data.status == 5) {
-            return (<KYCSuccess data={kyc} />)   // for now
+        } 
+        // else if (data.status == 5) {
+        //     return (<KYCSuccess data={kyc} />)   // for now
             // return (<KYCResume />)
-        }
+        // }
     }
 
     return (

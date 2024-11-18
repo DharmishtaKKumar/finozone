@@ -51,7 +51,7 @@ const EMPTY_NOMINEE = [
     }
 ];
 
-export default function BankDetail() {
+export default function NomineeDetailKyc() {
 
     // reference declaration
     const nomineeRef = useRef([]);
@@ -326,8 +326,8 @@ export default function BankDetail() {
                     overScrollMode={'never'}>
 
                     {/* progress indicator */}
-                    <KYCStepsCard step={3}
-                        isKycCompleted={isKycCompleted} />
+                    <KYCStepsCard step={4}
+                        isKycCompleted={false} />
 
                     <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                         Nominee details
@@ -377,7 +377,8 @@ export default function BankDetail() {
 
                 {/* primary button */}
                 <View style={[Styles.padding16]}>
-                    <PrimaryButton label={isKycCompleted == true ? 'Create investment account' : 'Continue'}
+                    {/* <PrimaryButton label={isKycCompleted == true ? 'Create investment account' : 'Continue'} */}
+                    <PrimaryButton label={'Continue'}
                         type={2}
                         loading={apiLoading}
                         onPress={_handlePrimaryButton}

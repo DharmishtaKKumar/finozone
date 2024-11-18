@@ -214,7 +214,7 @@ export default function PersonalDetail() {
 
                                 {/* progress indicator */}
                                 <KYCStepsCard step={1}
-                                    isKycCompleted={isKycCompleted}
+                                    isKycCompleted={false}
                                     initialSteps={isInitialStep} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>

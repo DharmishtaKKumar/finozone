@@ -167,7 +167,7 @@ export default function VerifyOtpModal(props) {
 
     // API - Api to verify the email
     const _verifyEmail = async (otp) => {
-        console.log('otp :::::', otp);
+        console.log('otp ::::: api', otp);
         setModalLoader(true);
         let api = 'kyc/verify-email';
         let is_get = false; 

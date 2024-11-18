@@ -113,7 +113,7 @@ export default function NotificationList() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('notification response', JSON.stringify(response));
+            console.log('notification response', JSON.stringify(response));
             if (response.status_code == 200) {
                 setNotifications([...notifications, ...response.data]);
                 setPageLoading(false);

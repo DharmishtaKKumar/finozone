@@ -203,7 +203,7 @@ export default function Reports() {
 
         try {
             let response = await Service(get, api, params);
-
+            console.log(api, 'respone ::', response);
             if (response.status_code == 200) {
                 _downloadFile(response.data.url, 3);
             } else {
@@ -228,6 +228,7 @@ export default function Reports() {
 
         try {
             let response = await Service(get, api, params);
+console.log(api, 'respone ::', response);
 
             if (response.status_code == 200) {
                 _downloadFile(response.data.url, 2);
@@ -253,7 +254,7 @@ export default function Reports() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('capital response....', response);
+            console.log('capital response....', response);
 
             if (response.status_code == 200) {
                 if (response.data.url != null) {

@@ -11,6 +11,6 @@ import AddressDetail from "./address-detail";
 import BankDetail from "./bank-detail";
 import Documents from "./documents";
 import IpvVideo from "./ipv-video";
-import nomineeDetails from "./nominee-details";
+import NomineeDetailKyc from "./nominee-details";
 
-export { PersonalDetail, AddressDetail, BankDetail, Documents, IpvVideo , nomineeDetails};
+export { PersonalDetail, AddressDetail, BankDetail, Documents, IpvVideo , NomineeDetailKyc};

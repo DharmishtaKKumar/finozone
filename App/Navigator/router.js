@@ -31,7 +31,7 @@ import { Invest, LifeGoals, Retirement, House, DreamCar, Education, EmergencyFun
 import DrawerContent from './Drawer/drawer-content';
 import { OrderDetail, Orders } from '../Src/Container/Order';
 import { KycPersonalDetailStatus } from '../Src/Components/KYC_status';
-import { AddressDetail, BankDetail, Documents, IpvVideo, nomineeDetails, PersonalDetail } from '../Src/Container/KYC';
+import { AddressDetail, BankDetail, Documents, IpvVideo, NomineeDetailKyc, PersonalDetail } from '../Src/Container/KYC';
 import { Profile, UpdateBank } from '../Src/Container/Profile';
 import { EditSip, Sip } from '../Src/Container/Sip';
 import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update } from '../Src/Container/Other';
@@ -394,7 +394,7 @@ function SignedIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='nominee-details'
-                component={nomineeDetails}
+                component={NomineeDetailKyc}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
