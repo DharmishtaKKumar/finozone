@@ -248,8 +248,6 @@ export default function FundDetail(props) {
         }
 
         let kyc_status = await _checkKycStatus();
-        console.log('kyc_status:: ==>', kyc_status);
-
         // if (kyc_status == 1) {
         if (kyc_status == 1) {  // for just testing investment 
             let data = {
@@ -286,8 +284,6 @@ export default function FundDetail(props) {
         }
 
         let kyc_status = await _checkKycStatus();
-        console.log('kyc_status lumpsum --->', kyc_status);
-
         // if (kyc_status == 1) {
         if (kyc_status == 1) {  // for investment purpose 
             let data = {

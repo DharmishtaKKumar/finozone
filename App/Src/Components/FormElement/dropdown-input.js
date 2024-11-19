@@ -45,10 +45,6 @@ function DropdownList(props) {
         };
     }, []);
 
-    // useEffect(() => {
-    //     props?.data
-    // },[]);
-
     useEffect(() => {
             setData(props.data);
             setSelectedId(props.selectedId);

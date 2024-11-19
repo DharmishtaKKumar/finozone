@@ -112,18 +112,6 @@ export default function DreamCar(props) {
             Toast.show({ type: 'failure', text1: 'Either SIP or lumpsum amount is required' });
             return false;
         }
-        // if (lumpsum != 0) {
-        //     if (isNaN(lumpsum)) {
-        //         Toast.show({ type: 'failure', text1: 'Enter a valid lumpsum amount' });
-        //         return false;
-        //     }
-        // }
-        // if (sip != 0) {
-        //     if (isNaN(sip)) {
-        //         Toast.show({ type: 'failure', text1: 'Enter a valid SIP amount' });
-        //         return false;
-        //     }
-        // }
         return true;
     }
 

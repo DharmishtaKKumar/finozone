@@ -121,7 +121,7 @@ function PortfolioCard(props) {
                             P&L
                         </Text>
                         <View style={[Styles.row, Styles.paddingBottom16]}>
-                            <View style={[Styles.paddingRight8]}>
+                            <View style={[Styles.paddingRight4]}>
                                 <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, [(data.returns_amount >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
                                     {data.returns_amount_text}
                                 </Text>

@@ -88,7 +88,6 @@ export default function BankDetail() {
     // updating signup progress details
     const _updateDetails = () => {
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-        console.log('_getSignupProgress :::', data);
         if (data['status'] != 'PERSONAL_DETAIL_ADDED') {
             let bank_details = data.bank_details;
                 setAccountNumber(bank_details.account_number);
@@ -176,55 +175,6 @@ export default function BankDetail() {
             setApiLoading(false);
         }
     }
-
-    // // API - api to save the data
-    // const _proceedToApi = async () => {
-    //     let api = 'kyc/save-additional-data';
-    //     let isGet = false;
-    //     let params = {
-    //         bank_details: {
-    //             account_number: accountNumber,
-    //             account_holder_name: accountHolderName,
-    //             account_type: accountTypeId,
-    //             ifsc: IFSCCode
-    //         },
-    //         nominee: []
-    //     }
-    //     if (optInId == 1) {
-    //         let nominees = nomineeRef.current.map((item) => {
-    //             return {
-    //                 name: item.name,
-    //                 relation_id: item.relationId,
-    //                 dob: item.dateofbirth,
-    //                 allocation: Number(item.allocation),
-    //                 guardian_name: item.guardianName ? item.guardianName : null,
-    //                 guardian_relationship_id: item.guardianRelationId ? item.guardianRelationId : null
-    //             }
-    //         });
-    //         params.nominee = nominees;
-    //     }
-
-    //     try {
-    //         Keyboard.dismiss();
-    //         setApiLoading(true);
-    //         var response = await Service(isGet, api, params);
-    //         // console.log('response', response)
-    //         if (response.status_code == 200) {
-    //             await _getSignupProgress();
-    //             if (isKycCompleted == true) {
-    //                 setKycModalVisible(true);
-    //             } else {
-    //                 navigation.navigate('documents');
-    //             }
-    //         } else {
-    //             Toast.show({ type: 'failure', text1: response.message })
-    //         }
-    //         setApiLoading(false);
-    //     } catch (error) {
-    //         // console.log(api + ' error |', error);
-    //         setApiLoading(false);
-    //     }
-    // }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}

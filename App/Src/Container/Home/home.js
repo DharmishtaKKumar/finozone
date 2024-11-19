@@ -89,7 +89,6 @@ const Home = () => {
     // permission check
     const _checkPermission = async () => {
         let permission_check = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
-        // console.log('permission_check |', permission_check);
         if (permission_check == 'granted' || permission_check == 'unavailable') {
             _savePlayerId();
         } else if (permission_check == 'denied' || permission_check == 'blocked' || permission_check == 'limited') {
@@ -153,7 +152,6 @@ const Home = () => {
     // handling account creation navigation
     const _handleAccountNavigation = async () => {
         let user_status = await _getProfile();
-        console.log('user_status:::', user_status);
         if (user_status.status == true) {
             navigation.navigate('personalDetail');
         } else {
@@ -170,9 +168,7 @@ const Home = () => {
         try {
             setScreenLoading(true);
             var response = await Service(is_get, api, params);
-
             console.log(api, 'response |', JSON.stringify(response));
-
             if (response.status_code == 200) {
                 setHomeData(response.data);
                 setGoalsList(response.data.goal);

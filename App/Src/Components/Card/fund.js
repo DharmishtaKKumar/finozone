@@ -75,7 +75,6 @@ function FundCard(props) {
         navigation.navigate('fundDetail', { can_invest: true, mf_id: data.mf_id });
     }
 
-
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             style={[Styles.fullWidth, Styles.backgroundColorWhite, Styles.borderRadius13, Styles.padding16, Styles.row, Styles.alignItemsCenter, Styles.marginBottom8, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}

@@ -152,7 +152,6 @@ export default function AddressDetail() {
                     setTaxProofNumber(PROGRESS_DATA.tax_reference_number);
                 }
                 let permanent_address = PROGRESS_DATA.address.permanent_address;
-                console.log('permanent_address:::', permanent_address);
                 setAddressline1(permanent_address.address_line1);
                 setAddressline2(permanent_address.address_line2);
                 setCountryId(permanent_address.country_id);
@@ -298,7 +297,6 @@ export default function AddressDetail() {
     const _updateDetails = async () => {
         setScreenLoader(true);
         let general_data = await _getGeneralData();
-        console.log('general_data::', general_data);
         setTaxProof(Store.getState().Reducer.GENERAL_DATA.individual_identity_proof);
         setOccupationData(Store.getState().Reducer.GENERAL_DATA.occupation);
         setAnnualIncome(Store.getState().Reducer.GENERAL_DATA.annual_income);
@@ -333,11 +331,6 @@ export default function AddressDetail() {
 
     // handling all the dropdowns
     const _handleDropdowns = (id, status, type, name) => {
-        console.log('id :::', id);
-        
-        // console.log('setStateId:::', stateId);
-        
-        // console.log('_handleDropdowns:::', id, status, type, name );
         if (status == true) {
             if (type == 1) {
                 setCountryId(id);
@@ -462,25 +455,13 @@ export default function AddressDetail() {
                 Keyboard.dismiss();
                 return false;
             }
-            // if (city.length != 0 && cityId == null) {
-            //     console.log('city :::', city.length);
-            //     console.log('setCityId:::', cityId);
-            //     Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
-            //     setCityIdError('City dnjckdsck is required');
-            //     Keyboard.dismiss();
-            //     return false;
-            // }  
             if (cityId == null && city.length == 0) {
-                console.log('dncdskcdmsk');
-                
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setCityIdError('City name is required');
                 Keyboard.dismiss();
                 return false;
             } 
             if (cityId != null && city.length == 0) {
-                console.log('dncdskcdmsk');
-                
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setCityIdError('City name is required');
                 Keyboard.dismiss();
