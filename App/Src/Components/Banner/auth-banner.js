@@ -36,7 +36,7 @@ export default function Authbanner(props) {
                     onPress={() => _goBack()}>
                     <Icon name='arrow-left'
                         size={CONSTANTS.Width16}
-                        color={COLORS.THEME_BLACK} />
+                        color={COLORS.THEME_BLACK} />   
                 </TouchableOpacity>
             }
             <Image source={props.image}

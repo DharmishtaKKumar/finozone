@@ -243,18 +243,22 @@ export default function GoalDetail(props) {
 
                             <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                 <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
-                                    <View>
+                                    <View style={[Styles.width120]}>
                                         <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                             Fund name
                                         </Text>
                                     </View>
-                                    <View style={[Styles.rowCenter]}>
-                                        <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginRight16]}>
-                                            Allocation
-                                        </Text>
-                                        <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme]}>
-                                            Amount
-                                        </Text>
+                                    <View style={[Styles.flexTwo, Styles.rowCenter]}>
+                                        <View style={[Styles.flexOne, Styles.center, Styles.paddingLeft6]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginRight16]}>
+                                                Allocation
+                                            </Text>
+                                        </View>
+                                        <View style={[Styles.flexOne, Styles.center]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlackTheme]}>
+                                                Amount
+                                            </Text>
+                                        </View>
                                     </View>
                                 </View>
 
@@ -267,18 +271,23 @@ export default function GoalDetail(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.rowSpaceCenter, index != investedFunds.length - 1 && Styles.marginBottom16]}>
-                                                <View style={[Styles.flexOne]}>
-                                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
+                                                <View style={[Styles.width120]}>
+                                                    <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlackTheme]}>
                                                         {item.scheme_name}
                                                     </Text>
                                                 </View>
-                                                <View style={[Styles.rowCenter, Styles.marginLeft16]}>
-                                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.marginRight16]}>
-                                                        {item.allocation}%
-                                                    </Text>
-                                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme]}>
-                                                        ₹{_formatToRupees(item.invested_amount)}
-                                                    </Text>
+                                                <View style={[Styles.flexTwo, Styles.rowCenter]}>
+                                                    <View style={[Styles.flexOne, Styles.center, Styles.paddingLeft6]}>
+                                                        <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlackTheme, Styles.marginRight16]}>
+                                                            {item.allocation}%
+                                                        </Text>
+                                                    </View>
+
+                                                    <View style={[Styles.flexOne, Styles.center]}>
+                                                        <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlackTheme]}>
+                                                            ₹{_formatToRupees(item.invested_amount)}
+                                                        </Text>
+                                                    </View>
                                                 </View>
                                             </View>
                                         )

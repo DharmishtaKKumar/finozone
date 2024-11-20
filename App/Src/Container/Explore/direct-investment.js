@@ -20,7 +20,6 @@ import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { InvestSuccessModal } from "../../Components/Modal";
-import Toast from "react-native-toast-message";
 
 const TABS_DATA = [
     {

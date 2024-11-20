@@ -68,9 +68,6 @@ export default function Invest(props) {
     const [otpModalVisible, setOtpModalVisible] = useState(false);
     const [modalLoader, setModalLoader] = useState(false);
 
-    
-console.log('setMandateStatus:::', mandateStatus);
-
     useEffect(() => {
         setInvestFrom(props.route.params.from);
     }, [props.route.params.from]);

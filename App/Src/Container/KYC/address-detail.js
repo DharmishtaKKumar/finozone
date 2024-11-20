@@ -57,6 +57,7 @@ export default function AddressDetail() {
     const birthPlaceRef = useRef();
     const taxProofNumberRef = useRef();
 
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -301,7 +302,7 @@ export default function AddressDetail() {
         setOccupationData(Store.getState().Reducer.GENERAL_DATA.occupation);
         setAnnualIncome(Store.getState().Reducer.GENERAL_DATA.annual_income);
         setIncomeSourceData(Store.getState().Reducer.GENERAL_DATA.source_of_wealths);
-        // setScreenLoader(false);
+        setScreenLoader(false);
     }
 
     // clear the correspondence address
@@ -402,12 +403,14 @@ export default function AddressDetail() {
             return false;
         }
         if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth is required');
+            setDateOfBirthError('Date of birth is required');   
+            dateOfBirthRef.current.focus();
             Keyboard.dismiss();
             return false;
         }
         if (minorStatus == true) {
             setDateOfBirthError('Age must be minimum of 18 years');
+            dateOfBirthRef.current.focus();
             return false;
         }
         if (taxId == 1) {
@@ -716,6 +719,8 @@ export default function AddressDetail() {
                 setCorresCitiesLoader(true);
             }
             var response = await Service(isGet, api, params);
+            console.log('response:::', response, params);
+            
             if (response.status_code == 200) {
                 let data = response.data;
                 let cities_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
@@ -851,7 +856,7 @@ export default function AddressDetail() {
                                         returnKeyType={'next'}
                                         autoCapitalize={'sentences'}
                                         placeHolder='Enter the tax proof number'
-                                        onSubmitEditing={() => birthPlace.current.focus()}
+                                        onSubmitEditing={() => birthPlaceRef.current.focus()}
                                         onChangeText={val => {
                                             setTaxProofNumber(val);
                                         }} />

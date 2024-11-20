@@ -196,7 +196,8 @@ export default function Education(props) {
                         Toast.show({ type: 'success', text1: 'Please complete E-sign' });
                     } else if (kyc_status == 4) {
                         // if (USER_DETAIL.signup_progress_status == 'EMAIL_VERIFIED') {
-                            navigation.navigate('addressDetail');
+                            // navigation.navigate('addressDetail'); 
+                            navigation.navigate('personalDetail');
                         // } else {
                         //     navigation.navigate('personalDetail');
                         // }
