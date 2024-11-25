@@ -25,8 +25,9 @@ function FileInput(props) {
     const [fileType, setFileType] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
 
-    const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
-
+    // const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
+    const DOC_TYPE = [];
+    
     useEffect(() => {
         setFileUrl(props.defaultValue == null ? '' : props.defaultValue);
         if (props.type == 'image') {

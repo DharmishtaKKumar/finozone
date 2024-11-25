@@ -121,7 +121,7 @@ export default function NomineeDetailKyc() {
     }
 
     // bank details validations
-    const _bankValidations = () => {
+    const _nomineeValidation = () => {
         if (optInId.length == 0) {
             setOptInIdError('Please select the nominee option');
             return false;
@@ -171,9 +171,9 @@ export default function NomineeDetailKyc() {
 
     // handling primary button and nominee validations
     const _handlePrimaryButton = () => {
-        let is_bank_valid = _bankValidations();
+        let is_nominee_valid = _nomineeValidation();
 
-        if (is_bank_valid == false) {
+        if (is_nominee_valid == false) {
             return;
         }
 
@@ -282,14 +282,14 @@ export default function NomineeDetailKyc() {
             Keyboard.dismiss();
             setApiLoading(true);
             var response = await Service(isGet, api, params);
-            console.log('response', JSON.stringify(response), params)
+            console.log(api, 'response', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 await _getSignupProgress();
-                if (isKycCompleted == true) {
-                    setKycModalVisible(true);
-                } else {
+                // if (isKycCompleted == true) {
+                //     // setKycModalVisible(true);
+                // } else {
                     navigation.navigate('documents');
-                }
+                // }
             } else {
                 Toast.show({ type: 'failure', text1: response.message })
             }
