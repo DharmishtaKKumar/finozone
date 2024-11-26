@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, memo, Fragment } from "react";
-import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native'
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, PermissionsAndroid } from 'react-native'
 import { _formatToRupees } from "../../../Helper/converter";
 import DocumentPicker from 'react-native-document-picker';
 import Toast from 'react-native-toast-message';
@@ -25,9 +25,8 @@ function FileInput(props) {
     const [fileType, setFileType] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
 
-    // const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
-    const DOC_TYPE = [];
-    
+    const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
+
     useEffect(() => {
         setFileUrl(props.defaultValue == null ? '' : props.defaultValue);
         if (props.type == 'image') {
@@ -39,13 +38,13 @@ function FileInput(props) {
     }, [props.defaultValue]);
 
     // handling doc selection
-    const _handleUploadDoc = () => {
+    const _handleUploadDoc = async() => {
         if (fileUrl.length != 0) {
             return false;
         }
         try {
             DocumentPicker.pick({
-                type: DOC_TYPE
+                type:[DocumentPicker.types.allFiles],
             }).then((document) => {
                 let file = {
                     name: document[0].name,
@@ -62,10 +61,12 @@ function FileInput(props) {
                     }
                 })
         } catch (error) {
-            console.log('failed');
+            console.log('failed', error);
         }
     }
-
+useEffect(() => {
+    requestPermissions();
+},[fileUrl])
     // handling document removing
     const _removeDoc = () => {
         setFileName('');
@@ -73,6 +74,22 @@ function FileInput(props) {
         setFileType('');
         props.onRemoveDoc();
     }
+
+    async function requestPermissions() {
+        try {
+          const granted = await PermissionsAndroid.requestMultiple([
+            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+            PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+          ]);
+          return (
+            granted['android.permission.WRITE_EXTERNAL_STORAGE'] === PermissionsAndroid.RESULTS.GRANTED &&
+            granted['android.permission.READ_EXTERNAL_STORAGE'] === PermissionsAndroid.RESULTS.GRANTED
+          );
+        } catch (error) {
+          console.warn('Permission error:', error);
+          return false;
+        }
+      }
 
     // API - api to upload the file to server
     const _uploadFile = async (file) => {

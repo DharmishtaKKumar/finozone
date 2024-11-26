@@ -27,6 +27,7 @@
     "react-native-device-info": "^10.13.1",
     "react-native-document-picker": "^8.2.0",
     "react-native-encrypted-storage": "^4.0.3",
+    "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "^2.9.0",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-onesignal": "^4.5.1",
