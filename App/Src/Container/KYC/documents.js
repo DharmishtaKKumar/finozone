@@ -22,6 +22,7 @@ import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
+import { KYCStatusModal } from "../../Components/Modal";
 
 export default function Documents() {
 
@@ -62,6 +63,7 @@ export default function Documents() {
     const [signatureError, setSignatureError] = useState('');
     const [iinProof, setIinProof] = useState('');
     const [iinProofError, setIinProofError] = useState('');
+    const [kycModalVisible, setKycModalVisible] = useState(false);
 
     // useEffect(() => {
     //     let today = new Date();
@@ -138,6 +140,12 @@ export default function Documents() {
         }
     }
 
+       // handling kyc modal
+       const _handleSubmit = () => {
+        setKycModalVisible(false);
+        navigation.popToTop();
+    }
+
     // handling confirm of date
     // const _confirmDate = (type, data) => {
     //     if (type == 1) {
@@ -186,7 +194,8 @@ export default function Documents() {
                 console.log(api + ' response |', JSON.stringify(response), params);
                 if (response.status_code == 200) {
                     await _getSignupProgress();
-                    navigation.navigate('ipv-video', { otp: response.data.otp });
+                    setKycModalVisible(true);
+                    // navigation.navigate('ipv-video', { otp: response.data.otp });
                 } else {
                     Toast.show({ type: 'failure', text1: response.message })
                 }
@@ -279,6 +288,16 @@ export default function Documents() {
 
             {/* toaster */}
             <ToastView />
+
+              {/* modal for kyc status */}
+              {
+                kycModalVisible == true &&
+                <KYCStatusModal show={kycModalVisible}
+                    type={1}
+                    onClose={_handleSubmit}
+                    onSubmit={_handleSubmit} />
+            }
+            
         </SafeAreaView>
     )
 }

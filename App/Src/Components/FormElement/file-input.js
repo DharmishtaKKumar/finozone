@@ -24,7 +24,7 @@ function FileInput(props) {
     const [fileName, setFileName] = useState('');
     const [fileType, setFileType] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
-
+    
     const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
 
     useEffect(() => {
@@ -44,7 +44,7 @@ function FileInput(props) {
         }
         try {
             DocumentPicker.pick({
-                type:[DocumentPicker.types.allFiles],
+              type: DOC_TYPE
             }).then((document) => {
                 let file = {
                     name: document[0].name,
@@ -64,9 +64,7 @@ function FileInput(props) {
             console.log('failed', error);
         }
     }
-useEffect(() => {
-    requestPermissions();
-},[fileUrl])
+
     // handling document removing
     const _removeDoc = () => {
         setFileName('');
@@ -74,22 +72,6 @@ useEffect(() => {
         setFileType('');
         props.onRemoveDoc();
     }
-
-    async function requestPermissions() {
-        try {
-          const granted = await PermissionsAndroid.requestMultiple([
-            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-            PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-          ]);
-          return (
-            granted['android.permission.WRITE_EXTERNAL_STORAGE'] === PermissionsAndroid.RESULTS.GRANTED &&
-            granted['android.permission.READ_EXTERNAL_STORAGE'] === PermissionsAndroid.RESULTS.GRANTED
-          );
-        } catch (error) {
-          console.warn('Permission error:', error);
-          return false;
-        }
-      }
 
     // API - api to upload the file to server
     const _uploadFile = async (file) => {
