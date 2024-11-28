@@ -12,15 +12,22 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { CONSTANTS, Styles } from '../../../Theme';
+import { Store } from '../../../Store';
 
 export default function KYCResume() {
+
+    let SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
 
     // navigation declaration
     const navigation = useNavigation();
 
     // handling primary button
     const _resumeKYC = () => {
-        navigation.navigate('personalDetail');
+        if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+            navigation.navigate('documents');
+        } else {
+            navigation.navigate('personalDetail');
+        }
     }
 
     return (

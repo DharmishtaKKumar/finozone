@@ -316,11 +316,13 @@ const Home = () => {
         } else if (data.status == 2) {
             return (<KYCEsign data={kyc} />)
         } else if (data.status == 3) {
-            return (
-                <KycFailed data={kyc}
-                    errors={data.errors} />)
-        } else if (data.status == 4) {
             return (<KycVerification data={kyc} />)
+            // return (
+            //     <KycFailed data={kyc}
+            //         errors={data.errors} />)
+        } else if (data.status == 4) {
+            return (<KYCSuccess data={kyc} />)
+            // return (<KycVerification data={kyc} />)
         } 
         // else if (data.status == 5) {
         //     return (<KYCSuccess data={kyc} />)   // for now

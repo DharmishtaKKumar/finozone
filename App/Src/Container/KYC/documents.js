@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, KeyboardAvoidingView, ScrollView, Platform, StatusBar, Keyboard } from 'react-native'
+import { View, Text, KeyboardAvoidingView, ScrollView, Platform,BackHandler, StatusBar, Keyboard } from 'react-native'
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -37,48 +37,26 @@ export default function Documents() {
     // useState variables
     const [isKycCompleted, setIsKycCompleted] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
-    const [dateToday, setDateToday] = useState('');
-    const [dateDob, setDateDob] = useState('');
-    const [addressProofs, setAddressProofs] = useState(Store.getState().Reducer.GENERAL_DATA.individual_identity_proof);
-    const [addressProofId, setAddressProofId] = useState(null);
-    const [addressProofIdError, setAddressProofIdError] = useState('');
-    const [addressProofNumber, setAddressProofNumber] = useState('');
-    const [addressProofNumberError, setAddressProofNumberError] = useState('');
-    const [addressProofLabel, setAddressProofLabel] = useState('');
-    const [proofIssueDate, setProofIssueDate] = useState('');
-    const [proofIssueDateError, setProofIssueDateError] = useState('');
-    const [proofExpiryDate, setProofExpiryDate] = useState('');
-    const [proofExpiryDateError, setProofExpiryDateError] = useState('');
-    const [addressProof, setAddressProof] = useState('');
-    const [addressProofTwo, setAddressProofTwo] = useState('');
-    const [addressProofError, setAddressProofError] = useState('');
-    const [addressProofTwoError, setAddressProofTwoError] = useState('');
     const [bankProof, setBankProof] = useState('');
     const [bankProofError, setBankProofError] = useState('');
     const [panCard, setPanCard] = useState('');
     const [panCardError, setPanCardError] = useState('');
-    const [photo, setPhoto] = useState('');
-    const [photoError, setPhotoError] = useState('');
-    const [signature, setSignature] = useState('');
-    const [signatureError, setSignatureError] = useState('');
     const [iinProof, setIinProof] = useState('');
     const [iinProofError, setIinProofError] = useState('');
     const [kycModalVisible, setKycModalVisible] = useState(false);
 
-    // useEffect(() => {
-    //     let today = new Date();
-    //     let year = today.getFullYear();
-    //     let month = today.getMonth();
-    //     let day = today.getDate();
-    //     let date_today = new Date(year, month, day);
-    //     setDateToday(date_today);
-    //     let dob = Store.getState().Reducer.SIGNUP_PROGRESS.dob;
-    //     if (dob != undefined && dob.length != 0) {
-    //         let dob_dates = dob.split('-');
-    //         let dob_date = new Date(dob_dates[2], Number(dob_dates[1]) - 1, Number(dob_dates[0]) + 1);
-    //         setDateDob(dob_date);
-    //     }
-    // }, []);
+       // preventing hardware back button when api is in progress
+       useEffect(() => {
+        const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+          if (!apiLoading) {
+            navigation.popToTop();
+            return true; // Prevent default back behavior
+          } 
+          return false; // Allow back button default if loading
+        });
+      
+        return () => backHandler.remove();
+      }, [apiLoading, navigation]);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -87,40 +65,17 @@ export default function Documents() {
         return subscribe;
     }, [navigation]);
 
-    // callback for address proof to update the label
-    // useEffect(() => {
-    //     if (addressProofId != null) {
-    //         let proof_index = addressProofs.findIndex((item) => item.id == addressProofId);
-    //         if (proof_index != -1) {
-    //             setAddressProofLabel(addressProofs[proof_index].display_name);
-    //         }
-    //     }
-    // }, [addressProofId]);
-
-    // useEffect(() => {
-    //     setAddressProofNumberError('');
-    // }, [addressProofNumber]);
 
     // updating signup progress details
     const _updateDetails = () => {
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-        // console.log('data |', data);
+        console.log('data |', data);
         if (data['status'] != 'NOMINEE_ADDED') {
-            // let address_proof = data.address_proof;
-            // setAddressProofId(address_proof.proof_id);
-            // setAddressProofNumber(address_proof.proof_number);
-            // setAddressProof(address_proof.address_proof_url);
-            // setAddressProofTwo(address_proof.proof_back);
-            // if (address_proof.proof_id == 25 || address_proof.proof_id == 26) {
-            //     setProofIssueDate(address_proof.issue_date);
-            //     setProofExpiryDate(address_proof.expiry_date);
-            // }
             setBankProof(data.bank_proof_url);
             setPanCard(data.identity_proof_url);
-            setPhoto(data.photo_proof_url);
-            setSignature(data.signature_proof_url);
+            // setPhoto(data.photo_proof_url);
+            setIinProof(data.iin_proof_url);
         }
-        // setIsKycCompleted(data.is_kyc_compliant);
     }
 
 
@@ -226,6 +181,7 @@ export default function Documents() {
                 </View>
 
                 <ScrollView style={[Styles.flexOne]}
+                  nestedScrollEnabled
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
