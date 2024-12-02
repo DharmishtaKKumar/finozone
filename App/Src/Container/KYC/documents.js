@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, KeyboardAvoidingView, ScrollView, Platform,BackHandler, StatusBar, Keyboard } from 'react-native'
+import { View, Text, KeyboardAvoidingView, ScrollView, Platform, BackHandler, StatusBar, Keyboard } from 'react-native'
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -45,18 +45,18 @@ export default function Documents() {
     const [iinProofError, setIinProofError] = useState('');
     const [kycModalVisible, setKycModalVisible] = useState(false);
 
-       // preventing hardware back button when api is in progress
-       useEffect(() => {
+    // preventing hardware back button when api is in progress
+    useEffect(() => {
         const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-          if (!apiLoading) {
-            navigation.popToTop();
-            return true; // Prevent default back behavior
-          } 
-          return false; // Allow back button default if loading
+            if (!apiLoading) {
+                navigation.popToTop();
+                return true; // Prevent default back behavior
+            }
+            return false; // Allow back button default if loading
         });
-      
+
         return () => backHandler.remove();
-      }, [apiLoading, navigation]);
+    }, [apiLoading, navigation]);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -95,8 +95,8 @@ export default function Documents() {
         }
     }
 
-       // handling kyc modal
-       const _handleSubmit = () => {
+    // handling kyc modal
+    const _handleSubmit = () => {
         setKycModalVisible(false);
         navigation.popToTop();
     }
@@ -181,7 +181,7 @@ export default function Documents() {
                 </View>
 
                 <ScrollView style={[Styles.flexOne]}
-                  nestedScrollEnabled
+                    nestedScrollEnabled
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
@@ -219,6 +219,30 @@ export default function Documents() {
                         onRemoveDoc={() => setPanCard('')}
                         onPress={(status, data) => _handleFileUploads(status, data, 2)} />
 
+                    {/* <View style={[Styles.row, Styles.margksinTop16, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
+                        <Icon name={'info'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.THEME_BLACK}
+                            style={[Styles.marginLeft8]} />
+                      <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize14, Styles.lineHeight20]}>
+                            You have received an email from NSE containing the IIN document. Please check your inbox, review the document, sign it, and upload it here to complete the process.
+                        </Text>
+                    </View>  */}
+
+                    <View style={[Styles.padding8, Styles.backgroundColorLavenderBlue, Styles.borderRadius8, Styles.marginBottom10]}>
+                        <View style={[Styles.row]}>
+                            <Icon name={'info'}
+                                size={CONSTANTS.Width19}
+                                color={COLORS.THEME_BLACK}
+                                style={[Styles.paddingHorizontal8]} />
+                            <View style={[Styles.Width245]}>
+                                <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
+                                    You have received an email from NSE containing the IIN document. Please check your inbox, review the document, sign it, and upload it here to complete the process.
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+
                     <FileInput label={'Upload IIN proof'}
                         isMandatory={true}
                         error={iinProofError}
@@ -245,15 +269,15 @@ export default function Documents() {
             {/* toaster */}
             <ToastView />
 
-              {/* modal for kyc status */}
-              {
+            {/* modal for kyc status */}
+            {
                 kycModalVisible == true &&
                 <KYCStatusModal show={kycModalVisible}
                     type={1}
                     onClose={_handleSubmit}
                     onSubmit={_handleSubmit} />
             }
-            
+
         </SafeAreaView>
     )
 }

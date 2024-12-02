@@ -173,7 +173,7 @@ export async function _getSignupProgress() {
 
         try {
             var response = await Service(isGet, api, parameters);
-            // console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS_DATA', payload: response.data });
                 resolve({

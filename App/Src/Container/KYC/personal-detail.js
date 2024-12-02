@@ -214,8 +214,9 @@ export default function PersonalDetail() {
 
                                 {/* progress indicator */}
                                 <KYCStepsCard step={1}
-                                    isKycCompleted={false}
-                                    initialSteps={isInitialStep} />
+                                    // isKycCompleted={false}
+                                    // initialSteps={isInitialStep}
+                                    isKycCompleted={isKycCompleted} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                     Verify email

@@ -23,6 +23,7 @@ export default function KYCResume() {
 
     // handling primary button
     const _resumeKYC = () => {
+        console.log('SIGNUP_PROGRESS_DATA:::', SIGNUP_PROGRESS_DATA);     
         if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
             navigation.navigate('documents');
         } else {

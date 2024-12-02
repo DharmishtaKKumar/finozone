@@ -399,7 +399,6 @@ export default function AddressDetail() {
         if (/^[a-zA-Z ]+$/.test(motherName) == false) {
             setMotherNameError('Mother name cannot be empty');
             motherNameRef.current.focus();
-
             return false;
         }
         if (dateOfBirth.length == 0) {
@@ -880,7 +879,7 @@ export default function AddressDetail() {
                                     returnKeyType={'next'}
                                     autoCapitalize={'sentences'}
                                     placeHolder='Enter your place of birth'
-                                    onSubmitEditing={() => addressline1.current.focus()}
+                                    onSubmitEditing={() => addressline1Ref.current.focus()}
                                     onChangeText={val => {
                                         setBirthPlace(val);
                                     }} />
