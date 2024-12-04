@@ -127,15 +127,6 @@ export default function PersonalDetail() {
         Keyboard.dismiss();
         if (is_valid == true) {
             _checkPan();
-            // setOtpModalVisible(true);
-            // navigation.navigate('kyc-status', {
-            //     kycStatus: 'success',
-            //     data: {
-            //         panNumber: panNumber,
-            //         email: email,
-            //         phone: phone
-            //     }
-            // });
         }
     };
 

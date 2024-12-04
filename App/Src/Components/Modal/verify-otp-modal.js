@@ -54,9 +54,6 @@ export default function VerifyOtpModal(props) {
         console.log('props.type:::', props.type);
         if (props.type != 'email') {
             _getOtp();
-            setSecond(30);
-        } else {
-            setSecond(30);
         }
     }, []);
 
@@ -69,14 +66,15 @@ export default function VerifyOtpModal(props) {
 
     useEffect(() => {
         setVisible(props.show);
+        console.log('props.show:::', props.show);
     }, [props.show]);
 
     // Set timer
-    useEffect(() => {
-        if (second > 0) {
-            setTimeout(() => setSecond(second - 1), 1000);
-        }
-    }, [second]);
+    // useEffect(() => {
+    //     if (second > 0) {
+    //         setTimeout(() => setSecond(second - 1), 1000);
+    //     }
+    // }, [second]);
 
     //Function to handle the otp
     const _handleOtp = (status, data) => {
@@ -96,12 +94,12 @@ export default function VerifyOtpModal(props) {
     //Function to handle the resend button
     const _handleResend = (status) => {
         Keyboard.dismiss();
-        setSecond(30);
+        // setSecond(30);
         if (props.type != 'email') {
             _handleResendOTP();
         } else {
-            setSecond(30);
-            _handleResendOtp();
+            // setSecond(30);
+            _handleResendEmailOtp();
         }
     }
 
@@ -170,7 +168,7 @@ export default function VerifyOtpModal(props) {
         console.log('otp ::::: api', otp);
         setModalLoader(true);
         let api = 'kyc/verify-email';
-        let is_get = false; 
+        let is_get = false;
         let params = {
             email_otp: otp
         }
@@ -179,17 +177,15 @@ export default function VerifyOtpModal(props) {
             console.log(api, 'response :::', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 if (response.data.kyc_registration_url != null) {
-                    // setOtpModalVisible(false);
+                    console.log('23');
                     setVisible(false);
                     setModalLoader(false);
-                    // navigation.navigate('webview', {
-                    //     url: response.data.kyc_registration_url,
-                    //     type: 2,
-                    // });
                     navigation.navigate('addressDetail');
                 } else {
+                    console.log('33');
+                    setVisible(false);
+                    setModalLoader(false);
                     navigation.navigate('addressDetail');
-                    console.log(' kyc_registration_url is null :::');
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -204,7 +200,8 @@ export default function VerifyOtpModal(props) {
     }
 
     // API - Api to resend the otp
-    const _handleResendOtp = async (status) => {
+    const _handleResendEmailOtp = async (status) => {
+        setTimer(30);
         let api = 'kyc/resend-otp';
         let is_get = false;
         let params = {
@@ -270,9 +267,9 @@ export default function VerifyOtpModal(props) {
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                             <View>
                                 {
-                                    (second > 0) ?
+                                    (timer > 0) ?
                                         <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
-                                            Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                            Time remaining {timer} {(timer > 1) ? 'seconds' : 'second'}
                                         </Text>
                                         :
                                         null
@@ -280,9 +277,9 @@ export default function VerifyOtpModal(props) {
                             </View>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                disabled={second > 0}
+                                disabled={timer > 0}
                                 onPress={() => _handleResend(false)}>
-                                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorPrimary]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (timer > 0) ? Styles.colorLightBlack : Styles.colorPrimary]}>
                                     Re-send OTP
                                 </Text>
                             </TouchableOpacity>

@@ -343,12 +343,13 @@ export default function AddressDetail() {
             } else if (type == 2) {
                 setStateId(id);
                 setStateIdError('');
-
+                setCity('');
                 // making city unselected everytime changing the state
                 setCityId(null);
             } else if (type == 3) {
-                setCityId(id);
+                
                 setCity(name);
+                setCityId(id);
                 setCityIdError('');
             } else if (type == 4) {
                 setCorresCountryId(id);
@@ -884,7 +885,7 @@ export default function AddressDetail() {
                                         setBirthPlace(val);
                                     }} />
 
-                                <View style={[Styles.paddingTop16]}>
+                                <View style={[Styles.paddingTop2]}>
                                     <RadioGroup data={YES_NO_DATA}
                                         isMandatory={true}
                                         label={'Are you an Indian citizen'}
@@ -982,7 +983,8 @@ export default function AddressDetail() {
                                                     searchInput={true}
                                                     disabled={stateId == null || cities.length == 0}
                                                     data={cities}
-                                                    selectedId={cityId == null ? city : cityId}
+                                                    type= {1}
+                                                    selectedId={{'id': cityId, name: city}}
                                                     onSelect={(id, status, name) => _handleDropdowns(id, status, 3, name)} />
                                             </View>
                                         ) : (

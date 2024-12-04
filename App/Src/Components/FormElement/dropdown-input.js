@@ -46,10 +46,16 @@ function DropdownList(props) {
     }, []);
 
     useEffect(() => {
+
+        if (props.type == undefined) {
             setData(props.data);
             setSelectedId(props.selectedId);
+            console.log('props.selectedId::',props.selectedId);
+            
             // console.log('props.selectedId:::', props.selectedId);
             if (props.selectedId == null) {
+                console.log('12');
+                
                 setLabel(props.label);
                 setValue('');
             } else if (props.selectedId && typeof (props.selectedId) === 'string' && props.selectedId.trim() !== '') {
@@ -63,7 +69,31 @@ function DropdownList(props) {
                     }
                 }
             }
-    }, [props.selectedId, props?.data]);
+        } else {
+            setData(props.data);
+            setSelectedId(props.selectedId.id);
+            console.log('props.selectedId::',props.selectedId);
+            
+            // console.log('props.selectedId:::', props.selectedId);
+            if (props.selectedId.id == null) {
+                console.log('12');
+                
+                setLabel(props.label);
+                setValue(props.selectedId.name);
+            } else if (props.selectedId.id && typeof (props.selectedId.id) === 'string' && props.selectedId.name.trim() !== '') {
+                setValue(props.selectedId.name);
+            } else {
+                let index = props?.data?.findIndex((item, ind) => item.id == props.selectedId.id);
+                if (index != undefined) {
+                    if (index != -1) {
+                        setLabel(props?.data[index].display_name);
+                        setValue(props?.data[index].display_name);
+                    }
+                }
+            }
+        }
+        
+    }, [props.selectedId, props?.data, props.type]);
 
     //close modal
     const _onClose = () => {

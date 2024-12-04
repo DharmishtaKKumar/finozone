@@ -119,11 +119,11 @@ export default function Documents() {
             return false;
         }
         if (panCard == null || panCard.length == 0) {
-            setPanCardError('PAN card image is required');
+            setPanCardError('PAN card proof is required');
             return false;
         }
         if (iinProof == null || iinProof.length == 0) {
-            setIinProofError('IIN image is required');
+            setIinProofError('IIN proof is required');
             return false;
         }
         return true;
@@ -235,7 +235,7 @@ export default function Documents() {
                                 size={CONSTANTS.Width19}
                                 color={COLORS.THEME_BLACK}
                                 style={[Styles.paddingHorizontal8]} />
-                            <View style={[Styles.Width245]}>
+                            <View style={[Styles.width268]}>
                                 <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
                                     You have received an email from NSE containing the IIN document. Please check your inbox, review the document, sign it, and upload it here to complete the process.
                                 </Text>

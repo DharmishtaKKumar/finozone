@@ -12,8 +12,11 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { Store } from "../../../Store";
 
 export default function CustomNavBar(props) {
+
+    const SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
 
     // navigation declarations
     const navigation = useNavigation();
@@ -21,9 +24,14 @@ export default function CustomNavBar(props) {
     // handing go back
     const _goBack = () => {
         if (props.navigationEnabled == true) {
-            navigation.goBack();
+            if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+                navigation.navigate('home');
+            } else {
+                navigation.goBack();
+            }
         }
     }
+    
     return (
         <View style={[Styles.rowSpaceCenter, Styles.backgroundColorWhite, Styles.paddingVertical16]}>
             <View style={[Styles.row, Styles.alignItemsCenter]}>

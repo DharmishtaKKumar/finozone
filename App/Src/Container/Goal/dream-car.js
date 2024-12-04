@@ -23,7 +23,6 @@ import { PrimaryButton } from '../../Components/Button';
 import { _checkKycStatus, _getCorpus, _getFdReturns, _getFinvestoReturns, _getGoalDetails, _setGoalDetails } from '../../../Helper';
 import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
-import { VerifyOtpModal } from '../../Components/Modal';
 
 export default function DreamCar(props) {
 
