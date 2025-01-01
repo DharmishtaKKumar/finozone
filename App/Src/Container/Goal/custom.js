@@ -26,7 +26,7 @@ import { Store } from '../../../Store';
 export default function Custom(props) {
 
     const USER_DETAIL = Store.getState().Reducer.USER_DATA;
-    
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -163,7 +163,7 @@ export default function Custom(props) {
 
                     // first saving the goal data and checking for kyc status and
                     // navigating to kyc screens if not kyc completed
-                    if (kyc_status == 1) {
+                    if (kyc_status == 3) {
                         let data = {
                             id: goalId,
                             type: null,
@@ -174,16 +174,8 @@ export default function Custom(props) {
                         });
                     } else if (kyc_status == 2) {
                         Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-                    } else if (kyc_status == 3) {
-                        Toast.show({ type: 'success', text1: 'Please complete E-sign' });
-                    } else if (kyc_status == 4) {
-                        // if (USER_DETAIL.signup_progress_status == 'EMAIL_VERIFIED') {
-                            // navigation.navigate('addressDetail');
-                            navigation.navigate('personalDetail');
-                        // }
-                        //  else {
-                        //     navigation.navigate('personalDetail');
-                        // }
+                    } else if (kyc_status == 1) {
+                        navigation.navigate('personalDetail');
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.data });

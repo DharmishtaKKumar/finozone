@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { CustomTextInput, RadioGroup, CustomDatePicker } from "../../Components/FormElement";
+import { CustomTextInput } from "../../Components/FormElement";
 import { CustomNavBar } from "../../Components/Header";
 import { KYCStepsCard } from "../../Components/Card";
 import { Store } from "../../../Store";
@@ -86,9 +86,7 @@ export default function PersonalDetail() {
         // if pan is recorded, based on the is_kyc_complaint value steps will be assigned
         setScreenLoading(false);
     };
-
-
-
+    
     // validating all the fields
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
@@ -205,9 +203,9 @@ export default function PersonalDetail() {
 
                                 {/* progress indicator */}
                                 <KYCStepsCard step={1}
-                                    // isKycCompleted={false}
+                                    // isKycCompleted={isKycCompleted}
                                     // initialSteps={isInitialStep}
-                                    isKycCompleted={isKycCompleted} />
+                                    isKycCompleted={false} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                     Verify email

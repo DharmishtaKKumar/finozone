@@ -140,11 +140,11 @@ function SIPCard(props) {
             </View>
 
             {/* cancel and edit button of current tab */}
-            {
+            {/* {
                 props.type == 1 &&
                 <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.row, Styles.justifyFlexEnd]}>
 
-                    {/* cancel button */}
+          
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         disabled= {true}
                         onPress={() => _openWarningModal()}>
@@ -153,16 +153,14 @@ function SIPCard(props) {
                         </Text>
                     </TouchableOpacity>
 
-                    {/* edit button */}
                     {
-                        // data.edit_sip_amount_enabled == true &&
                         <PrimaryButton type={3}
                             label={'Edit SIP'}
                             btnStyle={[Styles.marginLeft16]}
                             onPress={_handleEditSIP} />
                     }
                 </View>
-            }
+            } */}
 
             {
                 modalVisible == true &&

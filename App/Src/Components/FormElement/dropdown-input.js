@@ -46,16 +46,12 @@ function DropdownList(props) {
     }, []);
 
     useEffect(() => {
-
         if (props.type == undefined) {
             setData(props.data);
             setSelectedId(props.selectedId);
-            console.log('props.selectedId::',props.selectedId);
-            
-            // console.log('props.selectedId:::', props.selectedId);
             if (props.selectedId == null) {
                 console.log('12');
-                
+               
                 setLabel(props.label);
                 setValue('');
             } else if (props.selectedId && typeof (props.selectedId) === 'string' && props.selectedId.trim() !== '') {
@@ -72,9 +68,6 @@ function DropdownList(props) {
         } else {
             setData(props.data);
             setSelectedId(props.selectedId.id);
-            console.log('props.selectedId::',props.selectedId);
-            
-            // console.log('props.selectedId:::', props.selectedId);
             if (props.selectedId.id == null) {
                 console.log('12');
                 

@@ -227,41 +227,24 @@ export const _checkKycStatus = async () => {
     let params = null;
 
     let kyc_status = 1;
-    // kyc_status values description
-    // 1 => when user is invested or in account created state
-    // 2 => when user is submitted all kyc-steps but not e-sign
-    // 3 => when user is in e-sign step
-    // 4 => when user is in progress with kyc step
-
     try {
         var response = await Service(is_get, api, params);
+        console.log('response:::', response);
+        
         if (response.status_code == 200) {
             let kyc = response.data.kyc;
             let status = kyc.status;
 
-            // if (status == 5 || status == 6) {                           // account created or invested
-            //     kyc_status = 1;
-            // } else if (status == 4) {                                   // kyc submitted wait for approval
-            //     kyc_status = 2;
-            // } else if (status == 2) {                                   // e-sign required
-            //     kyc_status = 3;
-            // } else if (status == 3 || status == 1 || status == 0) {     // kyc steps in progress
-            //     kyc_status = 4;
-            // }
-
-            if (status == 5 || status == 6) {                           // account created or invested
-                kyc_status = 1;
-            } else if (status == 4) {                                   // kyc verified
-                kyc_status = 2;
-            } else if (status == 3) {                                   // kyc submitted
+            if (status == 5 || status == 4) {                           // 'ACCOUNT_CREATED', 'INVESTED'
                 kyc_status = 3;
-            } else if (status == 2 || status == 1 || status == 0) {                  // kyc steps in progress
-                kyc_status = 4;
+            } else if (status == 3) {                                   //'SUBMITTED' 
+                kyc_status = 2;
+            } else if (status == 2 || status == 1 || status == 0) {     //'YET_TO_START', 'PENDING', 'KYC_REJECTED' 
+                kyc_status = 1;
             }
         }
     } catch (error) {
         console.log(api, 'error |', error);
     }
-
     return kyc_status;
 }

@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { CustomDatePicker, CustomTextInput, DropdownList, FileInput } from "../../Components/FormElement";
+import { FileInput } from "../../Components/FormElement";
 import { CustomNavBar } from "../../Components/Header";
 import { KYCStepsCard } from "../../Components/Card";
 import { Store } from "../../../Store";

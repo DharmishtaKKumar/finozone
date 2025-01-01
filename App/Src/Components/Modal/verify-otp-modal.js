@@ -6,8 +6,8 @@
  *   Version : v1.1
  */
 
-import React, { useState, useEffect, createRef } from "react";
-import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
+import React, { useState, useEffect, createRef, useRef } from "react";
+import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -51,11 +51,10 @@ export default function VerifyOtpModal(props) {
     }, []);
 
     useEffect(() => {
-        console.log('props.type:::', props.type);
         if (props.type != 'email') {
             _getOtp();
         }
-    }, []);
+    }, [props.type]);
 
     // resend timer
     useEffect(() => {
@@ -66,15 +65,7 @@ export default function VerifyOtpModal(props) {
 
     useEffect(() => {
         setVisible(props.show);
-        console.log('props.show:::', props.show);
     }, [props.show]);
-
-    // Set timer
-    // useEffect(() => {
-    //     if (second > 0) {
-    //         setTimeout(() => setSecond(second - 1), 1000);
-    //     }
-    // }, [second]);
 
     //Function to handle the otp
     const _handleOtp = (status, data) => {
@@ -139,9 +130,9 @@ export default function VerifyOtpModal(props) {
             type: props.type
         }
         let otp_response = await _sendAuthenticationOtp(params);
-        console.log('otp response ::::', JSON.stringify(otp_response));
+        console.log('otp _getOtp ::::', JSON.stringify(otp_response));
         if (otp_response.status == true) {
-            Toast.show({ type: 'success', text1: 'otp has sent successfully' });
+            Toast.show({ type: 'success', text1: 'Otp has sent successfully' });
         } else {
             Toast.show({ type: 'failure', text1: otp_response.message });
         }
@@ -157,7 +148,7 @@ export default function VerifyOtpModal(props) {
         console.log('resend otp ::::', JSON.stringify(otp_response));
 
         if (otp_response.status == true) {
-            Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
+            Toast.show({ type: 'success', text1: 'Otp re-sent successfully' });
         } else {
             Toast.show({ type: 'failure', text1: otp_response.message });
         }
@@ -165,7 +156,6 @@ export default function VerifyOtpModal(props) {
 
     // API - Api to verify the email
     const _verifyEmail = async (otp) => {
-        console.log('otp ::::: api', otp);
         setModalLoader(true);
         let api = 'kyc/verify-email';
         let is_get = false;
@@ -223,12 +213,12 @@ export default function VerifyOtpModal(props) {
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
-            transparent
+            transparent={true}
             visible={visible}
             onRequestClose={() => null}>
 
             <TouchableWithoutFeedback onPress={() => _onClose(true)}>
-                <View style={[Styles.flexGrowOne, Styles.backgroundColorModal]} />
+                <View style={[Styles.flexOne, Styles.backgroundColorModal]} />
             </TouchableWithoutFeedback>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
@@ -300,6 +290,7 @@ export default function VerifyOtpModal(props) {
                         </View>
                     </View>
                 </View>
+
 
                 <Toast position='bottom'
                     bottomOffset={20}

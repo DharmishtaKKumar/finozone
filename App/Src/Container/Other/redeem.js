@@ -18,9 +18,10 @@ import { PrimaryButton } from "../../Components/Button";
 import { ToastView } from "../../Components/Toast";
 import { Service } from "../../../Service";
 import { _formatToRupees } from "../../../Helper";
-import { RedeemStatusModal } from "../../Components/Modal";
+import { RedeemStatusModal, VerifyOtpModal } from "../../Components/Modal";
 import { DecimalTextInput } from "../../Components/FormElement";
 import { Chip } from "../../Components/Chip";
+import { _amountFormat } from "../../../Helper/converter";
 
 export default function Redeem(props) {
 
@@ -41,6 +42,7 @@ export default function Redeem(props) {
     const [data, setData] = useState({});
     const [statusModalVisible, setStatusModalVisible] = useState(false);
     const [redeemStatus, setRedeemStatus] = useState(null);
+    const [otpModalVisible, setOtpModalVisible] = useState(false);
 
     useEffect(() => {
         _redeemOverview()
@@ -55,6 +57,12 @@ export default function Redeem(props) {
     const _handleStatusModalCancel = () => {
         setStatusModalVisible(false);
         navigation.popToTop();
+    }
+
+
+    //Function to handle the otp modal
+    const _handleCloseOtpModal = (status) => {
+        setOtpModalVisible(false);
     }
 
     // handling the submit of modal
@@ -94,44 +102,6 @@ export default function Redeem(props) {
         return true;
     }
 
-    // API - api to redeem
-    const _handlePrimaryButton = async () => {
-        let is_valid = _validateRedeem();
-
-        if (is_valid == true) {
-            Keyboard.dismiss();
-            let is_get = false;
-            let api = redeemType == 'Goal' ? 'goal/redeem' : 'mf/redeem';
-            let params = {
-                amount: redeemAmount,
-                redeem_all: redeemAll
-            };
-            if (redeemType == 'Goal') {
-                params.goal_id = id
-            } else {
-                params.mf_id = id;
-            }
-
-            try {
-                setApiLoading(true);
-                let response = await Service(is_get, api, params);
-                console.log(api, ' response |', response, params);
-                if (response.status_code == 200) {
-                    console.log('success');
-                    // setRedeemStatus(1);
-                } else {
-                    console.log('failure');
-                    // setRedeemStatus(2);
-                }
-                // setStatusModalVisible(true);
-                setApiLoading(false);
-            } catch (error) {
-                // console.log(api, ' error |', err);
-                setApiLoading(false)
-            }
-        }
-    };
-
     // API - api to get redeem details
     async function _redeemOverview() {
         let is_get = false;
@@ -159,6 +129,78 @@ export default function Redeem(props) {
         }
     };
 
+    // API - api to redeem
+    const _handlePrimaryButton = async () => {
+        let is_valid = _validateRedeem();
+
+        if (is_valid == true) {
+            Keyboard.dismiss();
+            let is_get = false;
+            let api = redeemType == 'Goal' ? 'goal/redeem-confirmation' : 'mf/summary';
+            let params = {
+                amount: Number(redeemAmount),
+                redeem_all: redeemAll
+            };
+            if (redeemType == 'Goal') {
+                params.goal_id = id
+            } else {
+                params.mf_id = id;
+            }
+
+            try {
+                setApiLoading(true);
+                let response = await Service(is_get, api, params);
+                console.log(api, ' response |', response, params);
+                if (response.status_code == 200) {
+                    setOtpModalVisible(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+                setApiLoading(false);
+            } catch (error) {
+                // console.log(api, ' error |', err);
+                setApiLoading(false)
+            }
+        }
+    }
+
+    //API - to redeem the amount 
+    async function _handleRedeem(otp) {
+        Keyboard.dismiss();
+        let is_get = false;
+        let api = redeemType == 'Goal' ? 'goal/redeem' : 'mf/redeem';
+        let params = {
+            amount: Number(redeemAmount),
+            redeem_all: redeemAll,
+            otp: otp
+        };
+        if (redeemType == 'Goal') {
+            params.goal_id = id
+        } else {
+            params.mf_id = id;
+        }
+
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params);
+            console.log(api, ' response |', response, params);
+            if (response.status_code == 200) {
+                console.log('success');
+                setOtpModalVisible(false);
+                setStatusModalVisible(true);
+                setRedeemStatus(1);
+            } else {
+                console.log('failure');
+                setRedeemStatus(2);
+            }
+            // setStatusModalVisible(true);
+            setApiLoading(false);
+        } catch (error) {
+            // console.log(api, ' error |', err);
+            setApiLoading(false)
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
             <View style={[Styles.paddingHorizontal16]}>
@@ -182,7 +224,7 @@ export default function Redeem(props) {
                                 bounces={false}
                                 overScrollMode={'never'}>
 
-                                <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginBottom24, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginBottom24, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom8]}>
                                         <View>
                                             <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.width200, Styles.manropeSemiBold, Styles.colorBlackTheme]}
@@ -213,7 +255,7 @@ export default function Redeem(props) {
                                                 Amount Invested
                                             </Text>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.manropeSemiBold, Styles.colorBlackTheme]}>
-                                                {`₹${_formatToRupees(data.invested_amount)}`}
+                                                {`₹${_amountFormat(data.invested_amount)}`}
                                             </Text>
                                         </View>
 
@@ -222,7 +264,7 @@ export default function Redeem(props) {
                                                 Current value
                                             </Text>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.manropeSemiBold, Styles.colorBlackTheme]}>
-                                                {`₹${_formatToRupees(data.redeemable_amount)}`}
+                                                {`₹${_amountFormat(data.redeemable_amount)}`}
                                             </Text>
                                         </View>
                                     </View>
@@ -230,7 +272,7 @@ export default function Redeem(props) {
                                     {/* input for redeem amount */}
                                     <DecimalTextInput label='Amount to redeem'
                                         labelColor={COLORS.RAISIN_BLACK}
-                                        value={redeemAmount.toString()}
+                                        value={redeemAmount}
                                         error={redeemAmountError}
                                         inputRef={redeemAmountRef}
                                         editable={!redeemAll}
@@ -246,7 +288,7 @@ export default function Redeem(props) {
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => {
                                             if (redeemAll == false) {
-                                                setRedeemAmount(data.redeemable_amount);
+                                                setRedeemAmount(_amountFormat(data.redeemable_amount));
                                             } else {
                                                 setRedeemAmount(0);
                                             }
@@ -295,8 +337,18 @@ export default function Redeem(props) {
                     onSubmit={_handleStatusModalSubmit} />
             }
 
-            {/* ToastView*/}
-            <ToastView />
+            {
+                otpModalVisible == true &&
+                <VerifyOtpModal show={otpModalVisible}
+                    apiLoader={apiLoading}
+                    type={redeemType == 'Goal' ? 'Goal' : 'MF'}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    // onResendOtp={() => _handleResendOTP()}
+                    onSubmit={_handleRedeem}
+                />
+            }
+
+           
         </SafeAreaView>
     );
 }

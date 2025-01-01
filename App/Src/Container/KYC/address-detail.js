@@ -343,11 +343,11 @@ export default function AddressDetail() {
             } else if (type == 2) {
                 setStateId(id);
                 setStateIdError('');
-                setCity('');
                 // making city unselected everytime changing the state
+                setCity('');
                 setCityId(null);
             } else if (type == 3) {
-                
+
                 setCity(name);
                 setCityId(id);
                 setCityIdError('');
@@ -403,7 +403,7 @@ export default function AddressDetail() {
             return false;
         }
         if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth is required');   
+            setDateOfBirthError('Date of birth is required');
             dateOfBirthRef.current.focus();
             Keyboard.dismiss();
             return false;
@@ -463,13 +463,13 @@ export default function AddressDetail() {
                 setCityIdError('City name is required');
                 Keyboard.dismiss();
                 return false;
-            } 
+            }
             if (cityId != null && city.length == 0) {
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setCityIdError('City name is required');
                 Keyboard.dismiss();
                 return false;
-            } 
+            }
         } else {
             if (state == '') {
                 setStateError('State name is required');
@@ -720,12 +720,12 @@ export default function AddressDetail() {
             }
             var response = await Service(isGet, api, params);
             console.log('response:::', response, params);
-            
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let cities_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
                 console.log('cities_data:::', cities_data);
-                
+
                 if (type == 1) {
                     setCities(cities_data);
                     setCitiesLoader(false);
@@ -983,8 +983,8 @@ export default function AddressDetail() {
                                                     searchInput={true}
                                                     disabled={stateId == null || cities.length == 0}
                                                     data={cities}
-                                                    type= {1}
-                                                    selectedId={{'id': cityId, name: city}}
+                                                    type={1}
+                                                    selectedId={{ 'id': cityId, name: city }}
                                                     onSelect={(id, status, name) => _handleDropdowns(id, status, 3, name)} />
                                             </View>
                                         ) : (

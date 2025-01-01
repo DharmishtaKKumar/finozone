@@ -249,7 +249,7 @@ export default function FundDetail(props) {
 
         let kyc_status = await _checkKycStatus();
         // if (kyc_status == 1) {
-        if (kyc_status == 1) {  // for just testing investment 
+        if (kyc_status == 3) {  // for just testing investment 
             let data = {
                 id: mfId,
                 type: null,
@@ -264,9 +264,7 @@ export default function FundDetail(props) {
             });
         } else if (kyc_status == 2) {
             Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-        } else if (kyc_status == 3) {
-            Toast.show({ type: 'success', text1: 'Please complete E-sign' });
-        } else if (kyc_status == 4) {
+        } else if (kyc_status == 1) {
             navigation.navigate('personalDetail');
         }
         setSipLoader(false);
@@ -285,7 +283,7 @@ export default function FundDetail(props) {
 
         let kyc_status = await _checkKycStatus();
         // if (kyc_status == 1) {
-        if (kyc_status == 1) {  // for investment purpose 
+        if (kyc_status == 3) {  // for investment purpose 
             let data = {
                 id: mfId,
                 type: null,
@@ -300,9 +298,7 @@ export default function FundDetail(props) {
             });
         } else if (kyc_status == 2) {
             Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-        } else if (kyc_status == 3) {
-            Toast.show({ type: 'success', text1: 'Please complete E-sign' });
-        } else if (kyc_status == 4) {
+        } else if (kyc_status == 1) {
             navigation.navigate('personalDetail');
         }
         setApiLoader(false);
