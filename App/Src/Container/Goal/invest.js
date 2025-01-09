@@ -127,8 +127,8 @@ export default function Invest(props) {
             } else {
                 let invest_data = {
                     name: props.route.params.data.name,
-                    // id: props.route.params.data.id,
-                    id: 39,
+                    id: props.route.params.data.id,
+                    // id: 39,
                     lumpsum: props.route.params.data.lumpsum != null ? props.route.params.data.lumpsum.amount : 0,
                     sip: props.route.params.data.sip != null ? props.route.params.data.sip.amount : 0,
                     // tenure: props.route.params.data.sip != null ? props.route.params.data.sip.tenure : null,

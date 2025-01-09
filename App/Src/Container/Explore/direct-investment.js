@@ -37,6 +37,7 @@ const TABS_DATA = [
 export default function DirectInvestment(props) {
 
     const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
+    console.log('PROGRESS_DATA:', PROGRESS_DATA);
     
     // navigation declaration
     const navigation = useNavigation();
@@ -138,7 +139,7 @@ export default function DirectInvestment(props) {
     // handling primary button
     const _handlePrimaryButton = async () => {
         let is_valid = _validateFields();
-        if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status =='VERIFIED')) {
+        if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status =='VERIFIED' || PROGRESS_DATA.status == 'ACCOUNT_CREATED')) {
             // _getFundInvestmentSummary();
             // setModalVisible(true);
             let data = {
@@ -171,7 +172,7 @@ export default function DirectInvestment(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api, 'response |', response, params);
+            console.log(api, 'response |summary', response, params);
             if (response.status_code == 200) {
                 let { data } = response;
 

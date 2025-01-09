@@ -41,7 +41,7 @@ export default function Documents() {
     const [bankProofError, setBankProofError] = useState('');
     const [panCard, setPanCard] = useState('');
     const [panCardError, setPanCardError] = useState('');
-    const [iinProof, setIinProof] = useState('');
+    // const [iinProof, setIinProof] = useState('');
     const [iinProofError, setIinProofError] = useState('');
     const [kycModalVisible, setKycModalVisible] = useState(false);
 
@@ -74,7 +74,7 @@ export default function Documents() {
             setBankProof(data.bank_proof_url);
             setPanCard(data.identity_proof_url);
             // setPhoto(data.photo_proof_url);
-            setIinProof(data.iin_proof_url);
+            // setIinProof(data.iin_proof_url);
         }
     }
 
@@ -88,9 +88,9 @@ export default function Documents() {
             } else if (type == 2) {
                 setPanCardError('');
                 setPanCard(data);
-            } else if (type == 3) {
-                setIinProofError('');
-                setIinProof(data);
+            // } else if (type == 3) {
+            //     setIinProofError('');
+            //     setIinProof(data);
             }
         }
     }
@@ -122,10 +122,10 @@ export default function Documents() {
             setPanCardError('PAN card proof is required');
             return false;
         }
-        if (iinProof == null || iinProof.length == 0) {
-            setIinProofError('IIN proof is required');
-            return false;
-        }
+        // if (iinProof == null || iinProof.length == 0) {
+        //     setIinProofError('IIN proof is required');
+        //     return false;
+        // }
         return true;
     }
 
@@ -139,7 +139,7 @@ export default function Documents() {
             let params = {
                 bank_proof_url: bankProof,
                 identity_proof_url: panCard,
-                iin_proof_url: iinProof
+                // iin_proof_url: iinProof
             }
 
             try {
@@ -229,7 +229,7 @@ export default function Documents() {
                         </Text>
                     </View>  */}
 
-                    <View style={[Styles.padding8, Styles.backgroundColorLavenderBlue, Styles.borderRadius8, Styles.marginBottom10]}>
+                    {/* <View style={[Styles.padding8, Styles.backgroundColorLavenderBlue, Styles.borderRadius8, Styles.marginBottom10]}>
                         <View style={[Styles.row]}>
                             <Icon name={'info'}
                                 size={CONSTANTS.Width19}
@@ -241,9 +241,9 @@ export default function Documents() {
                                 </Text>
                             </View>
                         </View>
-                    </View>
+                    </View> */}
 
-                    <FileInput label={'Upload IIN proof'}
+                    {/* <FileInput label={'Upload IIN proof'}
                         isMandatory={true}
                         error={iinProofError}
                         defaultValue={iinProof}
@@ -251,7 +251,7 @@ export default function Documents() {
                         title={'Upload document'}
                         isBackgroundColor={COLORS.WHITE}
                         onRemoveDoc={() => setIinProof('')}
-                        onPress={(status, data) => _handleFileUploads(status, data, 3)} />
+                        onPress={(status, data) => _handleFileUploads(status, data, 3)} /> */}
 
                     {/* fixed height to avoid button from blocking */}
                     <View style={[Styles.marginBottom16]} />
