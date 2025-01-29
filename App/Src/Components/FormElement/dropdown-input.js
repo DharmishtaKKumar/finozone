@@ -50,8 +50,7 @@ function DropdownList(props) {
             setData(props.data);
             setSelectedId(props.selectedId);
             if (props.selectedId == null) {
-                console.log('12');
-               
+                console.log('17');
                 setLabel(props.label);
                 setValue('');
             } else if (props.selectedId && typeof (props.selectedId) === 'string' && props.selectedId.trim() !== '') {

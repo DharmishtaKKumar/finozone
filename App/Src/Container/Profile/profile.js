@@ -28,6 +28,8 @@ export default function Profile() {
     useEffect(() => {
         _getUserData();
     }, []);
+    
+    console.log('profile data :', userData);
 
     // API - api to get the user profile data if its empty
     const _getUserData = async () => {
@@ -83,22 +85,22 @@ export default function Profile() {
                                     </Text>
                                 </View>
 
-                                <View style={[Styles.column]}>
+                                {/* <View style={[Styles.column]}>
                                     <Text style={[Styles.colorSecondaryGrey, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
                                         Gender
                                     </Text>
                                     <Text style={[Styles.colorBlackTheme, Styles.fontSize14, Styles.alignItemsCenter, Styles.lineHeight22, Styles.manropeBold]}>
                                         {userData.gender != null ? userData.gender : '-'}
                                     </Text>
-                                </View>
-                                <View style={[Styles.column]}>
+                                </View> */}
+                                {/* <View style={[Styles.column]}>
                                     <Text style={[Styles.colorSecondaryGrey, Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22]}>
                                         Marital status
                                     </Text>
                                     <Text style={[Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight22, Styles.manropeBold]}>
                                         {userData.marital_status != null ? userData.marital_status : '-'}
                                     </Text>
-                                </View>
+                                </View> */}
                             </View>
                         </ImageBackground>
                         {/* </View> */}

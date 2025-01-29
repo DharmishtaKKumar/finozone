@@ -40,7 +40,7 @@ const Home = () => {
     // useSelector variables
     const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
     const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
-    
+
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
     const [homeData, setHomeData] = useState({});
@@ -71,7 +71,7 @@ const Home = () => {
                 // _homeBanner();
                 _getProfile();
                 _notificationCount();
-                if (Platform.OS == 'android') { 
+                if (Platform.OS == 'android') {
                     _checkPermission();
                 }
             }
@@ -286,10 +286,10 @@ const Home = () => {
     const KycCards = (kyc_props) => {
         let data = kyc_props.data;
         console.log('data:::', data);
-        
+
         // let data = temp_data;  //tempt data
         // if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {
-        if (data.status == 0){
+        if (data.status == 0) {
             return (
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleAccountNavigation()}>
@@ -314,20 +314,21 @@ const Home = () => {
         } else if (data.status == 1) {
             return (<KYCResume />)
         } else if (data.status == 2) {
-            return (<KYCEsign data={kyc} />)
-        } else if (data.status == 3) {
+            console.log('kyc :::', kyc);
+            return (
+                <KycFailed data={kyc}
+                    errors={data.errors} />)
             return (<KycVerification data={kyc} />)
-            // return (
-            //     <KycFailed data={kyc}
-            //         errors={data.errors} />)
+        } else if (data.status == 3) {
+             return (<KycVerification data={kyc} />)
+            
         } else if (data.status == 4) {
             return (<KYCSuccess data={kyc} />)
-            // return (<KycVerification data={kyc} />)
-        } 
-        // else if (data.status == 5) {
-        //     return (<KYCSuccess data={kyc} />)   // for now
+        } else if (data.status == 5) {
+            console.log('invetsed ');
+            // return (<KYCSuccess data={kyc} />)   // for now
             // return (<KYCResume />)
-        // }
+        }
     }
 
     return (

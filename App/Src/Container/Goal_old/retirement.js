@@ -87,7 +87,7 @@ export default function Retirement(props) {
             setTargetValue(final_value);
             let invested_value = _getCorpus(sip, lumpsum, tenure, stepSIP);
             setCorpus(invested_value);
-            let fd_value = _getFdReturns(sip, lumpsum, fdReturnsPercentage, tenure, stepSIP);
+            let fd_value = _getFdReturns(sip, lumpsum, returnsPercentage, tenure, stepSIP);
             setFdValue(fd_value);
         } else {
             setTargetValue(0);
