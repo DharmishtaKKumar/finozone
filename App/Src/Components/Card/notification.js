@@ -6,11 +6,11 @@
  *   Version : v1.1
  */
 import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView } from "react-native";
+import { View, Text, SafeAreaView,TouchableOpacity } from "react-native";
 
 // manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { TouchableOpacity } from "react-native-gesture-handler";
+// import { TouchableOpacity } from "react-native-gesture-handler";
 
 export default function NotificationCard(props) {
 
