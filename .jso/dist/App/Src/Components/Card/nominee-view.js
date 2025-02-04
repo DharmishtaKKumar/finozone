@@ -1,0 +1,337 @@
+var _0x1046ca = _0xd138;
+(function (_0x504080, _0x79cee) {
+    var _0x1e04a1 = _0xd138, _0x1d678d = _0x504080();
+    while (!![]) {
+        try {
+            var _0x3e5afb = parseInt(_0x1e04a1(0x18b)) / (0x12eb + 0x218b + 0xd * -0x409) * (parseInt(_0x1e04a1(0x1b4)) / (0x22f8 + -0xd9 * -0x13 + -0x3311)) + parseInt(_0x1e04a1(0x19e)) / (-0x253d + -0x2403 + -0x4943 * -0x1) * (parseInt(_0x1e04a1(0x18f)) / (0x29 * 0xe9 + 0x1430 + -0x397d)) + -parseInt(_0x1e04a1(0x17a)) / (0x2 * 0xded + -0x263e + 0xa69) * (parseInt(_0x1e04a1(0x166)) / (0x1ef + -0x151 * -0x13 + 0x6bb * -0x4)) + parseInt(_0x1e04a1(0x1a4)) / (0x11 * -0x1c6 + 0xd43 + 0x10ea) * (-parseInt(_0x1e04a1(0x1ad)) / (0x1ddb * 0x1 + 0x20b4 + -0x3e87 * 0x1)) + parseInt(_0x1e04a1(0x19a)) / (0x1bc7 + 0x243 + -0x1e01) * (parseInt(_0x1e04a1(0x175)) / (-0x15e4 + -0x144d * 0x1 + -0x1 * -0x2a3b)) + parseInt(_0x1e04a1(0x1a9)) / (0x120c + 0xeff * -0x1 + -0x302) * (-parseInt(_0x1e04a1(0x168)) / (-0x3 * -0x70d + 0xc * 0x1f9 + 0xeed * -0x3)) + parseInt(_0x1e04a1(0x188)) / (-0x234e + -0x1395 + -0xdbc * -0x4);
+            if (_0x3e5afb === _0x79cee)
+                break;
+            else
+                _0x1d678d['push'](_0x1d678d['shift']());
+        } catch (_0x2efc8f) {
+            _0x1d678d['push'](_0x1d678d['shift']());
+        }
+    }
+}(_0x59d7, -0x3 * 0x49a8b + -0x2ba * 0x99 + 0x1b62ff));
+var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[-0x1b15 + 0x16c6 + -0x1 * -0x44f]);
+Object[_0x1046ca(0x1be) + _0x1046ca(0x1c2)](exports, _0x1046ca(0x197), { 'value': !![] }), exports[_0x1046ca(0x161)] = NomineeViewCard;
+var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[0x23 * -0x7c + -0x1 * -0x198e + -0x899])), _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[0x1 * 0x159d + -0xdc6 + 0x191 * -0x5])), _reactNative = _$$_REQUIRE(_dependencyMap[-0x1f * -0xd + 0x338 * 0xb + -0x24f8]), _Theme = _$$_REQUIRE(_dependencyMap[-0xd * 0xca + -0x7 * 0x515 + 0x2dd9 * 0x1]), _jsxRuntime = _$$_REQUIRE(_dependencyMap[0x2d * 0xbe + 0x437 + -0x2598]);
+function _getRequireWildcardCache(_0x927c56) {
+    var _0x2278a9 = _0x1046ca, _0x315ed5 = {
+            'gmQvW': function (_0x5ba7ef, _0x330e22) {
+                return _0x5ba7ef != _0x330e22;
+            },
+            'qiKfM': _0x2278a9(0x1c1)
+        };
+    if (_0x315ed5[_0x2278a9(0x17b)](_0x315ed5[_0x2278a9(0x163)], typeof WeakMap))
+        return null;
+    var _0x99a5d3 = new WeakMap(), _0x151e7d = new WeakMap();
+    return (_getRequireWildcardCache = function _0x5123d7(_0x4b3090) {
+        return _0x4b3090 ? _0x151e7d : _0x99a5d3;
+    })(_0x927c56);
+}
+function _0xd138(_0x399213, _0x24dfde) {
+    var _0x255f62 = _0x59d7();
+    return _0xd138 = function (_0x222dd0, _0x5cf333) {
+        _0x222dd0 = _0x222dd0 - (0x2411 + 0x24a4 + -0x4757);
+        var _0x439c4e = _0x255f62[_0x222dd0];
+        return _0x439c4e;
+    }, _0xd138(_0x399213, _0x24dfde);
+}
+function _0x59d7() {
+    var _0x3c4505 = [
+        'Text',
+        'fontSize14',
+        '5660LwxNpy',
+        'hasOwnProp',
+        'Theme',
+        'Allocation',
+        'paddingTop',
+        '750245jMOZiZ',
+        'gmQvW',
+        'Nominee',
+        'us13',
+        'tiPlT',
+        'marginTop8',
+        'ColorGreyW',
+        'us8',
+        'ertyDescri',
+        'colorBlack',
+        'colorPrima',
+        'manropeReg',
+        'manropeSem',
+        'borderWidt',
+        '35780121QqFbZV',
+        'jsx',
+        'ColorWhite',
+        '2GwwUJe',
+        'ht8',
+        'rSoftPeach',
+        'Date\x20of\x20Bi',
+        '16zMLxgN',
+        'QOdQr',
+        'fontSize12',
+        'name',
+        'View',
+        'background',
+        'getOwnProp',
+        'jsxs',
+        '__esModule',
+        'relation_n',
+        'borderColo',
+        '3681kYuJLB',
+        'tom8',
+        'borderRadi',
+        'rPrimary',
+        '249498IsgknN',
+        'yysMI',
+        'Grey',
+        'tical12',
+        'paddingRig',
+        'ptor',
+        '2992591aFfoys',
+        'biWKm',
+        'rth',
+        'daryGrey',
+        'izontal16',
+        '11BZUOxD',
+        'fmzGC',
+        'ZZtiQ',
+        'VkSBz',
+        '24gyFJmR',
+        'paddingBot',
+        'data',
+        'paddingVer',
+        'WPylX',
+        'set',
+        'paddingHor',
+        '916994QdnFXu',
+        'ame',
+        'padding16',
+        'allocation',
+        'hite',
+        'iyUuL',
+        'oPylo',
+        'row',
+        'tical2',
+        'useEffect',
+        'defineProp',
+        'iBold',
+        'Styles',
+        'function',
+        'erty',
+        '4|5|2|3|1|',
+        'spaceBetwe',
+        'qYwNd',
+        'default',
+        'useState',
+        'qiKfM',
+        'lKpbY',
+        'object',
+        '42ltFExV',
+        'dob',
+        '13412244iGhZjD',
+        'get',
+        'call',
+        'izontal8',
+        'ular',
+        'has',
+        'lineHeight',
+        '6|0',
+        'colorSecon',
+        'gLjyO',
+        'split'
+    ];
+    _0x59d7 = function () {
+        return _0x3c4505;
+    };
+    return _0x59d7();
+}
+function _interopRequireWildcard(_0x4665af, _0x2f8bea) {
+    var _0x4ee784 = _0x1046ca, _0x4d2ba1 = {
+            'tiPlT': _0x4ee784(0x15e) + _0x4ee784(0x16f),
+            'oPylo': function (_0x49f25c, _0x587f39) {
+                return _0x49f25c(_0x587f39);
+            },
+            'iyUuL': function (_0x545e64, _0x5c4606) {
+                return _0x545e64 && _0x5c4606;
+            },
+            'qYwNd': function (_0x1d2003, _0x4296c2) {
+                return _0x1d2003 === _0x4296c2;
+            },
+            'gLjyO': function (_0x15325d, _0x28a483) {
+                return _0x15325d != _0x28a483;
+            },
+            'WPylX': _0x4ee784(0x165),
+            'yysMI': _0x4ee784(0x1c1),
+            'QOdQr': function (_0x54a920, _0x2d8b34) {
+                return _0x54a920 !== _0x2d8b34;
+            },
+            'VkSBz': _0x4ee784(0x161)
+        }, _0x3f91aa = _0x4d2ba1[_0x4ee784(0x17e)][_0x4ee784(0x172)]('|'), _0x358520 = 0xf5e + -0xd31 + -0x22d;
+    while (!![]) {
+        switch (_0x3f91aa[_0x358520++]) {
+        case '0':
+            return _0x9d3c39[_0x4ee784(0x161)] = _0x4665af, _0x1b143a && _0x1b143a[_0x4ee784(0x1b2)](_0x4665af, _0x9d3c39), _0x9d3c39;
+        case '1':
+            var _0x9d3c39 = { '__proto__': null }, _0x7438e8 = Object[_0x4ee784(0x1be) + _0x4ee784(0x1c2)] && Object[_0x4ee784(0x195) + _0x4ee784(0x182) + _0x4ee784(0x1a3)];
+            continue;
+        case '2':
+            var _0x1b143a = _0x4d2ba1[_0x4ee784(0x1ba)](_getRequireWildcardCache, _0x2f8bea);
+            continue;
+        case '3':
+            if (_0x1b143a && _0x1b143a[_0x4ee784(0x16d)](_0x4665af))
+                return _0x1b143a[_0x4ee784(0x169)](_0x4665af);
+            continue;
+        case '4':
+            if (_0x4d2ba1[_0x4ee784(0x1b9)](!_0x2f8bea, _0x4665af) && _0x4665af[_0x4ee784(0x197)])
+                return _0x4665af;
+            continue;
+        case '5':
+            if (_0x4d2ba1[_0x4ee784(0x160)](null, _0x4665af) || _0x4d2ba1[_0x4ee784(0x171)](_0x4d2ba1[_0x4ee784(0x1b1)], typeof _0x4665af) && _0x4d2ba1[_0x4ee784(0x171)](_0x4d2ba1[_0x4ee784(0x19f)], typeof _0x4665af))
+                return { 'default': _0x4665af };
+            continue;
+        case '6':
+            for (var _0x1b78fd in _0x4665af)
+                if (_0x4d2ba1[_0x4ee784(0x190)](_0x4d2ba1[_0x4ee784(0x1ac)], _0x1b78fd) && {}[_0x4ee784(0x176) + _0x4ee784(0x1c2)][_0x4ee784(0x16a)](_0x4665af, _0x1b78fd)) {
+                    var _0x5bee9f = _0x7438e8 ? Object[_0x4ee784(0x195) + _0x4ee784(0x182) + _0x4ee784(0x1a3)](_0x4665af, _0x1b78fd) : null;
+                    _0x5bee9f && (_0x5bee9f[_0x4ee784(0x169)] || _0x5bee9f[_0x4ee784(0x1b2)]) ? Object[_0x4ee784(0x1be) + _0x4ee784(0x1c2)](_0x9d3c39, _0x1b78fd, _0x5bee9f) : _0x9d3c39[_0x1b78fd] = _0x4665af[_0x1b78fd];
+                }
+            continue;
+        }
+        break;
+    }
+}
+function NomineeViewCard(_0x4d6710) {
+    var _0x4ebac9 = _0x1046ca, _0xa64654 = {
+            'fmzGC': function (_0x564b1e, _0x524bcf) {
+                return _0x564b1e(_0x524bcf);
+            },
+            'ZZtiQ': _0x4ebac9(0x17c),
+            'lKpbY': _0x4ebac9(0x18e) + _0x4ebac9(0x1a6),
+            'biWKm': _0x4ebac9(0x178) + '%'
+        }, _0x236104 = (0xb6 * 0x7 + 0x2242 * -0x1 + 0x1d48, _react[_0x4ebac9(0x162)])([_0x4d6710[_0x4ebac9(0x1af)]]), _0x4b9f6e = (-0x9e5 + -0x3e * -0x7a + -0x13a7, _slicedToArray2[_0x4ebac9(0x161)])(_0x236104, -0x7 * 0x3d2 + -0x148d + 0x2f4d), _0x801e46 = _0x4b9f6e[-0x97 * -0x2f + -0x4 * -0x778 + 0x3999 * -0x1], _0xa745b6 = _0x4b9f6e[-0x18de + 0x2 * -0x4d + 0x1979];
+    return (-0x20a6 * 0x1 + -0x2327 * -0x1 + -0x1 * 0x281, _react[_0x4ebac9(0x1bd)])(function () {
+        var _0xd58fbd = _0x4ebac9;
+        _0xa64654[_0xd58fbd(0x1aa)](_0xa745b6, _0x4d6710[_0xd58fbd(0x1af)]);
+    }, [_0x4d6710[_0x4ebac9(0x1af)]]), (0x1359 + 0x11b3 + -0x250c, _jsxRuntime[_0x4ebac9(0x196)])(_reactNative[_0x4ebac9(0x193)], {
+        'style': [
+            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1b6)],
+            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x194) + _0x4ebac9(0x18a)],
+            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x19c) + _0x4ebac9(0x181)],
+            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x17f)],
+            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x187) + 'h1'],
+            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x199) + _0x4ebac9(0x18d) + _0x4ebac9(0x1a0)]
+        ],
+        'children': [
+            (-0x76 * -0x28 + 0x30a * -0x2 + -0xc5c, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x173)], {
+                'style': [
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x174)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '22'],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x185) + _0x4ebac9(0x16c)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x170) + _0x4ebac9(0x1a7)]
+                ],
+                'children': _0xa64654[_0x4ebac9(0x1ab)]
+            }),
+            (0x22 * 0xe + -0x7e6 + 0x60a, _jsxRuntime[_0x4ebac9(0x196)])(_reactNative[_0x4ebac9(0x193)], {
+                'style': [
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1bb)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x179) + '4'],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1a2) + _0x4ebac9(0x18c)]
+                ],
+                'children': [
+                    (-0x1514 + 0x225e * 0x1 + 0x2a * -0x51, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x173)], {
+                        'style': [
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x174)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '24'],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x186) + _0x4ebac9(0x1bf)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x183) + _0x4ebac9(0x177)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1a2) + _0x4ebac9(0x18c)]
+                        ],
+                        'children': _0x801e46[_0x4ebac9(0x192)]
+                    }),
+                    (0x726 + 0x1f * -0x43 + -0x13 * -0xd, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x193)], {
+                        'style': [
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1b3) + _0x4ebac9(0x16b)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1b0) + _0x4ebac9(0x1bc)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x19c) + _0x4ebac9(0x17d)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x187) + 'h1'],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x199) + _0x4ebac9(0x19d)]
+                        ],
+                        'children': (0x16e6 + -0x1ff7 * 0x1 + 0x911, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x173)], {
+                            'style': [
+                                _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x191)],
+                                _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '18'],
+                                _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x186) + _0x4ebac9(0x1bf)],
+                                _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x184) + 'ry']
+                            ],
+                            'children': _0x801e46[_0x4ebac9(0x198) + _0x4ebac9(0x1b5)]
+                        })
+                    })
+                ]
+            }),
+            (0x16b5 + 0x9ff * 0x3 + -0x34b2, _jsxRuntime[_0x4ebac9(0x196)])(_reactNative[_0x4ebac9(0x193)], {
+                'style': [
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x179) + '16'],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1bb)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x15f) + 'en'],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1ae) + _0x4ebac9(0x19b)]
+                ],
+                'children': [
+                    (0x182d + -0x1ce3 + 0x4b6, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x173)], {
+                        'style': [
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x174)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '22'],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x185) + _0x4ebac9(0x16c)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x170) + _0x4ebac9(0x1a7)]
+                        ],
+                        'children': _0xa64654[_0x4ebac9(0x164)]
+                    }),
+                    (-0x65 * -0x55 + -0x20 * 0xf3 + -0x1 * 0x329, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x173)], {
+                        'style': [
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x174)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '24'],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x186) + _0x4ebac9(0x1bf)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x183) + _0x4ebac9(0x177)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1a2) + _0x4ebac9(0x18c)]
+                        ],
+                        'children': _0x801e46[_0x4ebac9(0x167)]
+                    })
+                ]
+            }),
+            (-0x249e + -0x91 * -0x11 + 0x1afd, _jsxRuntime[_0x4ebac9(0x196)])(_reactNative[_0x4ebac9(0x193)], {
+                'style': [
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1bb)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x15f) + 'en'],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1b0) + _0x4ebac9(0x1a1)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x194) + _0x4ebac9(0x180) + _0x4ebac9(0x1b8)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x1b3) + _0x4ebac9(0x1a8)],
+                    _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x19c) + _0x4ebac9(0x181)]
+                ],
+                'children': [
+                    (0x18b + -0x15c7 + 0x143c, _jsxRuntime[_0x4ebac9(0x189)])(_reactNative[_0x4ebac9(0x173)], {
+                        'style': [
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x174)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '22'],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x185) + _0x4ebac9(0x16c)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x170) + _0x4ebac9(0x1a7)]
+                        ],
+                        'children': _0xa64654[_0x4ebac9(0x1a5)]
+                    }),
+                    (0x503 * -0x3 + -0x1aed + 0x14fb * 0x2, _jsxRuntime[_0x4ebac9(0x196)])(_reactNative[_0x4ebac9(0x173)], {
+                        'style': [
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x174)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x16e) + '20'],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x186) + _0x4ebac9(0x1bf)],
+                            _Theme[_0x4ebac9(0x1c0)][_0x4ebac9(0x184) + 'ry']
+                        ],
+                        'children': [
+                            _0x801e46[_0x4ebac9(0x1b7)],
+                            '%'
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+}

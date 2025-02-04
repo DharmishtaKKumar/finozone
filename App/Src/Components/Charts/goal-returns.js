@@ -55,7 +55,7 @@ function GoalReturnsChart(props) {
         <Fragment>
             {
                 loading == false &&
-                <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom24, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius16, Styles.marginBottom24, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
                     <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight24]}>
                         Your investment value at the end of tenure
                     </Text>
@@ -66,7 +66,7 @@ function GoalReturnsChart(props) {
                         </Text>
                     </View>
 
-                    <View style={[Styles.rowCenter, Styles.marginTop4]}>
+                    <View style={[Styles.rowCenter, Styles.marginTop4, Styles.marginBottom16]}>
                         <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
                             Approx. return
                         </Text>
@@ -77,7 +77,7 @@ function GoalReturnsChart(props) {
                             </Text>
                         </View>
                     </View>
-                    <View style={[Styles.marginHorizontal20, Styles.marginVertical16, Styles.borderLeftBottomWidth1, Styles.height173, Styles.borderColorPaleGrey, Styles.alignItemsFlexEnd, Styles.row, Styles.spaceAround]}>
+                    <View style={[Styles.marginHorizontal20, Styles.marginBottom16, Styles.borderLeftBottomWidth1, Styles.height173, Styles.borderColorPaleGrey, Styles.alignItemsFlexEnd, Styles.row, Styles.spaceAround]}>
 
                         {/* fixed deposit */}
                         <View>

@@ -55,19 +55,19 @@ export default function AboutUs() {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => Linking.openURL('mailto:connect@finozone.in')} >
+                            onPress={() => Linking.openURL('mailto:mfnxt.com@gmail.com')} >
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorPrimary]}>
-                                feedbacks@finozone.com
+                            mfnxt.com@gmail.com
                             </Text>
                         </TouchableOpacity>
                     </View>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => Linking.openURL(`tel:{+91 8891 1154 20}`)}
+                        onPress={() => Linking.openURL(`tel:{+91 9844 9969 61}`)}
                         style={[Styles.marginBottom32]}
                     >
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorPrimary]}>
-                            +91 8891 1154 20
+                            +91 9844 9969 61
                         </Text>
                     </TouchableOpacity>
 

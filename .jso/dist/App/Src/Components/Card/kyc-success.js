@@ -1,0 +1,222 @@
+function _0x2428(_0x26e5f, _0x217238) {
+    var _0x34d803 = _0x3409();
+    return _0x2428 = function (_0xc5901c, _0x5ee363) {
+        _0xc5901c = _0xc5901c - (-0x2 * -0xd72 + 0xc2 + 0x1 * -0x1a01);
+        var _0x41129c = _0x34d803[_0xc5901c];
+        return _0x41129c;
+    }, _0x2428(_0x26e5f, _0x217238);
+}
+function _0x3409() {
+    var _0x3b1ae1 = [
+        'manropeMed',
+        '91xUfzdf',
+        'us16',
+        'ishGreen',
+        'iBold',
+        'paddingHor',
+        'ed\x20success',
+        '3768044YhCuEi',
+        '239688HIgzAW',
+        'ton',
+        '1976EruhOY',
+        'borderRadi',
+        '-stack',
+        'Start\x20inve',
+        '370425pDCAtA',
+        'fully',
+        'mqGCH',
+        'aCsEe',
+        'w\x20start\x20yo',
+        'textAlignC',
+        'ightRadius',
+        'izontal18',
+        'fontSize14',
+        'useNavigat',
+        'fontSize18',
+        'Center',
+        'ly\x20approve',
+        'default',
+        'Width80',
+        'Styles',
+        '2706bPtKKi',
+        'jsxs',
+        '__esModule',
+        'View',
+        'nBlack',
+        'KuYRs',
+        'rituO',
+        'izontal38',
+        'creation\x20j',
+        'defineProp',
+        'You\x20can\x20no',
+        'paddingTop',
+        'Your\x20KYC\x20a',
+        'paddingBot',
+        'colorRaisi',
+        'tom16',
+        'RlKsK',
+        'ion',
+        'acWsG',
+        'life-goals',
+        'background',
+        'PrimaryBut',
+        '825fDfKAW',
+        '871520FvJjfp',
+        'alignSelfF',
+        'stment',
+        'izontal64',
+        'Image',
+        'd\x20by\x20KRA.\x20',
+        '13531eLkjAJ',
+        'borderTopR',
+        'XNaQF',
+        '\x20has\x20been\x20',
+        'erty',
+        'ur\x20wealth\x20',
+        'height72',
+        '18mrHgjO',
+        'width94',
+        'lineHeight',
+        'ium',
+        'contain',
+        '15188SutTRw',
+        'lexEnd',
+        'successful',
+        'position',
+        'manropeSem',
+        'ColorLight',
+        'enter',
+        'Text',
+        'pplication',
+        'ourney.',
+        'KYC\x20approv',
+        'jsx',
+        'alignItems',
+        'navigate'
+    ];
+    _0x3409 = function () {
+        return _0x3b1ae1;
+    };
+    return _0x3409();
+}
+var _0x20eb1e = _0x2428;
+(function (_0x4555fd, _0x2a1663) {
+    var _0x17da99 = _0x2428, _0x5da313 = _0x4555fd();
+    while (!![]) {
+        try {
+            var _0x1394a2 = parseInt(_0x17da99(0x1ec)) / (0x143e + -0x1c8d * -0x1 + -0x30ca) * (parseInt(_0x17da99(0x1dd)) / (-0x3 * -0x2a1 + -0xc15 + 0x434)) + parseInt(_0x17da99(0x1f3)) / (0x1cef + 0x18 * -0x8d + -0x192 * 0xa) + -parseInt(_0x17da99(0x1f2)) / (-0x1898 + -0x4e5 + 0x437 * 0x7) + -parseInt(_0x17da99(0x1ca)) / (-0x239d + -0xd3 * -0x1 + 0x22cf) * (-parseInt(_0x17da99(0x1b4)) / (-0x1b1 * -0x10 + -0x1 * 0x1169 + -0x55 * 0x1d)) + -parseInt(_0x17da99(0x1d1)) / (-0x21b * -0xa + -0x9ac * 0x1 + -0xb5b) * (-parseInt(_0x17da99(0x1f5)) / (0x11 * -0x12d + 0x77 * 0x35 + 0x1 * -0x49e)) + -parseInt(_0x17da99(0x1d8)) / (0x7 * -0x277 + 0x1 * -0x836 + 0x1980) * (-parseInt(_0x17da99(0x1cb)) / (0xb1b + 0x269 * 0x10 + -0x31a1)) + parseInt(_0x17da99(0x1f9)) / (-0x7d * -0x45 + 0xbb7 + 0xed * -0x31);
+            if (_0x1394a2 === _0x2a1663)
+                break;
+            else
+                _0x5da313['push'](_0x5da313['shift']());
+        } catch (_0x45ba05) {
+            _0x5da313['push'](_0x5da313['shift']());
+        }
+    }
+}(_0x3409, -0x29c3 * 0xb + 0x1ff * 0x6f8 + -0x321b7));
+var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0x799 * 0x2 + 0x52 * 0x2 + -0x7eb * 0x2]);
+Object[_0x20eb1e(0x1bd) + _0x20eb1e(0x1d5)](exports, _0x20eb1e(0x1b6), { 'value': !![] }), exports[_0x20eb1e(0x1b1)] = KYCSuccess;
+var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x743 * 0x1 + 0x3 * 0x7bb + -0xfed])), _reactNative = _$$_REQUIRE(_dependencyMap[0x305 * -0x3 + -0x98d + 0x129e]), _native = _$$_REQUIRE(_dependencyMap[0xb * -0x7d + 0xe * -0xee + 0x1266]), _Theme = _$$_REQUIRE(_dependencyMap[0x69f + -0x2622 + -0x1 * -0x1f87]), _Button = _$$_REQUIRE(_dependencyMap[0x1 * -0x22ff + 0x24c1 * -0x1 + -0x47c5 * -0x1]), _jsxRuntime = _$$_REQUIRE(_dependencyMap[0x22ec + 0xd * -0x22a + -0x6c4]);
+function KYCSuccess(_0x6d25ad) {
+    var _0xd49873 = _0x20eb1e, _0x21a4a7 = {
+            'aCsEe': _0xd49873(0x1c7) + _0xd49873(0x1f7),
+            'acWsG': function (_0x190f11) {
+                return _0x190f11();
+            },
+            'KuYRs': function (_0x546d02, _0x3f1422) {
+                return _0x546d02(_0x3f1422);
+            },
+            'mqGCH': _0xd49873(0x1dc),
+            'rituO': _0xd49873(0x1e7) + _0xd49873(0x1f1) + _0xd49873(0x1a5),
+            'XNaQF': _0xd49873(0x1c0) + _0xd49873(0x1e5) + _0xd49873(0x1d4) + _0xd49873(0x1df) + _0xd49873(0x1b0) + _0xd49873(0x1d0) + _0xd49873(0x1be) + _0xd49873(0x1a8) + _0xd49873(0x1d6) + _0xd49873(0x1bc) + _0xd49873(0x1e6),
+            'RlKsK': _0xd49873(0x1f8) + _0xd49873(0x1cd)
+        }, _0x8f79a7 = (-0x427 + -0x1da3 + 0x21ca, _native[_0xd49873(0x1ad) + _0xd49873(0x1c5)])(), _0x2298f8 = function _0x4d2dc9() {
+            var _0x99cc16 = _0xd49873;
+            _0x8f79a7[_0x99cc16(0x1ea)](_0x21a4a7[_0x99cc16(0x1a7)]);
+        };
+    return (0x18f0 + 0x8e * 0x3b + -0x39aa, _jsxRuntime[_0xd49873(0x1b5)])(_reactNative[_0xd49873(0x1b7)], {
+        'style': [
+            _Theme[_0xd49873(0x1b3)][_0xd49873(0x1c8) + _0xd49873(0x1e2) + _0xd49873(0x1ee)],
+            _Theme[_0xd49873(0x1b3)][_0xd49873(0x1f6) + _0xd49873(0x1ed)]
+        ],
+        'children': [
+            (0x5 * 0x1cf + 0x1 * 0x148b + 0xecb * -0x2, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1b7)], {
+                'style': [
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1cc) + _0xd49873(0x1de)],
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1e0)]
+                ],
+                'children': (0x1cc9 * -0x1 + -0x5 * -0x440 + 0x789 * 0x1, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1cf)], {
+                    'source': _0x21a4a7[_0xd49873(0x1b9)](_$$_REQUIRE, _dependencyMap[0xa * 0x17c + 0x1f14 + 0x1 * -0x2de5]),
+                    'style': [
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1d9)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1d7)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1cc) + _0xd49873(0x1de)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1e0)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1d2) + _0xd49873(0x1aa) + '16']
+                    ]
+                })
+            }),
+            (0x673 * -0x2 + -0x1ebe + -0x13 * -0x24c, _jsxRuntime[_0xd49873(0x1b5)])(_reactNative[_0xd49873(0x1b7)], {
+                'style': [
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1bf) + '12'],
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1e9) + _0xd49873(0x1af)]
+                ],
+                'children': [
+                    (-0x2 * 0xe48 + 0x18 * 0x11a + 0x220, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1cf)], {
+                        'source': _0x21a4a7[_0xd49873(0x1b9)](_$$_REQUIRE, _dependencyMap[0x1ce5 * -0x1 + -0x13 * -0x95 + 0x11de]),
+                        'style': [
+                            _Theme[_0xd49873(0x1b3)][_0xd49873(0x1b2)],
+                            _Theme[_0xd49873(0x1b3)][_0xd49873(0x1d7)],
+                            _Theme[_0xd49873(0x1b3)][_0xd49873(0x1bf) + '4']
+                        ],
+                        'resizeMode': _0x21a4a7[_0xd49873(0x1a6)]
+                    }),
+                    (0x564 + -0x33 * 0x48 + 0x4 * 0x23d, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1b7)], {
+                        'style': [_Theme[_0xd49873(0x1b3)][_0xd49873(0x1f0) + _0xd49873(0x1bb)]],
+                        'children': (0x497 * 0x1 + 0x715 + -0xbac, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1e4)], {
+                            'style': [
+                                _Theme[_0xd49873(0x1b3)][_0xd49873(0x1ae)],
+                                _Theme[_0xd49873(0x1b3)][_0xd49873(0x1da) + '26'],
+                                _Theme[_0xd49873(0x1b3)][_0xd49873(0x1e1) + _0xd49873(0x1ef)],
+                                _Theme[_0xd49873(0x1b3)][_0xd49873(0x1c2) + _0xd49873(0x1b8)],
+                                _Theme[_0xd49873(0x1b3)][_0xd49873(0x1a9) + _0xd49873(0x1e3)]
+                            ],
+                            'children': _0x21a4a7[_0xd49873(0x1ba)]
+                        })
+                    })
+                ]
+            }),
+            (-0xb6 * -0x33 + -0xb57 + -0x18eb, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1b7)], {
+                'style': [
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1bf) + '8'],
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1f0) + _0xd49873(0x1ab)],
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1c1) + _0xd49873(0x1c3)]
+                ],
+                'children': (0x57d * -0x5 + 0x1e5b + -0x2ea, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1e4)], {
+                    'style': [
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1ac)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1eb) + _0xd49873(0x1db)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1da) + '22'],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1c2) + _0xd49873(0x1b8)],
+                        _Theme[_0xd49873(0x1b3)][_0xd49873(0x1a9) + _0xd49873(0x1e3)]
+                    ],
+                    'children': _0x21a4a7[_0xd49873(0x1d3)]
+                })
+            }),
+            (0x19c7 * -0x1 + 0x1 * 0xd01 + 0xa * 0x147, _jsxRuntime[_0xd49873(0x1e8)])(_reactNative[_0xd49873(0x1b7)], {
+                'style': [
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1f0) + _0xd49873(0x1ce)],
+                    _Theme[_0xd49873(0x1b3)][_0xd49873(0x1c1) + _0xd49873(0x1c3)]
+                ],
+                'children': (0x1c8b * -0x1 + 0x169 + 0x97 * 0x2e, _jsxRuntime[_0xd49873(0x1e8)])(_Button[_0xd49873(0x1c9) + _0xd49873(0x1f4)], {
+                    'label': _0x21a4a7[_0xd49873(0x1c4)],
+                    'onPress': function _0x3363fb() {
+                        var _0x4642df = _0xd49873;
+                        return _0x21a4a7[_0x4642df(0x1c6)](_0x2298f8);
+                    }
+                })
+            })
+        ]
+    });
+}
+;
