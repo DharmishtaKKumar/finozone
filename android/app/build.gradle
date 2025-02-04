@@ -154,10 +154,10 @@ android {
     
     signingConfigs {
         release {
-            storeFile file('finvesto.keystore')
-            storePassword 'finvesto'
-            keyAlias 'finvesto_alias'
-            keyPassword 'finvesto'
+            storeFile file('mfnxt.keystore')
+            storePassword 'mfnxt123'
+            keyAlias 'mfnxt-alias'
+            keyPassword 'mfnxt'
         }
         debug {
             storeFile file('debug.keystore')
