@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, Linking, Alert, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Linking, Image } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Config from 'react-native-config';
