@@ -649,9 +649,9 @@ export default function App() {
         }
         _bootStrapAsync();
 
-        if (Config.ENV == 'prod') {
+        // if (Config.ENV == 'prod') {
             _syncCodepush();
-        }
+        // }
     }, []);
 
     return (

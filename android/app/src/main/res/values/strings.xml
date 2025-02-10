@@ -2,8 +2,8 @@
     <string name="app_name">MFnxt</string>
     
     <!-- production key -->
-    <!-- <string moduleConfig="true" name="CodePushDeploymentKey">mkrzgJ-SirPiwmKM-JieUljHRgQPNhJ3LLqKN</string> -->
+    <string moduleConfig="true" name="CodePushDeploymentKey">XrfhtMFZK0pTXhtkPkGB10ZSvK9lpNTxwJ_v9F</string>
     
     <!-- staging key -->
-    <string moduleConfig="true" name="CodePushDeploymentKey">V08KgKw3CbqOT4YFOxieZC3CWt6h2IBxqn7dR</string>
+    <!-- <string moduleConfig="true" name="CodePushDeploymentKey">mDDpdXOA43G4IBihV81kVmgfoZQr4xvo9hdX-C</string> -->
 </resources>
