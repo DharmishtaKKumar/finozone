@@ -121,8 +121,8 @@ android {
         applicationId "com.mfnxt"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.01"
     }
     
 
@@ -135,23 +135,6 @@ android {
         }
     }
 
-    signingConfigs {
-    release {
-            if (project.hasProperty('MYAPP_RELEASE_STORE_FILE')) {
-                storeFile file(MYAPP_RELEASE_STORE_FILE)
-                storePassword MYAPP_RELEASE_STORE_PASSWORD
-                keyAlias MYAPP_RELEASE_KEY_ALIAS
-                keyPassword MYAPP_RELEASE_KEY_PASSWORD
-            }
-        }
-    }
-//     buildTypes {
-//     release {
-//         ......
-//         signingConfig signingConfigs.release
-//     }
-// }
-    
     signingConfigs {
         release {
             storeFile file('mfnxt.keystore')
@@ -206,7 +189,7 @@ dependencies {
 
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.0.0")
     implementation project(':react-native-version-info')
-
+    implementation 'org.jetbrains:annotations:16.0.2'
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}")
     debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
         exclude group:'com.squareup.okhttp3', module:'okhttp'
