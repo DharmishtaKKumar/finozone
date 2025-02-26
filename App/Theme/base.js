@@ -424,6 +424,9 @@ export default StyleSheet.create({
   backgroundColorBlueKoi: {
     backgroundColor: COLOURS.BLUE_KOI
   },
+  backgroundColorChiliPepper: {
+    backgroundColor: COLOURS.CHILI_PEPPER
+  },
 
   // font weights
   fontWeight500: {
@@ -632,7 +635,7 @@ export default StyleSheet.create({
     borderLeftColor: COLOURS.SUCCESS_GREEN,
   },
   borderLeftColorPrimary: {
-    borderLeftColor:COLOURS.PRIMARY_COLOR,
+    borderLeftColor: COLOURS.PRIMARY_COLOR,
   },
   borderLeftColorSoftPeachGrey: {
     borderLeftColor: COLOURS.SOFT_PEACH_GREY,
@@ -904,6 +907,9 @@ export default StyleSheet.create({
   },
   colorAlertOrange: {
     color: COLOURS.ALERT_ORANGE
+  },
+  colorVividBlue: {
+    color: COLOURS.VIVID_BLUE
   },
 
 

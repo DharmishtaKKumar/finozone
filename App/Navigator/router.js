@@ -33,7 +33,7 @@ import { OrderDetail, Orders } from '../Src/Container/Order';
 import { KycPersonalDetailStatus } from '../Src/Components/KYC_status';
 import { AddressDetail, BankDetail, Documents, IpvVideo, NomineeDetailKyc, PersonalDetail } from '../Src/Container/KYC';
 import { Profile, UpdateBank } from '../Src/Container/Profile';
-import { EditSip, Sip } from '../Src/Container/Sip';
+import { CancelSip, EditSip, Sip } from '../Src/Container/Sip';
 import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update } from '../Src/Container/Other';
 import { Store } from '../Store';
 import { Webview } from '../Src/Container/web';
@@ -441,6 +441,13 @@ function SignedIn() {
                     cardOverlayEnabled: false,
                     ...TransitionPresets.ModalSlideFromBottomIOS
                 }} />
+            <Stack.Screen name='cancel-sip'
+                component={CancelSip}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.ModalSlideFromBottomIOS
+                }} />
 
             <Stack.Screen name='invest-more-goal'
                 component={InvestMoreGoal}
@@ -649,9 +656,9 @@ export default function App() {
         }
         _bootStrapAsync();
 
-        if (Config.ENV == 'prod') {
-            _syncCodepush();
-        }
+        // if (Config.ENV == 'prod') {
+        _syncCodepush();
+        // }
     }, []);
 
     return (

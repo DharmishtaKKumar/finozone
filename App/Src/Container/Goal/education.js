@@ -224,14 +224,20 @@ export default function Education(props) {
                 setCurrentAgeSlider({
                     'min': data.admin_configured.meta_data.from.min,
                     'max': data.admin_configured.meta_data.from.max,
+                    'step':data.admin_configured.meta_data.from.step
+
                 });
                 setEducationAgeSlider({
                     'min': data.admin_configured.meta_data.to.min,
                     'max': data.admin_configured.meta_data.to.max,
+                    'step':data.admin_configured.meta_data.to.step
+
                 });
                 setStepSIPSlider({
                     'min': data.admin_configured.meta_data.step_sip.min,
                     'max': data.admin_configured.meta_data.step_sip.max,
+                    'step':data.admin_configured.meta_data.step_sip.step
+
                 });
 
                 setReturnsData(returns);
@@ -348,8 +354,8 @@ export default function Education(props) {
                                     </View>
                                     <Slider min={currentAgeSlider['min']}
                                         max={currentAgeSlider['max']}
+                                        step={currentAgeSlider['step']}
                                         values={[currentAge]}
-                                        step={1}
                                         type={2}
                                         sliderLength={CONSTANTS.Width296}
                                         error={currentAgeError}
@@ -363,8 +369,8 @@ export default function Education(props) {
                                     </View>
                                     <Slider min={educationAgeSlider['min']}
                                         max={educationAgeSlider['max']}
+                                        step={educationAgeSlider['step']}
                                         values={[educationAge]}
-                                        step={1}
                                         type={2}
                                         sliderLength={CONSTANTS.Width296}
                                         error={educationAgeError}
@@ -378,8 +384,8 @@ export default function Education(props) {
                                     </View>
                                     <Slider min={stepSIPSlider['min']}
                                         max={stepSIPSlider['max']}
+                                        step={stepSIPSlider['step']}
                                         values={[stepSIP]}
-                                        step={1}
                                         type={3}
                                         sliderLength={CONSTANTS.Width296}
                                         onValuesChange={(value) => _handleSlider(value, 3)} />

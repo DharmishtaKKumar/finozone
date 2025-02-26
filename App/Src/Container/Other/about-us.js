@@ -12,6 +12,21 @@ import { View, Text, SafeAreaView, TouchableOpacity, Linking, Image, ImageBackgr
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomNavBar } from "../../Components/Header";
 
+    //handling terms and condition
+    const _openURL = async (url) => {
+        const supported = await Linking.canOpenURL(url); //To check if URL is supported or not.
+        await Linking.openURL(url);
+
+        if (supported) {
+            await Linking.openURL(url); // It will open the URL on browser.
+        } else {
+            navigation.closeDrawer();
+            null;
+            // Toast.show({ type: 'failure', text1: `Don't know how to open this URL: ${url}` });
+            // Alert.alert(`Don't know how to open this URL: ${url}`);
+        }
+    };
+
 export default function AboutUs() {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
@@ -48,31 +63,41 @@ export default function AboutUs() {
                     </Text>
                 </View>
 
-                <View style={[Styles.column, Styles.paddingTop24]}>
+                <View style={[Styles.column, Styles.paddingTop24cd ]}>
                     <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight24, Styles.colorGunSmokeGrey,]}>
                         Send your feedbacks at
                     </Text>
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => Linking.openURL('mailto:connect@finozone.in')} >
+                            onPress={() => Linking.openURL('mailto:mfnxt.com@gmail.com')} >
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorPrimary]}>
-                                feedbacks@finozone.com
+                                mfnxt.com@gmail.com
                             </Text>
                         </TouchableOpacity>
                     </View>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => Linking.openURL(`tel:{+91 8891 1154 20}`)}
-                        style={[Styles.marginBottom32]}
-                    >
+                        onPress={() => Linking.openURL(`tel:{+91 9844 9969 61}`)}
+                        style={[Styles.marginBottom32]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorPrimary]}>
-                            +91 8891 1154 20
+                            +91 9844 9969 61
                         </Text>
                     </TouchableOpacity>
-
                 </View>
 
+                <View style={[Styles.rowCenter, Styles.center]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorBlackTheme]}>
+                        Powered By
+                    </Text>
+                    <Image source={require("../../../Assets/images/finvesto-logo.png")}
+                        style={[Styles.width104, Styles.height24, Styles.marginLeft16]}
+                        resizeMode='contain' />
+                </View>
+                <Text style={[Styles.manropeRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorVividBlue, Styles.textAlignCenter, Styles.underLine, Styles.marginTop8]}
+                    onPress={() => _openURL('https://finvesto.in')}>
+                    Finvesto.in
+                </Text>
             </ScrollView>
         </SafeAreaView>
     )

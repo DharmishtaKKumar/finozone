@@ -139,6 +139,8 @@ const Home = () => {
 
     // handling banner redirection
     const _handleBannerPress = async (url) => {
+        console.log('_handleBannerPress:', url);
+
         if (url != null && url.length != 0) {
             navigation.navigate('webview', {
                 url: url,
@@ -239,10 +241,12 @@ const Home = () => {
                 style={[Styles.flexOne, Styles.width160, Styles.backgroundColorGreyWhite, Styles.borderRadius16, Styles.marginBottom8, Styles.borderWidth1, Styles.borderColorGreyWhite]}
                 onPress={() => _navigateToExplore(item.category_code, 1)}>
                 <View style={[Styles.paddingHorizontal16, Styles.backgroundColorClhartGreen, Styles.paddingVertical14]}>
-                    <Image source={{ uri: item.icon }}
-                        style={[Styles.Width44, Styles.height34, Styles.marginBottom4]}
-                        resizeMode='cover'
-                    />
+                    <View style={[Styles.Width32, Styles.height32, Styles.marginBottom4, Styles.borderRadius16]}>
+                        <Image source={{ uri: item.icon }}
+                            style={[Styles.fullWidth, Styles.fullHeight]}
+                            resizeMode='contain' />
+                    </View>
+
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
                             {item.name}
@@ -320,8 +324,8 @@ const Home = () => {
                     errors={data.errors} />)
             return (<KycVerification data={kyc} />)
         } else if (data.status == 3) {
-             return (<KycVerification data={kyc} />)
-            
+            return (<KycVerification data={kyc} />)
+
         } else if (data.status == 4) {
             return (<KYCSuccess data={kyc} />)
         } else if (data.status == 5) {
@@ -356,16 +360,17 @@ const Home = () => {
                         bounces={false}
                         overScrollMode={'never'}>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                        {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} */}
+                        {/* <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
                             <Image source={require("../../../Assets/images/finozone-banner.png")}
                                 // source={{ uri: item.image_url }}
                                 style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
-                        </TouchableOpacity>
+                        </View> */}
+                        {/* </TouchableOpacity> */}
 
                         {/* banner */}
                         {
-                            false && bannersData.length != 0 &&
+                            bannersData.length != 0 &&
                             <View style={[Styles.marginTop16]}>
                                 <Carousel loop={bannersData.length > 1}
                                     autoPlayInterval={2000}
@@ -381,7 +386,7 @@ const Home = () => {
                                     renderItem={({ item, index }) => (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
-                                            // onPress={() => _handleBannerPress(item.redirection_url)}
+                                            onPress={() => _handleBannerPress(item.redirection_url)}
                                             style={[Styles.flexOne, Styles.alignItemsCenter]}>
                                             <Image source={{ uri: item.image_url }}
                                                 style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />

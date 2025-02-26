@@ -111,7 +111,6 @@ export default function OrderDetail(props) {
                 </TouchableOpacity>
 
                 <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
-
                     {/* amount */}
                     <CardItem label={'Amount'}
                         value={data.amount_text} />
@@ -127,18 +126,17 @@ export default function OrderDetail(props) {
                 </View>
 
                 <View style={[Styles.rowSpaceCenter]}>
-
                     {/* amount */}
                     <CardItem label={'NAV'}
                         value={data.nav_value_text} />
 
+                    {/* transaction id */}
+                    <CardItem label={'Folio No'}
+                        value={data.folio_number != null ?data.folio_number: '-' } />
+
                     {/* units */}
                     <CardItem label={'Allocated Date'}
                         value={data.nav_date} />
-
-                    {/* transaction id */}
-                    <CardItem label={''}
-                        value={''} />
                 </View>
 
                 {/* transaction status */}

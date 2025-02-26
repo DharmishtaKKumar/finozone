@@ -511,7 +511,7 @@ export default function FundDetail(props) {
     // INLINE COMPONENT - accordian content
     const _renderContent = () => {
         return (
-            <View style={[Styles.backgroundColorWhite, Styles.padding16, canInvest == true && Styles.paddingBottom96]}>
+            <View style={[Styles.backgroundColorWhite, Styles.padding16, canInvest == true && Styles.paddingBottom48]}>
                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight26]}>
                     Returns Calculator
                 </Text>
@@ -876,7 +876,7 @@ export default function FundDetail(props) {
                         {/* primary button */}
                         {
                             canInvest == true &&
-                            <View style={[Styles.positikon, Styles.backgroundColorWhite, Styles.row, Styles.width, Styles.paddingHorizontal16, Styles.marginVertical16]}>
+                            <View style={[Styles.backgroundColorWhite, Styles.row, Styles.width, Styles.paddingHorizontal16, Styles.marginVertical16]}>
                                 <View style={[Styles.flexTwo, Styles.marginRight8]}>
                                     <LineButton label={'Start SIP'}
                                         disabled={sipDisable}

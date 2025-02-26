@@ -220,14 +220,18 @@ export default function Retirement(props) {
                 setCurrentAgeSlider({
                     'min': data.admin_configured.meta_data.current_age.min_age,
                     'max': data.admin_configured.meta_data.current_age.max_age,
+                    'step': data.admin_configured.meta_data.current_age.step,
+
                 });
                 setRetirementAgeSlider({
                     'min': data.admin_configured.meta_data.retirement_age.min,
                     'max': data.admin_configured.meta_data.retirement_age.max,
+                    'step': data.admin_configured.meta_data.retirement_age.step,
                 });
                 setStepSIPSlider({
                     'min': data.admin_configured.meta_data.step_sip.min,
                     'max': data.admin_configured.meta_data.step_sip.max,
+                    'step':data.admin_configured.meta_data.step_sip.step,
                 })
 
                 setReturnsData(returns);
@@ -339,8 +343,8 @@ export default function Retirement(props) {
                                     </View>
                                     <Slider min={retirementAgeSlider['min']}
                                         max={retirementAgeSlider['max']}
+                                        step={retirementAgeSlider['step']}
                                         values={[retirementAge]}
-                                        step={1}
                                         type={2}
                                         sliderLength={CONSTANTS.Width296}
                                         error={retirementAgeError}
@@ -354,8 +358,8 @@ export default function Retirement(props) {
                                     </View>
                                     <Slider min={currentAgeSlider['min']}
                                         max={currentAgeSlider['max']}
+                                        step={currentAgeSlider['step']}
                                         values={[currentAge]}
-                                        step={1}
                                         type={2}
                                         sliderLength={CONSTANTS.Width296}
                                         error={currentAgeError}
@@ -369,8 +373,8 @@ export default function Retirement(props) {
                                     </View>
                                     <Slider min={stepSIPSlider['min']}
                                         max={stepSIPSlider['max']}
+                                        step={stepSIPSlider['step']}
                                         values={[stepSIP]}
-                                        step={1}
                                         type={3}
                                         sliderLength={CONSTANTS.Width296}
                                         onValuesChange={(value) => _handleSlider(value, 3)} />

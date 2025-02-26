@@ -34,81 +34,6 @@ const TABS_DATA = [
     }
 ];
 
-const ACTIVE_SIPS = [
-    {
-        "sip_id": 517,
-        "goal_id": 579,
-        "name": "ICICI Prudential Nifty Next 50 Index Fund - Growth",
-        "amount": 5000.0,
-        "date": 1,
-        "next_sip_date": "01 May 2024",
-        "sip_date": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
-        "edit_sip_amount_enabled": false
-    },
-    {
-        "sip_id": 489,
-        "goal_id": 575,
-        "name": "Invest for emergency funds",
-        "amount": 50000.0,
-        "date": 1,
-        "next_sip_date": "01 December 2024",
-        "sip_date": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
-        "edit_sip_amount_enabled": false
-    },
-    {
-        "sip_id": 490,
-        "goal_id": 576,
-        "name": "Invest for buying your dream home",
-        "amount": 5000.0,
-        "date": 1,
-        "next_sip_date": "01 December 2024",
-        "sip_date": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
-        "edit_sip_amount_enabled": false
-    }
-];
-
-const EXECUTED_SIPS = [
-    {
-        "order_id": 1361,
-        "name": "Invest for buying your dream home",
-        "amount": 5000.0,
-        "executed_date": "29 Feb 2024",
-        "status": "Processing",
-        "edit_sip_amount_enabled": false
-    },
-    {
-        "order_id": 1363,
-        "name": "Invest for buying your dream home",
-        "amount": 5000.0,
-        "executed_date": "29 Feb 2024",
-        "status": "Processing",
-        "edit_sip_amount_enabled": false
-    },
-    {
-        "order_id": 1362,
-        "name": "Invest for emergency funds",
-        "amount": 50000.0,
-        "executed_date": "29 Feb 2024",
-        "status": "Processing",
-        "edit_sip_amount_enabled": false
-    },
-    {
-        "order_id": 1364,
-        "name": "Nippon India Banking & Financial Services Fund-Growth Plan-Growth Option",
-        "amount": 7000.0,
-        "executed_date": "29 Feb 2024",
-        "status": "Processing",
-        "edit_sip_amount_enabled": false
-    },
-    {
-        "order_id": 1314,
-        "name": "ICICI Prudential Nifty Next 50 Index Fund - Growth",
-        "amount": 5000.0,
-        "executed_date": "31 Jan 2024",
-        "status": "Success",
-        "edit_sip_amount_enabled": false
-    }
-];
 
 export default function Sip() {
 
@@ -162,30 +87,6 @@ export default function Sip() {
         }
     }
 
-    // API - api to cancel the sip
-    const _handleCancelSIP = async (id) => {
-        let is_get = false;
-        let api = 'sip/cancel';
-        let params = {
-            sip_id: id
-        };
-
-        try {
-            setScreenLoading(true);
-            let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', response);
-            if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
-                _getSIPList();
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setScreenLoading(false);
-            }
-        } catch (error) {
-            setScreenLoading(false);
-            // console.log(api + ' error |', error);
-        }
-    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
@@ -220,8 +121,7 @@ export default function Sip() {
                             renderItem={({ item, index }) => {
                                 return (
                                     <SIPCard data={item}
-                                        type={activeTab}
-                                        onCancelSIP={_handleCancelSIP} />
+                                        type={activeTab} />
                                 )
                             }}
                             ListEmptyComponent={() => {

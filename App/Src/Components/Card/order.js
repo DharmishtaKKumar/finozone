@@ -204,22 +204,36 @@ function OrderCard(props) {
                         value={investmentData.amount_text} />
                 </View>
             </View>
+            <View style={[Styles.rowCenter, Styles.marginBottom16, Styles.spaceBetween]}>
+          
+                <View>
+                    <CardItem label={'Folio No'}
+                        value={investmentData.folio_number != null ? investmentData.folio_number : '-'} />
+                </View>
+            </View>
 
             {
                 props.type == 2 && (
-                    <View style={[Styles.rowCenter, Styles.marginBottom16]}>
+                    <View>
+                        <View style={[Styles.rowCenter, Styles.marginBottom16]}>
 
-                        {/* allocation date */}
-                        <View style={[investmentData.units_allocated_on == null && Styles.marginRight24]}>
-                            <CardItem label={'Allocated on'}
-                                value={investmentData.units_allocated_on != null ? investmentData.units_allocated_on : '-'} />
+                            {/* allocation date */}
+                            <View style={[investmentData.units_allocated_on == null && Styles.marginRight24]}>
+                                <CardItem label={'Allocated on'}
+                                    value={investmentData.units_allocated_on != null ? investmentData.units_allocated_on : '-'} />
+                            </View>
+
+                            {/* nav value */}
+                            <View style={[Styles.paddingLeft16]}>
+                                <CardItem label={'NAV'}
+                                    value={investmentData.nav != null ? investmentData.nav : '-'} />
+                            </View>
                         </View>
 
-                        {/* nav value */}
-                        <View style={[Styles.paddingLeft16]}>
-                            <CardItem label={'NAV'}
-                                value={investmentData.nav != null ? investmentData.nav : '-'} />
-                        </View>
+                        {/* <View style={[Styles.marginBottom16]}>
+                            <CardItem label={'Folio No'}
+                                value={investmentData.folio_number != null ? investmentData.folio_number : '-'} />
+                        </View> */}
                     </View>
                 )
             }

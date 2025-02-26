@@ -180,7 +180,7 @@ export default function DreamCar(props) {
         }
         try {
             let response = await _getGoalDetails(params);
-            console.log('goal details response |', JSON.stringify(response), params);
+            // console.log('goal details response |', JSON.stringify(response), params);
             if (response.status == true) {
                 let data = response.data;
                 let returns = data.returns;
@@ -189,10 +189,12 @@ export default function DreamCar(props) {
                 setTenureSlider({
                     'min': data.admin_configured.meta_data.tenure.min,
                     'max': data.admin_configured.meta_data.tenure.max,
+                    'step':data.admin_configured.meta_data.tenure.step
                 });
                 setStepSIPSlider({
                     'min': data.admin_configured.meta_data.step_sip.min,
                     'max': data.admin_configured.meta_data.step_sip.max,
+                    'step':data.admin_configured.meta_data.step_sip.step,
                 });
 
                 setReturnsData(returns);
@@ -308,8 +310,8 @@ export default function DreamCar(props) {
                                     </View>
                                     <Slider min={tenureSlider['min']}
                                         max={tenureSlider['max']}
+                                        step={tenureSlider['step']}
                                         values={[tenure]}
-                                        step={1}
                                         type={2}
                                         sliderLength={CONSTANTS.Width296}
                                         onValuesChange={(value) => _handleSlider(value, 1)} />
@@ -325,8 +327,8 @@ export default function DreamCar(props) {
                                     </View>
                                     <Slider min={stepSIPSlider['min']}
                                         max={stepSIPSlider['max']}
+                                        step={stepSIPSlider['step']}
                                         values={[stepSIP]}
-                                        step={1}
                                         type={3}
                                         sliderLength={CONSTANTS.Width296}
                                         onValuesChange={(value) => _handleSlider(value, 2)} />

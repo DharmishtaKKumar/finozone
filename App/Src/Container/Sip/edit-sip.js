@@ -177,50 +177,52 @@ export default function EditSip(props) {
 
         if (is_valid == true) {
             Keyboard.dismiss();
+            _editSip();
+            // Toast.show({ type: 'success', text1: 'SIP updated successfully' });
+            // setTimeout(() => {
+            //     navigation.goBack();
+            // }, 2000);
 
-            Toast.show({ type: 'success', text1: 'SIP updated successfully' });
-            setTimeout(() => {
-                navigation.goBack();
-            }, 2000);
+            // return;
+        }
+    }
 
-            return;
+    const _editSip = async() => {
+        let is_get = false;
+        let api = 'sip/edit';
+        let params = {
+            sip_id: editData.id,
+            sip_date: Number(sipDate),
+            amount: sip,
+            type: null,
+            otp: otp
+        };
 
-            let is_get = false;
-            let api = 'sip/edit';
-            let params = {
-                sip_id: editData.id,
-                sip_date: Number(sipDate),
-                amount: sip,
-                type: null,
-                otp: otp
-            };
-
-            try {
-                setApiLoading(true);
-                let response = await Service(is_get, api, params);
-                console.log(api + ' response |', response, params);
-                if (response.status_code == 200) {
-                    Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
-                    setModalVisible(true);
-                    // _goBack();
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });
-                    setApiLoading(false);
-                }
-            } catch (error) {
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params);
+            console.log(api + ' response |', response, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                setModalVisible(true);
+                // _goBack();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
-                // console.log(api + ' error |', error);
             }
+        } catch (error) {
+            setApiLoading(false);
+            // console.log(api + ' error |', error);
         }
     }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd]}
-            forceInset={CONSTANTS.forceInset}>
+        forceInset={CONSTANTS.forceInset}>
 
-            {/* status bar */}
-            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
-            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
+        {/* status bar */}
+        {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
+        <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -358,7 +360,7 @@ export default function EditSip(props) {
 
                 <InvestSuccessModal show={modalVisible}
                     title={'Investment successful'}
-                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    description={'Your SIP has been successfully edited. '}
                     onClose={_closeModal}
                     label={'Go back'}
                     onPrimaryButton={_onNavigation} />

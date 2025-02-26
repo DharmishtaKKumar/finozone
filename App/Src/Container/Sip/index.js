@@ -8,5 +8,6 @@
 
 import Sip from "./sip";
 import EditSip from "./edit-sip";
+import CancelSip from "./cancel-sip";
 
-export { Sip, EditSip };
+export { Sip, EditSip, CancelSip };

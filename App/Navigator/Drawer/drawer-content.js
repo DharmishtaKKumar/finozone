@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, Linking, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, Linking, Image } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Config from 'react-native-config';
@@ -19,7 +19,6 @@ import VersionInfo from 'react-native-version-info';
 import { COLORS, CONSTANTS, Styles } from "../../Theme";
 import { Store } from "../../Store";
 import { Service } from "../../Service";
-import { transform } from "typescript";
 
 export default function DrawerContent({ navigation }) {
 
@@ -52,7 +51,7 @@ export default function DrawerContent({ navigation }) {
     // handling logout
     const _logout = async () => {
         console.log('logout');
-        
+
         await EncryptedStorage.clear();
         Store.dispatch({ type: 'RESET' });
         await EncryptedStorage.setItem('@NEW_USER', 'true'); // resetting back to introduction screen status
@@ -203,28 +202,36 @@ export default function DrawerContent({ navigation }) {
                                 icon={'login'} />
                         }
 
-
-                    </View>
-
-                    <View style={[Styles.marginBottom24]}>
-
-                        {/* app version */}
-                        <View style={[Styles.row, Styles.marginBottom10]}>
-                            <Text style={[Styles.medium, Styles.fontSize12, Styles.lineHeight18, Styles.colorPrimary]}>
-                                {/* Version - {Platform.OS == 'ios' ? Config.APP_VERSION_IOS : Config.APP_VERSION_ANDROID} */}
-                                Version - {VersionInfo.appVersion}
-                            </Text>
-                        </View>
-
-                        {/* terms and conditions */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             hitSlop={Styles.hitSlop5}
+                            style={[Styles.marginLeft16]}
                             onPress={() => _openURL('https://finvesto.in/terms-conditions')}>
                             <Text style={[Styles.manropeRegular, Styles.colorPrimary, Styles.fontSize12, Styles.lineHeight18, Styles.underLine]}>
                                 Terms & Conditions
                             </Text>
                         </TouchableOpacity>
 
+
+                    </View>
+                    {/* app version */}
+                    <View style={[Styles.marginBottom24]}>
+                        {/* <View style={[Styles.row, Styles.marginBottom10]}>
+                            <Text style={[Styles.medium, Styles.fontSize12, Styles.lineHeight18, Styles.colorPrimary]}>
+                                Version - {VersionInfo.appVersion}
+                            </Text>
+                        </View> */}
+                        <View style={[Styles.rowCenter, Styles.center]}>
+                            <Text style={[Styles.manropeRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorBlackTheme]}>
+                                Powered By
+                            </Text>
+                            <Image source={require("../../Assets/images/finvesto-logo.png")}
+                                style={[Styles.width104, Styles.height24, Styles.marginLeft16]}
+                                resizeMode='contain' />
+                        </View>
+                        <Text style={[Styles.manropeRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorVividBlue,Styles.textAlignCenter,Styles.underLine,Styles.marginTop8]}
+                        onPress={() => _openURL('https://finvesto.in')}>
+                            Finvesto.in
+                        </Text>
                     </View>
                 </View>
             </View>

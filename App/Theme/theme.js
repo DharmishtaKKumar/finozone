@@ -457,6 +457,9 @@ export default StyleSheet.create({
     backgroundColorSuccessGreen: {
         ...BASE.backgroundColorSuccessGreen,
     },
+    backgroundColorChiliPepper: {
+        ...BASE.backgroundColorChiliPepper
+    },
 
 
     // font weights
@@ -979,6 +982,9 @@ export default StyleSheet.create({
     colorOceanDarkBlue: {
         ...BASE.colorOceanDarkBlue
     },
+    colorVividBlue: {
+        ...BASE.colorVividBlue
+    },
 
     //complete margin
     margin6: {
@@ -1016,12 +1022,12 @@ export default StyleSheet.create({
         ...BASE.marginBottomMinus10
     },
 
-    
+
     marginRightMinus10: {
         ...BASE.marginRightMinus10
     },
 
-     
+
     marginLeftMinus10: {
         ...BASE.marginLeftMinus10
     },

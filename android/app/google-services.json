@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "997847039998",
-    "project_id": "investo-78f3c",
-    "storage_bucket": "investo-78f3c.appspot.com"
+    "project_number": "1075199011563",
+    "project_id": "mfnxt-c59b0",
+    "storage_bucket": "mfnxt-c59b0.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:997847039998:android:77a4e2a36f7ea807028aaf",
+        "mobilesdk_app_id": "1:1075199011563:android:735a5b89a7ff8c2ded6cae",
         "android_client_info": {
-          "package_name": "com.investo"
+          "package_name": "com.mfnxt"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "997847039998-v4u7g4lu7iq850ft0e60fjgkqost5kqg.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAYculJN2mSeNo0wN1tzJG4ZrXKlMioleE"
+          "current_key": "AIzaSyDeR9rM2nmUwyH9Y-D0YzUUdS8wWVhxwlw"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "997847039998-v4u7g4lu7iq850ft0e60fjgkqost5kqg.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

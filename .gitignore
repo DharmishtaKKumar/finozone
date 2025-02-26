@@ -26,6 +26,7 @@ ios/.xcode.env.local
 #
 build/
 .idea
+.jso/
 .gradle
 local.properties
 *.iml
