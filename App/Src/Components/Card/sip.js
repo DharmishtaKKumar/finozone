@@ -30,8 +30,20 @@ function SIPCard(props) {
         setData(props.data);
     }, [props.data]);
 
-    const _openWarningModal = () => {
-        setModalVisible(true);
+    const _cancelSip = () => {
+        // setModalVisible(true);
+        let sip_dates = data.sip_date.split(',');
+        let sip_dates_format = sip_dates.map((item) => Number(item));
+
+        navigation.navigate('cancel-sip', {
+            data: {
+                id: data.sip_id,
+                name: data.name,
+                amount: data.amount,
+                sip_date: data.date,
+                sip_dates: sip_dates_format
+            }
+        });
     }
 
     //handling sip modal
@@ -140,14 +152,14 @@ function SIPCard(props) {
             </View>
 
             {/* cancel and edit button of current tab */}
-            {/* {
+            {
                 props.type == 1 &&
                 <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.row, Styles.justifyFlexEnd]}>
 
           
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        disabled= {true}
-                        onPress={() => _openWarningModal()}>
+                        // disabled= {}
+                        onPress={() => _cancelSip()}>
                         <Text style={[Styles.fontSize14, Styles.paddingTop8, Styles.lineHeight24, Styles.manropeBold, Styles.colorDarkerGrey]}>
                             Cancel SIP
                         </Text>
@@ -160,7 +172,7 @@ function SIPCard(props) {
                             onPress={_handleEditSIP} />
                     }
                 </View>
-            } */}
+            }
 
             {
                 modalVisible == true &&

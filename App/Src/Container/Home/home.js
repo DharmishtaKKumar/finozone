@@ -139,6 +139,8 @@ const Home = () => {
 
     // handling banner redirection
     const _handleBannerPress = async (url) => {
+        console.log('_handleBannerPress:', url);
+
         if (url != null && url.length != 0) {
             navigation.navigate('webview', {
                 url: url,
@@ -358,16 +360,17 @@ const Home = () => {
                         bounces={false}
                         overScrollMode={'never'}>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                        {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} */}
+                        {/* <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
                             <Image source={require("../../../Assets/images/finozone-banner.png")}
                                 // source={{ uri: item.image_url }}
                                 style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />
-                        </TouchableOpacity>
+                        </View> */}
+                        {/* </TouchableOpacity> */}
 
                         {/* banner */}
                         {
-                            false && bannersData.length != 0 &&
+                            bannersData.length != 0 &&
                             <View style={[Styles.marginTop16]}>
                                 <Carousel loop={bannersData.length > 1}
                                     autoPlayInterval={2000}
@@ -383,7 +386,7 @@ const Home = () => {
                                     renderItem={({ item, index }) => (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast
-                                            // onPress={() => _handleBannerPress(item.redirection_url)}
+                                            onPress={() => _handleBannerPress(item.redirection_url)}
                                             style={[Styles.flexOne, Styles.alignItemsCenter]}>
                                             <Image source={{ uri: item.image_url }}
                                                 style={[Styles.width328, Styles.height178, Styles.borderRadius16]} />

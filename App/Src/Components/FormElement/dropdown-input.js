@@ -50,7 +50,6 @@ function DropdownList(props) {
             setData(props.data);
             setSelectedId(props.selectedId);
             if (props.selectedId == null) {
-                console.log('17');
                 setLabel(props.label);
                 setValue('');
             } else if (props.selectedId && typeof (props.selectedId) === 'string' && props.selectedId.trim() !== '') {
@@ -59,8 +58,8 @@ function DropdownList(props) {
                 let index = props?.data?.findIndex((item, ind) => item.id == props.selectedId);
                 if (index != undefined) {
                     if (index != -1) {
-                        setLabel(props?.data[index].display_name);
-                        setValue(props?.data[index].display_name);
+                        setLabel(props?.data[index].display_name ? props?.data[index].display_name : props?.data[index].reason);
+                        setValue(props?.data[index].display_name ? props?.data[index].display_name : props?.data[index].reason);
                     }
                 }
             }
@@ -69,7 +68,7 @@ function DropdownList(props) {
             setSelectedId(props.selectedId.id);
             if (props.selectedId.id == null) {
                 console.log('12');
-                
+
                 setLabel(props.label);
                 setValue(props.selectedId.name);
             } else if (props.selectedId.id && typeof (props.selectedId.id) === 'string' && props.selectedId.name.trim() !== '') {
@@ -84,7 +83,7 @@ function DropdownList(props) {
                 }
             }
         }
-        
+
     }, [props.selectedId, props?.data, props.type]);
 
     //close modal
@@ -98,7 +97,7 @@ function DropdownList(props) {
     const _handleSelect = (item) => {
         console.log('item::::', item);
         Keyboard.dismiss();
-        props.onSelect(item.id, true, item.display_name);
+        props.onSelect(item.id, true, item.display_name ? item.display_name : item.reason);
         setSearchQuery('');
         setShowModal(false);
     }
@@ -247,7 +246,7 @@ function DropdownList(props) {
                                                 style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorSnowSolid : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
                                                 onPress={() => _handleSelect(item)}>
                                                 <Text style={[Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? [Styles.colorPrimary, Styles.manropeSemiBold] : [Styles.colorGunSmokeGrey, Styles.manropeRegular], Styles.lineHeight24]}>
-                                                    {item.display_name}
+                                                    {item.display_name ? item.display_name : item.reason}
                                                 </Text>
 
                                                 {
