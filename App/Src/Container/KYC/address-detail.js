@@ -140,8 +140,6 @@ export default function AddressDetail() {
     const [corresPincodeError, setCorresPincodeError] = useState('');
 
     useEffect(() => {
-        console.log('PROGRESS_DATA::', PROGRESS_DATA);
-        
         if (PROGRESS_DATA != null) {
             if (PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED' || PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' || PROGRESS_DATA.status == 'NOMINEE_ADDED' || PROGRESS_DATA.status == 'KYC_REJECTED') {
                 setFatherName(PROGRESS_DATA.father_name);

@@ -18,7 +18,7 @@ import { AmountTextInput, Slider } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
-import { _getSignupProgress } from "../../../Helper";
+import { _formatToRupees, _getSignupProgress } from "../../../Helper";
 import { InvestSuccessModal } from "../../Components/Modal";
 
 const TABS_DATA = [
@@ -37,8 +37,7 @@ const TABS_DATA = [
 export default function DirectInvestment(props) {
 
     const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
-    console.log('PROGRESS_DATA:', PROGRESS_DATA);
-    
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -110,13 +109,16 @@ export default function DirectInvestment(props) {
 
     // inputs validation
     const _validateFields = () => {
+
+        let min_lumpsum = fundData.min_investments.lumpsum; 
+        let min_sip = fundData.min_investments.sip; 
         if (data.available_investments.sip_invest == true && activeTab == 1) {
             if (sip == 0) {
                 setSipError('Sip is required');
                 sipRef.current.focus();
                 return false;
             } else if (sip < fundData.min_investments.sip) {
-                setSipError('SIP amount should be greater than min investment');
+                setSipError(`Minimum SIP ₹${_formatToRupees(min_sip)} required`);
                 sipRef.current.focus();
                 return false;
             }
@@ -127,7 +129,7 @@ export default function DirectInvestment(props) {
                 lumpsumRef.current.focus();
                 return false;
             } else if (lumpsum < fundData.min_investments.lumpsum) {
-                setLumpsumError('Lumpsum amount should be greater than min investment');
+                setLumpsumError(`Minimum Lumpsum amount of ₹${_formatToRupees(min_lumpsum)} required`);
                 lumpsumRef.current.focus();
                 return false;
             }
@@ -139,23 +141,26 @@ export default function DirectInvestment(props) {
     // handling primary button
     const _handlePrimaryButton = async () => {
         let is_valid = _validateFields();
-        if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status =='VERIFIED' || PROGRESS_DATA.status == 'ACCOUNT_CREATED')) {
+        if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status == 'VERIFIED' || PROGRESS_DATA.status == 'ACCOUNT_CREATED')) {
             // _getFundInvestmentSummary();
             // setModalVisible(true);
+            console.log('primatry ::', fundData);
+            
             let data = {
                 id: fundData.id,
                 type: props.route.params.data.type,
                 name: fundData.name,
-                lumpsum : {amount: lumpsum},
-                sip: {amount: sip, step_sip: stepSIP},
+                lumpsum: { amount: lumpsum },
+                sip: { amount: sip, step_sip: stepSIP },
                 // lumpsum: activeTab == 1 ? null : { amount: lumpsum },
                 // sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
-                sip_dates: fundData.sip_dates
+                sip_dates: fundData.sip_dates,
+                mandate_status: fundData.mandate_status,
             };
             navigation.navigate('invest', {
                 from: 'mf',
-                data: data, 
-                mandate_status: mandateStatus
+                data: data,
+                // mandate_status: mandateStatus
             });
         }
     }
@@ -189,10 +194,11 @@ export default function DirectInvestment(props) {
                     image: data.image,
                     nav: data.nav,
                     sip_dates: sip_dates_format,
-                    min_investments: data.min_investment
+                    min_investments: data.min_investment,
+                    mandate_status: data.mandate_status,
                 };
                 setFundData(mf_data);
-                setMandateStatus(data.mandate_status);
+                // setMandateStatus(data.mandate_status);
             }
             setScreenLoading(false);
         } catch (error) {

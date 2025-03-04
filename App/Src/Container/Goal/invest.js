@@ -94,13 +94,13 @@ export default function Invest(props) {
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
-            setMandateStatus(false);
-
             if (props.route.params.from == 'goal') {
                 if (props.route.params.data.type == null) {
-                  _getInvestmentSummary();
+                    _getInvestmentSummary();
                 } else {
                     let data = props.route.params.data;
+                    console.log('data :::', data);
+
                     let invest_data = {
                         name: data.name,
                         id: props.route.params.data.id,
@@ -109,15 +109,17 @@ export default function Invest(props) {
                         tenure: data.tenure,
                         step_sip: data.sip != null ? Number(data.sip.step_sip) : null,
                         investment_style_id: data.investment_style_id,
-                        type: props.route.params.data.type
+                        type: props.route.params.data.type,
+                        mandate_status_data: props.route.params?.data.mandate_status
                     }
                     setInvestData(invest_data);
                     setSipDatesAllowed(props.route.params.data.sip_dates);
-                    setMandateStatus(true);
+                    setMandateStatus(props.route.params?.data.mandate_status);
+                    // setMandateStatus(true);
                     // mandate creation is only required if sip is included in the goal
                     // if (data.sip != null && data.sip.amount > 0) {
                     //     console.log('12');
-                    //     _getCreateMandate(!false);
+                    //     _getMandateCheck(!false);
                     // } else {
                     //     setMandateStatus(true);
                     //     setScreenLoading(false);
@@ -133,18 +135,20 @@ export default function Invest(props) {
                     sip: props.route.params.data.sip != null ? props.route.params.data.sip.amount : 0,
                     // tenure: props.route.params.data.sip != null ? props.route.params.data.sip.tenure : null,
                     step_sip: props.route.params.data.sip != null ? Number(props.route.params.data.sip.step_sip) : null,
-                    type: props.route.params.data.type
+                    type: props.route.params.data.type,
+                    mandate_status_data: props.route.params?.data.mandate_status
                 }
                 setInvestData(invest_data);
                 setSipDatesAllowed(props.route.params.data.sip_dates);
-                if (invest_data.sip != 0 && props.route.params.mandate_status == false) {
-                  setMandateStatus(false);
-                } else {
-                  setMandateStatus(true);
-                }
+                setMandateStatus(props.route.params?.data.mandate_status);
+                // if (invest_data.sip != 0 && props.route.params.mandate_status == false) {
+                //     setMandateStatus(false);
+                // } else {
+                //     setMandateStatus(true);
+                // }
                 // if (invest_data.sip != null && props.route.params.mandate_status == false) {
                 //     console.log('23');
-                //     _getCreateMandate(!false);
+                //     _getMandateCheck(!false);
                 // } else {
                 //     setMandateStatus(true);
                 //     setScreenLoading(false);
@@ -318,7 +322,7 @@ export default function Invest(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api,'response', JSON.stringify(response));
+            console.log(api, 'response', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 let invest_data = {
@@ -329,25 +333,20 @@ export default function Invest(props) {
                     tenure: data.tenure,
                     step_sip: data.sip != null ? Number(data.sip.step_sip) : null,
                     investment_style_id: data.investment_style_id,
-                    type: props.route.params.data.type
+                    type: props.route.params.data.type,
+                    mandate_status_data: data.mandate_status
                 }
                 setInvestData(invest_data);
                 let sip_dates = data.sip_dates.split(',');
                 let sip_dates_format = sip_dates.map((item) => Number(item));
                 setSipDatesAllowed(sip_dates_format);
-                if (data.sip != null && data.mandate_status == false) {
-                    setMandateStatus(data.mandate_status);
+
+                if (data.sip != null && data.sip.amount > 0 && investData.mandate_status_data == false) {
+                    _getMandateCheck(true);
                 } else {
-                  setMandateStatus(true);
+                    setMandateStatus(invest_data.mandate_status_data);
+                    setScreenLoading(false);
                 }
-                // mandate creation is only required if sip is included in the goal
-                // if (data.sip != null && data.sip.amount > 0 && data.mandate_status ==false) {
-                //     _getCreateMandate(!false);
-                // } else {
-                //     setMandateStatus(true);
-                //     setScreenLoading(false);
-                // }
-                setScreenLoading(false);
             }
         } catch (error) {
             // console.log(api + ' error |', error);
@@ -358,8 +357,9 @@ export default function Invest(props) {
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
         Keyboard.dismiss();
-        if (investData.sip != 0 && mandateStatus == false) {
-            _getCreateMandate(true);
+        // if (investData.sip != 0 && mandateStatus == false) {
+        if (investData.mandate_status_data == false && investData.sip != 0) {
+            _getMandateCheck(true);
             return;
         } else if (otp == 0) {
             setOtpModalVisible(true);
@@ -451,7 +451,7 @@ export default function Invest(props) {
     }
 
     // API - api to check or create the mandate
-    const _getCreateMandate = async (is_create) => {
+    const _getMandateCheck = async (is_create) => {
         let api = 'mandate/check';
         let is_get = false;
         let params = {
@@ -662,7 +662,7 @@ export default function Invest(props) {
 
                             {/* primary button */}
                             <View style={[Styles.paddingTop16]}>
-                                <PrimaryButton label={mandateStatus == true ? 'Invest' : 'Create mandate'}
+                                <PrimaryButton label={(investData.mandate_status_data == false && investData.sip != 0) ? 'Create mandate' : 'Invest'}
                                     // <PrimaryButton label={'Invest'}
                                     type={2}
                                     loading={apiLoading}

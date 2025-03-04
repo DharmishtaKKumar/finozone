@@ -181,8 +181,8 @@ export default function CancelSip(props) {
                                 </View>
 
                                 <View>
-                                    <DropdownList name={'Why do you want to cancel this SIP*'}
-                                        label={'Select Reason for cancelling SIP*'}
+                                    <DropdownList name={'Why do you want to cancel this SIP'}
+                                        label={'Select Reason for cancelling SIP'}
                                         error={reasonIdError}
                                         isMandatory={true}
                                         data={reasonData}
