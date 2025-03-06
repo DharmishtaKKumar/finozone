@@ -130,7 +130,7 @@ export default function DrawerContent({ navigation }) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api,'response', response, Config.ANDROID_RELEASE_VERSION)
+            console.log(api,'response -->', response, Config.ANDROID_RELEASE_VERSION)
             if (response.status_code == 200) {
                 let current_version = (Platform.OS === 'ios') ? Config.IOS_RELEASE_VERSION : Config.ANDROID_RELEASE_VERSION;
                 let new_version = (Platform.OS === 'ios') ? response.data.ios : response.data.android;

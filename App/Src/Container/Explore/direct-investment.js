@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, ScrollView, StatusBar, ActivityIndicator, TouchableOpacity, KeyboardAvoidingView, Platform, Image } from 'react-native';
+import { View, Text, ScrollView, StatusBar, ActivityIndicator, TouchableOpacity, KeyboardAvoidingView, Platform, Image, Keyboard } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 
@@ -114,7 +114,7 @@ export default function DirectInvestment(props) {
         let min_sip = fundData.min_investments.sip; 
         if (data.available_investments.sip_invest == true && activeTab == 1) {
             if (sip == 0) {
-                setSipError('Sip is required');
+                setSipError('SIP amount is required');
                 sipRef.current.focus();
                 return false;
             } else if (sip < fundData.min_investments.sip) {
@@ -125,7 +125,7 @@ export default function DirectInvestment(props) {
         }
         if (data.available_investments.lumpsum_invest == true && activeTab == 2) {
             if (lumpsum == 0) {
-                setLumpsumError('Lumpsum is required');
+                setLumpsumError('Lumpsum amount is required');
                 lumpsumRef.current.focus();
                 return false;
             } else if (lumpsum < fundData.min_investments.lumpsum) {
@@ -141,6 +141,7 @@ export default function DirectInvestment(props) {
     // handling primary button
     const _handlePrimaryButton = async () => {
         let is_valid = _validateFields();
+        Keyboard.dismiss();
         if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status == 'VERIFIED' || PROGRESS_DATA.status == 'ACCOUNT_CREATED')) {
             // _getFundInvestmentSummary();
             // setModalVisible(true);

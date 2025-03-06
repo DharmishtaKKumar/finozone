@@ -132,7 +132,6 @@ export default function Custom(props) {
     // API - api to set goal, handling primary button
     const _handlePrimaryButton = async () => {
         const is_valid_fields = _validateFields();
-
         if (is_valid_fields == true) {
             Keyboard.dismiss();
             setApiLoading(true);
@@ -387,7 +386,7 @@ export default function Custom(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.padding16]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     type={2}
