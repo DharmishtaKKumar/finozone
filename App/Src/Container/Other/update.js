@@ -7,7 +7,8 @@
  */
 
 import React, { useEffect } from "react";
-import { View, Text, Image, SafeAreaView, Linking, BackHandler } from "react-native";
+import { View, Text, Image, Linking, BackHandler } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -39,7 +40,7 @@ export default function Update(props) {
 
     // open url
     async function _openUrl() {
-        let android_url = 'https://finvesto.in/';
+        let android_url = 'https://play.google.com/store/apps/details?id=com.mfnxt&hl=en';
         let ios_url = 'https://finvesto.in/';
         let url = Platform.OS == 'ios' ? ios_url : android_url;
 

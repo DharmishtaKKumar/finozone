@@ -190,6 +190,7 @@ export default function Redeem(props) {
                 setStatusModalVisible(true);
                 setRedeemStatus(1);
             } else {
+                Toast.show({ type: 'failure', text1: response.message });
                 console.log('failure');
                 setRedeemStatus(2);
             }

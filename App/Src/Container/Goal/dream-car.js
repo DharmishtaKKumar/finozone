@@ -8,8 +8,9 @@
 */
 
 import React, { useRef, useEffect, useState } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, Platform, StatusBar, View, Text, Image, ActivityIndicator, Keyboard } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, Platform, StatusBar, View, Text, Image, ActivityIndicator, Keyboard } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import SafeAreaView from 'react-native-safe-area-view';
 import Toast from 'react-native-toast-message';
 
 // manual imports
@@ -189,12 +190,12 @@ export default function DreamCar(props) {
                 setTenureSlider({
                     'min': data.admin_configured.meta_data.tenure.min,
                     'max': data.admin_configured.meta_data.tenure.max,
-                    'step':data.admin_configured.meta_data.tenure.step
+                    'step': data.admin_configured.meta_data.tenure.step
                 });
                 setStepSIPSlider({
                     'min': data.admin_configured.meta_data.step_sip.min,
                     'max': data.admin_configured.meta_data.step_sip.max,
-                    'step':data.admin_configured.meta_data.step_sip.step,
+                    'step': data.admin_configured.meta_data.step_sip.step,
                 });
 
                 setReturnsData(returns);
@@ -356,7 +357,7 @@ export default function DreamCar(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.padding16]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     type={2}

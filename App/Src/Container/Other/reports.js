@@ -7,8 +7,9 @@
  */
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, ScrollView, Platform, PermissionsAndroid } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, PermissionsAndroid } from "react-native";
 import RNFetchBlob from 'rn-fetch-blob';
+import SafeAreaView from 'react-native-safe-area-view';
 import Toast from 'react-native-toast-message';
 import { PERMISSIONS, request } from 'react-native-permissions';
 import DeviceInfo from "react-native-device-info";

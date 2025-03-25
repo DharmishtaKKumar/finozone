@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, Linking, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Linking, Image, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Config from 'react-native-config';
@@ -130,7 +130,7 @@ export default function DrawerContent({ navigation }) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('updateresponse,,,,,,', response, Config.ANDROID_RELEASE_VERSION)
+            console.log(api,'response -->', response, Config.ANDROID_RELEASE_VERSION)
             if (response.status_code == 200) {
                 let current_version = (Platform.OS === 'ios') ? Config.IOS_RELEASE_VERSION : Config.ANDROID_RELEASE_VERSION;
                 let new_version = (Platform.OS === 'ios') ? response.data.ios : response.data.android;
@@ -209,6 +209,12 @@ export default function DrawerContent({ navigation }) {
                             <Text style={[Styles.manropeRegular, Styles.colorPrimary, Styles.fontSize12, Styles.lineHeight18, Styles.underLine]}>
                                 Terms & Conditions
                             </Text>
+                            <View style={[Styles.row, Styles.marginBottom10]}>
+                            <Text style={[Styles.medium, Styles.fontSize12, Styles.lineHeight18, Styles.colorPrimary]}>
+                                {/* Version - {VersionInfo.appVersion} */}
+                                Version - {Platform.OS == 'ios' ? Config.APP_VERSION_IOS : Config.APP_VERSION_ANDROID}
+                            </Text>
+                        </View>
                         </TouchableOpacity>
 
 

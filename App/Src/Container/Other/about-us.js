@@ -6,14 +6,17 @@
  *   Version : v1.1
  */
 import React from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, Linking, Image, ImageBackground, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, Linking, Image, ImageBackground, ScrollView } from 'react-native';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomNavBar } from "../../Components/Header";
+import { SafeAreaView } from "react-native-safe-area-context";
 
     //handling terms and condition
     const _openURL = async (url) => {
+        console.log('url:::', url);
+        
         const supported = await Linking.canOpenURL(url); //To check if URL is supported or not.
         await Linking.openURL(url);
 
@@ -29,7 +32,9 @@ import { CustomNavBar } from "../../Components/Header";
 
 export default function AboutUs() {
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
+        // <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+                        forceInset={CONSTANTS.forceInset}>
 
             {/* custom navbar */}
             <CustomNavBar navigationEnabled={true}
