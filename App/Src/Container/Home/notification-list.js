@@ -6,8 +6,9 @@
  *   Version : v1.1
  */
 import React, { useEffect, useState } from "react";
-import { View, SafeAreaView, Text, FlatList, ActivityIndicator } from "react-native";
+import { View, Text, FlatList, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual imports
 import { Styles, COLORS } from "../../../Theme";

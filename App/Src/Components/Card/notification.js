@@ -6,7 +6,8 @@
  *   Version : v1.1
  */
 import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView,TouchableOpacity } from "react-native";
+import { View, Text,TouchableOpacity } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";

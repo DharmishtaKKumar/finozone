@@ -7,8 +7,9 @@
  */
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground, SafeAreaView, Image, FlatList, ActivityIndicator, Platform } from 'react-native';
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground, Image, FlatList, ActivityIndicator, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { check, PERMISSIONS } from 'react-native-permissions';
 import OneSignal from 'react-native-onesignal';
 import Carousel from 'react-native-reanimated-carousel';

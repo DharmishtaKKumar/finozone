@@ -7,7 +7,8 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, TextInput } from "react-native";
+import { View, Text, TouchableOpacity, TextInput } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual imports
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
