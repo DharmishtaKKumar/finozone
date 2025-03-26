@@ -18,19 +18,24 @@ import { AwsService, Service } from "../../../Service";
 
 export default memo(FileInput);
 function FileInput(props) {
-    
+
     // useState variables
     const [fileUrl, setFileUrl] = useState(props.defaultValue == null ? '' : props.defaultValue);
     const [fileName, setFileName] = useState('');
     const [fileType, setFileType] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
-    
-    const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
+
+    // const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
+    const DOC_TYPE = (props.type) == 'jpeg-png-pdf' ? ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'] : [];
 
     useEffect(() => {
         setFileUrl(props.defaultValue == null ? '' : props.defaultValue);
-        if (props.type == 'image') {
+        if (props.type == 'image/png') {
             setFileType('png');
+        } else if (props.type == 'image/jpg') {
+            setFileType('jpg');
+        } else if (props.type == 'image/jpeg') {
+            setFileType('jpeg');
         } else if (props.type == 'doc') {
             // setFileName(props.label);
             setFileName((props.defaultValue != null) && props.defaultValue.substring(props.defaultValue.lastIndexOf('/') + 1, props.defaultValue.length).split('?')[0].trim());
@@ -38,13 +43,13 @@ function FileInput(props) {
     }, [props.defaultValue]);
 
     // handling doc selection
-    const _handleUploadDoc = async() => {
+    const _handleUploadDoc = async () => {
         if (fileUrl.length != 0) {
             return false;
         }
         try {
             DocumentPicker.pick({
-              type: DOC_TYPE
+                type: DOC_TYPE
             }).then((document) => {
                 let file = {
                     name: document[0].name,
@@ -86,7 +91,7 @@ function FileInput(props) {
         try {
             setFileLoading(true);
             let response = await Service(isGet, api, params);
-            // console.log(api + ' response |', JSON.stringify(response), params);
+            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let aws_fields = response.data.upload_info.fields;
                 let aws_url = response.data.upload_info.url;
@@ -131,7 +136,8 @@ function FileInput(props) {
                 {
                     (fileUrl.length != 0) ?
                         (
-                            (fileType == 'jpeg' || fileType == 'png' || fileType == 'jpg' || fileType == 'image/jpeg' || fileType == 'image/png' || fileType == 'image/jpg') ?
+                            // (fileType == 'jpeg' || fileType == 'png' || fileType == 'jpg' || fileType == 'image/jpeg' || fileType == 'image/png' || fileType == 'image/jpg') ?
+                            (fileType == 'jpeg-png-pdf') ?
 
                                 <View style={[Styles.paddingTop8, Styles.overFlow]}>
                                     <Image source={{ uri: fileUrl }}

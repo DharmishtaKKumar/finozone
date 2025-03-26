@@ -55,7 +55,8 @@ export default function KycPersonalDetailStatus(props) {
             case 'processing':
                 setStatusImage(require('../../../Assets/images/processing-status.png'));
                 setStatusHeading('Pending');
-                setStatusText('Your KYC has been submitted to NSE and needs to approve');
+                // setStatusText('Your KYC has been submitted to NSE and needs to approve');
+                setStatusText("NSE account activation is pending")
                 setButtonName('Continue')
                 break;
         }

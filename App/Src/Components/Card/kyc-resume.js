@@ -57,7 +57,7 @@ export default function KYCResume() {
                 <PrimaryButton label={'Finish set-up'}
                     onPress={() => _resumeKYC()} />
             </View> */}
-            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
+            <TouchableOpacity style={[Styles.backgroundColorPrimary,Styles.marginTop16, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _resumeKYC()}>
                 <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>

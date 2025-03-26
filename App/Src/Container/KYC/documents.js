@@ -88,9 +88,9 @@ export default function Documents() {
             } else if (type == 2) {
                 setPanCardError('');
                 setPanCard(data);
-            // } else if (type == 3) {
-            //     setIinProofError('');
-            //     setIinProof(data);
+                // } else if (type == 3) {
+                //     setIinProofError('');
+                //     setIinProof(data);
             }
         }
     }
@@ -203,7 +203,7 @@ export default function Documents() {
                         isMandatory={true}
                         error={bankProofError}
                         defaultValue={bankProof}
-                        type={'doc'}    // image or doc
+                        type={'jpeg-png-pdf'}    // image or doc
                         title={'Upload document'}
                         isBackgroundColor={COLORS.WHITE}
                         onRemoveDoc={() => setBankProof('')}
@@ -213,7 +213,7 @@ export default function Documents() {
                         isMandatory={true}
                         error={panCardError}
                         defaultValue={panCard}
-                        type={'doc'}    // image or doc
+                        type={'jpeg-png-pdf'}    // image or doc
                         title={'Upload document'}
                         isBackgroundColor={COLORS.WHITE}
                         onRemoveDoc={() => setPanCard('')}

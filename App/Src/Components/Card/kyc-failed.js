@@ -26,7 +26,7 @@ function KycFailed(props) {
     useEffect(() => {
         viewMore == false ? setErrors(errors) : setErrors(errors.slice(0, 2));
     }, [viewMore])
-    console.log('errors:', errors);
+    // console.log('errors:', errors);
 
     // handling primary button
     const _kycFailed = () => {
@@ -122,7 +122,7 @@ function KycFailed(props) {
                 </View>
             }
 
-            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
+            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal32, Styles.paddingVertical16,Styles.marginTop16, Styles.alignSelfCenter, Styles.borderRadius16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _kycFailed()}>
                 <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
