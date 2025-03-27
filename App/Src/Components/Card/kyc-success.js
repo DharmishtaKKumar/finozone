@@ -43,7 +43,7 @@ export default function KYCSuccess(props) {
             </View>
             <View style={[Styles.paddingTop8, Styles.paddingHorizontal18, Styles.paddingBottom16]}>
                 <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorRaisinBlack, Styles.textAlignCenter]}>
-                    Your KYC application has been successfully approved by KRA. You can now start your wealth creation journey.
+                    Your KYC application has been successfully approved by NSE. You can now start your wealth creation journey.
                 </Text>
             </View>
 

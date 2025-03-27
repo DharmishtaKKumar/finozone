@@ -242,7 +242,9 @@ export default function VerifyOtpModal(props) {
                         </View>
 
                         <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16]}>
-                            An OTP has been sent to your registered mobile number.
+                            {/* An OTP has been sent to your registered mobile number. */}
+                            {/* {`${'An OTP has been sent to your registered'}` props.type =='email' ? 'dnckjdsc': 'dnckdmc'} */}
+                            {`An OTP has been sent to your ${props.type == 'email' ? 'email' : 'registered mobile number'}.`}
                         </Text>
 
                         <OtpInput label={'Enter your OTP'}

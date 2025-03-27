@@ -386,7 +386,7 @@ export default function Custom(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     type={2}

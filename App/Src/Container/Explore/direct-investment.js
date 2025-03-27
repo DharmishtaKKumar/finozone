@@ -327,7 +327,7 @@ export default function DirectInvestment(props) {
                                 }
 
                             </ScrollView>
-                            <View style={[Styles.margin16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     onPress={_handlePrimaryButton} />

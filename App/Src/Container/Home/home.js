@@ -329,7 +329,7 @@ const Home = () => {
         } else if (data.status == 4) {
             return (<KYCSuccess data={kyc} />)
         } else if (data.status == 5) {
-            console.log('invetsed ');
+            console.log('invetsed');
             // return (<KYCSuccess data={kyc} />)   // for now
             // return (<KYCResume />)
         }

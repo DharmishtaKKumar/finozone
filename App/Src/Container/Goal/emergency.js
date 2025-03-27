@@ -353,7 +353,7 @@ export default function EmergencyFund(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.marginlBottom8, Styles.marginHorizontal16, Styles.paddingTop16]}>
+                            <View style={[Styles.padding16]}>
                                 <PrimaryButton label={'Invest Now'}
                                     loading={apiLoading}
                                     type={2}
