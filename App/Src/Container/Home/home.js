@@ -20,7 +20,7 @@ import SplashScreen from 'react-native-splash-screen';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { TabHeader } from "../../Components/Header";
-import { GoalCard, KYCEsign, KYCResume, KYCSuccess, KycFailed, KycVerification } from "../../Components/Card";
+import { BasketCard, GoalCard, KYCEsign, KYCResume, KYCSuccess, KycFailed, KycVerification } from "../../Components/Card";
 import { _formatToRupees } from "../../../Helper/converter";
 import { Service } from "../../../Service";
 import { Store } from '../../../Store';
@@ -115,6 +115,17 @@ const Home = () => {
         }
     }
 
+    // handling basket navigation
+    const _handleBasketPress = async (id, screen) => {
+        let user_status = await _getProfile();
+        if (user_status.status == true) {
+            // navigation.navigate(screen, { goal_id: id });
+            navigation.navigate('basket-detail');
+        } else {
+            navigation.navigate('signIn');
+        }
+    }
+
     // handle  notification count
     const _notificationCount = async () => {
         await _getNotificationCount();
@@ -123,6 +134,11 @@ const Home = () => {
     // handle navigation to view more
     const _handleViewMore = (screen) => {
         navigation.navigate(screen);
+    }
+
+    //handle navigation to view more baskets
+    const _handleViewMoreBasket = () => {
+        navigation.navigate('basket-list');
     }
 
     // navigate to explore stack
@@ -484,6 +500,33 @@ const Home = () => {
                                         )
                                     }} />
                             </View>
+
+                            <View style={[Styles.row, Styles.spaceBetween]}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme]}>
+                                    Explore baskets
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleViewMoreBasket()}>
+                                    <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
+                                        View more
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                            <FlatList data={homeData.goal.slice(0, 3)}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                showsVerticalScrollIndicator={false}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                numColumns={3}
+                                contentContainerStyle={[Styles.marginBottom24]}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <View style={[Styles.flexOne, index % 3 != 0 ? Styles.marginLeft8 : null]}>
+                                            <BasketCard goal={item}
+                                                onPress={_handleBasketPress} />
+                                        </View>
+                                    )
+                                }} />
 
                             {/* create account card */}
                             {

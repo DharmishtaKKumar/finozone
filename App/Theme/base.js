@@ -19,6 +19,9 @@ export default StyleSheet.create({
   flexTwo: {
     flex: 2,
   },
+  flexThree: {
+    flex: 3,
+  },
   flex10: {
     flex: 0.1,
   },
@@ -345,6 +348,9 @@ export default StyleSheet.create({
   },
   backgroundColorLightBlue: {
     backgroundColor: COLOURS.LIGHT_BLUE,
+  },
+  backgroundColorLightGreyBlue:{
+    backgroundColor: COLOURS.LIGHT_GREY_BLUE
   },
   backgroundColorGreyGradient: {
     backgroundColor: COLOURS.GREY_GRADIENT,
@@ -1000,6 +1006,9 @@ export default StyleSheet.create({
     marginBottom: -(CONSTANTS.Width10)
   },
 
+  marginRightMinus4:{
+    marginRight: -(CONSTANTS.Width4)
+  },
   marginRightMinus10: {
     marginRight: -(CONSTANTS.Width10)
   },
@@ -1028,6 +1037,9 @@ export default StyleSheet.create({
   },
   marginTopMinus12: {
     marginTop: -(CONSTANTS.Width12)
+  },
+  marginTopMinus16: {
+    marginTop: -(CONSTANTS.Width16)
   },
   marginTopMinus14: {
     marginTop: -(CONSTANTS.Width14)

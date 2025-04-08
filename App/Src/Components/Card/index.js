@@ -24,5 +24,9 @@ import KycVerification from "./kyc-verification";
 import KYCEsign from "./kyc-sign";
 import KYCSuccess from "./kyc-success";
 import KYCResume from "./kyc-resume";
+import BasketCard from "./basket";
+import BasketAllocationCard from "./basket-allocation";
 
-export { FundCard, GoalCard, OrderCard, InvestmentStyle, GoalFunds, PortfolioCard, NotificationCard, KYCStepsCard, NomineeDetailCard, SIPCard, NomineeViewCard, NomineeDetail, investmentSummary, KycFailed, KycVerification, KYCEsign, KYCSuccess, KYCResume};
+export { FundCard, GoalCard, OrderCard, BasketCard, InvestmentStyle, GoalFunds, PortfolioCard, 
+    NotificationCard, KYCStepsCard, NomineeDetailCard, SIPCard, NomineeViewCard, NomineeDetail, 
+    investmentSummary, KycFailed, KycVerification, KYCEsign, KYCSuccess, KYCResume, BasketAllocationCard };

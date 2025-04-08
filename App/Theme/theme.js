@@ -23,6 +23,9 @@ export default StyleSheet.create({
     flexTwo: {
         ...BASE.flexTwo,
     },
+    flexThree: {
+        ...BASE.flexThree,
+    },
     flex10: {
         ...BASE.flex10,
     },
@@ -384,6 +387,9 @@ export default StyleSheet.create({
     },
     backgroundColorLightBlue: {
         ...BASE.backgroundColorLightBlue,
+    },
+    backgroundColorLightGreyBlue: {
+        ...BASE.backgroundColorLightGreyBlue,
     },
     backgroundColorGreyGradient: {
         ...BASE.backgroundColorGreyGradient,
@@ -1022,7 +1028,9 @@ export default StyleSheet.create({
         ...BASE.marginBottomMinus10
     },
 
-
+    marginRightMinus4: {
+        ...BASE.marginRightMinus4
+    },
     marginRightMinus10: {
         ...BASE.marginRightMinus10
     },
@@ -1053,6 +1061,9 @@ export default StyleSheet.create({
     },
     marginTopMinus12: {
         ...BASE.marginTopMinus12
+    },
+    marginTopMinus16: {
+        ...BASE.marginTopMinus16
     },
     marginTopMinus14: {
         ...BASE.marginTopMinus14

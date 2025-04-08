@@ -38,6 +38,7 @@ import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update }
 import { Store } from '../Store';
 import { Webview } from '../Src/Container/web';
 import { retry } from 'redux-saga/effects';
+import { BasketDetail, BasketList } from '../Src/Container/Basket';
 
 //icomoon icon creation
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -291,6 +292,19 @@ function SignedIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+                 <Stack.Screen name='basket-list'
+                component={BasketList}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+                 <Stack.Screen name='basket-detail'
+                component={BasketDetail}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
             {/* <Stack.Group> */}
             <Stack.Screen name='updateBank'
                 component={UpdateBank}
