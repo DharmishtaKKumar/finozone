@@ -27,18 +27,18 @@ export default function BasketList() {
 
     // useState variables
     const [loader, setLoader] = useState(true);
-    const [goalsList, setGoalsList] = useState([]);
+    const [basketsList, setBasketsList] = useState([]);
 
     useEffect(() => {
-        _getGoalList();
+        _getBasketsList();
     }, []);
 
     // handling goal press
-    const _handleBasketPress = async (id, screen) => {
+    const _handleBasketPress = async (id) => {
         let user_status = await _getProfile();
         if (user_status.status == true) {
             // navigation.navigate(screen, { goal_id: id });
-            navigation.navigate('basket-detail');
+            navigation.navigate('basket-detail', { id: id });
         } else {
             navigation.navigate('signIn');
         }
@@ -49,18 +49,19 @@ export default function BasketList() {
         navigation.navigate('home');
     }
 
-    // API - Goals list
-    const _getGoalList = async () => {
-        let api = 'goal/list';
+    // API - baskets list
+    const _getBasketsList = async () => {
+        let api = 'baskets/list';
         let isGet = true;
         let params = null;
 
         try {
             setLoader(true);
             var response = await Service(isGet, api, params);
-            // console.log('goal response???', response)
+            console.log(api, 'response |', response);
+            
             if (response.status_code == 200) {
-                setGoalsList(response.data);
+                setBasketsList(response.data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -102,7 +103,7 @@ export default function BasketList() {
                     </View>
                 ) : (
                     // goalsListDatas
-                    <FlatList data={goalsList}
+                    <FlatList data={basketsList}
                         bounces={false}
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}

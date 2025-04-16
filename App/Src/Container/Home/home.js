@@ -49,6 +49,7 @@ const Home = () => {
     const [investmentData, setInvestmentData] = useState(null);
     const [mfData, setMfData] = useState([]);
     const [amcList, setAmcList] = useState([]);
+    const [basketsList, setBasketsList] = useState([]);
     const [bannersData, setBannersData] = useState([]);
     const [bannerIndex, setBannerIndex] = useState(0);
     const [notificationCount, setNotificationCount] = useState(0);
@@ -116,11 +117,10 @@ const Home = () => {
     }
 
     // handling basket navigation
-    const _handleBasketPress = async (id, screen) => {
+    const _handleBasketPress = async (id) => {
         let user_status = await _getProfile();
         if (user_status.status == true) {
-            // navigation.navigate(screen, { goal_id: id });
-            navigation.navigate('basket-detail');
+            navigation.navigate('basket-detail', { id: id });
         } else {
             navigation.navigate('signIn');
         }
@@ -194,6 +194,7 @@ const Home = () => {
                 // setInvestmentData(response.data.investment_data);
                 // setAmcList(response.data.amc_list);
                 // setMfData(response.data.mf_categories);
+                setBasketsList(response.data?.basket || []);
                 setBannersData(response.data.banner_data)
                 setNotificationCount(response.data.notification_count);
                 setKyc(response.data.kyc);
@@ -512,7 +513,7 @@ const Home = () => {
                                     </Text>
                                 </TouchableOpacity>
                             </View>
-                            <FlatList data={homeData.goal.slice(0, 3)}
+                            <FlatList data={basketsList}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 showsVerticalScrollIndicator={false}
