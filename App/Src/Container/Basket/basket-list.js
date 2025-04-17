@@ -110,10 +110,10 @@ export default function BasketList() {
                         keyboardShouldPersistTaps={'always'}
                         keyExtractor={(item, i) => `key-${i}`}
                         contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingTop8, Styles.paddingBottom16]}
-                        numColumns={3}
+                        numColumns={2}
                         renderItem={({ item, index }) => {
                             return (
-                                <View style={[Styles.flexOne, index % 3 != 0 ? Styles.marginLeft8 : null]}>
+                                <View style={[Styles.fullWidth50, index % 2 != 0 ? Styles.marginLeft8 : null]}>
                                     <BasketCard goal={item}
                                         onPress={_handleBasketPress} />
                                 </View>

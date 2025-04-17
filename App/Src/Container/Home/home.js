@@ -513,16 +513,16 @@ const Home = () => {
                                     </Text>
                                 </TouchableOpacity>
                             </View>
-                            <FlatList data={basketsList}
+                            <FlatList data={basketsList.slice(0, 2)}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 showsVerticalScrollIndicator={false}
                                 keyExtractor={(item, i) => `key-${i}`}
-                                numColumns={3}
+                                numColumns={2}
                                 contentContainerStyle={[Styles.marginBottom24]}
                                 renderItem={({ item, index }) => {
                                     return (
-                                        <View style={[Styles.flexOne, index % 3 != 0 ? Styles.marginLeft8 : null]}>
+                                        <View style={[Styles.flexOne, index % 2 != 0 ? Styles.marginLeft8 : null]}>
                                             <BasketCard goal={item}
                                                 onPress={_handleBasketPress} />
                                         </View>

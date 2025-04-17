@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { CustomNavBar } from "../../Components/Header";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import { _amountFormat, _formatToRupees } from "../../../Helper/converter";
+import { _formatToRupees } from "../../../Helper/converter";
 import { Service } from "../../../Service";
 import { LineButton, PrimaryButton } from "../../Components/Button";
 import { BasketAllocationCard } from "../../Components/Card";
@@ -38,10 +38,10 @@ export default function BasketDetail(props) {
         navigation.goBack();
     }
 
-        //navigation to fundDetails screen
-        const _handleFund = (id) => {
-            navigation.navigate('fundDetail', { can_invest: false, mf_id: id });
-        }
+    //navigation to fundDetails screen
+    const _handleFund = (id) => {
+        navigation.navigate('fundDetail', { can_invest: false, mf_id: id });
+    }
 
     //handle Invest sip button
     const _investSip = async () => {
@@ -217,9 +217,9 @@ export default function BasketDetail(props) {
 
                                             <View style={[Styles.paddingTop10, Styles.row, Styles.flelxOne]}>
                                                 <DetailData title={'Min. SIP'}
-                                                    value={`₹${_amountFormat(basketBasicData?.min_invest_sip)}`} />
+                                                    value={`₹${_formatToRupees(basketBasicData?.min_invest_sip)}`} />
                                                 <DetailData title={'Min Lumpsum'}
-                                                    value={`₹${_amountFormat(basketBasicData?.min_lumspum_invest)}`} />
+                                                    value={`₹${_formatToRupees(basketBasicData?.min_lumspum_invest)}`} />
                                                 <DetailData title={'Risk'}
                                                     value={basketBasicData?.risk} />
                                             </View>
@@ -298,19 +298,19 @@ export default function BasketDetail(props) {
                                     </Fragment>
                                 )
                             }
-
-                            <View style={[Styles.row, Styles.paddingTop24]}>
-                                <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                    <LineButton label={'Lumpsum'}
-                                        onPress={_investLumpsum} />
-                                </View>
-
-                                <View style={[Styles.flexOne]}>
-                                    <PrimaryButton label={"SIP"}
-                                        onPress={_investSip} />
-                                </View>
-                            </View>
                         </ScrollView>
+
+                        <View style={[Styles.row, Styles.marginVertical16]}>
+                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                <LineButton label={'Lumpsum'}
+                                    onPress={_investLumpsum} />
+                            </View>
+
+                            <View style={[Styles.flexOne]}>
+                                <PrimaryButton label={"SIP"}
+                                    onPress={_investSip} />
+                            </View>
+                        </View>
                     </View>
                 )
             }
