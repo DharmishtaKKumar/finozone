@@ -87,7 +87,7 @@ export default function Webview(props) {
 
     // API - api to invest in case of failure
     const _retryInvestment = async () => {
-        let api = props.route.params.from == 'goal' ? 'goal/invest' : 'mf/invest';
+        let api = props.route.params.from == 'goal' ? 'goal/invest' : props.route.params.from == 'basket' ? 'baskets/invest' : 'mf/invest';
         let is_get = false;
         let params = props.route.params.paramsData;
 

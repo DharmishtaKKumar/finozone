@@ -43,6 +43,7 @@ export default function FundInvestmentDetail(props) {
     const _handleInvestMore = () => {
         let mf_data = {
             id: data.mf_id,
+            flow: 'FUND',
             type: 'REINVEST',
             available_investments: {
                 sip_invest: true,

@@ -180,7 +180,7 @@ export default function Invest(props) {
     }, [timer]);
 
     useEffect(() => {
-        if (investFrom == 'mf') {
+        if (investFrom == 'mf' || investFrom == 'basket') {
             return;
         }
         switch (investData.investment_style_id) {
@@ -214,7 +214,7 @@ export default function Invest(props) {
     useEffect(() => {
         if (mandateStatus == true) {
             let params = {
-                type: investFrom == 'goal' ? 'Goal' : 'MF'
+                type: investFrom == 'goal' ? 'Goal' : investFrom == 'basket' ? 'Basket' : 'MF'
             }
             _sendAuthenticationOtp(params);
         }
@@ -250,6 +250,8 @@ export default function Invest(props) {
         setModalVisible(false);
         if (type == 'goal') {
             navigation.navigate('life-goals');
+        } else if (type == 'basket') {
+            navigation.popToTop();
         } else {
             navigation.navigate('explore-fund');
         }
@@ -266,7 +268,7 @@ export default function Invest(props) {
         setTimer(30);
         // _getOTP(true);
         let params = {
-            type: investFrom == 'goal' ? 'Goal' : 'MF'
+            type: investFrom == 'goal' ? 'Goal' : investFrom == 'basket' ? 'Basket' : 'MF'
         }
         let otp_response = await _sendAuthenticationOtp(params);
         if (otp_response.status == true) {
@@ -374,7 +376,7 @@ export default function Invest(props) {
     // API - to invest 
     const _investApi = async (otp) => {
         setModalLoader(true);
-        let api = investFrom == 'goal' ? 'goal/invest' : 'mf/invest';
+        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/invest' : 'mf/invest';
         let is_get = false;
         let params = {
             type: props.route.params.data.type,
@@ -397,6 +399,18 @@ export default function Invest(props) {
                 params.sip = {
                     amount: investData.sip,
                     date: Number(sipDate)
+                }
+            } else {
+                params.sip = null
+            }
+        } else if (investFrom == 'basket') {
+            params.basket_id = investData.id
+            if (investData.sip != 0) {
+                params.sip = {
+                    amount: investData.sip,
+                    date: Number(sipDate),
+                    step_sip: investData.step_sip,
+                    // tenure: investData.tenure
                 }
             } else {
                 params.sip = null
@@ -699,7 +713,7 @@ export default function Invest(props) {
                 otpModalVisible == true &&
                 <VerifyOtpModal show={otpModalVisible}
                     apiLoader={modalLoader}
-                    type={investFrom == 'goal' ? 'Goal' : 'MF'}
+                    type={investFrom == 'goal' ? 'Goal' : investFrom == 'basket' ? 'Basket' : 'MF'}
                     onClose={() => _handleCloseOtpModal(false)}
                     onResendOtp={() => _handleResendOTP()}
                     onSubmit={_investApi}

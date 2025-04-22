@@ -43,7 +43,20 @@ export default function GoalDetail(props) {
 
     // handling invest more
     const _handleInvestMore = () => {
-        navigation.navigate('invest-more-goal', { id: data.goal_id });
+        if (data.type == 'Goal') {
+            navigation.navigate('invest-more-goal', { id: data.goal_id });
+        } else {
+            let mf_data = {
+                id: data.basket_id,
+                flow: 'BASKET',
+                type: 'REINVEST',
+                available_investments: {
+                    sip_invest: true,
+                    lumpsum_invest: true,
+                }
+            };
+            navigation.navigate('direct-investment', { data: mf_data });
+        }
     }
 
     // amount converter function
@@ -76,7 +89,7 @@ export default function GoalDetail(props) {
         try {
             setScreenLoader(true);
             let response = await Service(is_get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response), params);
+            console.log(api, 'response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let { data } = response;
                 setData(data);

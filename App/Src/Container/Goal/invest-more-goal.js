@@ -256,8 +256,8 @@ export default function InvestMoreGoal(props) {
                                         labelColor={COLORS.THEME_BLACK}
                                         keyboardType={'number-pad'}
                                         maxLength={7}
-                                        returnKeyType={Platform.OS == 'android' ? 'next' : 'done'}
-                                        onSubmitEditing={() => sipRef.current.focus()}
+                                        returnKeyType={Platform.OS == 'android' ? 'done' : 'done'}
+                                        onSubmitEditing={() => lumpsumRef.current.blur()}
                                         onChangeText={(value) => {
                                             setLumpsum(value);
                                         }} />

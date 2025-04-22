@@ -50,7 +50,7 @@ export default function DirectInvestment(props) {
     const [data, setData] = useState(props.route.params?.data);
     const [screenLoading, setScreenLoading] = useState(false);
     const [apiLoading, setApiLoading] = useState(false)
-    const [fundData, setFundData] = useState({});
+    const [summaryData, setSummaryData] = useState({});
     const [sip, setSip] = useState(0);
     const [sipError, setSipError] = useState('');
     const [stepSIP, setStepSIP] = useState(6);
@@ -62,6 +62,7 @@ export default function DirectInvestment(props) {
     const [lumpsum, setLumpsum] = useState(0);
     const [lumpsumError, setLumpsumError] = useState('');
     const [mandateStatus, setMandateStatus] = useState(false);
+    const [paramsData, setParamsData] = useState(props.route.params);
 
     useEffect(() => {
         setData(props.route.params?.data);
@@ -74,7 +75,11 @@ export default function DirectInvestment(props) {
         // if (available_investments.sip_invest == false) {
         //     setActiveTab(2);
         // }
-        _getFundInvestmentSummary();
+        if (paramsData?.data?.flow === 'BASKET') {
+            _getBasketInvestmentSummary();
+        } else {
+            _getFundInvestmentSummary();
+        }
     }, []);
 
     // clearing errors
@@ -110,14 +115,14 @@ export default function DirectInvestment(props) {
     // inputs validation
     const _validateFields = () => {
 
-        let min_lumpsum = fundData.min_investments.lumpsum; 
-        let min_sip = fundData.min_investments.sip; 
+        let min_lumpsum = summaryData.min_investments.lumpsum;
+        let min_sip = summaryData.min_investments.sip;
         if (data.available_investments.sip_invest == true && activeTab == 1) {
             if (sip == 0) {
                 setSipError('SIP amount is required');
                 sipRef.current.focus();
                 return false;
-            } else if (sip < fundData.min_investments.sip) {
+            } else if (sip < summaryData.min_investments.sip) {
                 setSipError(`Minimum SIP ₹${_formatToRupees(min_sip)} required`);
                 sipRef.current.focus();
                 return false;
@@ -128,7 +133,7 @@ export default function DirectInvestment(props) {
                 setLumpsumError('Lumpsum amount is required');
                 lumpsumRef.current.focus();
                 return false;
-            } else if (lumpsum < fundData.min_investments.lumpsum) {
+            } else if (lumpsum < summaryData.min_investments.lumpsum) {
                 setLumpsumError(`Minimum Lumpsum amount of ₹${_formatToRupees(min_lumpsum)} required`);
                 lumpsumRef.current.focus();
                 return false;
@@ -143,26 +148,65 @@ export default function DirectInvestment(props) {
         let is_valid = _validateFields();
         Keyboard.dismiss();
         if (is_valid == true && (PROGRESS_DATA.status == 'INVESTED' || PROGRESS_DATA.status == 'VERIFIED' || PROGRESS_DATA.status == 'ACCOUNT_CREATED')) {
-            // _getFundInvestmentSummary();
-            // setModalVisible(true);
-            console.log('primatry ::', fundData);
-            
             let data = {
-                id: fundData.id,
+                id: summaryData.id,
                 type: props.route.params.data.type,
-                name: fundData.name,
+                name: summaryData.name,
                 lumpsum: { amount: lumpsum },
                 sip: { amount: sip, step_sip: stepSIP },
                 // lumpsum: activeTab == 1 ? null : { amount: lumpsum },
                 // sip: activeTab == 1 ? { amount: sip, step_sip: stepSIP } : null,
-                sip_dates: fundData.sip_dates,
-                mandate_status: fundData.mandate_status,
+                sip_dates: summaryData.sip_dates,
+                mandate_status: summaryData.mandate_status,
             };
             navigation.navigate('invest', {
-                from: 'mf',
+                from: props.route.params?.data?.flow == 'BASKET' ? 'basket' : 'mf',
                 data: data,
                 // mandate_status: mandateStatus
             });
+        }
+    }
+
+    // API - get basket investment summary
+    const _getBasketInvestmentSummary = async () => {
+        let api = 'baskets/summary';
+        let is_get = false;
+        let params = {
+            basket_id: paramsData?.data?.id,
+        };
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |summary', response, params);
+            if (response.status_code == 200) {
+                let { data } = response;
+
+                let sip_dates_format = [];
+                if (data.sip_dates != null) {
+                    let sip_dates = data.sip_dates.split(',');
+                    sip_dates_format = sip_dates.map((item) => Number(item));
+                }
+
+                let mf_data = {
+                    id: props.route.params.data.id,
+                    name: data?.basket,
+                    type: props.route.params.data.type,
+                    image: data.image,
+                    nav: null,
+                    sip_dates: sip_dates_format,
+                    min_investments: {
+                        sip: data?.min_investment?.min_invest_sip,
+                        lumpsum: data?.min_investment?.min_invest,
+                    },
+                    mandate_status: data.mandate_status,
+                };
+                setSummaryData(mf_data);
+                // setMandateStatus(data.mandate_status);
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api + 'catch error |', error);
         }
     }
 
@@ -198,7 +242,7 @@ export default function DirectInvestment(props) {
                     min_investments: data.min_investment,
                     mandate_status: data.mandate_status,
                 };
-                setFundData(mf_data);
+                setSummaryData(mf_data);
                 // setMandateStatus(data.mandate_status);
             }
             setScreenLoading(false);
@@ -242,26 +286,30 @@ export default function DirectInvestment(props) {
 
                                     {/* image and name */}
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <Image source={{ uri: fundData.image }}
+                                        <Image source={{ uri: summaryData.image }}
                                             style={[Styles.heightWidth36, Styles.marginRight8]}
                                             resizeMode='contain' />
                                         <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight20, Styles.fullWidth90]}
                                             numberOfLines={2}>
-                                            {fundData.name}
+                                            {summaryData.name}
                                         </Text>
                                     </View>
 
                                     {/* nav */}
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                        <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize14, Styles.lineHeight20]}>
-                                            NAV
-                                        </Text>
-                                        <View style={[Styles.marginLeft8]}>
-                                            <Text style={[Styles.manropeSemiBold, Styles.colorSuccessGreen, Styles.fontSize14, Styles.lineHeight20]}>
-                                                ₹{fundData.nav}
-                                            </Text>
-                                        </View>
-                                    </View>
+                                    {
+                                        (summaryData?.nav != null) && (
+                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                                <Text style={[Styles.manropeSemiBold, Styles.colorLiteGrey, Styles.fontSize14, Styles.lineHeight20]}>
+                                                    NAV
+                                                </Text>
+                                                <View style={[Styles.marginLeft8]}>
+                                                    <Text style={[Styles.manropeSemiBold, Styles.colorSuccessGreen, Styles.fontSize14, Styles.lineHeight20]}>
+                                                        ₹{summaryData.nav}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        )
+                                    }
                                 </View>
 
                                 {/*  select tab bar  */}

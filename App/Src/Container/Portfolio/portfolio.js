@@ -31,11 +31,15 @@ CATEGORIES = [
     },
     {
         id: 1,
-        name: 'Goal Level'
+        name: 'Fund Level'
     },
     {
         id: 2,
-        name: 'Fund Level'
+        name: 'Goal Level'
+    },
+    {
+        id: 3,
+        name: 'Basket Level'
     },
 ];
 
@@ -145,7 +149,7 @@ export default function Portfolio() {
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
-            is_goal: holdingsTypeId == null ? null : holdingsTypeId == 1 ? true : false
+            investment_type: holdingsTypeId
         };
 
         try {
@@ -331,7 +335,7 @@ export default function Portfolio() {
                                                         disabled={holdingsLoader}
                                                         onPress={() => _handleFilterVisible(true)}>
                                                         <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight20, Styles.colorPrimary]}>
-                                                            {holdingsTypeId == null ? 'All' : holdingsTypeId == 1 ? 'Goal' : 'Fund'}
+                                                            {holdingsTypeId == null ? 'All' : holdingsTypeId == 1 ? 'Fund' : holdingsTypeId == 2 ? 'Goal' : 'Basket'}
                                                         </Text>
                                                         <Icon name={'chevron-right'}
                                                             size={CONSTANTS.Width14}

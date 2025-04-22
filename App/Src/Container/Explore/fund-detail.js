@@ -252,6 +252,7 @@ export default function FundDetail(props) {
         if (kyc_status == 3) {  // for just testing investment 
             let data = {
                 id: mfId,
+                flow: 'FUND',
                 type: null,
                 available_investments: {
                     sip_invest: fundData.sip_available,
@@ -286,6 +287,7 @@ export default function FundDetail(props) {
         if (kyc_status == 3) {  // for investment purpose 
             let data = {
                 id: mfId,
+                flow: 'FUND',
                 type: null,
                 available_investments: {
                     sip_invest: fundData.sip_available,

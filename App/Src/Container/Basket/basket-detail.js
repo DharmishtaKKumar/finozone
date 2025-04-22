@@ -27,6 +27,8 @@ export default function BasketDetail(props) {
 
     // useState variables
     const [screenLoader, setScreenLoader] = useState(true);
+    const [SIPLoader, setSIPLoader] = useState(false);
+    const [lumpsumLoader, setLumpsumLoader] = useState(false);
     const [basketBasicData, setBasketBasicData] = useState({});
 
     useEffect(() => {
@@ -43,45 +45,38 @@ export default function BasketDetail(props) {
         navigation.navigate('fundDetail', { can_invest: false, mf_id: id });
     }
 
-    //handle Invest sip button
-    const _investSip = async () => {
-        console.log('sndckdn');
+    // API - handle Invest
+    const _handleInvestment = async (tab) => {
+        if (tab == 1) setSIPLoader(true); else setLumpsumLoader(true);
+        let user_status = await _getProfile();
 
-        //  setSipLoader(true);
-        //     let user_status = await _getProfile();
+        if (user_status.status == false) {
+            if (tab == 1) setSIPLoader(false); else setLumpsumLoader(false);
+            navigation.navigate('signIn');
+            return;
+        }
 
-        //     if (user_status.status == false) {
-        //         setSipLoader(false);
-        //         navigation.navigate('signIn');
-        //         return;
-        //     }
-
-        //     let kyc_status = await _checkKycStatus();
-        //     // if (kyc_status == 1) {
-        //     if (kyc_status == 3) {  // for just testing investment 
-        //         let data = {
-        //             id: mfId,
-        //             type: null,
-        //             available_investments: {
-        //                 sip_invest: fundData.sip_available,
-        //                 lumpsum_invest: fundData.lumpsum_available,
-        //             }
-        //         }
-        //         navigation.navigate('direct-investment', {
-        //             data: data,
-        //             activeTab: 1
-        //         });
-        //     } else if (kyc_status == 2) {
-        //         Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
-        //     } else if (kyc_status == 1) {
-        //         navigation.navigate('personalDetail');
-        //     }
-        //     setSipLoader(false);
-    }
-
-    //handle invest in lumpsum
-    const _investLumpsum = async () => {
-
+        let kyc_status = await _checkKycStatus();
+        if (kyc_status == 3) {
+            let data = {
+                id: props.route.params.id,
+                flow: 'BASKET',
+                type: null,
+                available_investments: {
+                    sip_invest: true,
+                    lumpsum_invest: true,
+                }
+            }
+            navigation.navigate('direct-investment', {
+                data: data,
+                activeTab: tab
+            });
+        } else if (kyc_status == 2) {
+            Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
+        } else if (kyc_status == 1) {
+            navigation.navigate('personalDetail');
+        }
+        if (tab == 1) setSIPLoader(false); else setLumpsumLoader(false);
     }
 
     // API - basket details
@@ -303,12 +298,14 @@ export default function BasketDetail(props) {
                         <View style={[Styles.row, Styles.marginVertical16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <LineButton label={'Lumpsum'}
-                                    onPress={_investLumpsum} />
+                                    loading={lumpsumLoader}
+                                    onPress={() => _handleInvestment(2)} />
                             </View>
 
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton label={"SIP"}
-                                    onPress={_investSip} />
+                                    loading={SIPLoader}
+                                    onPress={() => _handleInvestment(1)} />
                             </View>
                         </View>
                     </View>

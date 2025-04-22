@@ -35,7 +35,8 @@ function PortfolioCard(props) {
             navigation.navigate('invest-more-goal', { id: data.goal_id });
         } else {
             let mf_data = {
-                id: data.mf_id,
+                id: data.type == 'Basket' ? data.basket_id : data.mf_id,
+                flow: data.type == 'Basket' ? 'BASKET' : 'FUND',
                 type: 'REINVEST',
                 available_investments: {
                     sip_invest: true,
@@ -56,7 +57,7 @@ function PortfolioCard(props) {
 
     // handling detail screen navigation
     const _handleDetail = () => {
-        if (data.type == 'Goal' && data.current_amount != 0) {
+        if ((data.type == 'Goal' && data.current_amount != 0) || (data.type == 'Basket' && data.current_amount != 0)) {
             navigation.navigate('goalDetail', { id: data.goal_id });
         } else if (data.type == 'Fund' && data.current_amount != 0) {
             navigation.navigate('fundInvestmentDetail', { id: data.mf_id });
@@ -141,8 +142,8 @@ function PortfolioCard(props) {
                     activeOpacity={CONSTANTS.activeOpacity}
                     // disabled= {true}
                     onPress={() => _handleRedeem()}
-                    // disabled={data.current_amount <= 0}
-                    >
+                // disabled={data.current_amount <= 0}
+                >
                     <Text style={[Styles.manropeBold, Styles.colorButton, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}>
                         Redeem
                     </Text>
