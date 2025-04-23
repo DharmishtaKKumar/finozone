@@ -79,7 +79,7 @@ export default function Webview(props) {
         if (orderStatus == 1) {
             setOrderStatusModalVisible(false);
             navigation.popToTop();
-            navigation.navigate('orders', { fund_tab: props.route.params.from == 'goal' ? false : true });
+            navigation.navigate('orders', { fund_tab: (props.route.params.from == 'goal' || props.route.params.from == 'basket') ? false : true });
         } else if (orderStatus == 2) {                      // => if payment fails and retries, calling invest api again
             _retryInvestment();                             //    replacing the url
         }

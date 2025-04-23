@@ -21,7 +21,7 @@ import { ListEmptyComponent } from "../../Components/ListEmptyComponent";
 const TABS_DATA = [
     {
         id: 1,
-        name: 'Goal level',
+        name: 'Goal/Basket level',
         disabled: false,
     },
     {

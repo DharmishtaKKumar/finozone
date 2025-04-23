@@ -211,14 +211,14 @@ export default function Invest(props) {
         _setAfterDate();
     }, [sipDate]);
 
-    useEffect(() => {
-        if (mandateStatus == true) {
-            let params = {
-                type: investFrom == 'goal' ? 'Goal' : investFrom == 'basket' ? 'Basket' : 'MF'
-            }
-            _sendAuthenticationOtp(params);
-        }
-    }, [mandateStatus]);
+    // useEffect(() => {
+    //     if (mandateStatus == true) {
+    //         let params = {
+    //             type: investFrom == 'goal' ? 'Goal' : investFrom == 'basket' ? 'Basket' : 'MF'
+    //         }
+    //         _sendAuthenticationOtp(params);
+    //     }
+    // }, [mandateStatus]);
 
     // clearing otp error
     useEffect(() => {

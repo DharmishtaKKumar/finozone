@@ -204,13 +204,17 @@ function OrderCard(props) {
                         value={investmentData.amount_text} />
                 </View>
             </View>
-            <View style={[Styles.rowCenter, Styles.marginBottom16, Styles.spaceBetween]}>
-          
-                <View>
-                    <CardItem label={'Folio No'}
-                        value={investmentData.folio_number != null ? investmentData.folio_number : '-'} />
-                </View>
-            </View>
+
+            {
+                (props.type == 2) && (
+                    <View style={[Styles.rowCenter, Styles.marginBottom16, Styles.spaceBetween]}>
+                        <View>
+                            <CardItem label={'Folio No'}
+                                value={investmentData.folio_number != null ? investmentData.folio_number : '-'} />
+                        </View>
+                    </View>
+                )
+            }
 
             {
                 props.type == 2 && (

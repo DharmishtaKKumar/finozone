@@ -108,7 +108,7 @@ export default function BasketDetail(props) {
 
     const DetailData = (props) => {
         return (
-            <View style={[Styles.Width90, Styles.marginRight2]}>
+            <View style={[Styles.fullWidth50, Styles.paddingTop10]}>
                 <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
                     {props.title}
                 </Text>
@@ -200,7 +200,7 @@ export default function BasketDetail(props) {
                                                                     size={CONSTANTS.Width20}
                                                                     style={[Styles.paddingRight4]}
                                                                     color={COLORS.SUCCESS_GREEN} />
-                                                                <Text style={[Styles.manropeMedium, Styles.colorBlackTheme, Styles.fontSize12, Styles.lineHeight18]}>
+                                                                <Text style={[Styles.manropeMedium, Styles.colorBlackTheme, Styles.fontSize12, Styles.lineHeight18, Styles.flexOne]}>
                                                                     {item}
                                                                 </Text>
                                                             </View>
@@ -210,15 +210,13 @@ export default function BasketDetail(props) {
 
                                             <View style={[Styles.width270, Styles.height2, Styles.backgroundColorLightGreyBlue]} />
 
-                                            <View style={[Styles.paddingTop10, Styles.row, Styles.flelxOne]}>
+                                            <View style={[Styles.row, Styles.flexWrap]}>
                                                 <DetailData title={'Min. SIP'}
                                                     value={`₹${_formatToRupees(basketBasicData?.min_invest_sip)}`} />
                                                 <DetailData title={'Min Lumpsum'}
                                                     value={`₹${_formatToRupees(basketBasicData?.min_lumspum_invest)}`} />
                                                 <DetailData title={'Risk'}
                                                     value={basketBasicData?.risk} />
-                                            </View>
-                                            <View style={[Styles.paddingTop10, Styles.row, Styles.flexlOne]}>
                                                 <DetailData title={'Ideal for'}
                                                     value={basketBasicData?.ideal_for} />
                                                 <DetailData title={'3Y Returns'}
