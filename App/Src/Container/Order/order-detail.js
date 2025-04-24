@@ -149,9 +149,9 @@ export default function OrderDetail(props) {
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.marginTop8, Styles.flexOne]}>
                             <View style={[Styles.marginRight6, Styles.alignItemsCenter]}>
-                                <Icon name={data.payment_received != null ? 'tick' : 'clock'}
+                                <Icon name={data.payment_received != '-' ? 'tick' : 'clock'}
                                     size={CONSTANTS.Width20}
-                                    color={data.payment_received != null ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
+                                    color={data.payment_received != '-' ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
                                     style={[Styles.activeZindex]} />
 
                                 {/* vertical line */}
@@ -163,7 +163,7 @@ export default function OrderDetail(props) {
                                 </Text>
                                 <View style={[Styles.marginTop2]}>
                                     <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize12, Styles.lineHeight20]}>
-                                        {data.payment_received != null ? data.payment_received : '-'}
+                                        {data.payment_received != '-' ? data.payment_received : '-'}
                                     </Text>
                                 </View>
                             </View>
@@ -171,9 +171,9 @@ export default function OrderDetail(props) {
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.flexOne]}>
                             <View style={[Styles.marginRight6, Styles.alignItemsCenter]}>
-                                <Icon name={data.payment_received != null ? 'tick' : 'clock'}
+                                <Icon name={data.payment_received != '-' ? 'tick' : 'clock'}
                                     size={CONSTANTS.Width20}
-                                    color={data.payment_received != null ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
+                                    color={data.payment_received != '-' ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
                                     style={[Styles.activeZindex]} />
 
                                 {/* vertical line */}
@@ -181,11 +181,11 @@ export default function OrderDetail(props) {
                             </View>
                             <View style={[Styles.marginTop2, Styles.marginBottom16, Styles.paddingRight16]}>
                                 <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
-                                    Order accepted by {data.amc != null && data.amc}
+                                    Order accepted by {data.amc != '-' && data.amc}
                                 </Text>
                                 <View style={[Styles.marginTop2]}>
                                     <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize12, Styles.lineHeight20]}>
-                                        {data.payment_received != null ? data.payment_received : '-'}
+                                        {data.payment_received != '-' ? data.payment_received : '-'}
                                     </Text>
                                 </View>
                             </View>
@@ -193,9 +193,9 @@ export default function OrderDetail(props) {
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart]}>
                             <View style={[Styles.marginRight6, Styles.alignItemsCenter]}>
-                                <Icon name={data.portfolio_updated != null ? 'tick' : 'clock'}
+                                <Icon name={data.portfolio_updated != '-' ? 'tick' : 'clock'}
                                     size={CONSTANTS.Width20}
-                                    color={data.portfolio_updated != null ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
+                                    color={data.portfolio_updated != '-' ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
                                     style={[Styles.activeZindex]} />
                             </View>
                             <View style={[Styles.marginTop2]}>
@@ -204,7 +204,7 @@ export default function OrderDetail(props) {
                                 </Text>
                                 <View style={[Styles.marginTop2]}>
                                     <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize12, Styles.lineHeight20]}>
-                                        {data.portfolio_updated != null ? data.portfolio_updated : '-'}
+                                        {data.portfolio_updated != '-' ? data.portfolio_updated : '-'}
                                     </Text>
                                 </View>
                             </View>

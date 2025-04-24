@@ -39,6 +39,8 @@ var service = async function(is_get, api, params, auth_token, auth) {
                 } else if (error.response.data.status_code === 401) {
                     // sign out code goes here
                     return (error.response.data);
+                } else if (error.response.data.status_code === 410) {
+                    return (error.response.data);
                 } else if (error.response.data.status_code === 422) {
                     // sign out code goes here
                     return (error.response.data);
@@ -83,6 +85,8 @@ var service = async function(is_get, api, params, auth_token, auth) {
                     return (error.response.data);
                 } else if (error.response.data.status_code === 401) {
                     // sign out code goes here
+                    return (error.response.data);
+                } else if (error.response.data.status_code === 410) {
                     return (error.response.data);
                 } else if (error.response.data.status_code === 422) {
                     // sign out code goes here
