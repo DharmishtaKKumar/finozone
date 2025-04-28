@@ -219,7 +219,7 @@ export default function BasketDetail(props) {
                                                     value={basketBasicData?.risk} />
                                                 <DetailData title={'Ideal for'}
                                                     value={basketBasicData?.ideal_for} />
-                                                <DetailData title={'3Y Returns'}
+                                                <DetailData title={basketBasicData?.returns_label}
                                                     returns={true}
                                                     value={basketBasicData?.returns_text} />
                                             </View>

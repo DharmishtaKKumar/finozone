@@ -69,17 +69,20 @@ export default function DirectInvestment(props) {
     }, [props.route.params.data]);
 
     useEffect(() => {
-        let available_investments = props.route.params.data.available_investments;
-        TABS_DATA[0].disabled = !available_investments.sip_invest;
-        TABS_DATA[1].disabled = !available_investments.lumpsum_invest;
-        // if (available_investments.sip_invest == false) {
-        //     setActiveTab(2);
-        // }
-        if (paramsData?.data?.flow === 'BASKET') {
-            _getBasketInvestmentSummary();
-        } else {
-            _getFundInvestmentSummary();
-        }
+        const unsubscribe = navigation.addListener('focus', () => {
+            let available_investments = props.route.params.data.available_investments;
+            TABS_DATA[0].disabled = !available_investments.sip_invest;
+            TABS_DATA[1].disabled = !available_investments.lumpsum_invest;
+            // if (available_investments.sip_invest == false) {
+            //     setActiveTab(2);
+            // }
+            if (paramsData?.data?.flow === 'BASKET') {
+                _getBasketInvestmentSummary();
+            } else {
+                _getFundInvestmentSummary();
+            }
+        });
+        return unsubscribe;
     }, []);
 
     // clearing errors

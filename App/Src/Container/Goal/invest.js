@@ -344,7 +344,7 @@ export default function Invest(props) {
                 setSipDatesAllowed(sip_dates_format);
 
                 if (data.sip != null && data.sip.amount > 0 && investData.mandate_status_data == false) {
-                    _getMandateCheck(true);
+                    _getMandateCheck(true, data.sip.amount);
                 } else {
                     setMandateStatus(invest_data.mandate_status_data);
                     setScreenLoading(false);
@@ -361,7 +361,7 @@ export default function Invest(props) {
         Keyboard.dismiss();
         // if (investData.sip != 0 && mandateStatus == false) {
         if (investData.mandate_status_data == false && investData.sip != 0) {
-            _getMandateCheck(true);
+            _getMandateCheck(true, investData.sip);
             return;
         } else if (otp == 0) {
             setOtpModalVisible(true);
@@ -465,11 +465,12 @@ export default function Invest(props) {
     }
 
     // API - api to check or create the mandate
-    const _getMandateCheck = async (is_create) => {
+    const _getMandateCheck = async (is_create, invest_amt) => {
         let api = 'mandate/check';
         let is_get = false;
         let params = {
-            create: is_create
+            create: is_create,
+            amount: is_create == true ? invest_amt : null
         }
 
         if (is_create == true) {
@@ -671,6 +672,18 @@ export default function Invest(props) {
                                         </View>
 
                                     </Fragment>
+                                }
+
+{
+                                    <View style={[Styles.rowCenter, Styles.padding8, Styles.backgroundColorVeryLightPink, Styles.borderRadius8, Styles.marginTop16]}>
+                                        <Icon name={'info'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.EGYPTIAN_BLUE}
+                                            style={[Styles.marginRight8]} />
+                                        <Text style={[Styles.manropeSemiBold, Styles.colorEgyptianBlue, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
+                                            {(investData.mandate_status_data == false && investData.sip != 0)? `Your mandate will be created ₹${_formatToRupees(3 * investData.sip)}`: 'Mandate is created. Please proceed with the investment'}
+                                        </Text>
+                                    </View>
                                 }
                             </ScrollView>
 
