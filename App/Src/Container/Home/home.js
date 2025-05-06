@@ -425,8 +425,8 @@ const Home = () => {
                         }
 
                         {/* goal list */}
-                        <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
+                        <View style={[Styles.flexOne, Styles.paddingHorizontal16, Styles.paddingTop24]}>
+                            {/* <View style={[Styles.row, Styles.spaceBetween]}>
                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme]}>
                                     Invest in life goals
                                 </Text>
@@ -452,7 +452,7 @@ const Home = () => {
                                                 onPress={_handleGoalPress} />
                                         </View>
                                     )
-                                }} />
+                                }} /> */}
 
                             {/* Investments */}
                             {
@@ -506,7 +506,7 @@ const Home = () => {
                                     Explore baskets
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleViewMoreBasket()}>
+                                    onPress={() => _handleViewMore('life-goals-stack')}>
                                     <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary]}>
                                         View more
                                     </Text>

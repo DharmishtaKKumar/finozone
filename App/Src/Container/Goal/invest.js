@@ -674,16 +674,18 @@ export default function Invest(props) {
                                     </Fragment>
                                 }
 
-{
-                                    <View style={[Styles.rowCenter, Styles.padding8, Styles.backgroundColorVeryLightPink, Styles.borderRadius8, Styles.marginTop16]}>
-                                        <Icon name={'info'}
-                                            size={CONSTANTS.Width24}
-                                            color={COLORS.EGYPTIAN_BLUE}
-                                            style={[Styles.marginRight8]} />
-                                        <Text style={[Styles.manropeSemiBold, Styles.colorEgyptianBlue, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
-                                            {(investData.mandate_status_data == false && investData.sip != 0)? `Your mandate will be created ₹${_formatToRupees(3 * investData.sip)}`: 'Mandate is created. Please proceed with the investment'}
-                                        </Text>
-                                    </View>
+                                {
+                                    (investData.sip != 0) && (
+                                        <View style={[Styles.rowCenter, Styles.padding8, Styles.backgroundColorVeryLightPink, Styles.borderRadius8, Styles.marginTop16]}>
+                                            <Icon name={'info'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.EGYPTIAN_BLUE}
+                                                style={[Styles.marginRight8]} />
+                                            <Text style={[Styles.manropeSemiBold, Styles.colorEgyptianBlue, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
+                                                {(investData.mandate_status_data == false) ? `Your mandate will be created ₹${_formatToRupees(3 * investData.sip)}` : 'Mandate is created. Please proceed with the investment'}
+                                            </Text>
+                                        </View>
+                                    )
                                 }
                             </ScrollView>
 

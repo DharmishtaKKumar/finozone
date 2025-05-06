@@ -202,7 +202,7 @@ function LifeGoalsStackScreen({ navigation }) {
     return (
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='life-goals'
-                component={LifeGoals}
+                component={BasketList}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

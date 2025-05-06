@@ -33,10 +33,10 @@ CATEGORIES = [
         id: 1,
         name: 'Fund Level'
     },
-    {
-        id: 2,
-        name: 'Goal Level'
-    },
+    // {
+    //     id: 2,
+    //     name: 'Goal Level'
+    // },
     {
         id: 3,
         name: 'Basket Level'

@@ -11,7 +11,7 @@ import { View, Text, Platform } from 'react-native';
 import { COLORS, CONSTANTS, Styles } from '../../Theme';
 
 const ICONS = ['home', 'life-goals', 'fund', 'portfolio'];
-const LABELS = ["Home", "Life goals", "Explore fund", "My portfolio"];
+const LABELS = ["Home", "Baskets", "Explore fund", "My portfolio"];
 
 export default function TabElement(props) {
     return (
