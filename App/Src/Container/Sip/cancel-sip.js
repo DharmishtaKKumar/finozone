@@ -109,7 +109,7 @@ export default function CancelSip(props) {
             if (response.status_code == 200) {
                 setReasonData(response.data);
             } else {
-                console.log('error');
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             // console.log('api error', error);

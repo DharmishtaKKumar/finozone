@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { CustomTextInput } from "../../Components/FormElement";
+import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { CustomNavBar } from "../../Components/Header";
 import { KYCStepsCard } from "../../Components/Card";
 import { Store } from "../../../Store";
@@ -25,6 +25,20 @@ import { _getSignupProgress, _getGeneralData } from "../../../Helper";
 import { ToastView } from "../../Components/Toast";
 import { PhoneTextInput } from "../../Components/FormElement";
 import { VerifyOtpModal } from "../../Components/Modal";
+
+
+const IS_NSE = [
+    {
+        id: 1,
+        value: 'Yes',
+        display_name: 'Yes'
+    },
+    {
+        id: 2,
+        value: 'No',
+        display_name: 'No'
+    }
+];
 
 export default function PersonalDetail() {
 
@@ -53,6 +67,8 @@ export default function PersonalDetail() {
     const [modalLoader, setModalLoader] = useState(false);
     const [emailOtp, setEmailOtp] = useState('');
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    const [isNseCreatedId, setIsNseCreatedId] =useState(IS_NSE[0].id);
+    const [isNseCreatedError, setIsNseCreatedError] = useState('');
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -86,7 +102,7 @@ export default function PersonalDetail() {
         // if pan is recorded, based on the is_kyc_complaint value steps will be assigned
         setScreenLoading(false);
     };
-    
+
     // validating all the fields
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
@@ -127,6 +143,12 @@ export default function PersonalDetail() {
             _checkPan();
         }
     };
+
+    
+    // handling user nse created 
+    const _handleNseCreation = (id) => {
+        setIsNseCreatedId(id);
+    }
 
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
@@ -254,6 +276,15 @@ export default function PersonalDetail() {
                                     onChangeText={val => {
                                         setEmail(val);
                                     }} />
+
+                                <View>
+                                    <RadioGroup data={IS_NSE}
+                                        label={'Do you already have an IIN?'}
+                                        selectedId={isNseCreatedId}
+                                        error={isNseCreatedError}
+                                        onChange={_handleNseCreation} />
+                                </View>
+
 
                                 {/* {
                                     isEmailVerified == false &&
