@@ -81,15 +81,6 @@ export default function BasketList() {
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
             <View style={[Styles.paddingHorizontal16, Styles.rowCenter, Styles.paddingTop16]}>
-                {/* <View style={[Styles.paddingRight16]}>
-                    <TouchableOpacity hitSlop={Styles.hitSlop5}
-                        activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _goBack()}>
-                        <Icon name='arrow-left'
-                            size={CONSTANTS.Width16}
-                            color={COLORS.THEME_BLACK} />
-                    </TouchableOpacity>
-                </View> */}
                 {/* tab header */}
                 <TabHeader title={'Baskets'}
                     type={1} />

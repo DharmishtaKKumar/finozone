@@ -183,6 +183,7 @@ export default function DirectInvestment(props) {
             let response = await Service(is_get, api, params);
             console.log(api, 'response |summary', response, params);
             if (response.status_code == 200) {
+             
                 let { data } = response;
 
                 let sip_dates_format = [];
@@ -328,7 +329,7 @@ export default function DirectInvestment(props) {
                                     <View style={[Styles.padding16]}>
                                         <AmountTextInput label='SIP amount'
                                             labelColor={COLORS.THEME_BLACK}
-                                            placeHolder='5,000'
+                                            placeHolder={summaryData.min_investments?.sip.toString()}
                                             value={sip}
                                             error={sipError}
                                             inputRef={sipRef}
@@ -362,7 +363,8 @@ export default function DirectInvestment(props) {
                                     <View style={[Styles.padding16]}>
                                         <AmountTextInput label='Lumpsum amount'
                                             labelColor={COLORS.THEME_BLACK}
-                                            placeHolder='5,000'
+                                            // placeHolder='5,000'
+                                            placeHolder={summaryData.min_investments.lumpsum.toString()}
                                             value={lumpsum}
                                             error={lumpsumError}
                                             inputRef={lumpsumRef}
