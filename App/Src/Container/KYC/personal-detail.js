@@ -68,7 +68,7 @@ export default function PersonalDetail() {
     const [emailOtp, setEmailOtp] = useState('');
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [isNseCreatedId, setIsNseCreatedId] =useState(IS_NSE[0].id);
-    const [isNseCreatedError, setIsNseCreatedError] = useState('');
+    // const [isNseCreatedError, setIsNseCreatedError] = useState('');
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -146,9 +146,9 @@ export default function PersonalDetail() {
 
     
     // handling user nse created 
-    const _handleNseCreation = (id) => {
-        setIsNseCreatedId(id);
-    }
+    // const _handleNseCreation = (id) => {
+    //     setIsNseCreatedId(id);
+    // }
 
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
@@ -277,13 +277,13 @@ export default function PersonalDetail() {
                                         setEmail(val);
                                     }} />
 
-                                <View>
+                                {/* <View>
                                     <RadioGroup data={IS_NSE}
                                         label={'Do you already have an IIN?'}
                                         selectedId={isNseCreatedId}
                                         error={isNseCreatedError}
                                         onChange={_handleNseCreation} />
-                                </View>
+                                </View> */}
 
 
                                 {/* {

@@ -7,14 +7,16 @@
  */
 
 import React, { useEffect, useState, memo, Fragment } from "react";
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, PermissionsAndroid } from 'react-native'
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Keyboard,Platform,PermissionsAndroid } from 'react-native'
 import { _formatToRupees } from "../../../Helper/converter";
 import DocumentPicker from 'react-native-document-picker';
+import { launchCamera, launchImageLibrary } from "react-native-image-picker";
 import Toast from 'react-native-toast-message';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { AwsService, Service } from "../../../Service";
+import FileInputOptions from "../../Components/Modal/file-input-options";
 
 export default memo(FileInput);
 function FileInput(props) {
@@ -24,6 +26,7 @@ function FileInput(props) {
     const [fileName, setFileName] = useState('');
     const [fileType, setFileType] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
+    const [selectorModalVisible, setSelectorModalVisible] = useState(false);
 
     // const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
     const DOC_TYPE = (props.type) == 'jpeg-png-pdf' ? ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'] : [];
@@ -42,8 +45,85 @@ function FileInput(props) {
         }
     }, [props.defaultValue]);
 
+    //Function to open the image selection modal
+    const _handleImageSelector = () => {
+        Keyboard.dismiss();
+        setSelectorModalVisible(true);
+    }
+
+    //Function to close the image option modal
+    const _handleImageModalClose = () => {
+        setSelectorModalVisible(false);
+    }
+    //handling the image selection
+    const _handleImageSelect = (selectedSource) => {
+        if (selectedSource == 1) {
+            console.log('camera option');
+
+            _handleCamera();
+        } else if (selectedSource == 2) {
+            _handleUploadDoc();
+        }
+    }
+
+    //handling the camera image
+    async function _handleCamera() {
+
+    if (Platform.OS === 'android') {
+        const granted = await PermissionsAndroid.request(
+            PermissionsAndroid.PERMISSIONS.CAMERA,
+            {
+                title: 'Camera Permission',
+                message: 'App needs access to your camera to take photos.',
+                buttonNeutral: 'Ask Me Later',
+                buttonNegative: 'Cancel',
+                buttonPositive: 'OK',
+            },
+        );
+
+        if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+            Toast.show({ type: 'failure', text1: 'Camera permission denied' });
+            return;
+        }
+    }
+
+        setSelectorModalVisible(false);
+        const options = {
+            mediaType: 'photo',
+            includeBase64: false,
+            saveToPhotos: true,
+            quality: 0.9,
+        };
+       
+        // if (props.fileType == 'image') {
+            launchCamera(options, (response) => {
+                console.log('launchCamera:::', response);
+
+                if (response.assets && response.assets.length > 0) {
+                    const asset = response.assets[0];
+
+                    const file = {
+                        uri: asset.uri,
+                        name: asset.fileName || 'photo.jpg',
+                        type: asset.type,
+                    };
+
+                    if (asset.fileSize > 5000000) {
+                        Toast.show({ type: 'failure', text1: 'Image should not be greater than 5MB' });
+                    } else {
+                        _uploadFile(file);
+                    }
+                }
+            });
+        // }
+
+    }
+
+
     // handling doc selection
     const _handleUploadDoc = async () => {
+        console.log('_handleUploadDoc');
+        setSelectorModalVisible(false);
         if (fileUrl.length != 0) {
             return false;
         }
@@ -186,7 +266,8 @@ function FileInput(props) {
                         :
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             disabled={fileLoading}
-                            onPress={() => _handleUploadDoc()}
+                            // onPress={() => _handleUploadDoc()}
+                            onPress={() => _handleImageSelector()}
                             style={[Styles.paddingVertical16, Styles.borderRadius8, (props.type == 'image') ? (fileUrl.length == 0 && [Styles.borderWidth1, Styles.borderColorPrimary]) : [Styles.borderWidth1, Styles.borderColorPrimary]]}>
                             {
                                 fileLoading == true ? (
@@ -293,6 +374,14 @@ function FileInput(props) {
                     </Text>
                 }
             </View>
+
+            {
+                (selectorModalVisible) &&
+                <FileInputOptions
+                    show={selectorModalVisible}
+                    onClose={_handleImageModalClose}
+                    onSelect={_handleImageSelect} />
+            }
         </Fragment>
     )
 }

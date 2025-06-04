@@ -40,6 +40,7 @@ const Home = () => {
 
     // useSelector variables
     const USER_TOKEN = useSelector((state) => state.Reducer.USER_TOKEN);
+    let SIGNUP_PROGRESS_DATA = Store.getState().Reducer?.SIGNUP_PROGRESS;
     const PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
 
     // useStates declaration
@@ -172,7 +173,12 @@ const Home = () => {
     const _handleAccountNavigation = async () => {
         let user_status = await _getProfile();
         if (user_status.status == true) {
-            navigation.navigate('personalDetail');
+            if (SIGNUP_PROGRESS_DATA?.status == 'NOMINEE_ADDED') {
+                navigation.navigate('documents');
+            } else {
+                navigation?.navigate('personalDetail');
+            }
+            // navigation.navigate('personalDetail');
         } else {
             navigation.navigate('signIn');
         }
@@ -307,6 +313,10 @@ const Home = () => {
     // INLINE COMPONENT - component to switch the kyc card
     const KycCards = (kyc_props) => {
         let data = kyc_props.data;
+        // console.log('home kyc data :::', data);
+
+        // console.log('home kyc card :::', data.status);
+
         // console.log('data:::', data);
         // let data = temp_data;  //tempt data
         // if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {

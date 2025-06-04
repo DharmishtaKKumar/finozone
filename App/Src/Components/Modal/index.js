@@ -14,6 +14,7 @@ import HoldingsFilterModal from "./holdings-filter";
 import SIPCancelModal from "./cancel-sip";
 import InvestSuccessModal from "./invest-success";
 import VerifyOtpModal from "./verify-otp-modal";
+import FileInputOptions from "./file-input-options";
 
-export { OrderStatusModal, SIPCalender, KYCStatusModal, RedeemStatusModal, HoldingsFilterModal,
+export { OrderStatusModal, SIPCalender,FileInputOptions, KYCStatusModal, RedeemStatusModal, HoldingsFilterModal,
      SIPCancelModal, InvestSuccessModal, VerifyOtpModal };

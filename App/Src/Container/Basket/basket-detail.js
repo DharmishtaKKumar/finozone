@@ -175,7 +175,7 @@ export default function BasketDetail(props) {
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
                                     <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
-                                        Focus on funds that offer strong potential returns
+                                       {basketBasicData?.content}
                                     </Text>
 
                                     <View style={[Styles.backgroundColorLightBlue, Styles.borderRadius8, Styles.marginTop12, Styles.paddingBottom8]}>
@@ -219,9 +219,9 @@ export default function BasketDetail(props) {
                                                     value={basketBasicData?.risk} />
                                                 <DetailData title={'Ideal for'}
                                                     value={basketBasicData?.ideal_for} />
-                                                <DetailData title={basketBasicData?.returns_label}
+                                                {/* <DetailData title={basketBasicData?.returns_label}
                                                     returns={true}
-                                                    value={basketBasicData?.returns_text} />
+                                                    value={basketBasicData?.returns_text} /> */}
                                             </View>
                                         </View>
                                     </View>
