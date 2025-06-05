@@ -104,7 +104,7 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log(api ,'SIGNIN', response, params);
+            console.log(api, 'SIGNIN', response, params);
 
             if (response.status_code == 200) {
                 navigation.navigate('verifyOtp', {
@@ -146,7 +146,7 @@ export default function Login(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
+                <ScrollView style={[Styles.flexOne,Styles.marginBottom24]}
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
@@ -186,29 +186,29 @@ export default function Login(props) {
                     </Fragment>
                 </ScrollView>
 
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom24]}>
-                    {/* continue button  */}
-                    <PrimaryButton label='Get OTP'
-                        loading={apiLoading}
-                        type={2}
-                        onPress={_handlePrimaryButton} />
+            <View style={[Styles.paddingHorizontal16, Styles.paddingTop10, Styles.paddingBottom24]}>
+                {/* continue button  */}
+                <PrimaryButton label='Get OTP'
+                    loading={apiLoading}
+                    type={2}
+                    onPress={_handlePrimaryButton} />
 
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.justifyCenter, Styles.marginTop16]}>
-                        <View style={[Styles.row, Styles.marginRight4]}>
-                            <Text style={[Styles.colorBlackTheme, Styles.fontSize12, Styles.manropeBold, Styles.lineHeight26]}>
-                                New to MFnxt?
-                            </Text>
-                        </View>
-                        <TouchableOpacity style={[Styles.row]}
-                            onPress={() => _navigateToSignUp()}>
-                            <Text style={[Styles.colorPrimary, Styles.fontSize12, Styles.manropeBold, Styles.lineHeight26]}>
-                                Register
-                            </Text>
-                        </TouchableOpacity>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.justifyCenter, Styles.marginTop16]}>
+                    <View style={[Styles.row, Styles.marginRight4]}>
+                        <Text style={[Styles.colorBlackTheme, Styles.fontSize12, Styles.manropeBold, Styles.lineHeight26]}>
+                            New to MFnxt?
+                        </Text>
                     </View>
+                    <TouchableOpacity style={[Styles.row]}
+                        onPress={() => _navigateToSignUp()}>
+                        <Text style={[Styles.colorPrimary, Styles.fontSize12, Styles.manropeBold, Styles.lineHeight26]}>
+                            Register
+                        </Text>
+                    </TouchableOpacity>
                 </View>
-            </KeyboardAvoidingView>
+            </View>
 
+            </KeyboardAvoidingView>
             {/* toast component */}
             <ToastView />
         </SafeAreaView>

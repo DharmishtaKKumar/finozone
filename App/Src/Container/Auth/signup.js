@@ -153,7 +153,7 @@ export default function SignUp(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
+                <ScrollView style={[Styles.flexOne,Styles.marginBottom24]}
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
