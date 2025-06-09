@@ -73,6 +73,9 @@ export default function AddressDetail() {
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [minorStatus, setMinorStatus] = useState(false);
+    const [titleData, setTitleData] = useState(Store.getState().Reducer.GENERAL_DATA.title);
+    const [personsTitleId, setPersonsTitleId] = useState(null);
+    const [personsTitleIdError, setPersonTitleIdError] = useState('');
     const [taxId, setTaxId] = useState(YES_NO_DATA[1].id);
     const [taxIdError, setTaxIdError] = useState('');
     const [taxProof, setTaxProof] = useState(Store.getState().Reducer.GENERAL_DATA.individual_identity_proof);
@@ -142,6 +145,7 @@ export default function AddressDetail() {
     useEffect(() => {
         if (PROGRESS_DATA != null) {
             if (PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED' || PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' || PROGRESS_DATA.status == 'NOMINEE_ADDED' || PROGRESS_DATA.status == 'KYC_REJECTED') {
+                setPersonsTitleId(PROGRESS_DATA.title);
                 setFatherName(PROGRESS_DATA.father_name);
                 setMotherName(PROGRESS_DATA.mother_name);
                 setDateOfBirth(PROGRESS_DATA.dob);
@@ -298,6 +302,7 @@ export default function AddressDetail() {
     const _updateDetails = async () => {
         setScreenLoader(true);
         let general_data = await _getGeneralData();
+          setTitleData(Store.getState().Reducer.GENERAL_DATA.title);
         setTaxProof(Store.getState().Reducer.GENERAL_DATA.individual_identity_proof);
         setOccupationData(Store.getState().Reducer.GENERAL_DATA.occupation);
         setAnnualIncome(Store.getState().Reducer.GENERAL_DATA.annual_income);
@@ -367,6 +372,8 @@ export default function AddressDetail() {
                 setCorresCityId(id);
                 setCorresCityIdError('');
             } else if (type == 7) {
+                console.log('occupationid :::', id);
+
                 setOccupation(id);
                 setOccupationError('');
             } else if (type == 8) {
@@ -381,12 +388,21 @@ export default function AddressDetail() {
             } else if (type == 11) {
                 setTaxProofId(id);
                 setTaxProofIdError('');
+            } else if (type == 12) {
+                setPersonsTitleId(id);
+                setPersonTitleIdError('');
             }
         }
     };
 
     // validating 
     const _validateFields = () => {
+        if (personsTitleId == null) {
+            Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+            Keyboard.dismiss();
+            setPersonTitleIdError(`Customer's title is required`);
+            return false;
+        }
         if (fatherName.length == 0) {
             setFatherNameError('Father name cannot be empty');
             fatherNameRef.current.focus();
@@ -436,12 +452,12 @@ export default function AddressDetail() {
             return false;
         }
 
-        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressline1) == false) {
+        if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline1) == false) {
             setAddressline1Error('Address cannot be empty');
             addressline1Ref.current.focus();
             return false;
         }
-        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressline2) == false) {
+        if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline2) == false) {
             setAddressline2Error('Address cannot be empty');
             addressline2Ref.current.focus();
             return false;
@@ -511,12 +527,12 @@ export default function AddressDetail() {
             }
         }
         if (taxId == 1) {
-            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressline1) == false) {
+            if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(corresAddressline1) == false) {
                 setCorresAddressline1Error('Address line 1 cannot be empty');
                 corresAddressline1Ref.current.focus();
                 return false;
             }
-            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressline2) == false) {
+            if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(corresAddressline2) == false) {
                 setCorresAddressline2Error('Address line 2 cannot be empty');
                 corresAddressline2Ref.current.focus();
                 return false;
@@ -611,7 +627,7 @@ export default function AddressDetail() {
             let api = 'kyc/verify-personal-data';
             let isGet = false;
             let params = {
-                title: 62,
+                title: personsTitleId,
                 father_name: fatherName,
                 mother_name: motherName,
                 dob: dateOfBirth,
@@ -637,6 +653,8 @@ export default function AddressDetail() {
                 Keyboard.dismiss();
                 setApiLoader(true);
                 var response = await Service(isGet, api, params);
+                console.log(api, response, params);
+
                 console.log(api + ' response |', response, params);
                 if (response.status_code == 200) {
                     console.log('success');
@@ -719,12 +737,12 @@ export default function AddressDetail() {
                 setCorresCitiesLoader(true);
             }
             var response = await Service(isGet, api, params);
-            console.log('response:::', response, params);
+            // console.log('response:::', response, params);
 
             if (response.status_code == 200) {
                 let data = response.data;
                 let cities_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
-                console.log('cities_data:::', cities_data);
+                // console.log('cities_data:::', cities_data);
 
                 if (type == 1) {
                     setCities(cities_data);
@@ -785,6 +803,14 @@ export default function AddressDetail() {
                                         Personal details
                                     </Text>
                                 </View>
+
+                                <DropdownList name={'Title'}
+                                    label={'Select your title'}
+                                    error={personsTitleIdError}
+                                    isMandatory={true}
+                                    data={titleData}
+                                    selectedId={personsTitleId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 12)} />
 
                                 <CustomTextInput label="Father's full name"
                                     value={fatherName}
