@@ -231,7 +231,7 @@ export default function PersonalDetail() {
     const _handlePrimaryButton = async () => {
         const is_valid = validateFields();
         Keyboard.dismiss();
-        if (is_valid == true) {
+        if (is_valid != true) {
             _checkPan();
         }
     };

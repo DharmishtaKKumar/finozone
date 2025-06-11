@@ -711,7 +711,7 @@ export default function AddressDetail() {
                 console.log(api, response, params);
 
                 console.log(api + ' response |', response, params);
-                if (response.status_code == 200) {
+                if (response.status_code != 200) {
                     console.log('success');
 
                     await _getSignupProgress();

@@ -58,9 +58,13 @@ const EMPTY_NOMINEE = [
         guardian_addressline1: null,
         nominee_addressline1: null,
         state_id: null,
+        state_name: null,
         guardian_state_id: null,
+        guardian_state_name: null,
         city_id: null,
-        guardian_state_id: null,
+        city_name: null,
+        guardian_city_id: null,
+        guardian_city_name: null,
         guardian_pincode: null,
         nominee_pincode: null,
         nominee_id: null,
@@ -167,9 +171,13 @@ export default function BankDetail() {
                     guardian_addressline1: guardianAddressline1,
                     nominee_addressline1: addressline1,
                     guardian_state_id: guardianStateId,
+                    guardian_state_name: guardianStateName,
                     state_id: stateId,
+                    state_name: stateName,
                     guardian_city_id: guardianCityId,
+                    guardian_city_name: guardianCityName,
                     city_id: cityId,
+                    city_name: cityName,
                     guardian_pincode: guardianPincode,
                     pincode: pincode,
                     guardian_pan: panNumber,
@@ -292,10 +300,6 @@ export default function BankDetail() {
     // handling primary button and nominee validations
     const _handlePrimaryButton = () => {
 
-        // console.log('guardiancdmc', guardianCountryId);
-        // console.log('countryid ::', countryi);
-        
-        
         let is_bank_valid = _bankValidations();
         // if (is_bank_valid == true) {
         //     _saveBankDetail();
@@ -311,7 +315,6 @@ export default function BankDetail() {
         }
 
         let local_nominees = [...nomineeRef.current];
-        console.log('local_nominees :::', local_nominees);
 
         setNomineeErrors([]);
         let nominee_validation = [];
@@ -322,6 +325,7 @@ export default function BankDetail() {
             const email_regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
             const pincode_regex = /^[1-9][0-9]{5}$/;
             nominee_errors = {};
+
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
             } else if (/^[a-zA-Z ]+$/.test(local_nominees[i]['name']) == false) {
@@ -367,8 +371,15 @@ export default function BankDetail() {
                 } else if (local_nominees[i]['guardianstateid'] == null) {
                     nominee_errors = { 'guardianstateid': 'State is required' };
                     Keyboard.dismiss();
+                } else if (local_nominees[i]['graudianstatename'] == null || local_nominees[i]['graudianstatename'].length == 0) {
+                    nominee_errors = { 'graudianstatename': 'State is required' };
+                    Keyboard.dismiss();
                 } else if (local_nominees[i]['guardiancityid'] == null) {
+                    console.log('09');
                     nominee_errors = { 'guardiancityid': 'City is required' };
+                    Keyboard.dismiss();
+                } else if (local_nominees[i]['guardiancityname'].length == 0 || local_nominees[i]['guardiancityname'] == null) {
+                    nominee_errors = { 'guardiancityname': 'City is required' };
                     Keyboard.dismiss();
                 } else if (local_nominees[i]['guardianpincode'].length == 0) {
                     nominee_errors = { 'guardianpincode': 'Please enter your pincode' };
@@ -381,13 +392,14 @@ export default function BankDetail() {
                     Keyboard.dismiss();
                 } else if (local_nominees[i]['documentname'].length == 0) {
                     nominee_errors = { 'documentname': 'Please enter a document number' };
-                } else if (local_nominees[i]['phonenumber'] == null) {
+                } else if (local_nominees[i]['phonenumber'].length == 0) {
                     nominee_errors = { 'phonenumber': 'Please enter your phone number' };
                 } else if (local_nominees[i]['phonenumber'].length != 10) {
                     nominee_errors = { 'phonenumber': 'Please enter a valid phone number' };
                 } else if (!phone_regex.test(local_nominees[i]['phonenumber'])) {
                     nominee_errors = { 'phonenumber': 'Given phone number is invalid' };
-                } else if (local_nominees[i]['emailid'] == null) {
+                } else if (local_nominees[i]['emailid'].length == 0) {
+                    console.log('786786');
                     nominee_errors = { 'emailid': 'Please enter your Email Id' };
                 } else if (!email_regex.test(local_nominees[i]['emailid'])) {
                     nominee_errors = { 'emailid': 'Please enter a valid email id' };
@@ -399,8 +411,14 @@ export default function BankDetail() {
                 } else if (local_nominees[i]['stateid'] == null) {
                     nominee_errors = { 'stateid': 'State is required' };
                     Keyboard.dismiss();
+                } else if (local_nominees[i]['statename'] == '' || local_nominees[i]['statename'].length == 0) {
+                    nominee_errors = { 'statename': 'State is required' };
+                    Keyboard.dismiss();
                 } else if (local_nominees[i]['cityid'] == null) {
                     nominee_errors = { 'cityid': 'City is required' };
+                    Keyboard.dismiss();
+                } else if (local_nominees[i]['cityname'] == '' || local_nominees[i]['cityname'].length == 0) {
+                    nominee_errors = { 'cityname': 'City is required' };
                     Keyboard.dismiss();
                 } else if (local_nominees[i]['nomineepincode'].length == 0) {
                     nominee_errors = { 'nomineepincode': 'Please enter your pincode' };

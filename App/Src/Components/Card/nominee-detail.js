@@ -41,11 +41,9 @@ function NomineeDetailCard(props) {
     const pincodeRef = useRef();
     const guardianPincodeRef = useRef();
 
-
     // useState variables
     const [maxDate, setMaxDate] = useState('');
-    const [relationData, setRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.kyc_relationship);
-    const [minorRelationData, setMinorRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.nominee_minor_relation);
+    const [generalData, setGeneralData] = useState([props.general_data]);
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
     const [relationId, setRelationId] = useState(null);
@@ -73,9 +71,11 @@ function NomineeDetailCard(props) {
     const [addressline1Error, setAddressline1Error] = useState('');
     const [stateId, setStateId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
     const [stateName, setStateName] = useState('');
+    const [stateNameError, setStateNameError] = useState('');
     const [stateIdError, setStateIdError] = useState('');
     const [cityId, setCityId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
     const [cityName, setCityName] = useState('');
+    const [cityNameError, setCityNameError] = useState('');
     const [cityIdError, setCityIdError] = useState('');
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
@@ -93,11 +93,13 @@ function NomineeDetailCard(props) {
     const [guardianAddressline1, setGuardianAddressline1] = useState('');
     const [guardianAddressline1Error, setGuardianAddressline1Error] = useState('');
     const [guardianStateId, setGuardianStateId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
-    const [guardianStateName, setGuardianStateName] = useState('');
     const [guardianStateIdError, setGuardianStateIdError] = useState('');
+    const [guardianStateName, setGuardianStateName] = useState('');
+    const [guardianStateNameError, setGuardianStateNameError] = useState('');
     const [guardianCityId, setGuardianCityId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
-    const [guardianCityName, setGuardianCityName] = useState('');
     const [guardianCityIdError, setGuardianCityIdError] = useState('');
+    const [guardianCityName, setGuardianCityName] = useState('');
+    const [guardianCityNameError, setGuardianCityNameError] = useState('');
     const [guardianPincode, setGuardianPincode] = useState('');
     const [guardianPincodeError, setGuardianPincodeError] = useState('');
     const [allocationMismatch, setAllocationMismatch] = useState(props.isAllocationMismatched);
@@ -124,7 +126,7 @@ function NomineeDetailCard(props) {
         setDateOfBirth(data.dateofbirth != null ? data.dateofbirth : '');
         setIsMinor(data.guardianrelationid != null ? true : false);
         setDocumentId(data?.documentid ? data.documentid : null);
-        setDocumentName(data.documentname ? data.documentname : '');
+        setDocumentName(data?.documentname ? data?.documentname : '');
         setGuardianDocumentId(data.guardiandocumentid ? data.guardiandocumentid : null);
         setGuardianDocumentName(data?.guardiandocumentname ? data.guardiandocumentname : '');
         setPhone(data?.phonenumber ? data.phonenumber : '');
@@ -136,10 +138,14 @@ function NomineeDetailCard(props) {
         setAddressline1(data?.addressline ? data.addressline : '');
         setGuardianAddressline1(data?.guardianaddressline ? data.guardianaddressline : '');
         setStateId(data?.stateid ? data.stateid : null);
+        setStateName(data?.statename ? data.statename : '');
         setGuardianStateId(data?.guardianstateid ? data.guardianstateid : null);
+        setGuardianStateName(data?.guardianstatename ? data.guardianstatename : '');
         setCityId(data?.cityid ? data.cityid : null);
+        setCityName(data?.cityname ? data.cityname : '');
         setGuardianCityId(data.guardiancityid ? data.guardiancityid : null);
-        setPincode(data?.pincode ? data.pincode : '');
+        setGuardianCityName(data.guardiancityname ? data.guardiancityname : '');
+        setPincode(data?.nomineepincode ? data.nomineepincode : '');
         setGuardianPincode(data?.guardianpincode ? data.guardianpincode : '');
         setGuardianName(data.guardianname != null ? data.guardianname : '');
         setGuardianRelationId(data.guardianrelationid && data.guardianrelationid);
@@ -155,10 +161,10 @@ function NomineeDetailCard(props) {
 
     // cities list
     useEffect(() => {
-        if (stateId != null && countryId == 12) {
+        if ((stateId != null && countryId == 12)|| (guardianStateId !=null && countryId == 12)) {
             _getCityList(1);
         }
-    }, [stateId]);
+    }, [stateId,guardianStateId]);
 
     // clearing inputs errors and updating the value to parent component
     useEffect(() => {
@@ -267,9 +273,19 @@ function NomineeDetailCard(props) {
     }, [stateId]);
 
     useEffect(() => {
+        setStateNameError('');
+        _updateNominee();
+    }, [stateName]);
+
+    useEffect(() => {
         setGuardianStateIdError('');
         _updateNominee();
     }, [guardianStateId]);
+
+    useEffect(() => {
+        setGuardianStateNameError('');
+        _updateNominee();
+    }, [guardianStateName]);
 
     useEffect(() => {
         setCityIdError('');
@@ -280,6 +296,11 @@ function NomineeDetailCard(props) {
         setGuardianCityIdError('');
         _updateNominee();
     }, [guardianCityId]);
+
+    useEffect(() => {
+        setGuardianCityNameError('');
+        _updateNominee();
+    }, [guardianCityName]);
 
     useEffect(() => {
         setGuardianPincodeError('');
@@ -322,21 +343,25 @@ function NomineeDetailCard(props) {
             setAllocationError('');
             setDateOfBirthError('');
             setDocumentIdError('');
+            setDocumentNameError('');
+            setGuardianDocumentIdError('');
             setPhoneError('');
             setGuardianPhoneError('');
             setGuardianEmailError('');
             setEmailError('');
             setGuardianCountryIdError('');
             setGuardianDocumentNameError('');
-            setDocumentNameError('');
             setCountryIdError('');
             setGuardianCountryIdError('');
             setGuardianAddressline1Error('');
             setAddressline1Error('');
             setStateIdError('');
+            setStateNameError('');
             setGuardianStateIdError('');
+            setGuardianStateNameError('');
             setCityIdError('');
             setGuardianCityIdError('');
+            setGuardianCityNameError('');
             setPincodeError('');
             setGuardianPincodeError('');
             setGuardianNameError('');
@@ -380,23 +405,28 @@ function NomineeDetailCard(props) {
                     setGuardianCountryIdError(nomineeErrors.guardiancountryid);
                 } else if (nomineeErrors.guardianaddressline) {
                     setGuardianAddressline1Error(nomineeErrors.guardianaddressline);
+                    guardianAddressline1Ref.current.blur();
                 } else if (nomineeErrors.guardianstateid) {
                     setGuardianStateIdError(nomineeErrors.guardianstateid);
+                } else if (nomineeErrors.graudianstatename) {
+                    setGuardianStateNameError(nomineeErrors.graudianstatename);
                 } else if (nomineeErrors.guardiancityid) {
-                    setGuardianCityIdError(nomineeErrors.guardianCityId);
-                } else if (nomineeErrors.guardianPincode) {
-                    setGuardianPincodeError(nomineeErrors.guardianPincode);
+                    setGuardianCityIdError(nomineeErrors.guardiancityid);
+                } else if (nomineeErrors.guardiancityname) {
+                    setGuardianCityNameError(nomineeErrors.guardiancityname);
+                } else if (nomineeErrors.guardianpincode) {
+                    setGuardianPincodeError(nomineeErrors.guardianpincode);
                 }
             } else {
                 if (nomineeErrors.documentid) {
                     setDocumentIdError(nomineeErrors.documentid);
                 } else if (nomineeErrors.documentname) {
-                    setGuardianDocumentNameError(nomineeErrors.documentname);
-                    documentNameRef.current.focus();
+                    setDocumentNameError(nomineeErrors.documentname);
+                    documentNameRef?.current.focus();
                 } else if (nomineeErrors.phonenumber) {
                     setPhoneError(nomineeErrors.phonenumber)
-                    guardianPhone.current.blur();
-                } else if (nomineeErrors.emailid == 0) {
+                    phoneRef.current.blur();
+                } else if (nomineeErrors.emailid) {
                     setEmailError(nomineeErrors.emailid);
                     emailRef.current.blur();
                 } else if (nomineeErrors.countryid) {
@@ -405,10 +435,14 @@ function NomineeDetailCard(props) {
                     setAddressline1Error(nomineeErrors.addressline);
                 } else if (nomineeErrors.stateid) {
                     setStateIdError(nomineeErrors.stateid);
+                } else if (nomineeErrors.statename) {
+                    setStateNameError(nomineeErrors.statename);
                 } else if (nomineeErrors.cityid) {
                     setCityIdError(nomineeErrors.cityid);
-                } else if (nomineeErrors.pincode) {
-                    setPincodeError(nomineeErrors.pincode);
+                } else if (nomineeErrors.cityname) {
+                    setCityNameError(nomineeErrors.cityname);
+                } else if (nomineeErrors.nomineepincode) {
+                    setPincodeError(nomineeErrors.nomineepincode);
                 }
             }
 
@@ -423,8 +457,8 @@ function NomineeDetailCard(props) {
             allocation: allocation,
             relationId: relationId,
             documentid: documentId,
-            guardiandocumentid: guardianDocumentId,
             documentname: documentName,
+            guardiandocumentid: guardianDocumentId,
             guardiandocumentname: guardianDocumentName,
             phonenumber: phone,
             guardianphone: guardianPhone,
@@ -439,9 +473,13 @@ function NomineeDetailCard(props) {
             addressline: addressline1,
             guardianaddressline: guardianAddressline1,
             guardianstateid: guardianStateId,
+            graudianstatename: guardianStateName,
             stateid: stateId,
+            statename: stateName,
             guardiancityid: guardianCityId,
+            guardiancityname: guardianCityName,
             cityid: cityId,
+            cityname: cityName,
             guardianpincode: guardianPincode,
             nomineepincode: pincode
         }
@@ -481,10 +519,16 @@ function NomineeDetailCard(props) {
             } else if (type == 4) {
                 setGuardianCountryId(id);
                 setGuardianCountryIdError('');
+                setGuardianStateId('');
+                setGuardianStateName('');
+                setGuardianCityId('');
+                setGuardianCityName('');
             } else if (type == 5) {
                 setGuardianStateId(id);
                 setGuardianStateName(name);
                 setGuardianStateIdError('');
+                setGuardianCityId('');
+                setGuardianCityName('');
             } else if (type == 6) {
                 setGuardianCityId(id);
                 setGuardianCityName(name);
@@ -494,11 +538,16 @@ function NomineeDetailCard(props) {
                 setDocumentIdError('');
             } else if (type == 8) {
                 setCountryId(id);
-                setDocumentName(name);
                 setCountryIdError('')
+                setStateId('');
+                setStateName('');
+                setCityId('');
+                setCityName('');
             } else if (type == 9) {
                 setStateId(id);
                 setStateName(name);
+                setCityId('');
+                setCityName('');
                 setStateIdError('');
             } else if (type == 10) {
                 setCityId(id);
@@ -528,8 +577,9 @@ function NomineeDetailCard(props) {
         setGuardianAddressline1Error('');
         setStateIdError('');
         setGuardianStateIdError('');
+        setGuardianStateNameError('');
         setCityIdError('');
-        setGuardianCityId('');
+        setGuardianCityIdError('');
         setPincodeError('');
         setGuardianPincodeError('');
         setGuardianNameError('');
@@ -540,6 +590,8 @@ function NomineeDetailCard(props) {
 
     // API - api to get the cities list
     const _getCityList = async (type) => {
+        console.log('type:---',type);
+        
         let api = 'general/cities';
         let isGet = false;
         let params = { state_id: type == 1 ? stateId : null };
@@ -605,7 +657,7 @@ function NomineeDetailCard(props) {
                     label={'Choose the relation'}
                     error={relationIdError}
                     isMandatory={true}
-                    data={relationData}
+                    data={props?.general_data?.kyc_relationship}
                     selectedId={relationId}
                     onSelect={(id, status) => {
                         _handleDropdown(id, status, 1);
@@ -669,7 +721,7 @@ function NomineeDetailCard(props) {
                                 label={'Choose the relation'}
                                 error={guardianRelationIdError}
                                 isMandatory={true}
-                                data={minorRelationData}
+                                data={props?.general_data?.nominee_minor_relation}
                                 selectedId={guardianRelationId}
                                 onSelect={(id, status) => {
                                     _handleDropdown(id, status, 2);
@@ -679,7 +731,7 @@ function NomineeDetailCard(props) {
                                 label={'Choose the document'}
                                 error={guardianDocumentIdError}
                                 isMandatory={true}
-                                data={relationData}
+                                data={props?.general_data?.individual_identity_proof}
                                 selectedId={guardianDocumentId}
                                 onSelect={(id, status) => {
                                     _handleDropdown(id, status, 3);
@@ -743,7 +795,7 @@ function NomineeDetailCard(props) {
                                 label={'Choose country'}
                                 error={guardianCountryIdError}
                                 isMandatory={true}
-                                data={props.country_data}
+                                data={props?.country_data}
                                 selectedId={guardianCountryId}
                                 onSelect={(id, status) => _handleDropdown(id, status, 4)} />
 
@@ -792,7 +844,7 @@ function NomineeDetailCard(props) {
                                             <>
                                                 <CustomTextInput label='Guardian state'
                                                     value={guardianStateName}
-                                                    error={guardianCityIdError}
+                                                    error={guardianStateNameError}
                                                     inputRef={guardianStateRef}
                                                     isMandatory={true}
                                                     keyboardType={'default'}
@@ -806,7 +858,7 @@ function NomineeDetailCard(props) {
 
                                                 <CustomTextInput label='Guardian city'
                                                     value={guardianCityName}
-                                                    error={guardianCityIdError}
+                                                    error={guardianCityNameError}
                                                     inputRef={guardianCityRef}
                                                     isMandatory={true}
                                                     keyboardType={'default'}
@@ -842,7 +894,7 @@ function NomineeDetailCard(props) {
                                 label={'Choose the document'}
                                 error={documentIdError}
                                 isMandatory={true}
-                                data={relationData}
+                                data={props?.general_data?.individual_identity_proof}
                                 selectedId={documentId}
                                 onSelect={(id, status) => {
                                     _handleDropdown(id, status, 7);
@@ -913,7 +965,6 @@ function NomineeDetailCard(props) {
                                         }} />
                                     {
                                         (countryId == 12) ?
-
                                             <>
                                                 <DropdownList name={'State'}
                                                     label={'Select state'}
@@ -931,7 +982,7 @@ function NomineeDetailCard(props) {
                                                     disabled={stateId == null || cityData.length == 0}
                                                     data={cityData}
                                                     type={1}
-                                                    selectedId={{ 'id': cityId, name: city }}
+                                                    selectedId={{ 'id': cityId, name: cityName }}
                                                     onSelect={(id, status, name) => _handleDropdown(id, status, 10, name)} />
                                             </>
 
@@ -939,7 +990,7 @@ function NomineeDetailCard(props) {
                                             <>
                                                 <CustomTextInput label='State'
                                                     value={stateName}
-                                                    error={stateIdError}
+                                                    error={stateNameError}
                                                     inputRef={stateRef}
                                                     isMandatory={true}
                                                     keyboardType={'default'}
