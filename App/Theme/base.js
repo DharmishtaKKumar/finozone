@@ -818,6 +818,9 @@ export default StyleSheet.create({
   colorGunSmokeGrey: {
     color: COLOURS.GUN_SMOKE_GREY,
   },
+  colorBlackishLight: {
+    color: COLOURS.BLACKISH_LIGHT,
+  },
   colorSecondaryGrey: {
     color: COLOURS.SECONDARY_GREY,
   },

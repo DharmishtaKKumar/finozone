@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
+import { CustomDatePicker, CustomTextInput, DropdownList, RadioGroup } from "../../Components/FormElement";
 import { CustomNavBar } from "../../Components/Header";
 import { KYCStepsCard } from "../../Components/Card";
 import { Store } from "../../../Store";
@@ -40,6 +40,24 @@ const IS_NSE = [
     }
 ];
 
+const GENDER_DATA = [
+    {
+        id: 1,
+        value: 'Male',
+        display_name: 'Male'
+    },
+    {
+        id: 2,
+        value: 'Female',
+        display_name: 'Female'
+    },
+    {
+        id: 3,
+        value: 'Other',
+        display_name: 'Other'
+    }
+];
+
 export default function PersonalDetail() {
 
     // navigation declarations
@@ -48,17 +66,30 @@ export default function PersonalDetail() {
     const USER_DETAIL = Store.getState().Reducer.USER_DATA;
 
     // reference declarations
+    const userNameRef = useRef();
     const panRef = useRef();
     const emailRef = useRef();
     const phoneRef = useRef();
+    const dateOfBirthRef = useRef();
 
     // useState declarations
     const [apiLoading, setApiLoading] = useState(false);
     const [screenLoading, setScreenLoading] = useState(true);
     const [isKycCompleted, setIsKycCompleted] = useState(null);
     const [isInitialStep, setIsInitialStep] = useState(false);
+    const [titleData, setTitleData] = useState(Store.getState().Reducer.GENERAL_DATA.title);
+    const [personsTitleId, setPersonsTitleId] = useState(null);
+    const [personsTitleIdError, setPersonTitleIdError] = useState('');
+    const [userName, setUserName] = useState('');
+    const [userNameError, setUserNameError] = useState('');
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [minorStatus, setMinorStatus] = useState(false);
+    const [maxDate, setMaxDate] = useState('');
+    const [genderId, setGenderId] = useState(GENDER_DATA[0].id);
+    const [genderIdError, setGenderIdError] = useState('');
     const [phone, setPhone] = useState(USER_DETAIL.phone.number ? USER_DETAIL.phone.number : '');
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
@@ -67,7 +98,7 @@ export default function PersonalDetail() {
     const [modalLoader, setModalLoader] = useState(false);
     const [emailOtp, setEmailOtp] = useState('');
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-    const [isNseCreatedId, setIsNseCreatedId] =useState(IS_NSE[0].id);
+    const [isNseCreatedId, setIsNseCreatedId] = useState(IS_NSE[0].id);
     // const [isNseCreatedError, setIsNseCreatedError] = useState('');
 
     useEffect(() => {
@@ -78,6 +109,10 @@ export default function PersonalDetail() {
     }, [navigation]);
 
     useEffect(() => {
+        setUserNameError('');
+    }, [userName]);
+
+    useEffect(() => {
         setPanNumberError('');
     }, [panNumber]);
 
@@ -85,9 +120,34 @@ export default function PersonalDetail() {
         setEmailError('');
     }, [email]);
 
+    //Function to handle the dropdown events
+    const _handleDropdowns = (id, status, type, name) => {
+        if (type == 1) {
+            setPersonsTitleId(id);
+            setPersonTitleIdError('');
+        }
+    }
+
+    // confirmation of date
+    const _handleUpdateDOB = (type, data) => {
+        setDateOfBirthError('');
+        setDateOfBirth(data.string);
+
+        let age = _getAge(data.date);  // checking minor status
+        if (age < 18) {
+            setMinorStatus(true)
+        } else {
+            setMinorStatus(false);
+        }
+    }
+
+
     // updating signup progress details
     const _updateDetails = async () => {
         // setScreenLoading(false);
+
+        let general_data = await _getGeneralData();
+        setTitleData(Store.getState().Reducer.GENERAL_DATA.title);
 
         await _getSignupProgress();
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
@@ -107,6 +167,22 @@ export default function PersonalDetail() {
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         let phone_regex = /^[6-9]\d{9}$/gi;
+        if (personsTitleId == null) {
+            Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+            Keyboard.dismiss();
+            setPersonTitleIdError(`Customer's title is required`);
+            return false;
+        }
+        if (userName.length == 0) {
+            setUserNameError('User name cannot be empty');
+            userNameRef.current.focus();
+            return false;
+        }
+        if (/^[a-zA-Z ]+$/.test(userName) == false) {
+            setUserNameError('User name cannot be empty');
+            userNameRef.current.focus();
+            return false;
+        }
         if (panNumber.length == 0) {
             setPanNumberError('PAN number is required');
             panRef.current.focus();
@@ -122,6 +198,17 @@ export default function PersonalDetail() {
             panRef.current.focus();
             return false;
         }
+        if (dateOfBirth.length == 0) {
+            setDateOfBirthError('Date of birth is required');
+            dateOfBirthRef.current.focus();
+            Keyboard.dismiss();
+            return false;
+        }
+        if (minorStatus == true) {
+            setDateOfBirthError('Age must be minimum of 18 years');
+            dateOfBirthRef.current.focus();
+            return false;
+        }
         if (email.length == 0) {
             setEmailError('Email is required');
             emailRef.current.focus();
@@ -135,6 +222,11 @@ export default function PersonalDetail() {
         return true;
     };
 
+    // handling gender methods
+    const _handleGenderButton = (id) => {
+        setGenderId(id);
+    }
+    
     // API - api to save the details entered
     const _handlePrimaryButton = async () => {
         const is_valid = validateFields();
@@ -144,7 +236,7 @@ export default function PersonalDetail() {
         }
     };
 
-    
+
     // handling user nse created 
     // const _handleNseCreation = (id) => {
     //     setIsNseCreatedId(id);
@@ -153,6 +245,7 @@ export default function PersonalDetail() {
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
     }
+
 
     // API - Api to check the kyc pan
     const _checkPan = async () => {
@@ -230,7 +323,7 @@ export default function PersonalDetail() {
                                     isKycCompleted={false} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
-                                    Verify email
+                                    Personal details
                                 </Text>
 
                                 <View style={[Styles.marginTop4, Styles.marginBottom16]}>
@@ -238,6 +331,29 @@ export default function PersonalDetail() {
                                         SEBI requires us to collect this information as part of the mandatory KYC process.
                                     </Text>
                                 </View>
+
+                                <DropdownList name={'Title'}
+                                    label={'Select your title'}
+                                    error={personsTitleIdError}
+                                    isMandatory={true}
+                                    data={titleData}
+                                    selectedId={personsTitleId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 1)} />
+
+
+                                <CustomTextInput label="Name (Must be same as the PAN)"
+                                    value={userName}
+                                    error={userNameError}
+                                    inputRef={userNameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    autoCapitalize={'words'}
+                                    placeHolder="Enter your name "
+                                    onSubmitEditing={() => userNameRef.current.blur()}
+                                    onChangeText={val => {
+                                        setUserName(val);
+                                    }} />
 
                                 {/* pan card number input */}
                                 <CustomTextInput label='PAN'
@@ -262,6 +378,24 @@ export default function PersonalDetail() {
                                     inputRef={phoneRef}
                                     onChangeStatus={false} />
 
+                                <CustomDatePicker label='Date of birth'
+                                    type={1}
+                                    value={dateOfBirth}
+                                    error={dateOfBirthError}
+                                    inputRef={dateOfBirthRef}
+                                    isMandatory={true}
+                                    editable={false}
+                                    icon={'calendar'}
+                                    placeHolder='DD-MM-YYYY'
+                                    maxDate={maxDate}
+                                    onConfirm={_handleUpdateDOB} />
+
+                                <RadioGroup data={GENDER_DATA}
+                                    label={'Gender'}
+                                    selectedId={genderId}
+                                    error={genderIdError}
+                                    onChange={_handleGenderButton} />
+
                                 {/* email Id input */}
                                 <CustomTextInput label='Email ID'
                                     value={email}
@@ -277,6 +411,12 @@ export default function PersonalDetail() {
                                         setEmail(val);
                                     }} />
 
+                                <View style={[Styles.marginTopMinus14, Styles.paddingBottom12]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.manropeRegular, Styles.colorBlackishLight]}>
+                                        We will send an OTP to the email for the verification purpose.
+                                    </Text>
+                                </View>
+
                                 {/* <View>
                                     <RadioGroup data={IS_NSE}
                                         label={'Do you already have an IIN?'}
@@ -284,7 +424,6 @@ export default function PersonalDetail() {
                                         error={isNseCreatedError}
                                         onChange={_handleNseCreation} />
                                 </View> */}
-
 
                                 {/* {
                                     isEmailVerified == false &&
