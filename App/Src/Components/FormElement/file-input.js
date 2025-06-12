@@ -59,8 +59,10 @@ function FileInput(props) {
     const _handleImageSelect = (selectedSource) => {
         if (selectedSource == 1) {
             console.log('camera option');
-
-            _handleCamera();
+            setSelectorModalVisible(false);
+            setTimeout(()=> {
+                _handleCamera();
+            }, 200)
         } else if (selectedSource == 2) {
             _handleUploadDoc();
         }

@@ -44,12 +44,12 @@ export default function BasketCard(props) {
                 numberOfLines={1}
                 ellipsizeMode='tail'>
                 {/* {basket?.returns_label} */}
-                {basket?.ideal_for}
+                Ideal for
             </Text>
             <Text style={[Styles.manropeSemiBold, Styles.colorLightBlack, Styles.fontSize12, Styles.lineHeight20, Styles.alignSelfCenter]}
                 numberOfLines={1}
                 ellipsizeMode='tail'>
-                {basket?.returns}
+                {basket?.ideal_for}
             </Text>
         </TouchableOpacity>
     )
