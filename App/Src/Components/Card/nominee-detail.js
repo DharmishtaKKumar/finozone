@@ -183,7 +183,7 @@ function NomineeDetailCard(props) {
     }, [documentId]);
 
     useEffect(() => {
-        setGuardianDocumentIdError('')
+        setGuardianCountryIdError('')
         _updateNominee();
     }, [guardianCountryId]);
 
@@ -1004,7 +1004,7 @@ function NomineeDetailCard(props) {
 
                                                 <CustomTextInput label='City'
                                                     value={cityName}
-                                                    error={cityIdError}
+                                                    error={cityNameError}
                                                     inputRef={cityRef}
                                                     isMandatory={true}
                                                     keyboardType={'default'}
