@@ -66,6 +66,7 @@ export default function DirectInvestment(props) {
 
     useEffect(() => {
         setData(props.route.params?.data);
+        console.log('props.route.params?.data', props.route.params?.data)
     }, [props.route.params.data]);
 
     useEffect(() => {

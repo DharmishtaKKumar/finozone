@@ -327,7 +327,7 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api + ' response |', JSON.stringify(response), params);
+            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let data = response.data;
                 setFundData(data);
@@ -363,7 +363,8 @@ export default function FundDetail(props) {
                 // if both sip and lumpsum investments are false then disabling the invest button
                 if (data.lumpsum_available == false) {
                     setInvestDisabled(true);
-                } else if (data.sip_available == false) {
+                }
+                if (data.sip_available == false) {
                     setSipDisable(true);
                 }
             }
