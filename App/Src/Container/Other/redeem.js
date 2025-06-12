@@ -116,7 +116,7 @@ export default function Redeem(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            // console.log(api, ' response |', response, params);
+            console.log(api, ' response |', response, params);
 
             if (response.status_code == 200) {
                 setData(response.data);
@@ -168,16 +168,16 @@ export default function Redeem(props) {
     async function _handleRedeem(otp) {
         Keyboard.dismiss();
         let is_get = false;
-        let api = redeemType == 'Goal' ? 'goal/redeem' : 'mf/redeem';
+        let api = redeemType == 'Fund' ? 'mf/redeem' : 'goal/redeem';
         let params = {
             amount: Number(redeemAmount),
             redeem_all: redeemAll,
             otp: otp
         };
-        if (redeemType == 'Goal') {
-            params.goal_id = id
-        } else {
+        if (redeemType == 'Fund') {
             params.mf_id = id;
+        } else {
+            params.goal_id = id
         }
 
         try {
@@ -349,7 +349,7 @@ export default function Redeem(props) {
                 />
             }
 
-           
+
         </SafeAreaView>
     );
 }

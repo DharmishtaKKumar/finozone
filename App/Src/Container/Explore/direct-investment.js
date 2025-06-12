@@ -329,7 +329,7 @@ export default function DirectInvestment(props) {
                                     <View style={[Styles.padding16]}>
                                         <AmountTextInput label='SIP amount'
                                             labelColor={COLORS.THEME_BLACK}
-                                            placeHolder={summaryData.min_investments?.sip.toString()}
+                                            placeHolder={summaryData?.min_investments?.sip.toString()}
                                             value={sip}
                                             error={sipError}
                                             inputRef={sipRef}
@@ -364,7 +364,7 @@ export default function DirectInvestment(props) {
                                         <AmountTextInput label='Lumpsum amount'
                                             labelColor={COLORS.THEME_BLACK}
                                             // placeHolder='5,000'
-                                            placeHolder={summaryData.min_investments.lumpsum.toString()}
+                                            placeHolder={summaryData?.min_investments?.lumpsum.toString()}
                                             value={lumpsum}
                                             error={lumpsumError}
                                             inputRef={lumpsumRef}

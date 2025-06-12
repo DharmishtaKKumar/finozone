@@ -50,8 +50,8 @@ function PortfolioCard(props) {
     // handling redeem 
     const _handleRedeem = () => {
         navigation.navigate('redeem', {
-            id: data.type == 'Goal' ? data.goal_id : data.mf_id,
-            type: data.type == 'Goal' ? 'Goal' : 'Fund'
+            id: data.type == 'Fund' ? data.mf_id : data.goal_id,
+            type: data.type == 'Fund' ? 'Fund' : 'Goal'
         });
     };
 
