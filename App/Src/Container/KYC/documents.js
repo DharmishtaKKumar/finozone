@@ -152,7 +152,9 @@ export default function Documents() {
                     setKycModalVisible(true);
                     // navigation.navigate('ipv-video', { otp: response.data.otp });
                 } else {
-                    Toast.show({ type: 'failure', text1: response.message })
+                    setTimeout(() => {
+                        Toast.show({ type: 'failure', text1: response.message });
+                    }, 0); 
                 }
                 setApiLoading(false);
             } catch (error) {
