@@ -47,6 +47,7 @@ export default function FundDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+    let SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
 
     // useStates declaration
     const [screenLoading, setScreenLoading] = useState(true);
@@ -266,7 +267,11 @@ export default function FundDetail(props) {
         } else if (kyc_status == 2) {
             Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
         } else if (kyc_status == 1) {
-            navigation.navigate('personalDetail');
+            if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+                navigation.navigate('documents');
+            } else {
+                navigation.navigate('personalDetail');
+            }
         }
         setSipLoader(false);
 
@@ -301,7 +306,11 @@ export default function FundDetail(props) {
         } else if (kyc_status == 2) {
             Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
         } else if (kyc_status == 1) {
-            navigation.navigate('personalDetail');
+            if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+                navigation.navigate('documents');
+            } else {
+                navigation.navigate('personalDetail');
+            }
         }
         setApiLoader(false);
     }
