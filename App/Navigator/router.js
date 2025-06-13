@@ -579,8 +579,10 @@ export default function App() {
     const _initializeOneSignal = () => {
         let onesignal_id = Config.ONESIGNAL_APPID;
         OneSignal.setAppId(onesignal_id);
-
-        OneSignal.promptForPushNotificationsWithUserResponse();
+        OneSignal.promptForPushNotificationsWithUserResponse(response => {
+            console.log("Prompt response:", response);
+          });
+        // OneSignal.promptForPushNotificationsWithUserResponse();
 
         OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
             let notification = notificationReceivedEvent.getNotification();
@@ -665,9 +667,7 @@ export default function App() {
             }
         }
 
-        if (Platform.OS == 'android') {
-            _initializeOneSignal();
-        }
+        _initializeOneSignal();
         _bootStrapAsync();
 
         // if (Config.ENV == 'prod') {
