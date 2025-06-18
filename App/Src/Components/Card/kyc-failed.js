@@ -31,11 +31,12 @@ function KycFailed(props) {
     // handling primary button
     const _kycFailed = () => {
         console.log('SIGNUP_PROGRESS_DATA:::', SIGNUP_PROGRESS_DATA);
-        if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
-            navigation.navigate('documents');
-        } else {
-            navigation.navigate('personalDetail');
-        }
+        // if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+        //     navigation.navigate('documents');
+        // } else {
+        //     navigation.navigate('personalDetail');
+        // }
+        navigation.navigate('personalDetail');
     }
 
     return (
@@ -122,7 +123,7 @@ function KycFailed(props) {
                 </View>
             }
 
-            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal32, Styles.paddingVertical16,Styles.marginTop16, Styles.alignSelfCenter, Styles.borderRadius16]}
+            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.marginTop16, Styles.alignSelfCenter, Styles.borderRadius16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _kycFailed()}>
                 <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>

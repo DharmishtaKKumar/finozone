@@ -173,12 +173,12 @@ const Home = () => {
     const _handleAccountNavigation = async () => {
         let user_status = await _getProfile();
         if (user_status.status == true) {
-            if (SIGNUP_PROGRESS_DATA?.status == 'NOMINEE_ADDED') {
-                navigation.navigate('documents');
-            } else {
-                navigation?.navigate('personalDetail');
-            }
-            // navigation.navigate('personalDetail');
+            // if (SIGNUP_PROGRESS_DATA?.status == 'NOMINEE_ADDED') {
+            //     navigation.navigate('documents');
+            // } else {
+            //     navigation?.navigate('personalDetail');
+            // }
+            navigation.navigate('personalDetail');
         } else {
             navigation.navigate('signIn');
         }

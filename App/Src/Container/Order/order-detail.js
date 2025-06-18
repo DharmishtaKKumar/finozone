@@ -118,21 +118,23 @@ export default function OrderDetail(props) {
                     {/* units */}
                     <CardItem label={'Units'}
                         value={data.units} />
+                </View>
 
+                <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
                     {/* transaction id */}
                     <CardItem label={'Transaction ID'}
                         value={data.transaction_id}
                         isChip={true} />
-                </View>
 
-                <View style={[Styles.rowSpaceCenter]}>
                     {/* amount */}
                     <CardItem label={'NAV'}
                         value={data.nav_value_text} />
+                </View>
 
+                <View style={[Styles.rowSpaceCenter]}>
                     {/* transaction id */}
                     <CardItem label={'Folio No'}
-                        value={data.folio_number != null ?data.folio_number: '-' } />
+                        value={data.folio_number != null ? data.folio_number : '-'} />
 
                     {/* units */}
                     <CardItem label={'Allocated Date'}

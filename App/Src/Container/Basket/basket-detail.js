@@ -77,11 +77,11 @@ export default function BasketDetail(props) {
         } else if (kyc_status == 2) {
             Toast.show({ type: 'success', text1: 'Your KYC is under verification. We will update you on the status soon.' });
         } else if (kyc_status == 1) {
-            if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
-                navigation.navigate('documents');
-            } else {
+            // if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+            //     navigation.navigate('documents');
+            // } else {
                 navigation.navigate('personalDetail');
-            }
+            // }
         }
         if (tab == 1) setSIPLoader(false); else setLumpsumLoader(false);
     }

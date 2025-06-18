@@ -24,11 +24,11 @@ export default function CustomNavBar(props) {
     // handing go back
     const _goBack = () => {
         if (props.navigationEnabled == true) {
-            if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
-                navigation.navigate('home');
-            } else {
+            // if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+            //     navigation.navigate('home');
+            // } else {
                 navigation.goBack();
-            }
+            // }
         }
     }
     

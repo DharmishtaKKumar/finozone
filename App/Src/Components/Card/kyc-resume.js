@@ -23,12 +23,13 @@ export default function KYCResume() {
 
     // handling primary button
     const _resumeKYC = () => {
-        console.log('SIGNUP_PROGRESS_DATA:::', SIGNUP_PROGRESS_DATA);     
-        if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
-            navigation.navigate('documents');
-        } else {
-            navigation.navigate('personalDetail');
-        }
+        console.log('SIGNUP_PROGRESS_DATA:::', SIGNUP_PROGRESS_DATA);
+        // if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
+        //     navigation.navigate('documents');
+        // } else {
+        //     navigation.navigate('personalDetail');
+        // }
+        navigation.navigate('personalDetail');
     }
 
     return (
@@ -57,7 +58,7 @@ export default function KYCResume() {
                 <PrimaryButton label={'Finish set-up'}
                     onPress={() => _resumeKYC()} />
             </View> */}
-            <TouchableOpacity style={[Styles.backgroundColorPrimary,Styles.marginTop16, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
+            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.marginTop16, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _resumeKYC()}>
                 <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>

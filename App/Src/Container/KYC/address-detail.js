@@ -144,8 +144,10 @@ export default function AddressDetail() {
 
     useEffect(() => {
         if (PROGRESS_DATA != null) {
+            console.log('PROGRESS_DATA:', PROGRESS_DATA);
+            
             if (PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED' || PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' || PROGRESS_DATA.status == 'NOMINEE_ADDED' || PROGRESS_DATA.status == 'KYC_REJECTED') {
-                setPersonsTitleId(PROGRESS_DATA.title);
+                setPersonsTitleId(PROGRESS_DATA.title_id);
                 setFatherName(PROGRESS_DATA.father_name);
                 setMotherName(PROGRESS_DATA.mother_name);
                 setDateOfBirth(PROGRESS_DATA.dob);
