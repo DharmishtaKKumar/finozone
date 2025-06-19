@@ -175,8 +175,11 @@ export default function GoalDetail(props) {
                                         value={summary.xirr_text} />
 
                                     {/* achieved */}
-                                    <CardItem label={'Achieved'}
-                                        value={summary.achieved} />
+                                    {
+                                        (summary.achieved) &&
+                                        <CardItem label={'Achieved'}
+                                            value={summary.achieved} />
+                                    }
 
                                     {/* monthly SIP */}
                                     {
@@ -188,9 +191,13 @@ export default function GoalDetail(props) {
                                     {/* p&l */}
                                     <CardItem label={'P&L'}
                                         value={summary.returns_amount_text}
-                                        valueStyle={[Styles.manropeBold, summary.returns_amount >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]}
+                                        valueStyle={[Styles.manropeBold, summary.returns_amount == 0 ? Styles.colorBlackTheme : summary.returns_amount > 0 ? Styles.colorSuccessGreen : Styles.colorRed]} />
+
+                                    <CardItem label={'P&L %'}
                                         secondValue={summary.returns_percentage_text}
-                                        secondValueStyle={[Styles.manropeBold, summary.returns_percentage >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]} />
+                                        secondValueStyle={[Styles.manropeBold, summary.returns_percentage == 0 ? Styles.colorBlackTheme : summary.returns_percentage > 0 ? Styles.colorSuccessGreen : Styles.colorRed]} />
+
+
                                 </View>
                             </View>
 

@@ -180,11 +180,13 @@ export default function FundInvestmentDetail(props) {
 
                                     {/* p&l */}
                                     <CardItem label={'P&L'}
-                                        type={1}
+                                        // type={1}
                                         value={summary.returns_amount_text}
-                                        valueStyle={[Styles.manropeBold, summary.returns_amount >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]}
-                                        secondValue={(summary.returns_percentage_text)}
-                                        secondValueStyle={[Styles.manropeBold, summary.returns_percentage >= 0 ? Styles.colorSuccessGreen : Styles.colorRed]} />
+                                        valueStyle={[Styles.manropeBold, summary.returns_amount == 0 ? Styles.colorBlackTheme : summary.returns_amount > 0 ? Styles.colorSuccessGreen : Styles.colorRed]} />
+                                    <CardItem label={'P&L %'}
+                                        // type={1}
+                                        value={(summary.returns_percentage_text)}
+                                        valueStyle={[Styles.manropeBold, summary.returns_percentage == 0 ? Styles.colorBlackTheme : summary.returns_percentage > 0 ? Styles.colorSuccessGreen : Styles.colorRed]} />
                                 </View>
                             </View>
 

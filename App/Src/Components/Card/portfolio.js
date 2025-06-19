@@ -117,18 +117,37 @@ function PortfolioCard(props) {
             {
                 // data.type == 'Fund'
                 true ?
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
-                            P&L
-                        </Text>
-                        <View style={[Styles.row, Styles.paddingBottom16]}>
-                            <View style={[Styles.paddingRight4]}>
-                                <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, [(data.returns_amount >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
-                                    {data.returns_amount_text}
-                                </Text>
-                            </View>
-                            <Text style={[Styles.manropeBold, Styles.fontSize12, Styles.lineHeight20, [(data.returns_percentage >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
-                                ({data.returns_percentage_text})
+                    // <View>
+                    //     <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
+                    //         P&L
+                    //     </Text>
+                    //     <View style={[Styles.row, Styles.paddingBottom16]}>
+                    //         <View style={[Styles.paddingRight4]}>
+                    //             <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, [(data.returns_amount >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
+                    //                 {data.returns_amount_text}
+                    //             </Text>
+                    //         </View>
+                    //         <Text style={[Styles.manropeBold, Styles.fontSize12, Styles.lineHeight20, [(data.returns_percentage >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
+                    //             ({data.returns_percentage_text})
+                    //         </Text>
+                    //     </View>
+                    // </View>
+                    <View style={[Styles.rowCenter, Styles.marginBottom16]}>
+                        <View style={[Styles.flexTwo]}>
+                            <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
+                                P&L
+                            </Text>
+                            <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, [(data.returns_amount == 0) ? Styles.colorBlackTheme : (data.returns_amount >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
+                                {data.returns_amount_text}
+                            </Text>
+                        </View>
+
+                        <View style={[Styles.flexTwo]}>
+                            <Text style={[Styles.manropeRegular, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20]}>
+                                P&L %
+                            </Text>
+                            <Text style={[Styles.manropeBold, Styles.fontSize12, Styles.lineHeight20, [(data.returns_percentage == 0) ? Styles.colorBlackTheme : (data.returns_percentage >= 0) ? Styles.colorSuccessGreen : Styles.colorRed]]}>
+                                {data.returns_percentage_text}
                             </Text>
                         </View>
                     </View>
@@ -158,6 +177,6 @@ function PortfolioCard(props) {
                     </Text>
                 </TouchableOpacity>
             </View>
-        </View>
+        </View >
     )
 }
