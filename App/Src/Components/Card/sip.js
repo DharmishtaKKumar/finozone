@@ -32,8 +32,10 @@ function SIPCard(props) {
 
     const _cancelSip = () => {
         // setModalVisible(true);
-        let sip_dates = data.sip_date.split(',');
-        let sip_dates_format = sip_dates.map((item) => Number(item));
+
+        console.log("data :: ", data)
+        let sip_dates = data?.sip_date?.split(',');
+        let sip_dates_format = sip_dates?.map((item) => Number(item));
 
         navigation.navigate('cancel-sip', {
             data: {
@@ -54,8 +56,8 @@ function SIPCard(props) {
     //handling edit button of sip
     const _handleEditSIP = async () => {
         setModalVisible(false);
-        let sip_dates = data.sip_date.split(',');
-        let sip_dates_format = sip_dates.map((item) => Number(item));
+        let sip_dates = data?.sip_date?.split(',');
+        let sip_dates_format = sip_dates?.map((item) => Number(item));
 
         navigation.navigate('edit-sip', {
             data: {
@@ -64,6 +66,23 @@ function SIPCard(props) {
                 amount: data.amount,
                 sip_date: data.date,
                 sip_dates: sip_dates_format
+            }
+        });
+    }
+
+    const _handleRestartSIP = () => {
+        setModalVisible(false);
+        let sip_dates = data?.sip_date?.split(',');
+        let sip_dates_format = sip_dates?.map((item) => Number(item));
+
+        navigation.navigate('edit-sip', {
+            data: {
+                id: data.sip_id,
+                name: data.name,
+                amount: data.amount,
+                sip_date: data.date,
+                sip_dates: sip_dates_format,
+                isRestart: true
             }
         });
     }
@@ -90,6 +109,8 @@ function SIPCard(props) {
         );
     }
 
+    console.log("DATA A  A  A A ", data)
+
     return (
         <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>
 
@@ -101,11 +122,11 @@ function SIPCard(props) {
             <View style={[Styles.backgroundColorGreyWhite, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.borderRadius8]}>
                 {/* current datas */}
                 {
-                    props.type == 1 &&
+                    (props.type == 1 || props.type == 3) &&
                     <View>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom8]}>
-                            <Definition label='SIP date'
-                                value={data.date} />
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom8]}>
+                            <Definition label={props.type == 3 ? 'Start date' : 'SIP date'}
+                                value={props.type == 3 ? data.created : data.date} />
 
                             <View style={[Styles.paddingTop13]}>
                                 <Icon name={'arrow-left'}
@@ -114,8 +135,8 @@ function SIPCard(props) {
                                     style={[Styles.transForm180]} />
                             </View>
 
-                            <Definition label='Next SIP date'
-                                value={data.next_sip_date} />
+                            <Definition label={props.type == 3 ? 'Cancelled on' :'Next SIP date'}
+                                value={props.type == 3 ? data.cancelled_at: data.next_sip_date} />
                         </View>
 
                         <View style={[Styles.backgroundColorSoftPeachGrey, { height: StyleSheet.hairlineWidth }]} />
@@ -171,6 +192,17 @@ function SIPCard(props) {
                             btnStyle={[Styles.marginLeft16]}
                             onPress={_handleEditSIP} />
                     }
+                </View>
+            }
+
+            {/* for cancelled  */}
+            {
+                props.type == 3 &&
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.row, Styles.justifyFlexEnd]}>
+                        <PrimaryButton type={3}
+                            label={'Restart SIP'}
+                            btnStyle={[Styles.marginLeft16]}
+                            onPress={_handleRestartSIP} />
                 </View>
             }
 

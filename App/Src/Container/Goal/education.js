@@ -53,7 +53,7 @@ export default function Education(props) {
     const [educationAgeError, setEducationAgeError] = useState('');
     const [educationAgeSlider, setEducationAgeSlider] = useState({});
     const [tenure, setTenure] = useState(null);
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [stepSIPSlider, setStepSIPSlider] = useState({});
     const [fundsList, setFundsList] = useState([]);
     const [returnsPercentage, setReturnsPercentage] = useState(null);

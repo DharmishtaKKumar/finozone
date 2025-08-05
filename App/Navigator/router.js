@@ -6,7 +6,7 @@
  */
 
 import React, { useEffect, useReducer, useMemo } from 'react';
-import { LogBox, Platform, View, StatusBar } from 'react-native';
+import { LogBox, Platform, View, StatusBar, Text, TextInput } from 'react-native';
 import { NavigationContainer, useIsFocused } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -45,6 +45,10 @@ Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
 // ignoring the logs
 LogBox.ignoreAllLogs();
+Text.defaultProps = Text.defaultProps || {};
+Text.defaultProps.allowFontScaling = false;
+TextInput.defaultProps = TextInput.defaultProps || {};
+TextInput.defaultProps.allowFontScaling = false;
 
 // authcontext declaration
 export const AuthContext = React.createContext();

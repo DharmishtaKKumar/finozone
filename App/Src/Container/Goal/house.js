@@ -48,7 +48,7 @@ export default function House(props) {
     const [tenure, setTenure] = useState(5);
     const [tenureSlider, setTenureSlider] = useState({});
     const [stepSIPSlider, setStepSIPSlider] = useState({});
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [investmentStyleId, setInvestmentStyleId] = useState(1);
     const [adminData, setAdminData] = useState({});
     const [fundsList, setFundsList] = useState([]);

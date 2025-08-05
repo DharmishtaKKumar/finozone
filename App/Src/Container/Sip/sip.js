@@ -29,7 +29,12 @@ const TABS_DATA = [
     },
     {
         id: 2,
-        name: 'Executed SIPs',
+        name: 'Executed',
+        disabled: false,
+    },
+    {
+        id: 3,
+        name: 'Cancelled',
         disabled: false,
     }
 ];
@@ -67,12 +72,12 @@ export default function Sip() {
     // API - api to get the sip list
     const _getSIPList = async () => {
         let is_get = true;
-        let api = activeTab == 1 ? 'sip/active-list' : 'sip/processed-list';
+        let api = activeTab == 1 ? 'sip/active-list' : activeTab == 2 ? 'sip/processed-list' : 'sip/cancelled-list';
 
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, null);
-            console.log(api + ' response |', JSON.stringify(response));
+            console.log(api + ' response ||||||||', JSON.stringify(response));
             if (response.status_code = 200) {
                 if (activeTab == 1) {
                     setActiveSIPs(response.data);
@@ -101,6 +106,7 @@ export default function Sip() {
             {/*  select tab bar  */}
             <CustomTab activeTab={activeTab}
                 data={TABS_DATA}
+                type= {1}
                 disabled={screenLoading}
                 onSelectTab={_handleSelectTab} />
 

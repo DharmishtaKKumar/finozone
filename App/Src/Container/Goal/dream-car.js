@@ -50,7 +50,7 @@ export default function DreamCar(props) {
     const [tenureSlider, setTenureSlider] = useState({});
     const [stepSIPSlider, setStepSIPSlider] = useState({});
     const [tenure, setTenure] = useState(5);
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [fundsList, setFundsList] = useState([]);
     const [returnsPercentage, setReturnsPercentage] = useState(null);
     const [fdReturnsPercentage, setFdReturnsPercentage] = useState(null);

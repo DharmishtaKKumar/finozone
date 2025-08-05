@@ -59,17 +59,17 @@ export default function EditSip(props) {
 
     // resend timer
     useEffect(() => {
-        if (timer > 0) {
+        if (timer > 0 && props.route.params?.data?.isRestart !== true) {
             setTimeout(() => setTimer(timer - 1), 1000);
         }
     }, [timer]);
 
     // retaining the data in the forms
     useEffect(() => {
-        setEditData(props.route.params.data);
-        setSip(props.route.params.data.amount);
-        setSipDate(props.route.params.data.sip_date);
-        setSipDatesAllowed(props.route.params.data.sip_dates);
+        setEditData(props.route.params?.data);
+        setSip(props.route.params.data?.amount);
+        setSipDate(props.route.params.data?.sip_date);
+        setSipDatesAllowed(props.route.params.data?.sip_dates);
     }, [props.route.params.data]);
 
     useEffect(() => {
@@ -194,7 +194,7 @@ export default function EditSip(props) {
             sip_id: editData.id,
             sip_date: Number(sipDate),
             amount: sip,
-            type: null,
+            type: props.route?.params?.data?.isRestart ? 'ACTIVATE' : null,
             otp: otp
         };
 
@@ -226,11 +226,11 @@ export default function EditSip(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                style={[ Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                 <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
                     <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight24]}>
-                        Edit SIP
+                        {props.route?.params?.data?.isRestart ? 'Restart SIP' : 'Edit SIP'}
                     </Text>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -359,8 +359,8 @@ export default function EditSip(props) {
             {
 
                 <InvestSuccessModal show={modalVisible}
-                    title={'Investment successful'}
-                    description={'Your SIP has been successfully edited. '}
+                    title={props.route?.params?.data?.isRestart ? 'SIP Activation Initiated':'Investment successful'}
+                    description={ props.route?.params?.data?.isRestart ? 'You will receive an email from NSE for confirming the SIP Activation. Please approve this through the link provided in the email to complete the activation process' : 'Your SIP has been successfully edited. '}
                     onClose={_closeModal}
                     label={'Go back'}
                     onPrimaryButton={_onNavigation} />

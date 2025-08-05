@@ -46,7 +46,7 @@ export default function Custom(props) {
     const [sipError, setSipError] = useState('');
     const [tenure, setTenure] = useState(null);
     const [tenureSlider, setTenureSlider] = useState({});
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [investmentStyleId, setInvestmentStyleId] = useState(1);
     const [adminData, setAdminData] = useState({});
     const [stepSIPSlider, setStepSIPSlider] = useState({});

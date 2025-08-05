@@ -29,7 +29,7 @@ function FileInput(props) {
     const [selectorModalVisible, setSelectorModalVisible] = useState(false);
 
     // const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
-    const DOC_TYPE = (props.type) == 'jpeg-png-pdf' ? ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'] : [];
+    const DOC_TYPE = (props.type) == 'jpeg-png-pdf' ? [DocumentPicker.types.pdf, DocumentPicker.types.images] : [];
 
     useEffect(() => {
         setFileUrl(props.defaultValue == null ? '' : props.defaultValue);

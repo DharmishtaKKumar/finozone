@@ -53,7 +53,7 @@ export default function DirectInvestment(props) {
     const [summaryData, setSummaryData] = useState({});
     const [sip, setSip] = useState(0);
     const [sipError, setSipError] = useState('');
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [modalVisible, setModalVisible] = useState(false);
     const [stepSIPSlider, setStepSIPSlider] = useState({
         'min': 0,

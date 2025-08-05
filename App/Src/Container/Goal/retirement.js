@@ -53,7 +53,7 @@ export default function Retirement(props) {
     const [retirementAgeError, setRetirementAgeError] = useState('');
     const [retirementAgeSlider, setRetirementAgeSlider] = useState({});
     const [tenure, setTenure] = useState(null);
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [stepSIPSlider, setStepSIPSlider] = useState({});
     const [fundsList, setFundsList] = useState([]);
     const [returnsPercentage, setReturnsPercentage] = useState(null);

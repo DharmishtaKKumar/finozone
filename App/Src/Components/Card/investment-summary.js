@@ -77,6 +77,12 @@ export default function InvestmentSummaryCard(props) {
                     </Text>
                 </View>
             </LinearGradient>
+
+            <View style= {[Styles.marginLeft8, Styles.marginTop4]}>
+                <Text style= {[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight24]}>
+                    Last updated {data?.summary?.last_updated}
+                </Text>
+            </View>
         </View>
     )
 };

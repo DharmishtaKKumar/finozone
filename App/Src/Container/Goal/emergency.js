@@ -48,7 +48,7 @@ export default function EmergencyFund(props) {
     const [sipError, setSipError] = useState('');
     const [tenure, setTenure] = useState(5);
     const [tenureSlider, setTenureSlider] = useState({});
-    const [stepSIP, setStepSIP] = useState(6);
+    const [stepSIP, setStepSIP] = useState(0);
     const [stepSIPSlider, setStepSIPSlider] = useState({});
     const [fundsList, setFundsList] = useState([]);
     const [returnsPercentage, setReturnsPercentage] = useState(null);
