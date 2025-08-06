@@ -12,8 +12,10 @@ import { _getAge } from "../../../Helper/converter";
 
 // manual import 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import { CustomTextInput, CalendarInput, DropdownList, CustomDatePicker } from "../FormElement";
+import { CustomTextInput, CalendarInput, DropdownList, CustomDatePicker, PhoneTextInput } from "../FormElement";
 import { Store } from "../../../Store";
+import CountriesDropdown from "../FormElement/countries-dropdown";
+import { Service } from "../../../Service";
 
 export default memo(NomineeDetailCard);
 function NomineeDetailCard(props) {
@@ -24,11 +26,24 @@ function NomineeDetailCard(props) {
     const dateOfBirthRef = useRef();
     const guardianNameRef = useRef();
     const panRef = useRef();
+    const documentNameRef = useRef();
+    const guardianDocumentNameRef = useRef();
+    const phoneRef = useRef();
+    const guardianPhoneRef = useRef();
+    const emailRef = useRef();
+    const guardianEmailRef = useRef();
+    const stateRef = useRef();
+    const cityRef = useRef();
+    const guardianStateRef = useRef();
+    const guardianCityRef = useRef();
+    const guardianAddressline1Ref = useRef();
+    const addressline1Ref = useRef();
+    const pincodeRef = useRef();
+    const guardianPincodeRef = useRef();
 
     // useState variables
     const [maxDate, setMaxDate] = useState('');
-    const [relationData, setRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.kyc_relationship);
-    const [minorRelationData, setMinorRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.nominee_minor_relation);
+    const [generalData, setGeneralData] = useState([props.general_data]);
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
     const [relationId, setRelationId] = useState(null);
@@ -37,11 +52,56 @@ function NomineeDetailCard(props) {
     const [allocationError, setAllocationError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [documentId, setDocumentId] = useState(null);
+    const [documentIdError, setDocumentIdError] = useState('');
+    const [documentName, setDocumentName] = useState('');
+    const [documentNameError, setDocumentNameError] = useState('');
+    const [cityData, setCityData] = useState([]);
+    const [phone, setPhone] = useState('');
+    const [phoneError, setPhoneError] = useState('');
+    const [email, setEmail] = useState('');
+    const [emailError, setEmailError] = useState('');
+    const [guardianPhone, setGuardianPhone] = useState('');
+    const [guardianPhoneError, setGuardianPhoneError] = useState('');
+    const [guardianEmail, setGuardianEmail] = useState('');
+    const [guardianEmailError, setGuardianEmailError] = useState('');
+    const [countryId, setCountryId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
+    const [countryIdError, setCountryIdError] = useState('');
+    const [addressline1, setAddressline1] = useState('');
+    const [addressline1Error, setAddressline1Error] = useState('');
+    const [stateId, setStateId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
+    const [stateName, setStateName] = useState('');
+    const [stateNameError, setStateNameError] = useState('');
+    const [stateIdError, setStateIdError] = useState('');
+    const [cityId, setCityId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
+    const [cityName, setCityName] = useState('');
+    const [cityNameError, setCityNameError] = useState('');
+    const [cityIdError, setCityIdError] = useState('');
+    const [pincode, setPincode] = useState('');
+    const [pincodeError, setPincodeError] = useState('');
     const [isMinor, setIsMinor] = useState(false);
     const [guardianName, setGuardianName] = useState('');
     const [guardianNameError, setGuardianNameError] = useState('');
     const [guardianRelationId, setGuardianRelationId] = useState(null);
     const [guardianRelationIdError, setGuardianRelationIdError] = useState('');
+    const [guardianDocumentId, setGuardianDocumentId] = useState(null);
+    const [guardianDocumentIdError, setGuardianDocumentIdError] = useState('');
+    const [guardianDocumentName, setGuardianDocumentName] = useState('');
+    const [guardianDocumentNameError, setGuardianDocumentNameError] = useState('');
+    const [guardianCountryId, setGuardianCountryId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
+    const [guardianCountryIdError, setGuardianCountryIdError] = useState('');
+    const [guardianAddressline1, setGuardianAddressline1] = useState('');
+    const [guardianAddressline1Error, setGuardianAddressline1Error] = useState('');
+    const [guardianStateId, setGuardianStateId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
+    const [guardianStateIdError, setGuardianStateIdError] = useState('');
+    const [guardianStateName, setGuardianStateName] = useState('');
+    const [guardianStateNameError, setGuardianStateNameError] = useState('');
+    const [guardianCityId, setGuardianCityId] = useState(null);     // assigned india as default, 12 is india id hardcoded in the backend
+    const [guardianCityIdError, setGuardianCityIdError] = useState('');
+    const [guardianCityName, setGuardianCityName] = useState('');
+    const [guardianCityNameError, setGuardianCityNameError] = useState('');
+    const [guardianPincode, setGuardianPincode] = useState('');
+    const [guardianPincodeError, setGuardianPincodeError] = useState('');
     const [allocationMismatch, setAllocationMismatch] = useState(props.isAllocationMismatched);
     const [nomineeErrors, setNomineeErrors] = useState({});
     const [panNumber, setPanNumber] = useState('');
@@ -64,9 +124,31 @@ function NomineeDetailCard(props) {
         setRelationId(data.relationId && data.relationId);
         setAllocation(data.allocation != null ? `${data.allocation}` : '');
         setDateOfBirth(data.dateofbirth != null ? data.dateofbirth : '');
-        setIsMinor(data.guardianRelationId != null ? true : false);
-        setGuardianName(data.guardianName != null ? data.guardianName : '');
-        setGuardianRelationId(data.guardianRelationId && data.guardianRelationId);
+        setIsMinor(data.guardianrelationid != null ? true : false);
+        setDocumentId(data?.documentid ? data.documentid : null);
+        setDocumentName(data?.documentname ? data?.documentname : '');
+        setGuardianDocumentId(data.guardiandocumentid ? data.guardiandocumentid : null);
+        setGuardianDocumentName(data?.guardiandocumentname ? data.guardiandocumentname : '');
+        setPhone(data?.phonenumber ? data.phonenumber : '');
+        setGuardianPhone(data?.guardianphone ? data.guardianphone : '');
+        setEmail(data?.emailid ? data.emailid : '');
+        setGuardianEmail(data.guardianemailid ? data.guardianemailid : "");
+        setCountryId(data?.countryid ? data.countryid : null);
+        setGuardianCountryId(data.guardiancountryid ? data.guardiancountryid : null);
+        setAddressline1(data?.addressline ? data.addressline : '');
+        setGuardianAddressline1(data?.guardianaddressline ? data.guardianaddressline : '');
+        setStateId(data?.stateid ? data.stateid : null);
+        setStateName(data?.statename ? data.statename : '');
+        setGuardianStateId(data?.guardianstateid ? data.guardianstateid : null);
+        setGuardianStateName(data?.guardianstatename ? data.guardianstatename : '');
+        setCityId(data?.cityid ? data.cityid : null);
+        setCityName(data?.cityname ? data.cityname : '');
+        setGuardianCityId(data.guardiancityid ? data.guardiancityid : null);
+        setGuardianCityName(data.guardiancityname ? data.guardiancityname : '');
+        setPincode(data?.nomineepincode ? data.nomineepincode : '');
+        setGuardianPincode(data?.guardianpincode ? data.guardianpincode : '');
+        setGuardianName(data.guardianname != null ? data.guardianname : '');
+        setGuardianRelationId(data.guardianrelationid && data.guardianrelationid);
         setPanNumber(data.panNumber != null ? data.panNumber : null);
     }, [props.data]);
 
@@ -77,6 +159,13 @@ function NomineeDetailCard(props) {
         }
     }, [props.isAllocationMismatched]);
 
+    // cities list
+    useEffect(() => {
+        if ((stateId != null && countryId == 12)|| (guardianStateId !=null && countryId == 12)) {
+            _getCityList(1);
+        }
+    }, [stateId,guardianStateId]);
+
     // clearing inputs errors and updating the value to parent component
     useEffect(() => {
         setNameError('');
@@ -84,8 +173,19 @@ function NomineeDetailCard(props) {
     }, [name]);
 
     useEffect(() => {
+        setRelationIdError('');
         _updateNominee();
     }, [relationId]);
+
+    useEffect(() => {
+        setDocumentIdError('')
+        _updateNominee();
+    }, [documentId]);
+
+    useEffect(() => {
+        setGuardianCountryIdError('')
+        _updateNominee();
+    }, [guardianCountryId]);
 
     useEffect(() => {
         setAllocationError('');
@@ -93,6 +193,42 @@ function NomineeDetailCard(props) {
     }, [allocation]);
 
     useEffect(() => {
+        setGuardianDocumentIdError('');
+        _updateNominee();
+    }, [guardianDocumentId]);
+
+    useEffect(() => {
+        setDocumentNameError('');
+        _updateNominee();
+    }, [documentName]);
+
+    useEffect(() => {
+        setGuardianDocumentNameError('');
+        _updateNominee();
+    }, [guardianDocumentName]);
+
+    useEffect(() => {
+        setEmailError('');
+        _updateNominee();
+    }, [email]);
+
+    useEffect(() => {
+        setGuardianEmailError('');
+        _updateNominee();
+    }, [guardianEmail]);
+
+    useEffect(() => {
+        setPhoneError('');
+        _updateNominee();
+    }, [phone]);
+
+    useEffect(() => {
+        setGuardianPhoneError('');
+        _updateNominee();
+    }, [guardianPhone]);
+
+    useEffect(() => {
+        setDateOfBirthError('');
         _updateNominee();
     }, [dateOfBirth]);
 
@@ -101,6 +237,7 @@ function NomineeDetailCard(props) {
         _updateNominee();
     }, [guardianName]);
 
+
     useEffect(() => {
         _updateNominee();
     }, [guardianRelationId]);
@@ -108,11 +245,95 @@ function NomineeDetailCard(props) {
     useEffect(() => {
         setPanNumberError('');
         _updateNominee();
-    }, [panNumber])
+    }, [panNumber]);
+
+    useEffect(() => {
+        setCountryIdError('');
+        _updateNominee();
+    }, [countryId]);
+
+    useEffect(() => {
+        setGuardianCountryIdError('');
+        _updateNominee();
+    }, [guardianCountryId]);
+
+    useEffect(() => {
+        setAddressline1Error('');
+        _updateNominee();
+    }, [addressline1]);
+
+    useEffect(() => {
+        setGuardianAddressline1Error('');
+        _updateNominee();
+    }, [guardianAddressline1]);
+
+    useEffect(() => {
+        setStateIdError('');
+        _updateNominee();
+    }, [stateId]);
+
+    useEffect(() => {
+        setStateNameError('');
+        _updateNominee();
+    }, [stateName]);
+
+    useEffect(() => {
+        setGuardianStateIdError('');
+        _updateNominee();
+    }, [guardianStateId]);
+
+    useEffect(() => {
+        setGuardianStateNameError('');
+        _updateNominee();
+    }, [guardianStateName]);
+
+    useEffect(() => {
+        setCityIdError('');
+        _updateNominee();
+    }, [cityId]);
+
+    useEffect(() => {
+        setGuardianCityIdError('');
+        _updateNominee();
+    }, [guardianCityId]);
+
+    useEffect(() => {
+        setGuardianCityNameError('');
+        _updateNominee();
+    }, [guardianCityName]);
+
+    useEffect(() => {
+        setGuardianPincodeError('');
+        _updateNominee();
+    }, [guardianPincode]);
+
+    useEffect(() => {
+        setPincodeError('');
+        _updateNominee();
+    }, [pincode]);
+
 
     useEffect(() => {
         setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
     }, [props.error]);
+
+    //handling phone inputs
+    const _handlePhone = (value, type) => {
+        console.log('type::', type);
+        console.log('value:', value);
+        if (type == 2) {
+            if (value.length == 10) {
+                phoneRef.current.blur();
+            }
+            setPhone(value);
+        } else if (type == 1) {
+            if (value.length == 10) {
+                guardianPhoneRef.current.blur();
+            }
+            setGuardianPhone(value);
+        }
+
+    };
 
     useEffect(() => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
@@ -121,6 +342,28 @@ function NomineeDetailCard(props) {
             setRelationIdError('');
             setAllocationError('');
             setDateOfBirthError('');
+            setDocumentIdError('');
+            setDocumentNameError('');
+            setGuardianDocumentIdError('');
+            setPhoneError('');
+            setGuardianPhoneError('');
+            setGuardianEmailError('');
+            setEmailError('');
+            setGuardianCountryIdError('');
+            setGuardianDocumentNameError('');
+            setCountryIdError('');
+            setGuardianCountryIdError('');
+            setGuardianAddressline1Error('');
+            setAddressline1Error('');
+            setStateIdError('');
+            setStateNameError('');
+            setGuardianStateIdError('');
+            setGuardianStateNameError('');
+            setCityIdError('');
+            setGuardianCityIdError('');
+            setGuardianCityNameError('');
+            setPincodeError('');
+            setGuardianPincodeError('');
             setGuardianNameError('');
             setGuardianRelationIdError('');
             setPanNumberError('');
@@ -129,6 +372,7 @@ function NomineeDetailCard(props) {
                 setNameError(nomineeErrors.name);
                 nameRef.current.focus();
             } else if (nomineeErrors.relationId) {
+                console.log('g8989');
                 setRelationIdError(nomineeErrors.relationId);
             } else if (nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
@@ -136,14 +380,72 @@ function NomineeDetailCard(props) {
             } else if (nomineeErrors.dateofbirth) {
                 setDateOfBirthError(nomineeErrors.dateofbirth);
                 // dateOfBirthRef.current.focus();
-            } else if (nomineeErrors.guardianName) {
-                setGuardianNameError(nomineeErrors.guardianName);
-                guardianNameRef.current.focus();
-            } else if (nomineeErrors.guardianRelationId) {
-                setGuardianRelationIdError(nomineeErrors.guardianRelationId);
-            } else if (nomineeErrors.panNumber) {
-                setPanNumberError(nomineeErrors.panNumber);
             }
+
+            if (isMinor == true) {
+                if (nomineeErrors.guardianname) {
+                    setGuardianNameError(nomineeErrors.guardianname);
+                    guardianNameRef.current.focus();
+                } else if (nomineeErrors.guardianrelationid) {
+                    setGuardianRelationIdError(nomineeErrors.guardianrelationid);
+                    // } else if (nomineeErrors.panNumber) {
+                    //     setPanNumberError(nomineeErrors.panNumber);
+                } else if (nomineeErrors.guardiandocumentid) {
+                    setGuardianDocumentIdError(nomineeErrors.guardiandocumentid);
+                } else if (nomineeErrors.guardiandocumentname) {
+                    setGuardianDocumentNameError(nomineeErrors.guardiandocumentname);
+                    guardianDocumentNameRef.current.focus();
+                } else if (nomineeErrors.guardianphone) {
+                    setGuardianPhoneError(nomineeErrors.guardianphone)
+                    guardianPhoneRef.current.blur();
+                } else if (nomineeErrors.guardianemailid) {
+                    setGuardianEmailError(nomineeErrors.guardianemailid);
+                    guardianEmailRef.current.blur();
+                } else if (nomineeErrors.guardiancountryid) {
+                    setGuardianCountryIdError(nomineeErrors.guardiancountryid);
+                } else if (nomineeErrors.guardianaddressline) {
+                    setGuardianAddressline1Error(nomineeErrors.guardianaddressline);
+                    guardianAddressline1Ref.current.blur();
+                } else if (nomineeErrors.guardianstateid) {
+                    setGuardianStateIdError(nomineeErrors.guardianstateid);
+                } else if (nomineeErrors.graudianstatename) {
+                    setGuardianStateNameError(nomineeErrors.graudianstatename);
+                } else if (nomineeErrors.guardiancityid) {
+                    setGuardianCityIdError(nomineeErrors.guardiancityid);
+                } else if (nomineeErrors.guardiancityname) {
+                    setGuardianCityNameError(nomineeErrors.guardiancityname);
+                } else if (nomineeErrors.guardianpincode) {
+                    setGuardianPincodeError(nomineeErrors.guardianpincode);
+                }
+            } else {
+                if (nomineeErrors.documentid) {
+                    setDocumentIdError(nomineeErrors.documentid);
+                } else if (nomineeErrors.documentname) {
+                    setDocumentNameError(nomineeErrors.documentname);
+                    documentNameRef?.current.focus();
+                } else if (nomineeErrors.phonenumber) {
+                    setPhoneError(nomineeErrors.phonenumber)
+                    phoneRef.current.blur();
+                } else if (nomineeErrors.emailid) {
+                    setEmailError(nomineeErrors.emailid);
+                    emailRef.current.blur();
+                } else if (nomineeErrors.countryid) {
+                    setCountryIdError(nomineeErrors.countryid);
+                } else if (nomineeErrors.addressline) {
+                    setAddressline1Error(nomineeErrors.addressline);
+                } else if (nomineeErrors.stateid) {
+                    setStateIdError(nomineeErrors.stateid);
+                } else if (nomineeErrors.statename) {
+                    setStateNameError(nomineeErrors.statename);
+                } else if (nomineeErrors.cityid) {
+                    setCityIdError(nomineeErrors.cityid);
+                } else if (nomineeErrors.cityname) {
+                    setCityNameError(nomineeErrors.cityname);
+                } else if (nomineeErrors.nomineepincode) {
+                    setPincodeError(nomineeErrors.nomineepincode);
+                }
+            }
+
         }
     }, [nomineeErrors]);
 
@@ -154,10 +456,32 @@ function NomineeDetailCard(props) {
             dateofbirth: dateOfBirth,
             allocation: allocation,
             relationId: relationId,
+            documentid: documentId,
+            documentname: documentName,
+            guardiandocumentid: guardianDocumentId,
+            guardiandocumentname: guardianDocumentName,
+            phonenumber: phone,
+            guardianphone: guardianPhone,
+            emailid: email,
+            guardianemailid: guardianEmail,
             isMinor: isMinor,
-            guardianName: guardianName,
-            guardianRelationId: guardianRelationId,
-            panNumber : panNumber
+            guardianname: guardianName,
+            guardianrelationid: guardianRelationId,
+            pan_number: panNumber,
+            guardiancountryid: guardianCountryId,
+            countryid: countryId,
+            addressline: addressline1,
+            guardianaddressline: guardianAddressline1,
+            guardianstateid: guardianStateId,
+            graudianstatename: guardianStateName,
+            stateid: stateId,
+            statename: stateName,
+            guardiancityid: guardianCityId,
+            guardiancityname: guardianCityName,
+            cityid: cityId,
+            cityname: cityName,
+            guardianpincode: guardianPincode,
+            nomineepincode: pincode
         }
         props.dataCallback(data, props.index);
     }
@@ -177,14 +501,58 @@ function NomineeDetailCard(props) {
     }
 
     // handling relation dropdown data
-    const _handleRelation = (id, status, type) => {
+    const _handleDropdown = (id, status, type, name) => {
+        console.log('id: ', id);
+        console.log('type:', type);
+        console.log('name :', name);
+
         if (status == true) {
             if (type == 1) {
                 setRelationId(id);
                 setRelationIdError('');
-            } else {
+            } else if (type == 2) {
                 setGuardianRelationId(id);
                 setGuardianRelationIdError('');
+            } else if (type == 3) {
+                setGuardianDocumentId(id);
+                setGuardianDocumentIdError('');
+            } else if (type == 4) {
+                setGuardianCountryId(id);
+                setGuardianCountryIdError('');
+                setGuardianStateId('');
+                setGuardianStateName('');
+                setGuardianCityId('');
+                setGuardianCityName('');
+            } else if (type == 5) {
+                setGuardianStateId(id);
+                setGuardianStateName(name);
+                setGuardianStateIdError('');
+                setGuardianCityId('');
+                setGuardianCityName('');
+            } else if (type == 6) {
+                setGuardianCityId(id);
+                setGuardianCityName(name);
+                setGuardianCityIdError('');
+            } else if (type == 7) {
+                setDocumentId(id);
+                setDocumentIdError('');
+            } else if (type == 8) {
+                setCountryId(id);
+                setCountryIdError('')
+                setStateId('');
+                setStateName('');
+                setCityId('');
+                setCityName('');
+            } else if (type == 9) {
+                setStateId(id);
+                setStateName(name);
+                setCityId('');
+                setCityName('');
+                setStateIdError('');
+            } else if (type == 10) {
+                setCityId(id);
+                setCityName(name);
+                setCityIdError('');
             }
         }
     }
@@ -195,10 +563,63 @@ function NomineeDetailCard(props) {
         setAllocationError('');
         setRelationIdError('');
         setDateOfBirthError('');
+        setDocumentIdError('');
+        setGuardianDocumentIdError('');
+        setDocumentNameError('');
+        setGuardianNameError('');
+        setPhoneError('');
+        setGuardianPhoneError('');
+        setEmailError('');
+        setGuardianEmailError('');
+        setCountryIdError('');
+        setGuardianCountryIdError('');
+        setAddressline1Error('');
+        setGuardianAddressline1Error('');
+        setStateIdError('');
+        setGuardianStateIdError('');
+        setGuardianStateNameError('');
+        setCityIdError('');
+        setGuardianCityIdError('');
+        setPincodeError('');
+        setGuardianPincodeError('');
         setGuardianNameError('');
         setGuardianRelationIdError('');
         setPanNumberError('');
     }
+
+
+    // API - api to get the cities list
+    const _getCityList = async (type) => {
+        console.log('type:---',type);
+        
+        let api = 'general/cities';
+        let isGet = false;
+        let params = { state_id: type == 1 ? stateId : null };
+
+        try {
+            if (type == 1) {
+                setCityData([]);
+                // setCitiesLoader(true);
+            }
+            var response = await Service(isGet, api, params);
+            // console.log('response:::', response, params);
+
+            if (response.status_code == 200) {
+                let data = response.data;
+                let cities_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
+                // console.log('cities_data:::', cities_data);
+
+                if (type == 1) {
+                    setCityData(cities_data);
+                    //  setCitiesLoader(false);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message })
+            };
+        } catch (error) {
+            // console.log(api + ' error |', error);
+        }
+    };
 
     return (
         <Fragment>
@@ -236,10 +657,10 @@ function NomineeDetailCard(props) {
                     label={'Choose the relation'}
                     error={relationIdError}
                     isMandatory={true}
-                    data={relationData}
+                    data={props?.general_data?.kyc_relationship}
                     selectedId={relationId}
                     onSelect={(id, status) => {
-                        _handleRelation(id, status, 1);
+                        _handleDropdown(id, status, 1);
                     }} />
                 {/* allocation input */}
                 <CustomTextInput label='Percentage'
@@ -269,42 +690,93 @@ function NomineeDetailCard(props) {
                     maxDate={maxDate}
                     onConfirm={_handleUpdateDOB} />
 
+
+
+
                 {/* if nominee is minor need guardian details */}
                 {
-                    isMinor == true &&
-                    <Fragment>
-                        <View style={[Styles.marginBottom8]}>
-                            <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
-                                Since the nominee is under 18 years old, you must submit the nominee guardian's ID proofs
-                            </Text>
-                        </View>
+                    (isMinor == true) ?
+                        <Fragment>
+                            <View style={[Styles.marginBottom8]}>
+                                <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
+                                    Since the nominee is under 18 years old, you must submit the nominee guardian's ID proofs
+                                </Text>
+                            </View>
 
-                        {/* guardian name input */}
-                        <CustomTextInput label='Guardian name'
-                            value={guardianName}
-                            error={guardianNameError}
-                            inputRef={guardianNameRef}
-                            isMandatory={true}
-                            keyboardType={'default'}
-                            returnKeyType={'done'}
-                            placeHolder='John Honai'
-                            autoCapitalize={'words'}
-                            onSubmitEditing={() => guardianNameRef.current.blur()}
-                            onChangeText={val => setGuardianName(val)} />
+                            {/* guardian name input */}
+                            <CustomTextInput label='Guardian name'
+                                value={guardianName}
+                                error={guardianNameError}
+                                inputRef={guardianNameRef}
+                                isMandatory={true}
+                                keyboardType={'default'}
+                                returnKeyType={'done'}
+                                placeHolder='John Honai'
+                                autoCapitalize={'words'}
+                                onSubmitEditing={() => guardianNameRef.current.blur()}
+                                onChangeText={val => setGuardianName(val)} />
 
-                        {/* account type */}
-                        <DropdownList name={'Relation'}
-                            label={'Choose the relation'}
-                            error={guardianRelationIdError}
-                            isMandatory={true}
-                            data={minorRelationData}
-                            selectedId={guardianRelationId}
-                            onSelect={(id, status) => {
-                                _handleRelation(id, status, 2);
-                            }} />
+                            {/* account type */}
+                            <DropdownList name={'Relation'}
+                                label={'Choose the relation'}
+                                error={guardianRelationIdError}
+                                isMandatory={true}
+                                data={props?.general_data?.nominee_minor_relation}
+                                selectedId={guardianRelationId}
+                                onSelect={(id, status) => {
+                                    _handleDropdown(id, status, 2);
+                                }} />
 
-                        {/* pan card number input */}
-                        <CustomTextInput label='PAN'
+                            <DropdownList name={'Guardian select Identity document'}
+                                label={'Choose the document'}
+                                error={guardianDocumentIdError}
+                                isMandatory={true}
+                                data={props?.general_data?.individual_identity_proof}
+                                selectedId={guardianDocumentId}
+                                onSelect={(id, status) => {
+                                    _handleDropdown(id, status, 3);
+                                }} />
+
+                            {
+                                (guardianDocumentId != null) &&
+                                <CustomTextInput label='Guardian identity document number'
+                                    value={guardianDocumentName}
+                                    error={guardianDocumentNameError}
+                                    inputRef={guardianDocumentNameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    placeHolder='John Honai'
+                                    autoCapitalize={'words'}
+                                    onSubmitEditing={() => guardianPhoneRef.current.blur()}
+                                    onChangeText={val => setGuardianDocumentName(val)} />
+                            }
+
+                            <PhoneTextInput label={'Guardian mobile number'}
+                                isMandatory={true}
+                                editable={true}
+                                inputRef={guardianPhoneRef}
+                                placeholder={'9876543210'}
+                                error={guardianPhoneError}
+                                onChangeStatus={true}
+                                onChangeValue={(value) => _handlePhone(value, 1)} />
+
+                            {/* email Id input */}
+                            <CustomTextInput label='Guardian email ID'
+                                value={guardianEmail}
+                                error={guardianEmailError}
+                                inputRef={guardianEmailRef}
+                                isMandatory={true}
+                                keyboardType={'email-address'}
+                                returnKeyType={'done'}
+                                autoCapitalize={'none'}
+                                placeHolder='johndoe@gmail.com'
+                                onSubmitEditing={() => guardianEmailRef.current.blur()}
+                                onChangeText={val => {
+                                    setGuardianEmail(val);
+                                }} />
+                            {/* pan card number input */}
+                            {/* <CustomTextInput label='PAN'
                             value={panNumber}
                             error={panNumberError}
                             inputRef={panRef}
@@ -317,12 +789,254 @@ function NomineeDetailCard(props) {
                             onSubmitEditing={() => panRef.current.blur()}
                             onChangeText={val => {
                                 setPanNumber(val);
-                            }} />
+                            }} /> */}
 
-                    </Fragment>
+                            <CountriesDropdown name={'Guardian country'}
+                                label={'Choose country'}
+                                error={guardianCountryIdError}
+                                isMandatory={true}
+                                data={props?.country_data}
+                                selectedId={guardianCountryId}
+                                onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+
+
+                            {
+                                guardianCountryId != null &&
+                                <>
+                                    <CustomTextInput label='Guardian address line 1'
+                                        value={guardianAddressline1}
+                                        error={guardianAddressline1Error}
+                                        inputRef={guardianAddressline1Ref}
+                                        isMandatory={true}
+                                        keyboardType={'default'}
+                                        returnKeyType={'next'}
+                                        autoCapitalize={'sentences'}
+                                        placeHolder='Enter the address'
+                                        onSubmitEditing={() => guardianAddressline1Ref.current.focus()}
+                                        onChangeText={val => {
+                                            setGuardianAddressline1(val);
+                                        }} />
+                                    {
+
+                                        (guardianCountryId == 12) ?
+                                            <>
+                                                <DropdownList name={'Guardian state'}
+                                                    label={'Select state'}
+                                                    error={guardianStateIdError}
+                                                    isMandatory={true}
+                                                    data={props.state_data}
+                                                    selectedId={guardianStateId}
+                                                    onSelect={(id, status, name) => _handleDropdown(id, status, 5, name)} />
+
+                                                <DropdownList name={'Guardian city'}
+                                                    label={'Select your city'}
+                                                    error={guardianCityIdError}
+                                                    isMandatory={true}
+                                                    searchInput={true}
+                                                    disabled={guardianStateId == null || cityData.length == 0}
+                                                    data={cityData}
+                                                    type={1}
+                                                    selectedId={{ 'id': guardianCityId, name: guardianCityName }}
+                                                    onSelect={(id, status, name) => _handleDropdown(id, status, 6, name)} />
+                                            </>
+
+                                            :
+                                            <>
+                                                <CustomTextInput label='Guardian state'
+                                                    value={guardianStateName}
+                                                    error={guardianStateNameError}
+                                                    inputRef={guardianStateRef}
+                                                    isMandatory={true}
+                                                    keyboardType={'default'}
+                                                    returnKeyType={'next'}
+                                                    autoCapitalize={'sentences'}
+                                                    placeHolder='Enter the state'
+                                                    onSubmitEditing={() => guardianCityRef.current.focus()}
+                                                    onChangeText={val => {
+                                                        setGuardianStateName(val);
+                                                    }} />
+
+                                                <CustomTextInput label='Guardian city'
+                                                    value={guardianCityName}
+                                                    error={guardianCityNameError}
+                                                    inputRef={guardianCityRef}
+                                                    isMandatory={true}
+                                                    keyboardType={'default'}
+                                                    returnKeyType={'next'}
+                                                    autoCapitalize={'sentences'}
+                                                    placeHolder='Enter the city'
+                                                    onSubmitEditing={() => guardianPincodeRef.current.focus()}
+                                                    onChangeText={val => {
+                                                        setGuardianCityName(val);
+                                                    }} />
+                                            </>
+                                    }
+                                    <CustomTextInput label={guardianCountryId == 12 ? 'Guardian pincode' : 'Zipcode'}
+                                        value={guardianPincode}
+                                        error={guardianPincodeError}
+                                        inputRef={guardianPincodeRef}
+                                        isMandatory={true}
+                                        maxLength={6}
+                                        keyboardType="numeric"
+                                        returnKeyType={'done'}
+                                        placeHolder={guardianCountryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
+                                        onSubmitEditing={() => guardianPincodeRef.current.blur()}
+                                        onChangeText={val => {
+                                            setGuardianPincode(val);
+                                        }} />
+                                </>
+                            }
+
+                        </Fragment>
+                        :
+                        <Fragment>
+                            <DropdownList name={'Select Identity document*'}
+                                label={'Choose the document'}
+                                error={documentIdError}
+                                isMandatory={true}
+                                data={props?.general_data?.individual_identity_proof}
+                                selectedId={documentId}
+                                onSelect={(id, status) => {
+                                    _handleDropdown(id, status, 7);
+                                }} />
+
+                            {
+                                (documentId != null) &&
+                                <CustomTextInput label='Identity document number*'
+                                    value={documentName}
+                                    error={documentNameError}
+                                    inputRef={documentNameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    placeHolder='John Honai'
+                                    autoCapitalize={'words'}
+                                    onSubmitEditing={() => documentNameRef.current.blur()}
+                                    onChangeText={val => setDocumentName(val)} />
+                            }
+
+                            <PhoneTextInput label={'Mobile number'}
+                                isMandatory={true}
+                                editable={true}
+                                inputRef={phoneRef}
+                                placeholder={'9876543210'}
+                                error={phoneError}
+                                onChangeStatus={true}
+                                onChangeValue={(value) => _handlePhone(value, 2)} />
+
+                            {/* email Id input */}
+                            <CustomTextInput label='Email ID'
+                                value={email}
+                                error={emailError}
+                                inputRef={emailRef}
+                                isMandatory={true}
+                                keyboardType={'email-address'}
+                                returnKeyType={'done'}
+                                autoCapitalize={'none'}
+                                placeHolder='johndoe@gmail.com'
+                                onSubmitEditing={() => emailRef.current.blur()}
+                                onChangeText={val => {
+                                    setEmail(val);
+                                }} />
+
+                            <CountriesDropdown name={'Country'}
+                                label={'Choose country'}
+                                error={countryIdError}
+                                isMandatory={true}
+                                data={props.country_data}
+                                selectedId={countryId}
+                                onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+
+                            {
+                                countryId != null &&
+                                <>
+                                    <CustomTextInput label='Address line 1'
+                                        value={addressline1}
+                                        error={addressline1Error}
+                                        inputRef={addressline1Ref}
+                                        isMandatory={true}
+                                        keyboardType={'default'}
+                                        returnKeyType={'next'}
+                                        autoCapitalize={'sentences'}
+                                        placeHolder='Enter the address'
+                                        onSubmitEditing={() => addressline1Ref.current.focus()}
+                                        onChangeText={val => {
+                                            setAddressline1(val);
+                                        }} />
+                                    {
+                                        (countryId == 12) ?
+                                            <>
+                                                <DropdownList name={'State'}
+                                                    label={'Select state'}
+                                                    error={stateIdError}
+                                                    isMandatory={true}
+                                                    data={props.state_data}
+                                                    selectedId={stateId}
+                                                    onSelect={(id, status, name) => _handleDropdown(id, status, 9, name)} />
+
+                                                <DropdownList name={'City'}
+                                                    label={'Select your city'}
+                                                    error={cityIdError}
+                                                    isMandatory={true}
+                                                    searchInput={true}
+                                                    disabled={stateId == null || cityData.length == 0}
+                                                    data={cityData}
+                                                    type={1}
+                                                    selectedId={{ 'id': cityId, name: cityName }}
+                                                    onSelect={(id, status, name) => _handleDropdown(id, status, 10, name)} />
+                                            </>
+
+                                            :
+                                            <>
+                                                <CustomTextInput label='State'
+                                                    value={stateName}
+                                                    error={stateNameError}
+                                                    inputRef={stateRef}
+                                                    isMandatory={true}
+                                                    keyboardType={'default'}
+                                                    returnKeyType={'next'}
+                                                    autoCapitalize={'sentences'}
+                                                    placeHolder='Enter the state'
+                                                    onSubmitEditing={() => cityRef.current.focus()}
+                                                    onChangeText={val => {
+                                                        setStateName(val);
+                                                    }} />
+
+                                                <CustomTextInput label='City'
+                                                    value={cityName}
+                                                    error={cityNameError}
+                                                    inputRef={cityRef}
+                                                    isMandatory={true}
+                                                    keyboardType={'default'}
+                                                    returnKeyType={'next'}
+                                                    autoCapitalize={'sentences'}
+                                                    placeHolder='Enter the city'
+                                                    onSubmitEditing={() => pincodeRef.current.focus()}
+                                                    onChangeText={val => {
+                                                        setCityName(val);
+                                                    }} />
+                                            </>
+                                    }
+                                    <CustomTextInput label={countryId == 12 ? 'Pincode' : 'Zipcode'}
+                                        value={pincode}
+                                        error={pincodeError}
+                                        inputRef={pincodeRef}
+                                        isMandatory={true}
+                                        maxLength={6}
+                                        keyboardType="numeric"
+                                        returnKeyType={'done'}
+                                        placeHolder={countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
+                                        onSubmitEditing={() => pincodeRef.current.blur()}
+                                        onChangeText={val => {
+                                            setPincode(val);
+                                        }} />
+                                </>
+                            }
+
+                        </Fragment>
                 }
-            </View>
+            </View >
 
-        </Fragment>
+        </Fragment >
     )
 }
