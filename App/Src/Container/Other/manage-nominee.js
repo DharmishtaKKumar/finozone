@@ -157,12 +157,15 @@ export default function ManageNominee(props) {
     //handling save button
     async function _handleSaveButton() {
         let local_nominees = [...nomineeRef.current];
+        console.log('local_nominees:', local_nominees);
+        
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
 
         for (let i = 0; i < local_nominees.length; i++) {
-            const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+        let phone_regex = /^[6-9]\d{9}$/gi;
+            const email_regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
             nominee_errors = {};
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
@@ -177,21 +180,22 @@ export default function ManageNominee(props) {
             } else if (local_nominees[i]['dob'] == null || local_nominees[i]['dob'].length == 0) {
                 nominee_errors = { 'dob': 'Date of birth is required' }
             } else if (local_nominees[i]['is_minor'] == true) {
-                console.log('setNomineeErrors is minor::::');
+                console.log('minor true====>');
+                
                 if (local_nominees[i]['guardian_name'].length == 0) {
                     nominee_errors = { 'guardian_name': 'Guardian name is required' };
                 } else if (/^(?! )[A-Za-z\s]+$/.test(local_nominees[i]['guardian_name']) == false) {
                     nominee_errors = { 'guardian_name': 'Enter a valid guardian name' };
                 } else if (local_nominees[i]['guardian_relationship_id'] == null) {
                     nominee_errors = { 'guardian_relationship_id': 'Relation is required' };
-                } else if (local_nominees[i]['panNumber'] == null) {
-                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
-                } else if (local_nominees[i]['panNumber'].length != 10) {
-                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
-                } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
-                    nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
-                } else if (local_nominees[i]['guardian_document_id'] == null) {
-                    nominee_errors = { 'guardian_document_id': 'Document is required' };
+                // } else if (local_nominees[i]['panNumber'] == null) {
+                //     nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                // } else if (local_nominees[i]['panNumber'].length != 10) {
+                //     nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                // } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
+                //     nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
+                } else if (local_nominees[i]['guardian_document_id'] == null || local_nominees[i]['guardian_document_id'].length ==0) {
+                    nominee_errors = { 'guardian_document_id': 'Document id required' };
                     Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_document_name'].length == 0) {
                     nominee_errors = { 'guardian_document_name': 'Please enter a document number' };
@@ -201,11 +205,14 @@ export default function ManageNominee(props) {
                     nominee_errors = { 'guardian_phone': 'Please enter a valid phone number' };
                 } else if (!phone_regex.test(local_nominees[i]['guardian_phone'])) {
                     nominee_errors = { 'guardian_phone': 'Given phone number is invalid' };
-                } else if (local_nominees[i]['guardian_email_id'] == null) {
+                } else if (local_nominees[i]['guardian_email_id'] == null || local_nominees[i]['guardian_email_id'].length == 0) {
+                    console.log('guardian email');
                     nominee_errors = { 'guardian_email_id': 'Please enter your Email Id' };
                 } else if (!email_regex.test(local_nominees[i]['guardian_email_id'])) {
+                    console.log('email id regex');
                     nominee_errors = { 'guardian_email_id': 'Please enter a valid email id' };
-                } else if (local_nominees[i]['guardian_country_id'] == null) {
+                } else if (local_nominees[i]['guardian_country_id'] == null ||local_nominees[i]['guardian_country_id'].length == 0 ) {
+                    console.log('guardian country');
                     nominee_errors = { 'guardian_country_id': 'Country is required' };
                     Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_addressline1'].length == 0) {
@@ -241,7 +248,6 @@ export default function ManageNominee(props) {
                 } else if (!phone_regex.test(local_nominees[i]['phone_number'])) {
                     nominee_errors = { 'phone_number': 'Given phone number is invalid' };
                 } else if (local_nominees[i]['email_id'].length == 0) {
-                    console.log('786786');
                     nominee_errors = { 'email_id': 'Please enter your Email Id' };
                 } else if (!email_regex.test(local_nominees[i]['email_id'])) {
                     nominee_errors = { 'email_id': 'Please enter a valid email id' };
@@ -320,38 +326,6 @@ export default function ManageNominee(props) {
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
     }
-
-    // // handle resend otp
-    // const _getNomineeOtp = async () => {
-    //     setTimer(30);
-    //     let params = {
-    //         type: 'Nominee'
-    //     }
-    //     let otp_response = await _sendAuthenticationOtp(params);
-    //     console.log('otp response ::::', JSON.stringify(otp_response));
-    //     if (otp_response.status == true) {
-    //         Toast.show({ type: 'success', text1: 'otp has sent successfully' });
-    //     } else {
-    //         Toast.show({ type: 'failure', text1: otp_response.message });
-    //     }
-    // }
-
-    // handle resend otp
-    // const _handleResendOTP = async () => {
-    //     setTimer(30);
-    //     // _getOTP(true);
-    //     let params = {
-    //         type: 'Nominee'
-    //     }
-    //     let otp_response = await _sendAuthenticationOtp(params);
-    //     console.log('resend otp ::::', JSON.stringify(otp_response));
-
-    //     if (otp_response.status == true) {
-    //         Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
-    //     } else {
-    //         Toast.show({ type: 'failure', text1: otp_response.message });
-    //     }
-    // }
 
 
     // API - api to get the countries list
