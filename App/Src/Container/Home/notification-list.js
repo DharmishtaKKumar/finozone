@@ -11,7 +11,7 @@ import { useNavigation } from "@react-navigation/native";
 import SafeAreaView from 'react-native-safe-area-view';
 
 // manual imports
-import { Styles, COLORS } from "../../../Theme";
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomNavBar } from "../../Components/Header";
 import { NotificationCard } from "../../Components/Card";
 import { Service } from "../../../Service";
@@ -132,7 +132,8 @@ export default function NotificationList() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal20]}>

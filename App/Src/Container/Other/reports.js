@@ -272,13 +272,13 @@ console.log(api, 'respone ::', response);
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} forceInset={CONSTANTS.forceInset}>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps={'always'}
                 bounces={false}
                 contentContainerStyle={[Styles.paddingHorizontal16]}
-                overScrollMode={'never'}>
+                 overScrollMode={'never'}>
 
                 {/* custom navbar */}
                 <CustomNavBar navigationEnabled={true}

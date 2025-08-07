@@ -44,7 +44,7 @@ export default function Profile() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]} forceInset={CONSTANTS.forceInset}>
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>

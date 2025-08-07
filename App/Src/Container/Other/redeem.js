@@ -203,7 +203,7 @@ export default function Redeem(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]} forceInset={CONSTANTS.forceInset}>
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
                     title={'Review your order'}

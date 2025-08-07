@@ -17,7 +17,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { _formatToRupees } from "../../../Helper/converter";
 import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { InvestSuccessModal, SIPCalender, VerifyOtpModal } from "../../Components/Modal";
+import { InvestSuccessModal, SIPCalender, UpiPaymentLoaderModal, VerifyOtpModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
@@ -466,7 +466,8 @@ export default function Invest(props) {
 
     // API - api to check or create the mandate
     const _getMandateCheck = async (is_create, invest_amt) => {
-        let api = 'mandate/check';
+        //let api = 'mandate/check';
+        let api = 'mandate/v2/check';
         let is_get = false;
         let params = {
             create: is_create,
@@ -479,7 +480,7 @@ export default function Invest(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log(api + ' response |', response, params);
+            console.log(api + ' response |========================', response, params);
             if (response.status_code == 200) {
                 setMandateStatus(response.data.status);
                 if (is_create) {
@@ -734,6 +735,16 @@ export default function Invest(props) {
                     onSubmit={_investApi}
                 />
             }
+
+            {(false) &&
+                <UpiPaymentLoaderModal visible={false}
+                    paymentId={paymentId}
+                    navToSupport={()=> null}
+                    onFailed={()=> null}
+                    onSuccess={() => null}
+                    onClose={() => null} />
+            }
+
         </SafeAreaView>
     )
 }

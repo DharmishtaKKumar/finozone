@@ -147,7 +147,7 @@ export default function InvestMoreGoal(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, { backgroundColor: 'transparent' }]}>
+        <SafeAreaView style={[Styles.flexOne, { backgroundColor: 'transparent' }]} forceInset={CONSTANTS.forceInset}>
 
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 

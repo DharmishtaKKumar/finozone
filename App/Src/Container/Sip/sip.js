@@ -94,7 +94,7 @@ export default function Sip() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]} forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />

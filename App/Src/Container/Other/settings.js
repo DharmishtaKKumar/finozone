@@ -164,7 +164,7 @@ export default function Settings() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]} forceInset={CONSTANTS.forceInset}>
 
             {/* custom navbar */}
             <View style={[Styles.paddingHorizontal16]}>
