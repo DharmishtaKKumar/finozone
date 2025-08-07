@@ -19,8 +19,6 @@ export default function BasketCard(props) {
 
     useEffect(() => {
         setBasket(props.goal);
-        console.log('basket::',basket);
-        
     }, [props.goal]);
 
     //selection of goals 

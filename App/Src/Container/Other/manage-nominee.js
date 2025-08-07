@@ -157,12 +157,15 @@ export default function ManageNominee(props) {
     //handling save button
     async function _handleSaveButton() {
         let local_nominees = [...nomineeRef.current];
+        console.log('local_nominees:', local_nominees);
+        
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
 
         for (let i = 0; i < local_nominees.length; i++) {
-            const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+        let phone_regex = /^[6-9]\d{9}$/gi;
+            const email_regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
             nominee_errors = {};
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
@@ -177,22 +180,22 @@ export default function ManageNominee(props) {
             } else if (local_nominees[i]['dob'] == null || local_nominees[i]['dob'].length == 0) {
                 nominee_errors = { 'dob': 'Date of birth is required' }
             } else if (local_nominees[i]['is_minor'] == true) {
-                console.log('setNomineeErrors is minor::::');
+                console.log('minor tru ff====--------->', local_nominees[i]['guardian_city_id']);
+                
                 if (local_nominees[i]['guardian_name'].length == 0) {
                     nominee_errors = { 'guardian_name': 'Guardian name is required' };
                 } else if (/^(?! )[A-Za-z\s]+$/.test(local_nominees[i]['guardian_name']) == false) {
                     nominee_errors = { 'guardian_name': 'Enter a valid guardian name' };
                 } else if (local_nominees[i]['guardian_relationship_id'] == null) {
                     nominee_errors = { 'guardian_relationship_id': 'Relation is required' };
-                } else if (local_nominees[i]['panNumber'] == null) {
-                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
-                } else if (local_nominees[i]['panNumber'].length != 10) {
-                    nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
-                } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
-                    nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
-                } else if (local_nominees[i]['guardian_document_id'] == null) {
-                    nominee_errors = { 'guardian_document_id': 'Document is required' };
-                    Keyboard.dismiss();
+                // } else if (local_nominees[i]['panNumber'] == null) {
+                //     nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                // } else if (local_nominees[i]['panNumber'].length != 10) {
+                //     nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
+                // } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
+                //     nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
+                } else if (local_nominees[i]['guardian_document_id'] == null || local_nominees[i]['guardian_document_id'].length ==0) {
+                    nominee_errors = { 'guardian_document_id': 'Document id required' };
                 } else if (local_nominees[i]['guardian_document_name'].length == 0) {
                     nominee_errors = { 'guardian_document_name': 'Please enter a document number' };
                 } else if (local_nominees[i]['guardian_phone'] == null) {
@@ -201,28 +204,29 @@ export default function ManageNominee(props) {
                     nominee_errors = { 'guardian_phone': 'Please enter a valid phone number' };
                 } else if (!phone_regex.test(local_nominees[i]['guardian_phone'])) {
                     nominee_errors = { 'guardian_phone': 'Given phone number is invalid' };
-                } else if (local_nominees[i]['guardian_email_id'] == null) {
+                } else if (local_nominees[i]['guardian_email_id'] == null || local_nominees[i]['guardian_email_id'].length == 0) {
+                    console.log('guardian email');
                     nominee_errors = { 'guardian_email_id': 'Please enter your Email Id' };
                 } else if (!email_regex.test(local_nominees[i]['guardian_email_id'])) {
+                    console.log('email id regex');
                     nominee_errors = { 'guardian_email_id': 'Please enter a valid email id' };
-                } else if (local_nominees[i]['guardian_country_id'] == null) {
+                } else if (local_nominees[i]['guardian_country_id'] == null ||local_nominees[i]['guardian_country_id'].length == 0 ) {
+                    console.log('guardian country', local_nominees[i]['guardian_country_id']);
                     nominee_errors = { 'guardian_country_id': 'Country is required' };
-                    Keyboard.dismiss();
-                } else if (local_nominees[i]['guardian_addressline1'].length == 0) {
+                    // Keyboard.dismiss();
+                } else if (local_nominees[i]['guardian_addressline1']?.length == 0 || local_nominees[i]['guardian_addressline1'] == null) {
                     nominee_errors = { 'guardian_addressline1': 'Please enter the address' }
-                } else if (local_nominees[i]['guardian_state_id'] == null) {
+                } else if (local_nominees[i]['guardian_country_id'] == 12 && local_nominees[i]['guardian_state_id'] == null){
                     nominee_errors = { 'guardian_state_id': 'State is required' };
-                    Keyboard.dismiss();
-                } else if (local_nominees[i]['guardian_state_name'] == null || local_nominees[i]['guardian_state_name'].length == 0) {
+                } else if (local_nominees[i]['guardian_country_id'] !== 12 && (local_nominees[i]['guardian_state_name'] == null || local_nominees[i]['guardian_state_name']?.length == 0)) {
                     nominee_errors = { 'guardian_state_name': 'State is required' };
-                    Keyboard.dismiss();
-                } else if (local_nominees[i]['guardian_city_id'] == null) {
-                    console.log('09');
+                    // Keyboard.dismiss();
+                } else if (local_nominees[i]['guardian_country_id'] == 12 && local_nominees[i]['guardian_city_id'] == null) {
                     nominee_errors = { 'guardian_city_id': 'City is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_city_name'].length == 0 || local_nominees[i]['guardian_city_name'] == null) {
                     nominee_errors = { 'guardian_city_name': 'City is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_pincode'].length == 0) {
                     nominee_errors = { 'guardian_pincode': 'Please enter your pincode' };
                 } else if (!pincode_regex.test(local_nominees[i]['guardian_pincode'])) {
@@ -231,7 +235,7 @@ export default function ManageNominee(props) {
             } else {
                 if (local_nominees[i]['document_id'] == null) {
                     nominee_errors = { 'document_id': 'Document is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['document_name'].length == 0) {
                     nominee_errors = { 'document_name': 'Please enter a document number' };
                 } else if (local_nominees[i]['phone_number'].length == 0) {
@@ -241,33 +245,34 @@ export default function ManageNominee(props) {
                 } else if (!phone_regex.test(local_nominees[i]['phone_number'])) {
                     nominee_errors = { 'phone_number': 'Given phone number is invalid' };
                 } else if (local_nominees[i]['email_id'].length == 0) {
-                    console.log('786786');
                     nominee_errors = { 'email_id': 'Please enter your Email Id' };
                 } else if (!email_regex.test(local_nominees[i]['email_id'])) {
                     nominee_errors = { 'email_id': 'Please enter a valid email id' };
                 } else if (local_nominees[i]['country_id'] == null) {
                     nominee_errors = { 'country_id': 'Country is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['address_line1'].length == 0) {
                     nominee_errors = { 'address_line1': 'Please enter the address' }
                 } else if (local_nominees[i]['state_id'] == null) {
                     nominee_errors = { 'state_id': 'State is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['state_name'] == '' || local_nominees[i]['state_name'].length == 0) {
                     nominee_errors = { 'state_name': 'State is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['city_id'] == null) {
                     nominee_errors = { 'city_id': 'City is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['city_name'] == '' || local_nominees[i]['city_name'].length == 0) {
                     nominee_errors = { 'city_name': 'City is required' };
-                    Keyboard.dismiss();
+                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['nominee_pincode'].length == 0) {
                     nominee_errors = { 'nominee_pincode': 'Please enter your pincode' };
                 } else if (!pincode_regex.test(local_nominees[i]['nominee_pincode'])) {
                     nominee_errors = { 'nominee_pincode': 'Please enter a valid pincode' };
                 }
             }
+
+            console.log("nominee_errors :::::", nominee_errors)
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
             if (Object.keys(nominee_errors).length > 0) {
@@ -275,6 +280,7 @@ export default function ManageNominee(props) {
                 break;
             }
         }
+
 
         // checking for allocations mismatching, allocations must be 100% validation
         if (Object.keys(nominee_errors).length == 0) {
@@ -320,38 +326,6 @@ export default function ManageNominee(props) {
     const _handleCloseOtpModal = (status) => {
         setOtpModalVisible(status);
     }
-
-    // // handle resend otp
-    // const _getNomineeOtp = async () => {
-    //     setTimer(30);
-    //     let params = {
-    //         type: 'Nominee'
-    //     }
-    //     let otp_response = await _sendAuthenticationOtp(params);
-    //     console.log('otp response ::::', JSON.stringify(otp_response));
-    //     if (otp_response.status == true) {
-    //         Toast.show({ type: 'success', text1: 'otp has sent successfully' });
-    //     } else {
-    //         Toast.show({ type: 'failure', text1: otp_response.message });
-    //     }
-    // }
-
-    // handle resend otp
-    // const _handleResendOTP = async () => {
-    //     setTimer(30);
-    //     // _getOTP(true);
-    //     let params = {
-    //         type: 'Nominee'
-    //     }
-    //     let otp_response = await _sendAuthenticationOtp(params);
-    //     console.log('resend otp ::::', JSON.stringify(otp_response));
-
-    //     if (otp_response.status == true) {
-    //         Toast.show({ type: 'success', text1: 'otp re-sent successfully' });
-    //     } else {
-    //         Toast.show({ type: 'failure', text1: otp_response.message });
-    //     }
-    // }
 
 
     // API - api to get the countries list

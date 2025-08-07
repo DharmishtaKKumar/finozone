@@ -257,23 +257,28 @@ export default function NomineeDetailKyc() {
 
     // API - api to save the data
     const _proceedToApi = async () => {
-        let api = 'kyc/save-nominee';
+        // let api = 'kyc/save-nominee';
+        let api  ='kyc/v2/save-nominee';
         let isGet = false;
         let params = {
             skip_nominee: optInId == 2 ? true : false,
+            nominee_visibility_status:97,
             nominee: []
         }
         if (optInId == 1) {
             let nominees = nomineeRef.current.map((item) => {
-                return {
-                    name: item.name,
-                    relation_id: item.relationId,
-                    dob: item.dateofbirth,
-                    allocation: Number(item.allocation),
-                    guardian_name: item.guardianName ? item.guardianName : null,
-                    guardian_relationship_id: item.guardianRelationId ? item.guardianRelationId : null,
-                    guardian_pan: item.panNumber ? item.panNumber : null
-                }
+                console.log('item:::===>', item);
+                
+                // return {
+                //     name: item.name,
+                //     relation_id: item.relationId,
+                //     dob: item.dateofbirth,
+                //     allocation: Number(item.allocation),
+                //     guardian_name: item.guardianName ? item.guardianName : null,
+                //     guardian_relationship_id: item.guardianRelationId ? item.guardianRelationId : null,
+                //     guardian_pan: item.panNumber ? item.panNumber : null,
+                
+                // }
             });
             params.nominee = nominees;
         }
