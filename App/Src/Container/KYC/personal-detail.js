@@ -152,8 +152,11 @@ export default function PersonalDetail() {
         await _getSignupProgress();
         let data = Store.getState().Reducer.SIGNUP_PROGRESS;
         if (data['status'] != 'LOGGED_IN') {
+           setPersonsTitleId(data.title_id != null ? data.title_id: null);
+            setUserName(data.name !="" ? data.name: '');
             setPanNumber(data.pan != null ? data.pan : '');
             setEmail(data.email != null ? data.email : '');
+            setDateOfBirth(data.dob!= null? data.dob:null);
         }
         setIsKycCompleted(data.is_kyc_compliant != null ? data.is_kyc_compliant : false);
         setIsInitialStep(data.pan == null ? true : false);
@@ -166,23 +169,23 @@ export default function PersonalDetail() {
     // validating all the fields
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
-        let phone_regex = /^[6-9]\d{9}$/gi;
-        if (personsTitleId == null) {
-            Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
-            Keyboard.dismiss();
-            setPersonTitleIdError(`Customer's title is required`);
-            return false;
-        }
-        if (userName.length == 0) {
-            setUserNameError('User name cannot be empty');
-            userNameRef.current.focus();
-            return false;
-        }
-        if (/^[a-zA-Z ]+$/.test(userName) == false) {
-            setUserNameError('User name cannot be empty');
-            userNameRef.current.focus();
-            return false;
-        }
+        // let phone_regex = /^[6-9]\d{9}$/gi;
+        // if (personsTitleId == null) {
+        //     Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+        //     Keyboard.dismiss();
+        //     setPersonTitleIdError(`Customer's title is required`);
+        //     return false;
+        // }
+        // if (userName.length == 0) {
+        //     setUserNameError('User name cannot be empty');
+        //     userNameRef.current.focus();
+        //     return false;
+        // }
+        // if (/^[a-zA-Z ]+$/.test(userName) == false) {
+        //     setUserNameError('User name cannot be empty');
+        //     userNameRef.current.focus();
+        //     return false;
+        // }
         if (panNumber.length == 0) {
             setPanNumberError('PAN number is required');
             panRef.current.focus();
@@ -198,17 +201,17 @@ export default function PersonalDetail() {
             panRef.current.focus();
             return false;
         }
-        if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth is required');
-            dateOfBirthRef.current.focus();
-            Keyboard.dismiss();
-            return false;
-        }
-        if (minorStatus == true) {
-            setDateOfBirthError('Age must be minimum of 18 years');
-            dateOfBirthRef.current.focus();
-            return false;
-        }
+        // if (dateOfBirth.length == 0) {
+        //     setDateOfBirthError('Date of birth is required');
+        //     dateOfBirthRef.current.focus();
+        //     Keyboard.dismiss();
+        //     return false;
+        // }
+        // if (minorStatus == true) {
+        //     setDateOfBirthError('Age must be minimum of 18 years');
+        //     dateOfBirthRef.current.focus();
+        //     return false;
+        // }
         if (email.length == 0) {
             setEmailError('Email is required');
             emailRef.current.focus();
@@ -231,8 +234,8 @@ export default function PersonalDetail() {
     const _handlePrimaryButton = async () => {
         const is_valid = validateFields();
         Keyboard.dismiss();
-        if (is_valid != true) {
-            _checkPan();
+        if (is_valid == true) {
+           _checkPan();
         }
     };
 
@@ -261,7 +264,8 @@ export default function PersonalDetail() {
             console.log(api, 'response :::', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 if (response.data.is_email_verified == false) {
-                    setOtpModalVisible(true);
+                    // setOtpModalVisible(true);
+                         navigation.navigate('addressDetail');
                 } else if (response.data.is_email_verified == true) {
                     navigation.navigate('addressDetail');
                 }
@@ -332,16 +336,16 @@ export default function PersonalDetail() {
                                     </Text>
                                 </View>
 
-                                <DropdownList name={'Title'}
+                                {/* <DropdownList name={'Title'}
                                     label={'Select your title'}
                                     error={personsTitleIdError}
                                     isMandatory={true}
                                     data={titleData}
                                     selectedId={personsTitleId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 1)} />
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 1)} /> */}
 
 
-                                <CustomTextInput label="Name (Must be same as the PAN)"
+                                {/* <CustomTextInput label="Name (Must be same as the PAN)"
                                     value={userName}
                                     error={userNameError}
                                     inputRef={userNameRef}
@@ -353,7 +357,7 @@ export default function PersonalDetail() {
                                     onSubmitEditing={() => userNameRef.current.blur()}
                                     onChangeText={val => {
                                         setUserName(val);
-                                    }} />
+                                    }} /> */}
 
                                 {/* pan card number input */}
                                 <CustomTextInput label='PAN'
@@ -374,11 +378,12 @@ export default function PersonalDetail() {
                                 <PhoneTextInput label={'Enter phone number linked with PAN'}
                                     value={phone}
                                     editable={false}
+                                    phone_country_code={true}
                                     isMandatory={true}
                                     inputRef={phoneRef}
                                     onChangeStatus={false} />
 
-                                <CustomDatePicker label='Date of birth'
+                                {/* <CustomDatePicker label='Date of birth'
                                     type={1}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
@@ -388,13 +393,13 @@ export default function PersonalDetail() {
                                     icon={'calendar'}
                                     placeHolder='DD-MM-YYYY'
                                     maxDate={maxDate}
-                                    onConfirm={_handleUpdateDOB} />
+                                    onConfirm={_handleUpdateDOB} /> */}
 
-                                <RadioGroup data={GENDER_DATA}
+                                {/* <RadioGroup data={GENDER_DATA}
                                     label={'Gender'}
                                     selectedId={genderId}
                                     error={genderIdError}
-                                    onChange={_handleGenderButton} />
+                                    onChange={_handleGenderButton} /> */}
 
                                 {/* email Id input */}
                                 <CustomTextInput label='Email ID'

@@ -176,6 +176,7 @@ export default function Login(props) {
                             <PhoneTextInput label={'Mobile number'}
                                 isMandatory={true}
                                 editable={true}
+                                phone_country_code={true}
                                 inputRef={phoneRef}
                                 placeholder={'9876543210'}
                                 error={phoneError}

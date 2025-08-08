@@ -67,6 +67,7 @@ export default function AddressDetail() {
     const dateOfBirthRef = useRef();
     const birthPlaceRef = useRef();
     const taxProofNumberRef = useRef();
+        const userNameRef = useRef();
 
 
     // navigation declaration
@@ -78,6 +79,8 @@ export default function AddressDetail() {
     const [citiesLoader, setCitiesLoader] = useState(false);
     const [corresCitiesLoader, setCorresCitiesLoader] = useState(false);
     const [isKycCompleted, setIsKycCompleted] = useState(false);
+            const [userName, setUserName] = useState('');
+            const [userNameError, setUserNameError] = useState('');
     const [citizenId, setCitizenId] = useState(YES_NO_DATA[0].id);
     const [citizenIdError, setCitizenIdError] = useState('');
     const [maxDate, setMaxDate] = useState('');
@@ -165,9 +168,9 @@ export default function AddressDetail() {
     useEffect(() => {
         if (PROGRESS_DATA != null) {
             console.log('PROGRESS_DATA:', PROGRESS_DATA);
-            
-            if (PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED' || PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' || PROGRESS_DATA.status == 'NOMINEE_ADDED' || PROGRESS_DATA.status == 'KYC_REJECTED') {
+            if (PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED'||PROGRESS_DATA.status =='PAN_ADDED' || PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' || PROGRESS_DATA.status == 'NOMINEE_ADDED' || PROGRESS_DATA.status == 'KYC_REJECTED') {
                 setPersonsTitleId(PROGRESS_DATA.title_id);
+                setUserName(PROGRESS_DATA.name);
                 setFatherName(PROGRESS_DATA.father_name);
                 setMotherName(PROGRESS_DATA.mother_name);
                 setDateOfBirth(PROGRESS_DATA.dob);
@@ -251,6 +254,11 @@ export default function AddressDetail() {
         });
         return subscribe;
     }, [navigation]);
+
+      useEffect(() => {
+            setUserNameError('');
+        }, [userName]);
+    
 
     useEffect(() => {
         setFatherNameError('');
@@ -433,7 +441,7 @@ export default function AddressDetail() {
             } else if (type == 15) {
                 setNationalityId(id);
                 setNationalityIdError('');
-            }
+            } 
         }
     };
 
@@ -445,7 +453,17 @@ export default function AddressDetail() {
             setPersonTitleIdError(`Customer's title is required`);
             return false;
         }
-        if (fatherName.length == 0) {
+         if (userName.length == 0) {
+            setUserNameError('User name cannot be empty');
+            userNameRef.current.focus();
+            return false;
+        }
+        if (/^[a-zA-Z ]+$/.test(userName) == false) {
+            setUserNameError('User name cannot be empty');
+            userNameRef.current.focus();
+            return false;
+        }
+          if (fatherName.length == 0) {
             setFatherNameError('Father name cannot be empty');
             fatherNameRef.current.focus();
             return false;
@@ -471,17 +489,7 @@ export default function AddressDetail() {
             dateOfBirthRef.current.focus();
             return false;
         }
-        if (citizenCountry == null) {
-            setCitizenCountryError('Citizen country name is required');
-            Keyboard.dismiss();
-            return false;
-        }
-        if (nationalityId == null) {
-            setNationalityIdError('Nationality is required');
-            Keyboard.dismiss();
-            return false;
-        }
-        if (taxId == 1) {
+           if (taxId == 1) {
             if (taxProofId == null) {
                 setTaxProofIdError('Please select the proof');
                 Keyboard.dismiss();
@@ -493,7 +501,8 @@ export default function AddressDetail() {
                 return false;
             }
         }
-        if (birthCountry == null) {
+      
+          if (birthCountry == null) {
             setBirthCountryError('Birth country name is required');
             Keyboard.dismiss();
             return false;
@@ -503,23 +512,25 @@ export default function AddressDetail() {
             birthPlaceRef.current.focus();
             return false;
         }
-
+        
         if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline1) == false) {
             setAddressline1Error('Address cannot be empty');
             addressline1Ref.current.focus();
             return false;
         }
+        
         if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline2) == false) {
             setAddressline2Error('Address cannot be empty');
             addressline2Ref.current.focus();
             return false;
         }
+        
         if (countryId == null) {
             setCountryError('Country name is required');
             Keyboard.dismiss();
             return false;
         }
-        if (countryId == 12) {
+ if (countryId == 12) {
             if (stateId == null) {
                 Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
                 setStateIdError('State name is required');
@@ -578,6 +589,8 @@ export default function AddressDetail() {
                 return false;
             }
         }
+        
+       
         if (taxId == 1) {
             if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(corresAddressline1) == false) {
                 setCorresAddressline1Error('Address line 1 cannot be empty');
@@ -625,7 +638,7 @@ export default function AddressDetail() {
                 return false;
             }
         }
-        if (occupation == null) {
+             if (occupation == null) {
             Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
             Keyboard.dismiss();
             setOccupationError('Occupation is required');
@@ -637,23 +650,37 @@ export default function AddressDetail() {
             setIncomeSourceError('Source of income is required');
             return false;
         }
-        if (annualIncomeId == null) {
+           if (annualIncomeId == null) {
             setAnnualIncomeError('Annual income cannot be empty');
             Keyboard.dismiss();
             return false;
         }
-        if (netWorthId == null) {
-            setNetWorthError('Net worth cannot be empty');
-            Keyboard.dismiss();
-            return false;
-        }
+        // if (netWorthId == null) {
+        //     setNetWorthError('Net worth cannot be empty');
+        //     Keyboard.dismiss();
+        //     return false;
+        // }
+        
+        //  if (citizenCountry == null) {
+        //     setCitizenCountryError('Citizen country name is required');
+        //     Keyboard.dismiss();
+        //     return false;
+        // }
+        // if (nationalityId == null) {
+        //     setNationalityIdError('Nationality is required');
+        //     Keyboard.dismiss();
+        //     return false;
+        // }
+     
         return true;
     }
 
     // API - handling primary button and api to save the details
     const _handlePrimaryButton = async () => {
         const is_valid = _validateFields();
-        if (is_valid != true) {
+        console.log('is_valid:', is_valid);
+        
+        if (is_valid == true) {
             let permanent_address = {};
             permanent_address.address_line1 = addressline1;
             permanent_address.address_line2 = addressline2;
@@ -680,14 +707,16 @@ export default function AddressDetail() {
                 overseas_address.state_name = corresState;
                 overseas_address.city = corresCity;
             }
-
+            console.log('csdcnskdjn');
+            
             let api = 'kyc/verify-personal-data';
             let isGet = false;
             let params = {
-                title: personsTitleId,
+                title:personsTitleId,
                 father_name: fatherName,
                 mother_name: motherName,
-                dob: dateOfBirth,
+                // dob: props.route.params.date_of_birth,
+                dob:dateOfBirth,
                 is_indian_citizen: citizenId == 1 ? true : false,
                 is_indian_tax_payer: taxId == 1 ? false : true,
                 occupation_id: occupation,
@@ -704,6 +733,7 @@ export default function AddressDetail() {
                 place_of_birth: birthPlace,
                 country_of_birth: birthCountry
             }
+console.log('params:', params);
 
 
             try {
@@ -713,9 +743,7 @@ export default function AddressDetail() {
                 console.log(api, response, params);
 
                 console.log(api + ' response |', response, params);
-                if (response.status_code != 200) {
-                    console.log('success');
-
+                if (response.status_code == 200) {
                     await _getSignupProgress();
                     navigation.navigate('bankDetail');
                 } else {
@@ -866,71 +894,29 @@ export default function AddressDetail() {
                                         As per SEBI norms, your income details are mandatory.
                                     </Text>
                                 </View>
-
-                                <DropdownList name={'Gross income'}
-                                    label={'Select your income scale'}
-                                    error={annualIncomeError}
-                                    isMandatory={true}
-                                    data={annualIncome}
-                                    selectedId={annualIncomeId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 10)} />
-
-                                <DropdownList name={'Net worth'}
-                                    label={'Select your net worth'}
-                                    error={netWorthError}
-                                    isMandatory={true}
-                                    data={netWorthData}
-                                    selectedId={netWorthId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 13)} />
-
-                                <DropdownList name={'Occupation'}
-                                    label={'Select your occupation'}
-                                    error={occupationError}
-                                    isMandatory={true}
-                                    data={occupationData}
-                                    selectedId={occupation}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 7)} />
-
-                                <RadioGroup data={POLITICALLY_EXPOSED}
-                                    isMandatory={true}
-                                    label={'Are you a politically exposed person?'}
-                                    selectedId={politicallyExposed}
-                                    error={politicallyExposedError}
-                                    onChange={(id) => setPoliticallyExposed(id)} />
-
-
-                                <CountriesDropdown name={'Country of Birth'}
-                                    label={'Select your birth country'}
-                                    error={birthCountryError}
-                                    isMandatory={true}
-                                    data={countries}
-                                    selectedId={birthCountry}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 9)} />
-
-                                <CountriesDropdown name={'Citizenship'}
-                                    label={'Select citizenship'}
-                                    error={citizenCountryError}
-                                    isMandatory={true}
-                                    data={countries}
-                                    selectedId={citizenCountry}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 14)} />
-
-                                <CountriesDropdown name={'Nationality'}
-                                    label={'Select nationality'}
-                                    error={nationalityIdError}
-                                    isMandatory={true}
-                                    data={countries}
-                                    selectedId={nationalityId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 15)} />
-
-                                {/* <DropdownList name={'Title'}
+                                    <DropdownList name={'Title'}
                                     label={'Select your title'}
                                     error={personsTitleIdError}
                                     isMandatory={true}
                                     data={titleData}
                                     selectedId={personsTitleId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 12)} /> */}
-                                
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 12)} />
+
+                                     <CustomTextInput label="Name (Must be same as the PAN)"
+                                    value={userName}
+                                    error={userNameError}
+                                    inputRef={userNameRef}
+                                    isMandatory={true}
+                                    keyboardType={'default'}
+                                    returnKeyType={'done'}
+                                    autoCapitalize={'words'}
+                                    placeHolder="Enter your name "
+                                    onSubmitEditing={() => userNameRef.current.blur()}
+                                    onChangeText={val => {
+                                        setUserName(val);
+                                    }} />
+
+                                         
                                 <CustomTextInput label="Father's full name"
                                     value={fatherName}
                                     error={fatherNameError}
@@ -959,7 +945,7 @@ export default function AddressDetail() {
                                         setMotherName(val);
                                     }} />
 
-                                {/* <CustomDatePicker label='Date of birth'
+                                    <CustomDatePicker label='Date of birth'
                                     type={1}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
@@ -969,9 +955,9 @@ export default function AddressDetail() {
                                     icon={'calendar'}
                                     placeHolder='DD-MM-YYYY'
                                     maxDate={maxDate}
-                                    onConfirm={_handleUpdateDOB} /> */}
+                                    onConfirm={_handleUpdateDOB} /> 
 
-                                <RadioGroup data={YES_NO_DATA}
+                                      <RadioGroup data={YES_NO_DATA}
                                     isMandatory={true}
                                     label={'Are you a tax-paying resident in any other country?'}
                                     selectedId={taxId}
@@ -988,8 +974,7 @@ export default function AddressDetail() {
                                         selectedId={taxProofId}
                                         onSelect={(id, status) => _handleDropdowns(id, status, 11)} />
                                 }
-
-
+                                
                                 {
                                     taxProofId != null &&
                                     <CustomTextInput label='Tax proof number'
@@ -1007,7 +992,16 @@ export default function AddressDetail() {
                                         }} />
                                 }
 
-                                {/* <CustomTextInput label='Birth place'
+
+      <CountriesDropdown name={'Country of Birth'}
+                                    label={'Select your birth country'}
+                                    error={birthCountryError}
+                                    isMandatory={true}
+                                    data={countries}
+                                    selectedId={birthCountry}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 9)} />
+
+                                     <CustomTextInput label='Birth place'
                                     value={birthPlace}
                                     error={birthPlaceError}
                                     inputRef={birthPlaceRef}
@@ -1019,23 +1013,25 @@ export default function AddressDetail() {
                                     onSubmitEditing={() => addressline1Ref.current.focus()}
                                     onChangeText={val => {
                                         setBirthPlace(val);
-                                    }} /> */}
+                                    }} /> 
 
-                                {/* <View style={[Styles.paddingTop2]}>
+                                    <View style={[Styles.paddingTop2]}>
                                     <RadioGroup data={YES_NO_DATA}
                                         isMandatory={true}
                                         label={'Are you an Indian citizen'}
                                         selectedId={citizenId}
                                         error={citizenIdError}
                                         onChange={(id) => setCitizenId(id)} />
-                                </View> */}
+                                </View> 
 
+                              
                                 <View>
                                     <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.manropeBold, Styles.colorBlackTheme]}>
                                         Permanent Address
                                     </Text>
                                 </View>
 
+                                
                                 <CustomTextInput label='Address line 1'
                                     value={addressline1}
                                     error={addressline1Error}
@@ -1064,8 +1060,7 @@ export default function AddressDetail() {
                                         setAddressline2(val);
                                     }} />
 
-
-                                <CountriesDropdown name={'Country'}
+  <CountriesDropdown name={'Country'}
                                     label={'Select your country'}
                                     error={countryError}
                                     isMandatory={true}
@@ -1275,6 +1270,15 @@ export default function AddressDetail() {
                                     </View>
                                 }
 
+                                
+                                <DropdownList name={'Occupation'}
+                                    label={'Select your occupation'}
+                                    error={occupationError}
+                                    isMandatory={true}
+                                    data={occupationData}
+                                    selectedId={occupation}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 7)} />
+
 
                                 <DropdownList name={'Source of income'}
                                     label={'Select your source of income'}
@@ -1283,6 +1287,52 @@ export default function AddressDetail() {
                                     data={incomeSourceData}
                                     selectedId={incomeSource}
                                     onSelect={(id, status) => _handleDropdowns(id, status, 8)} />
+
+                                <DropdownList name={'Gross income'}
+                                    label={'Annual icome'}
+                                    error={annualIncomeError}
+                                    isMandatory={true}
+                                    data={annualIncome}
+                                    selectedId={annualIncomeId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 10)} />
+
+                                {/* <DropdownList name={'Net worth'}
+                                    label={'Select your net worth'}
+                                    error={netWorthError}
+                                    isMandatory={true}
+                                    data={netWorthData}
+                                    selectedId={netWorthId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 13)} /> */}
+
+                                {/* <RadioGroup data={POLITICALLY_EXPOSED}
+                                    isMandatory={true}
+                                    label={'Are you a politically exposed person?'}
+                                    selectedId={politicallyExposed}
+                                    error={politicallyExposedError}
+                                    onChange={(id) => setPoliticallyExposed(id)} /> */}
+
+
+                            
+                                {/* <CountriesDropdown name={'Citizenship'}
+                                    label={'Select citizenship'}
+                                    error={citizenCountryError}
+                                    isMandatory={true}
+                                    data={countries}
+                                    selectedId={citizenCountry}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 14)} /> */}
+
+                                {/* <CountriesDropdown name={'Nationality'}
+                                    label={'Select nationality'}
+                                    error={nationalityIdError}
+                                    isMandatory={true}
+                                    data={countries}
+                                    selectedId={nationalityId}
+                                    onSelect={(id, status) => _handleDropdowns(id, status, 15)} /> */}
+
+                              
+
+
+
 
                             </ScrollView>
 

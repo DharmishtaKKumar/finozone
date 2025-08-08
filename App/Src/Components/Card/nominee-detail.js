@@ -120,6 +120,8 @@ function NomineeDetailCard(props) {
     //initial callback
     useEffect(() => {
         let data = props.data;
+        console.log('data :::', data);
+        
         setName(data.name != null ? data.name : '');
         setRelationId(data.relationId && data.relationId);
         setAllocation(data.allocation != null ? `${data.allocation}` : '');
@@ -161,7 +163,9 @@ function NomineeDetailCard(props) {
 
     // cities list
     useEffect(() => {
-        if ((stateId != null && countryId == 12)|| (guardianStateId !=null && countryId == 12)) {
+        console.log('citydata===', cityData);
+        
+        if ((stateId != null && countryId == 12)|| (guardianStateId !=null && guardianCountryId == 12)) {
             _getCityList(1);
         }
     }, [stateId,guardianStateId]);
@@ -372,7 +376,6 @@ function NomineeDetailCard(props) {
                 setNameError(nomineeErrors.name);
                 nameRef.current.focus();
             } else if (nomineeErrors.relationId) {
-                console.log('g8989');
                 setRelationIdError(nomineeErrors.relationId);
             } else if (nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
@@ -460,28 +463,36 @@ function NomineeDetailCard(props) {
             documentname: documentName,
             guardiandocumentid: guardianDocumentId,
             guardiandocumentname: guardianDocumentName,
-            phonenumber: phone,
-            guardianphone: guardianPhone,
-            emailid: email,
-            guardianemailid: guardianEmail,
             isMinor: isMinor,
             guardianname: guardianName,
             guardianrelationid: guardianRelationId,
             pan_number: panNumber,
-            guardiancountryid: guardianCountryId,
+            contact_detail:{
+           phonenumber: phone,
+            emailid: email,
+            },
+            nominee_address:{
             countryid: countryId,
             addressline: addressline1,
+            stateid: stateId,
+            statename: stateName,
+            cityid: cityId,
+            cityname: cityName,
+            nomineepincode: pincode,
+            },
+            guardian_contact_detail:{
+            guardianphone: guardianPhone,
+            guardianemailid: guardianEmail,
+            },
+            guardian_address:{
+            guardiancountryid: guardianCountryId,
             guardianaddressline: guardianAddressline1,
             guardianstateid: guardianStateId,
             graudianstatename: guardianStateName,
-            stateid: stateId,
-            statename: stateName,
             guardiancityid: guardianCityId,
             guardiancityname: guardianCityName,
-            cityid: cityId,
-            cityname: cityName,
             guardianpincode: guardianPincode,
-            nomineepincode: pincode
+            },
         }
         props.dataCallback(data, props.index);
     }
@@ -502,15 +513,14 @@ function NomineeDetailCard(props) {
 
     // handling relation dropdown data
     const _handleDropdown = (id, status, type, name) => {
-        console.log('id: ', id);
-        console.log('type:', type);
-        console.log('name :', name);
 
         if (status == true) {
             if (type == 1) {
                 setRelationId(id);
                 setRelationIdError('');
             } else if (type == 2) {
+                console.log('sdmcdskmcsdkcmsmsdklcmskcms 8998', id);
+                
                 setGuardianRelationId(id);
                 setGuardianRelationIdError('');
             } else if (type == 3) {
@@ -590,11 +600,11 @@ function NomineeDetailCard(props) {
 
     // API - api to get the cities list
     const _getCityList = async (type) => {
-        console.log('type:---',type);
+        console.log('type:---',type, stateId);
         
         let api = 'general/cities';
         let isGet = false;
-        let params = { state_id: type == 1 ? stateId : null };
+        let params = { state_id: type == 1 ? (isMinor == true)? guardianStateId: stateId : null };
 
         try {
             if (type == 1) {
@@ -602,7 +612,7 @@ function NomineeDetailCard(props) {
                 // setCitiesLoader(true);
             }
             var response = await Service(isGet, api, params);
-            // console.log('response:::', response, params);
+            console.log(api,'response:::', response, params);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -727,11 +737,11 @@ function NomineeDetailCard(props) {
                                     _handleDropdown(id, status, 2);
                                 }} />
 
-                            <DropdownList name={'Guardian select Identity document'}
+                            <DropdownList name={'Select Identity document'}
                                 label={'Choose the document'}
                                 error={guardianDocumentIdError}
                                 isMandatory={true}
-                                data={props?.general_data?.individual_identity_proof}
+                                data={props?.general_data?.nominee_identity_type}
                                 selectedId={guardianDocumentId}
                                 onSelect={(id, status) => {
                                     _handleDropdown(id, status, 3);
@@ -739,7 +749,7 @@ function NomineeDetailCard(props) {
 
                             {
                                 (guardianDocumentId != null) &&
-                                <CustomTextInput label='Guardian identity document number'
+                                <CustomTextInput label='Identity document number'
                                     value={guardianDocumentName}
                                     error={guardianDocumentNameError}
                                     inputRef={guardianDocumentNameRef}
@@ -755,6 +765,7 @@ function NomineeDetailCard(props) {
                             <PhoneTextInput label={'Guardian mobile number'}
                                 isMandatory={true}
                                 editable={true}
+                                phone_country_code={false}
                                 inputRef={guardianPhoneRef}
                                 placeholder={'9876543210'}
                                 error={guardianPhoneError}
@@ -894,7 +905,7 @@ function NomineeDetailCard(props) {
                                 label={'Choose the document'}
                                 error={documentIdError}
                                 isMandatory={true}
-                                data={props?.general_data?.individual_identity_proof}
+                                data={props?.general_data?.nominee_identity_type}
                                 selectedId={documentId}
                                 onSelect={(id, status) => {
                                     _handleDropdown(id, status, 7);
@@ -919,6 +930,7 @@ function NomineeDetailCard(props) {
                                 isMandatory={true}
                                 editable={true}
                                 inputRef={phoneRef}
+                                phone_country_code={false}
                                 placeholder={'9876543210'}
                                 error={phoneError}
                                 onChangeStatus={true}

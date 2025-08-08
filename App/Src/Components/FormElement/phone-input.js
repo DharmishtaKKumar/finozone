@@ -63,7 +63,8 @@ export default function PhoneTextInput(props) {
                     style={[Styles.borderRadius5, Styles.row, Styles.center]}
                     onPress={() => props.onPressIcon ? props.onPressIcon() : null}>
 
-                    <View style={[Styles.heightWidth48, Styles.center, Styles.alignItemsCenter, Styles.marginLeft16, Styles.row]}>
+                  { (props?.phone_country_code== true)&&
+                   <View style={[Styles.heightWidth48, Styles.center, Styles.alignItemsCenter, Styles.marginLeft16, Styles.row]}>
                         <View style={[Styles.height24, Styles.center, Styles.marginTop4]}>
                             <Text style={[Styles.manropeRegular, Styles.lineHeight20, Styles.fontSize14, Styles.colorBlackTheme]}>
                                 +91
@@ -72,7 +73,7 @@ export default function PhoneTextInput(props) {
                         <View style={[Styles.paddingHorizontal12]}>
                             <View style={[Styles.height24, Styles.width2, Styles.backgroundColorSoftPeachGrey]} />
                         </View>
-                    </View>
+                    </View>}
 
                     <TextInput value={value}
                         style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne, Styles.paddingRight24, Styles.height56]}

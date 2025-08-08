@@ -175,9 +175,9 @@ const Home = () => {
         if (user_status.status == true) {
             // if (SIGNUP_PROGRESS_DATA?.status == 'NOMINEE_ADDED') {
             //     navigation.navigate('documents');
-            // } else {
+        // } else {
             //     navigation?.navigate('personalDetail');
-            // }
+        // }
             navigation.navigate('personalDetail');
         } else {
             navigation.navigate('signIn');
@@ -542,7 +542,7 @@ const Home = () => {
                             {
                                 <View style={[kyc.status != 6 && Styles.marginBottom24]}>
                                     <KycCards data={kyc} />
-                                </View>
+                                 </View>
                             }
 
                         </View>

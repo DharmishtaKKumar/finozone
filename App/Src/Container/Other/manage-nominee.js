@@ -85,6 +85,7 @@ export default function ManageNominee(props) {
     const [stateData, setStateData] = useState([]);
 
     useEffect(() => {
+
         let data = props.route.params.data.map((item) => {
             return {
                 ...item,
@@ -165,7 +166,8 @@ export default function ManageNominee(props) {
 
         for (let i = 0; i < local_nominees.length; i++) {
         let phone_regex = /^[6-9]\d{9}$/gi;
-            const email_regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
+            const email_regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/; 
+             const pincode_regex = /^[1-9][0-9]{5}$/;
             nominee_errors = {};
             if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
@@ -188,18 +190,12 @@ export default function ManageNominee(props) {
                     nominee_errors = { 'guardian_name': 'Enter a valid guardian name' };
                 } else if (local_nominees[i]['guardian_relationship_id'] == null) {
                     nominee_errors = { 'guardian_relationship_id': 'Relation is required' };
-                // } else if (local_nominees[i]['panNumber'] == null) {
-                //     nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
-                // } else if (local_nominees[i]['panNumber'].length != 10) {
-                //     nominee_errors = { 'panNumber': 'Please enter a valid PAN details' };
-                // } else if (!pan_regex.test(local_nominees[i]['panNumber'])) {
-                //     nominee_errors = { 'panNumber': 'Given PAN number is invalid' };
                 } else if (local_nominees[i]['guardian_document_id'] == null || local_nominees[i]['guardian_document_id'].length ==0) {
                     nominee_errors = { 'guardian_document_id': 'Document id required' };
                 } else if (local_nominees[i]['guardian_document_name'].length == 0) {
                     nominee_errors = { 'guardian_document_name': 'Please enter a document number' };
                 } else if (local_nominees[i]['guardian_phone'] == null) {
-                    nominee_errors = { 'guardian_phone': 'Please enter your phone number' };
+                   nominee_errors = { 'guardian_phone': 'Please enter your phone number' };
                 } else if (local_nominees[i]['guardian_phone'].length != 10) {
                     nominee_errors = { 'guardian_phone': 'Please enter a valid phone number' };
                 } else if (!phone_regex.test(local_nominees[i]['guardian_phone'])) {
@@ -211,26 +207,21 @@ export default function ManageNominee(props) {
                     console.log('email id regex');
                     nominee_errors = { 'guardian_email_id': 'Please enter a valid email id' };
                 } else if (local_nominees[i]['guardian_country_id'] == null ||local_nominees[i]['guardian_country_id'].length == 0 ) {
-                    console.log('guardian country', local_nominees[i]['guardian_country_id']);
                     nominee_errors = { 'guardian_country_id': 'Country is required' };
-                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_addressline1']?.length == 0 || local_nominees[i]['guardian_addressline1'] == null) {
                     nominee_errors = { 'guardian_addressline1': 'Please enter the address' }
                 } else if (local_nominees[i]['guardian_country_id'] == 12 && local_nominees[i]['guardian_state_id'] == null){
                     nominee_errors = { 'guardian_state_id': 'State is required' };
-                } else if (local_nominees[i]['guardian_country_id'] !== 12 && (local_nominees[i]['guardian_state_name'] == null || local_nominees[i]['guardian_state_name']?.length == 0)) {
+                } else if (local_nominees[i]['guardian_country_id'] !== 12 && (local_nominees[i]['guardian_state_name'] == null || local_nominees[i]['guardian_state_name']?.length == 0)) {      
                     nominee_errors = { 'guardian_state_name': 'State is required' };
-                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_country_id'] == 12 && local_nominees[i]['guardian_city_id'] == null) {
                     nominee_errors = { 'guardian_city_id': 'City is required' };
-                    // Keyboard.dismiss();
                 } else if (local_nominees[i]['guardian_city_name'].length == 0 || local_nominees[i]['guardian_city_name'] == null) {
                     nominee_errors = { 'guardian_city_name': 'City is required' };
-                    // Keyboard.dismiss();
-                } else if (local_nominees[i]['guardian_pincode'].length == 0) {
+                }  else if (local_nominees[i]['guardian_pincode'].length == 0) {
                     nominee_errors = { 'guardian_pincode': 'Please enter your pincode' };
                 } else if (!pincode_regex.test(local_nominees[i]['guardian_pincode'])) {
-                    nominee_errors = { 'guardian_pincode': 'Please enter a valid pincode' };
+                   nominee_errors = { 'guardian_pincode': 'Please enter a valid pincode' };
                 }
             } else {
                 if (local_nominees[i]['document_id'] == null) {
@@ -271,8 +262,8 @@ export default function ManageNominee(props) {
                     nominee_errors = { 'nominee_pincode': 'Please enter a valid pincode' };
                 }
             }
+            
 
-            console.log("nominee_errors :::::", nominee_errors)
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
             if (Object.keys(nominee_errors).length > 0) {
@@ -296,25 +287,90 @@ export default function ManageNominee(props) {
 
         let has_errors = nominee_validation.map((item) => Object.keys(item).length);
         let non_zero_index = has_errors.findIndex((item) => item != 0);
-        if (non_zero_index == -1 && Number(allocation_percentage) == 100) {
+        
+        if (non_zero_index === -1 && Number(allocation_percentage) === 100) {
             let actual_data = props.route.params.data;
-            const compareData = (actual_data, updateNominee) => {
-                for (let i = 0; i < actual_data.length; i++) {
-                    for (let key in actual_data[i]) {
-                        if (String(actual_data[i][key]) !== String(updateNominee[i][key])) {
-                            return false;
-                        }
-                    }
-                }
-                return true;
-            }
-            if (compareData(actual_data, updateNominee)) {
-                navigation.goBack();
-            } else {
-                setOtpModalVisible(true);
-                // _getNomineeOtp();
-            }
-        };
+            // const compareData = (actual_data, updateNominee) => {
+            //     console.log('90909');
+                
+            //     for (let i = 0; i < actual_data.length; i++) {
+            //         for (let key in actual_data[i]) {
+            //             console.log('sdcnjksdnc');
+            //             if (String(actual_data[i][key]) !== String(updateNominee[i][key])) {
+            //                 console.log('false:::');
+                            
+            //                 return false;
+            //             }
+            //         }
+            //     }
+            //     return true;
+            // }
+            // if (compareData(actual_data, updateNominee)) {
+            //     console.log('actual_data', actual_data);
+            //     console.log('updateNominee:', updateNominee);
+                
+                
+            //     // navigation.goBack();
+            // } else {
+            //     console.log('89');
+                
+            //     setOtpModalVisible(true);
+            //     // _getNomineeOtp();
+            // }
+
+              const compareData = (actual_data, updateNominee) => {
+                  console.log("🔍 Starting comparison...");
+  console.log("📦 Actual data:", JSON.stringify(actual_data, null, 2));
+  console.log("📝 Update data:", JSON.stringify(updateNominee, null, 2));
+    // If actual is empty but update has nominees
+    if (actual_data?.length === 0 && updateNominee?.length > 0) {
+      console.log("❗ Actual data is empty, but updateNominee has entries");
+      return true;
+    }
+
+    // If lengths differ
+    if (actual_data?.length !== updateNominee?.length) {
+      console.log("❗ Length mismatch");
+      return true;
+    }
+
+    // Deep strict comparison
+    for (let i = 0; i < actual_data.length; i++) {
+      const original = actual_data[i];
+      const updated = updateNominee[i];
+
+      const allKeys = new Set([
+        ...Object.keys(original),
+        ...Object.keys(updated)
+      ]);
+
+      for (let key of allKeys) {
+        const val1 = original[key];
+        const val2 = updated[key];
+
+        // Compare strictly as strings (including null vs '' differences)
+        if (String(val1) !== String(val2)) {
+                  console.log(`❗ Mismatch found at nominee[${i}].${key}`);
+        console.log(`  🔸 actual: '${val1}'`);
+        console.log(`  🔸 updated: '${val2}'`);
+          return true;
+        }
+      }
+    }
+ console.log("✅ No differences found.");
+    return false; // No mismatch found
+  };
+
+  if (compareData(actual_data, updateNominee)) {
+   console.log("✅ Changes found - triggering OTP modal");  
+    setOtpModalVisible(true);
+    // _getNomineeOtp();
+  } else {
+ console.log("✅ No changes found - going back");
+    navigation.goBack();
+  }
+}
+    
     };
 
     // handling cancel button
@@ -327,6 +383,10 @@ export default function ManageNominee(props) {
         setOtpModalVisible(status);
     }
 
+    //handle the radio button 
+    const _handleRadioButton  = (id) => {
+        setStatementSelectedId(id);
+    }
 
     // API - api to get the countries list
     const _getCountries = async () => {
@@ -423,7 +483,7 @@ export default function ManageNominee(props) {
         try {
             setApiLoading(true);
             let response = await Service(get, api, params);
-            console.log('response updatenominee....', JSON.stringify(response), params)
+            console.log(api,'response updatenominee....', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 // _getProfile();
                 navigation.navigate('settings');

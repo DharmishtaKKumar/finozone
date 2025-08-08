@@ -35,21 +35,55 @@ function CalendarInput(props) {
     }, [props.minDate]);
 
     // programmatically selecting the date if the selected date is available
-    useEffect(() => {
-        var date = props.dateSelected;
-        if (date?.length != 0) {
-            var parts = date?.split('-');
-            var hours = new Date().getHours();
-            var min = new Date().getMinutes();
-            var sec = new Date().getSeconds();
-            var calendarDate = new Date(parts[2], parts[1] - 1, parts[0],  hours - 6, min - 30, sec);
+    // useEffect(() => {
+    //     var date = props?.dateSelected;
+    //     if (date?.length != 0) {
+    //         var parts = date?.split('-');
+    //         var hours = new Date().getHours();
+    //         var min = new Date().getMinutes();
+    //         var sec = new Date().getSeconds();
+    //         var calendarDate = new Date(parts[2], parts[1] - 1, parts[0],  hours - 6, min - 30, sec);
          
-            setDateSelected(calendarDate);
-            calendarRef.current.handleOnPressDay(calendarDate);
-        } else {
-            firstRun.current = false;
+    //         setDateSelected(calendarDate);
+    //         calendarRef.current.handleOnPressDay(calendarDate);
+    //     } else {
+    //         firstRun.current = false;
+    //     }
+    // }, [props.dateSelected]);
+  
+    useEffect(() => {
+    const date = props.dateSelected;
+
+    if (date && typeof date === 'string' && date.length > 0) {
+        const parts = date.split('-');
+
+        if (parts.length === 3) {
+            const day = Number(parts[0]);
+            const month = Number(parts[1]);
+            const year = Number(parts[2]);
+
+            if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+                const now = new Date();
+                const calendarDate = new Date(
+                    year,
+                    month - 1,
+                    day,
+                    now.getHours() - 6,
+                    now.getMinutes() - 30,
+                    now.getSeconds()
+                );
+
+                setDateSelected(calendarDate);
+                calendarRef.current?.handleOnPressDay(calendarDate);
+                return;
+            }
         }
-    }, [props.dateSelected]);
+
+        console.warn("Invalid date format. Expected 'DD-MM-YYYY', got:", date);
+    } else {
+        firstRun.current = false;
+    }
+}, [props.dateSelected]);
 
     // handling close
     const _onClose = () => {
