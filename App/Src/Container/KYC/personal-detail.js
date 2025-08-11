@@ -264,8 +264,7 @@ export default function PersonalDetail() {
             console.log(api, 'response :::', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 if (response.data.is_email_verified == false) {
-                    // setOtpModalVisible(true);
-                         navigation.navigate('addressDetail');
+                    setOtpModalVisible(true);
                 } else if (response.data.is_email_verified == true) {
                     navigation.navigate('addressDetail');
                 }
@@ -324,7 +323,7 @@ export default function PersonalDetail() {
                                 <KYCStepsCard step={1}
                                     // isKycCompleted={isKycCompleted}
                                     // initialSteps={isInitialStep}
-                                    isKycCompleted={false} />
+                                    isKycCompleted={isKycCompleted} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                     Personal details

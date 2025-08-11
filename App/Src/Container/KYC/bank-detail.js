@@ -28,11 +28,9 @@ import {PrimaryButton} from '../../Components/Button';
 import {
   CustomTextInput,
   DropdownList,
-  FileInput,
-  RadioGroup,
 } from '../../Components/FormElement';
 import {CustomNavBar} from '../../Components/Header';
-import {KYCStepsCard, NomineeDetailCard} from '../../Components/Card';
+import {KYCStepsCard} from '../../Components/Card';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
 import {_getGeneralData, _getSignupProgress} from '../../../Helper';
@@ -41,59 +39,12 @@ import {KYCStatusModal} from '../../Components/Modal';
 
 // const STEPS = [1, 2, 3, 4, 5];  // if user is non- KYC complaint then steps will be 5 or else 3
 
-const YES_NO_DATA = [
-  {
-    id: 1,
-    display_name: 'Yes',
-  },
-  {
-    id: 2,
-    display_name: 'No',
-  },
-];
-
-const EMPTY_NOMINEE = [
-  {
-    allocation: null,
-    dob: null,
-    guardian_name: null,
-    guardian_relationship_id: null,
-    pan_number: null,
-    name: null,
-    document_id: null,
-    guardian_document_id: null,
-    document_name: null,
-    guardian_document_name: null,
-    phone_number: null,
-    guardian_phone: null,
-    email_id: null,
-    guardian_email_id: null,
-    guardian_country_id: null,
-    country_id: null,
-    guardian_addressline1: null,
-    nominee_addressline1: null,
-    state_id: null,
-    state_name: null,
-    guardian_state_id: null,
-    guardian_state_name: null,
-    city_id: null,
-    city_name: null,
-    guardian_city_id: null,
-    guardian_city_name: null,
-    guardian_pincode: null,
-    nominee_pincode: null,
-    nominee_id: null,
-    relation_id: null,
-    is_valid: null,
-  },
-];
 
 export default function BankDetail() {
   // reference declaration
   const accountNumberRef = useRef();
   const IFSCCodeRef = useRef();
   const accountHolderNameRef = useRef();
-  const nomineeRef = useRef([]);
 
   // navigation declaration
   const navigation = useNavigation();
@@ -113,16 +64,6 @@ export default function BankDetail() {
   const [accountTypeError, setAccountTypeError] = useState('');
   const [IFSCCode, setIFSCCode] = useState('');
   const [IFSCCodeError, setIFSCCodeError] = useState('');
-  const [optInId, setOptInId] = useState(YES_NO_DATA[0].id);
-  const [optInIdError, setOptInIdError] = useState('');
-  const [nomineeData, setNomineeData] = useState(EMPTY_NOMINEE);
-  const [allocationsMismatching, setAllocationsMismatching] = useState(false);
-  const [nomineeErrors, setNomineeErrors] = useState([]);
-  const [generalData, setGeneralData] = useState(
-    Store.getState().Reducer.GENERAL_DATA,
-  );
-  const [countryData, setCountryData] = useState([]);
-  const [stateData, setStateData] = useState([]);
 
   useEffect(() => {
     const subscribe = navigation.addListener('focus', () => {
@@ -131,10 +72,6 @@ export default function BankDetail() {
     });
     return subscribe;
   }, [navigation]);
-
-  useEffect(() => {
-    _getCountries();
-  }, []);
 
   // clearing errors
   useEffect(() => {
@@ -148,11 +85,7 @@ export default function BankDetail() {
   useEffect(() => {
     setIFSCCodeError('');
   }, [IFSCCode]);
-
-  useEffect(() => {
-    setOptInIdError('');
-  }, [optInId]);
-
+  
   // updating signup progress details
   const _updateDetails = () => {
     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
@@ -204,16 +137,6 @@ export default function BankDetail() {
       IFSCCodeRef.current.focus();
       return false;
     }
-    if (optInId.length == 0) {
-      setOptInIdError('Please select the nominee option');
-      return false;
-    }
-    if (optInId == 1) {
-      if (nomineeData.length == 0) {
-        setOptInIdError('Please add nominees');
-        return false;
-      }
-    }
     return true;
   };
 
@@ -232,53 +155,8 @@ export default function BankDetail() {
     navigation.navigate('home');
   };
 
-  // API - api to get the countries list
-  const _getCountries = async () => {
-    let isGet = true;
-    let api = 'general/countries';
-    let params = null;
 
-    try {
-      var response = await Service(isGet, api, params);
-      // console.log(api + ' response |', JSON.stringify(response));
-      if (response.status_code == 200) {
-        let data = response.data.countries;
-        setCountryData(data);
-      } else {
-        Toast.show({type: 'failure', text1: response.message});
-      }
-      _getStates();
-    } catch (error) {
-      console.log(api + ' error |', error);
-    }
-  };
 
-  // API - api to get the states list
-  const _getStates = async () => {
-    let api = 'general/states';
-    let isGet = true;
-    let params = null;
-
-    try {
-      // setScreenLoader(true);
-      var response = await Service(isGet, api, params);
-      // console.log(api + ' response |', response);
-      if (response.status_code == 200) {
-        let data = response.data;
-        let states_data = data.map(({name, ...rest}) => ({
-          display_name: name,
-          ...rest,
-        }));
-        setStateData(states_data);
-      } else {
-        Toast.show({type: 'failure', text1: response.message});
-      }
-      // setScreenLoader(false);
-    } catch (error) {
-      console.log(api + ' error |', error);
-      // setScreenLoader(false);
-    }
-  };
 
   //API to save the bank details
   const _saveBankDetail = async () => {
