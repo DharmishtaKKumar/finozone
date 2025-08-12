@@ -191,6 +191,7 @@ export default function SignUp(props) {
                             <PhoneTextInput label={'Mobile number'}
                                 isMandatory={true}
                                 value={phone}
+                                phone_country_code={true}
                                 editable={true}
                                 inputRef={phoneRef}
                                 placeholder={'9876543210'}

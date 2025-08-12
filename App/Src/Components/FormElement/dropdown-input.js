@@ -95,7 +95,6 @@ function DropdownList(props) {
 
     //Function to select the item
     const _handleSelect = (item) => {
-        console.log('item::::', item);
         Keyboard.dismiss();
         props.onSelect(item.id, true, item.display_name ? item.display_name : item.reason);
         setSearchQuery('');

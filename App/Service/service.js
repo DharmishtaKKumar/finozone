@@ -15,7 +15,7 @@ var service = async function(is_get, api, params, auth_token, auth) {
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
-    // console.log('auth_token',auth_token);
+    console.log('auth_token',auth_token);
 
     try {   
         let BASE_URL = Config.API_URL;
