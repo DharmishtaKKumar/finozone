@@ -32,10 +32,14 @@ export default function OrderStatusModal(props) {
                 setDescription(`Your ${props.amountType} order payment has been failed`);
                 setImage(require('../../../Assets/images/investment-failed.png'));
                 break;
+            case 3: 
+                setTitle('Payment is in progress');
+                setDescription(`Your ${props.amountType} payment is being processed. We’ll notify you once it’s completed.`);
+                setImage(require('../../../Assets/images/investment-failed.png'));
             default:
                 setTitle('Investment success');
                 setDescription(`Your ${props.amountType} amount has been successfully paid`);
-                setImage(require('../../../Assets/images/investment-success.png'));
+                setImage(require('../../../Assets/images/inprogress.png'));
                 break;
         }
     }, [props.type]);

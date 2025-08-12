@@ -27,8 +27,14 @@ export default function CustomNavBar(props) {
             // if (SIGNUP_PROGRESS_DATA.status == 'NOMINEE_ADDED') {
             //     navigation.navigate('home');
             // } else {
-                navigation.goBack();
+                //navigation.goBack();
             // }
+
+            if (props?.onPress) {
+                props.onPress();
+            } else {
+                navigation.goBack();
+            }
         }
     }
     

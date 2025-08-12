@@ -67,6 +67,8 @@ export default function Invest(props) {
     const [modalVisible, setModalVisible] = useState(false);
     const [otpModalVisible, setOtpModalVisible] = useState(false);
     const [modalLoader, setModalLoader] = useState(false);
+    const [upi, setUpi] = useState('');
+    const [upiError, setUpiError] = useState('');
 
     useEffect(() => {
         setInvestFrom(props.route.params.from);
@@ -171,6 +173,10 @@ export default function Invest(props) {
             setAmountType('lumpsum');
         }
     }, [investData]);
+
+    useEffect(()=> {
+        setUpiError('');
+    }, [upi])
 
     // resend timer
     useEffect(() => {
@@ -356,9 +362,14 @@ export default function Invest(props) {
         }
     }
 
+
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
         Keyboard.dismiss();
+        if (paymentId == 1 && upi?.length == 0) {
+            setUpiError('Please Enter the UPI ID');
+            return
+        }
         // if (investData.sip != 0 && mandateStatus == false) {
         if (investData.mandate_status_data == false && investData.sip != 0) {
             _getMandateCheck(true, investData.sip);
@@ -373,10 +384,11 @@ export default function Invest(props) {
         // }
     }
 
+
     // API - to invest 
     const _investApi = async (otp) => {
         setModalLoader(true);
-        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/invest' : 'mf/invest';
+        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/invest' : 'mf/v2/invest';
         let is_get = false;
         let params = {
             type: props.route.params.data.type,
@@ -384,7 +396,8 @@ export default function Invest(props) {
             lumpsum: null,
             payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
             sip: null,
-            otp: otp
+            otp: otp,
+            upi_id: paymentId == 1 ? upi : null
         }
 
         if (investData.lumpsum != 0) {
@@ -434,10 +447,41 @@ export default function Invest(props) {
             let response = await Service(is_get, api, params);
             console.log(api, ' invest api |', JSON.stringify(response), params);
             if (response.status_code == 200) {
+
+
+                // sip - sip_confirmation_link
+                if (params.sip !== null) {
+                    setOtpModalVisible(false);
+                    setApiLoading(false);
+                    setModalLoader(false);
+                    navigation.navigate('webview', {
+                        url: response.data.sip_confirmation_link,
+                        title: 'Confirmation',
+                        type: 5,
+                        paymentId: paymentId,
+                        orderId: response.data.order_id,
+                        from: investFrom,
+                        paramsData: params,
+                        amountType: amountType
+                    });
+                    return;
+                }
+
+
                 setModalLoader(false);
                 // setModalVisible(true);
-                let payment_url = response.data.payment_url;
-                if (payment_url != null && payment_url.length != 0) {
+                let payment_url = response?.data?.payment_url;
+                if (paymentId == 1) {
+                    setOtpModalVisible(false);
+                    navigation.navigate('webview', {
+                        title: 'Payment',
+                        type: 6,
+                        from: investFrom,
+                        paramsData: params,
+                        amountType: amountType,
+                        orderId: response?.data?.order_id ?? '',
+                    });
+                } else if (payment_url != null && payment_url?.length != 0) {
                     setOtpModalVisible(false);
                     navigation.navigate('webview', {
                         url: payment_url,
@@ -490,7 +534,9 @@ export default function Invest(props) {
                             title: 'Create Mandate',
                             type: 1,
                             from: investFrom,
-                            paramsData: investData
+                            paramsData: investData,
+                            mandateId: response.data?.mandate_id,
+                            callBackUrl: response.data?.status_url
                         });
                     } else {
                         Toast.show({ type: 'failure', text1: 'unable to create mandate, please try again later' });
@@ -518,7 +564,7 @@ export default function Invest(props) {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
@@ -670,6 +716,17 @@ export default function Invest(props) {
                                                 selectedId={paymentId}
                                                 error={paymentIdError}
                                                 onChange={_handlePaymentChange} />
+                                            {
+                                                (paymentId == 1) &&
+                                                    <CustomTextInput label='UPI ID'
+                                                        value={upi}
+                                                        error={upiError}
+                                                        isMandatory={true}
+                                                        keyboardType={'default'}
+                                                        returnKeyType={'done'}
+                                                        placeHolder='Enter UPI ID'
+                                                        onChangeText={val => setUpi(val)} />
+                                            }
                                         </View>
 
                                     </Fragment>
@@ -734,15 +791,6 @@ export default function Invest(props) {
                     onResendOtp={() => _handleResendOTP()}
                     onSubmit={_investApi}
                 />
-            }
-
-            {(false) &&
-                <UpiPaymentLoaderModal visible={false}
-                    paymentId={paymentId}
-                    navToSupport={()=> null}
-                    onFailed={()=> null}
-                    onSuccess={() => null}
-                    onClose={() => null} />
             }
 
         </SafeAreaView>

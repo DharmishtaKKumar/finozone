@@ -6,10 +6,10 @@
 */
 
 import React, { useState, memo, useEffect, useRef } from 'react';
-import { View, Modal, Image, Text, AppState, ScrollView } from "react-native";
+import { View, Modal, Text, AppState, ScrollView } from "react-native";
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { Styles } from "../../../Theme";
 import { Service } from '../../../Service';
 import { PrimaryButton } from '../Button';
 
@@ -54,13 +54,13 @@ function UpiPaymentLoaderModal(props) {
 
             // Call API every 2 seconds (2 × 1-second ticks)
             if (tickCountRef.current % 5 === 0) {
-                _checkPaymentStatus(props.paymentId, null);
+                _checkPaymentStatus(props.order_id);
             }
 
+            // last API call if reason required, update it here
             if (remaining === 0 && intervalRef.current) {
                 clearInterval(intervalRef.current);
-                let reason= 'timeout';
-                _checkPaymentStatus(props.paymentId, reason);
+                _checkPaymentStatus(props.order_id);
             }
         }, 1000);
 
@@ -76,50 +76,31 @@ function UpiPaymentLoaderModal(props) {
         return `${minutes}:${seconds}`;
     };
 
-    // close modal
-    const _onClose = () => {
+    // cancel payment
+    const _handleCancelPayment = () => {
         clearInterval(intervalRef.current);
         props.onClose();
     };
 
-    // cancel payment
-    const _handleCancelPayment = () => {
-        clearInterval(intervalRef.current);
-        let reason= 'cancelled_by_user';
-        _checkPaymentStatus(props.paymentId, reason);
-
-    };
-
-    // handle support navigation
-    const _handleNavToSupport = () => {
-        clearInterval(intervalRef.current);
-        props.navToSupport();
-    };
 
     // API - checking payment status
-    async function _checkPaymentStatus(payment_id, reason) {
+    async function _checkPaymentStatus(order_id) {
         let get = false;
-        let api = "payment/check-status";
+        let api = "payment/v2/update-payment";
         let token = null;
         let params = {
-            "payment_id": payment_id,
-            failure_reason: reason
+            order_id: order_id,
         }
 
         try {
             let response = await Service(get, api, params, token);
-            console.log(api, "================================>", JSON.stringify(response), params);
-            if (reason == 'cancelled_by_user' || reason === 'timeout') {
-                props.onFailed('Cancelled by User');
-                return;
-            }
             if (response.status_code == 200) {
-                if (response.data.status == true) {
+                if (response.data?.payment_status == 'SUCCESS') {
                     clearInterval(intervalRef.current);
                     props.onSuccess();
-                } else if (response.data.message === 'Payment failed')  {
+                } else if (response.data?.payment_status == 'INITIATED' || response.data?.payment_status == 'FAILED')  {
                     clearInterval(intervalRef.current);
-                    props.onFailed(response?.data?.failed_reason ?? '');
+                    props.onFailed(response.data?.payment_status);
                 }
             }
 
@@ -138,32 +119,18 @@ function UpiPaymentLoaderModal(props) {
             <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16]}>
                 <ScrollView style={[Styles.flexOne]}>
                     <View style={[Styles.marginTop100]}>
-                        <Text style={[Styles.fontSize32, Styles.colorPrimary, Styles.neuePlakSemiBold]}>
+                        <Text style={[{color: '#282EEB', fontSize: 40}, Styles.manropeSemiBold]}>
                             {formatTime(timeLeft)}
                         </Text>
                     </View>
 
-                    <Text style={[Styles.neuePlakRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkBlack, Styles.marginTop4]}>
+                    <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, {color: '#181614'}, Styles.marginTop4]}>
                         {`A confirmation request has been sent. Please respond within the time above to proceed with your deposit.`}
                     </Text>
-
-                    <View style={[Styles.row, Styles.borderWidth1, Styles.borderColorLightGrey, Styles.borderRadius12, Styles.padding10, Styles.marginTop16]}>
-                        <Icon name={'faq'}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK} />
-                        <View style={[Styles.marginLeft8,]}>
-                            <Text style={[Styles.neuePlakRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorBlack,]}>
-                                Can’t find your UPI bank?
-                            </Text>
-                            <Text style={[Styles.neuePlakRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorPrimary, Styles.marginTop2]}
-                                onPress={_handleNavToSupport}>
-                                Visit support
-                            </Text>
-                        </View>
-
-                    </View>
                 </ScrollView>
                 <PrimaryButton label='Cancel Payment'
+                    btnStyle= {{backgroundColor: 'white', borderColor: '#282EEB', borderWidth: 1}}
+                    textStyle= {{color: '#282EEB'}}
                     onPress={_handleCancelPayment} />
             </View>
         </Modal>

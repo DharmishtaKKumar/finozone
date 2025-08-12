@@ -6,8 +6,8 @@
  *   Version : v1.1
  */
 
-import React, { useState, createRef, useRef } from "react";
-import { View, StatusBar } from 'react-native';
+import React, { useState, createRef, useRef, useEffect } from "react";
+import { View, StatusBar, Alert } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from 'react-native-webview';
@@ -17,7 +17,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { ToastView } from "../../Components/Toast";
 import { CustomNavBar } from "../../Components/Header";
-import { KYCStatusModal, OrderStatusModal } from "../../Components/Modal";
+import { KYCStatusModal, OrderStatusModal, UpiPaymentLoaderModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 
 export default function Webview(props) {
@@ -37,6 +37,16 @@ export default function Webview(props) {
     const [orderStatus, setOrderStatus] = useState(null);
     const [orderStatusModalVisible, setOrderStatusModalVisible] = useState(false);
     const [eSignModalVisible, setESignModalVisible] = useState(false);
+    const [showPaymentLoader, setShowPaymentLoader] = useState(false);
+    const [orderId, setOrderId] = useState('');
+
+
+    useEffect(()=> {
+        if (props.route.params.type == 6) {
+            setShowPaymentLoader(true);
+        }
+    }, [props.route.params.type])
+    
 
     //  handle status from url                      => [ function to handle url_status ]
     const _showToastMessage = (status, msg) => {
@@ -81,7 +91,52 @@ export default function Webview(props) {
             navigation.popToTop();
             navigation.navigate('orders', { fund_tab: (props.route.params.from == 'goal' || props.route.params.from == 'basket') ? false : true });
         } else if (orderStatus == 2) {                      // => if payment fails and retries, calling invest api again
-            _retryInvestment();                             //    replacing the url
+            if (props.route.params.type == 6) {
+                navigation.goBack(); // for UPI goback
+            } else {
+                _retryInvestment();                             //    replacing the url
+            }
+        }
+    }
+
+    const _handleGoback = () => {
+        if (props.type === 5) {
+            _getSipPayment();
+        } else {
+            navigation.goBack();
+        }
+    }
+
+    const _handlePaymentModalClose = () => {
+        setShowPaymentLoader(false);
+        setOrderStatus(2);
+        setTimeout(()=>{
+            setOrderStatusModalVisible(true);
+        }, 1000)
+    }
+
+    const _handlePaymentSuccess = () => {
+        // sucess
+        setShowPaymentLoader(false);
+        setOrderStatus(1);
+        setTimeout(()=>{
+            setOrderStatusModalVisible(true);
+        }, 1000)
+    }
+
+    const _handlePaymentFailed = (status) => {
+        setShowPaymentLoader(false);
+        if (status == 'INITIATED') {
+            setOrderStatus(3);
+            setTimeout(()=>{
+                setOrderStatusModalVisible(true);
+            }, 1000)
+        } else {
+            // failed
+            setOrderStatus(2);
+            setTimeout(()=>{
+                setOrderStatusModalVisible(true);
+            }, 1000)
         }
     }
 
@@ -114,6 +169,65 @@ export default function Webview(props) {
         }
     }
 
+    // API - api to invest in case of failure
+    const _getMandateStaus = async () => {
+        let api = 'mandate/v2/update-status';
+        let is_get = false;
+        let params = {
+            mandate_id: props?.route?.params?.mandateId ?? ''
+        };
+
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                if (response?.data?.mandate_status) {
+                    Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Mandate creation failed, please try again later' });
+                }
+                setTimeout(()=> {
+                    navigation.goBack();
+                }, 1000)
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+        }
+    }
+
+    // API - api to invest in case of failure
+    const  _getSipPayment = async () => {
+        let api = 'mf/v2/sip-payment';
+        let is_get = false;
+        let params = {
+            order_id: props.route.params.orderId
+        };
+
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                if (props.route.params.paymentId == 1) {
+                    setShowPaymentLoader(true);
+                    setOrderId(response.data?.order_id ?? '');
+                } else {
+                    navigation.replace('webview', {
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                        type: 3,
+                        from: props.route.params.from,
+                        paramsData: props.route.params.paramsData,
+                        amountType: props.route.params.amountType
+                    });
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -126,79 +240,87 @@ export default function Webview(props) {
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
                     title={title}
+                    onPress= {_handleGoback}
                     rightIcon={null} />
             </View>
 
             {/* webview */}
             <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
-                <WebView ref={webViewRef}
-                    renderLoading={true}
-                    style={[Styles.backgroundColorWhite]}
-                    ignoreSslError={true}
-                    javaScriptEnabled={true}
-                    domStorageEnabled={true}
-                    incognito={true}
-                    source={{ uri: webUrl }}
-                    onNavigationStateChange={async (navState) => {
-                        if (type == 2) {
-                            return;
-                        }
-                        var url = navState.url;
-                        let url_status = '';
-                        let additional_param_status = url.search('&');
+                {
+                    (props.route.params.type !== 6) &&
+                        <WebView ref={webViewRef}
+                            renderLoading={true}
+                            style={[Styles.backgroundColorWhite]}
+                            ignoreSslError={true}
+                            javaScriptEnabled={true}
+                            domStorageEnabled={true}
+                            incognito={true}
+                            source={{ uri: webUrl }}
+                            onNavigationStateChange={async (navState) => {
+                                if (type == 2) {
+                                    return;
+                                }
+                                var url = navState.url;
+                                let url_status = '';
+                                let additional_param_status = url.search('&');
 
-                        url = url.split("?");
-
-                        if (additional_param_status != -1) {                    // => failure block
-                            url = url.length > 1 && url[1].split("&");
-                            url_status = url[0];
-                            url_status = url_status.split("=")[1];
-                        } else {                                                // => success block
-                            url = url.length > 1 && url[1].split("=");
-                            url_status = url.length > 1 && url[1];
-                        };
-
-                        if (url.length > 1 && url_status == "SUCCESS") {
-                            console.log('url_status |', url_status);
-                            setTimeout(() => {
-                                if (statusUpdatedRef.current == true) {
-                                    return;             // once the status in the url is updated, stop listening to the status
+                                url = url.split("?");
+                                if (url === props?.route?.params?.callBackUrl) {
+                                    _getMandateStaus();
+                                    return
                                 }
 
-                                if (type == 1) {
-                                    _showToastMessage(url_status, null);
-                                    _onFinishMandate();
-                                } else if (type == 3) {
-                                    setOrderStatus(1);
-                                    setOrderStatusModalVisible(true);
-                                } else if (type == 4) {
-                                    setESignModalVisible(true);
-                                }
-                                statusUpdatedRef.current = true;    // after completing the actions, stop actions after status
-                            }, 2000);
-                        } else if (url.length > 1 && url_status == "FAILURE") {
-                            console.log('url_status |', url_status);
-                            setTimeout(() => {
-                                if (statusUpdatedRef.current == true) {
-                                    return;             // once the status in the url is updated, stop listening to the status
-                                }
+                                if (additional_param_status != -1) {                    // => failure block
+                                    url = url.length > 1 && url[1].split("&");
+                                    url_status = url[0];
+                                    url_status = url_status.split("=")[1];
+                                } else {                                                // => success block
+                                    url = url.length > 1 && url[1].split("=");
+                                    url_status = url.length > 1 && url[1];
+                                };
 
-                                let url_message = url.length > 1 && url[1].split("=");
-                                url_message = url_message.length > 1 ? decodeURI(url_message[1]) : 'mandate creation failed, please try again later';
+                                if (url.length > 1 && url_status == "SUCCESS") {
+                                    console.log('url_status |', url_status);
+                                    setTimeout(() => {
+                                        if (statusUpdatedRef.current == true) {
+                                            return;             // once the status in the url is updated, stop listening to the status
+                                        }
 
-                                if (type == 1) {
-                                    _showToastMessage(url_status, url_message);
-                                    _onFinishMandate();
-                                } else if (type == 3) {
-                                    setOrderStatus(2);
-                                    setOrderStatusModalVisible(true);
-                                } else if (type == 4) {         // if e-sign fails going back to home screen
-                                    _handleEsignSubmit();
+                                        if (type == 1 && false) {
+                                            _showToastMessage(url_status, null);
+                                            _onFinishMandate();
+                                        } else if (type == 3) {
+                                            setOrderStatus(1);
+                                            setOrderStatusModalVisible(true);
+                                        } else if (type == 4) {
+                                            setESignModalVisible(true);
+                                        }
+                                        statusUpdatedRef.current = true;    // after completing the actions, stop actions after status
+                                    }, 2000);
+                                } else if (url.length > 1 && url_status == "FAILURE") {
+                                    console.log('url_status |', url_status);
+                                    setTimeout(() => {
+                                        if (statusUpdatedRef.current == true) {
+                                            return;             // once the status in the url is updated, stop listening to the status
+                                        }
+
+                                        let url_message = url.length > 1 && url[1].split("=");
+                                        url_message = url_message.length > 1 ? decodeURI(url_message[1]) : 'mandate creation failed, please try again later';
+
+                                        if (type == 1 && false) {
+                                            _showToastMessage(url_status, url_message);
+                                            _onFinishMandate();
+                                        } else if (type == 3) {
+                                            setOrderStatus(2);
+                                            setOrderStatusModalVisible(true);
+                                        } else if (type == 4) {         // if e-sign fails going back to home screen
+                                            _handleEsignSubmit();
+                                        }
+                                        statusUpdatedRef.current = true;    // after completing the actions, stop actions after status
+                                    }, 2000);
                                 }
-                                statusUpdatedRef.current = true;    // after completing the actions, stop actions after status
-                            }, 2000);
-                        }
-                    }} />
+                            }} />
+                }
             </View>
 
             {/* Toast */}
@@ -222,6 +344,19 @@ export default function Webview(props) {
                     type={3}
                     onClose={_handleEsignSubmit}
                     onSubmit={_handleEsignSubmit} />
+            }
+
+            {
+                /*
+                    if UPI order id from past page else order id from sip-payment API
+                */
+            }
+            {(showPaymentLoader) &&
+                <UpiPaymentLoaderModal visible={showPaymentLoader}
+                    orderId={props?.route?.params?.type == 6 ? props?.route?.params?.orderId : orderId}
+                    onFailed={_handlePaymentFailed}
+                    onSuccess={_handlePaymentSuccess}
+                    onClose={_handlePaymentModalClose} />
             }
         </SafeAreaView>
     )

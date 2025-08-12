@@ -30,7 +30,7 @@ export default function PrimaryButton(props) {
                         </View>
                         :
                         // label for the button
-                        <Text style={[Styles.manropeBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                        <Text style={[Styles.manropeBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite, props.textStyle]}>
                             {props.label}
                         </Text>
                 }
