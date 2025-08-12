@@ -251,6 +251,7 @@ export default function NomineeDetailKyc() {
     }
 
     let local_nominees = [...nomineeRef.current];
+    console.log('local_nominees:', local_nominees);
 
     setNomineeErrors([]);
     let nominee_validation = [];
@@ -322,28 +323,37 @@ export default function NomineeDetailKyc() {
         } else if (
           local_nominees[i].guardian_address.guardiancountryid == null
         ) {
-          nominee_errors = {guardiancountryid: 'Country is reqsdckjsdbnjuired'};
+          nominee_errors = {guardiancountryid: 'Country is required'};
           Keyboard.dismiss();
         } else if (
           local_nominees[i].guardian_address.guardianaddressline.length == 0
         ) {
           nominee_errors = {guardianaddressline: 'Please enter the address'};
-        } else if (local_nominees[i].guardian_address.guardianstateid == null) {
+        } else if (
+          (local_nominees[i].guardian_address.guardianstateid == null ||
+            local_nominees[i].guardian_address.graudianstatename.length == 0) &&
+          local_nominees[i].guardian_address.guardiancountryid == 12
+        ) {
           nominee_errors = {guardianstateid: 'State is required'};
           Keyboard.dismiss();
         } else if (
-          local_nominees[i].guardian_address.graudianstatename == null ||
-          local_nominees[i].guardian_address.graudianstatename.length == 0
+          (local_nominees[i].guardian_address.graudianstatename == null ||
+            local_nominees[i].guardian_address.graudianstatename.length == 0) &&
+          local_nominees[i].guardian_address.guardiancountryid != 12
         ) {
           nominee_errors = {graudianstatename: 'State is required'};
           Keyboard.dismiss();
-        } else if (local_nominees[i].guardian_address.guardiancityid == null) {
+        } else if (
+          local_nominees[i].guardian_address.guardiancityid == null &&
+          local_nominees[i].guardian_address.guardiancountryid == 12
+        ) {
           console.log('09');
           nominee_errors = {guardiancityid: 'City is required'};
           Keyboard.dismiss();
         } else if (
-          local_nominees[i].guardian_address.guardiancityname.length == 0 ||
-          local_nominees[i].guardian_address.guardiancityname == null
+          (local_nominees[i].guardian_address.guardiancityname.length == 0 ||
+            local_nominees[i].guardian_address.guardiancityname == null) &&
+          local_nominees[i].guardian_address.guardiancountryid != 12
         ) {
           nominee_errors = {guardiancityname: 'City is required'};
           Keyboard.dismiss();
@@ -411,11 +421,10 @@ export default function NomineeDetailKyc() {
           nominee_errors = {nomineepincode: 'Please enter a valid pincode'};
         }
       }
-
       nominee_validation.push(nominee_errors);
       setNomineeErrors(nominee_validation);
       if (Object.keys(nominee_errors).length > 0) {
-        break;
+       break;
       }
     }
 
@@ -424,6 +433,7 @@ export default function NomineeDetailKyc() {
       let allocations = local_nominees.map(item => item.allocation);
       var allocations_percentage;
       if (allocations.length > 0) {
+      
         allocations_percentage = allocations.reduce(
           (a, b) => Number(a) + Number(b),
         );
@@ -542,8 +552,8 @@ export default function NomineeDetailKyc() {
 
           guardian_name: item.guardianname || null,
           guardian_relationship_id: item?.guardianrelationid || null,
-          guardian_id_proof_type: item.guardiandocumentid || null,
-          guardian_id_proof_number: item.guardiandocumentname || null,
+          guardian_id_proof_type: item?.guardiandocumentid || null,
+          guardiandocument_name: item?.guardiandocumentname || null,
 
           guardian_contact_detail:
             item.guardian_contact_detail?.guardianphone?.trim()

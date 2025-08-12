@@ -76,7 +76,7 @@ export default function PhoneTextInput(props) {
                     </View>}
 
                     <TextInput value={value}
-                        style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne, Styles.paddingRight24, Styles.height56]}
+                        style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne, Styles.paddingRight24, Styles.height56, props?.phone_country_code== false && Styles.marginLeft10]}
                         ref={props.inputRef}
                         maxLength={10}
                         editable={props.editable}

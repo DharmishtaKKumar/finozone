@@ -120,38 +120,38 @@ function NomineeDetailCard(props) {
     //initial callback
     useEffect(() => {
         let data = props.data;
-        console.log('data :::', data);
+        console.log('data :::====>', data);
         
         setName(data.name != null ? data.name : '');
         setRelationId(data.relationId && data.relationId);
         setAllocation(data.allocation != null ? `${data.allocation}` : '');
         setDateOfBirth(data.dateofbirth != null ? data.dateofbirth : '');
         setIsMinor(data.guardianrelationid != null ? true : false);
-        setDocumentId(data?.documentid ? data.documentid : null);
-        setDocumentName(data?.documentname ? data?.documentname : '');
-        setGuardianDocumentId(data.guardiandocumentid ? data.guardiandocumentid : null);
-        setGuardianDocumentName(data?.guardiandocumentname ? data.guardiandocumentname : '');
-        setPhone(data?.phonenumber ? data.phonenumber : '');
-        setGuardianPhone(data?.guardianphone ? data.guardianphone : '');
-        setEmail(data?.emailid ? data.emailid : '');
-        setGuardianEmail(data.guardianemailid ? data.guardianemailid : "");
-        setCountryId(data?.countryid ? data.countryid : null);
-        setGuardianCountryId(data.guardiancountryid ? data.guardiancountryid : null);
-        setAddressline1(data?.addressline ? data.addressline : '');
-        setGuardianAddressline1(data?.guardianaddressline ? data.guardianaddressline : '');
-        setStateId(data?.stateid ? data.stateid : null);
-        setStateName(data?.statename ? data.statename : '');
-        setGuardianStateId(data?.guardianstateid ? data.guardianstateid : null);
-        setGuardianStateName(data?.guardianstatename ? data.guardianstatename : '');
-        setCityId(data?.cityid ? data.cityid : null);
-        setCityName(data?.cityname ? data.cityname : '');
-        setGuardianCityId(data.guardiancityid ? data.guardiancityid : null);
-        setGuardianCityName(data.guardiancityname ? data.guardiancityname : '');
-        setPincode(data?.nomineepincode ? data.nomineepincode : '');
-        setGuardianPincode(data?.guardianpincode ? data.guardianpincode : '');
-        setGuardianName(data.guardianname != null ? data.guardianname : '');
-        setGuardianRelationId(data.guardianrelationid && data.guardianrelationid);
-        setPanNumber(data.panNumber != null ? data.panNumber : null);
+        setDocumentId(data?.identity_proof_type ? data.identity_proof_type : null);
+        setDocumentName(data?.id_proof_number ? data?.id_proof_number : '');
+        setGuardianDocumentId(data?.guardian_proof_type ? data.guardian_proof_type : null);
+        setGuardianDocumentName(data?.guardian_id_proof_number ? data.guardian_id_proof_number : '');
+        setPhone(data?.contact_detail?.mobile ? data.contact_detail?.mobile : '');
+        setGuardianPhone(data?.guardian_contact_details?.mobile ? data?.guardian_contact_details?.mobile : '');
+        setEmail(data?.contact_detail?.email ? data.contact_detail?.email : '');
+        setGuardianEmail(data?.guardian_contact_details?.email ? data?.guardian_contact_details?.email : "");
+        setCountryId(data?.address?.country_id ? data?.address.country_id : null);
+        setGuardianCountryId(data?.guardian_address?.country_id ? data?.guardian_address?.country_id : null);
+        setAddressline1(data?.address?.line_1 ? data?.address?.line_1 : '');
+        setGuardianAddressline1(data?.guardian_address?.line1 ? data.guardian_address.line1 : '');
+        setStateId(data?.address?.state_id ? data.address.state_id : null);
+        setStateName(data?.address?.state ? data.address.state : '');
+        setGuardianStateId(data?.guardian_address?.state_id ? data.guardian_address.state_id : null);
+        setGuardianStateName(data?.guardian_address?.state ? data.guardian_address.state : '');
+        setCityId(data?.address?.city_id ? data.address.city_id : null);
+        setCityName(data?.address?.city ? data.address.city : '');
+        setGuardianCityId(data?.guardian_address?.city_id ? data.guardian_address.city_id : null);
+        setGuardianCityName(data?.guardian_address?.city ? data.guardian_address.city : '');
+        setPincode(data?.address?.pincode ? data.address.pincode : '');
+        setGuardianPincode(data?.guardian_address?.pincode ? data.guardian_address.pincode : '');
+        setGuardianName(data?.guardianName != null ? data.guardianName : '');
+        setGuardianRelationId(data?.guardianRelationId && data.guardianRelationId);
+        setPanNumber(data?.panNumber != null ? data.panNumber : null);
     }, [props.data]);
 
     useEffect(() => {
@@ -163,8 +163,6 @@ function NomineeDetailCard(props) {
 
     // cities list
     useEffect(() => {
-        console.log('citydata===', cityData);
-        
         if ((stateId != null && countryId == 12)|| (guardianStateId !=null && guardianCountryId == 12)) {
             _getCityList(1);
         }
@@ -336,11 +334,25 @@ function NomineeDetailCard(props) {
             }
             setGuardianPhone(value);
         }
-
     };
 
     useEffect(() => {
+    const [day, month, year] = dateOfBirth.split('-').map(Number);
+    const dob = new Date(year, month - 1, day); // JS months are 0-based
+
+    const today = new Date();
+    const adultDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+
+        if (dob > adultDate) {
+            setIsMinor(true);
+        } else {
+            setIsMinor(false);
+        }
+    },[dateOfBirth]);
+
+    useEffect(() => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+       
         if (Object.keys(nomineeErrors).length == 0) {
             setNameError('');
             setRelationIdError('');
@@ -763,6 +775,7 @@ function NomineeDetailCard(props) {
                             }
 
                             <PhoneTextInput label={'Guardian mobile number'}
+                             value={guardianPhone}
                                 isMandatory={true}
                                 editable={true}
                                 phone_country_code={false}
@@ -901,7 +914,7 @@ function NomineeDetailCard(props) {
                         </Fragment>
                         :
                         <Fragment>
-                            <DropdownList name={'Select Identity document*'}
+                            <DropdownList name={'Select Identity document'}
                                 label={'Choose the document'}
                                 error={documentIdError}
                                 isMandatory={true}
@@ -927,6 +940,7 @@ function NomineeDetailCard(props) {
                             }
 
                             <PhoneTextInput label={'Mobile number'}
+                                 value={phone}
                                 isMandatory={true}
                                 editable={true}
                                 inputRef={phoneRef}

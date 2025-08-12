@@ -173,7 +173,7 @@ function FileInput(props) {
         try {
             setFileLoading(true);
             let response = await Service(isGet, api, params);
-            console.log(api + ' response |', JSON.stringify(response), params);
+            console.log(api + ' response--- |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let aws_fields = response.data.upload_info.fields;
                 let aws_url = response.data.upload_info.url;

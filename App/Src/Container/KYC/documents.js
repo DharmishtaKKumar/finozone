@@ -101,17 +101,6 @@ export default function Documents() {
         navigation.popToTop();
     }
 
-    // handling confirm of date
-    // const _confirmDate = (type, data) => {
-    //     if (type == 1) {
-    //         setProofIssueDate(data.string);
-    //         setProofIssueDateError('');
-    //     } else {
-    //         setProofExpiryDate(data.string);
-    //         setProofExpiryDateError('');
-    //     }
-    // }
-
     // field validation
     const _validateFields = () => {
         if (bankProof == null || bankProof.length == 0) {
@@ -122,10 +111,6 @@ export default function Documents() {
             setPanCardError('PAN card proof is required');
             return false;
         }
-        // if (iinProof == null || iinProof.length == 0) {
-        //     setIinProofError('IIN proof is required');
-        //     return false;
-        // }
         return true;
     }
 

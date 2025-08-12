@@ -167,7 +167,7 @@ export async function _getProfile() {
 export async function _getSignupProgress() {
     return new Promise(async (resolve, reject) => {
 
-        let api = 'profile/signup-progress';
+        let api = 'profile/v2/signup-progress';
         let isGet = true;
         let parameters = null;
 

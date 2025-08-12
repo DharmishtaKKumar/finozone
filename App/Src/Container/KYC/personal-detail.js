@@ -169,6 +169,7 @@ export default function PersonalDetail() {
     // validating all the fields
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+          const email_regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
         // let phone_regex = /^[6-9]\d{9}$/gi;
         // if (personsTitleId == null) {
         //     Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
@@ -217,7 +218,7 @@ export default function PersonalDetail() {
             emailRef.current.focus();
             return false;
         }
-        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+         if (email_regex.test(email) == false) {
             setEmailError('Invalid email');
             emailRef.current.focus();
             return false;

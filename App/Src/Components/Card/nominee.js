@@ -126,14 +126,14 @@ export default function NomineeDetail(props) {
         
      setNomineeId(data.nominee_id);
         setName(data.name != null ? data.name : '');
-        setRelationId(data.relation_id && data.relation_id);
+        setRelationId(data.relationId && data.relationId);
         setRelationIdName(data.relation_name ? data.relation_name : '');
         setAllocation(data.allocation != null ? `${data.allocation}` : '');
         setDateofbirth(data.dob != null ? data.dob : '');
         setIsMinor(data.is_minor);
         setGuardianName(data.guardian_name != null ? data.guardian_name : '');
         setGuardianRelationId(data.guardian_relationship_id && data.guardian_relationship_id);
-        setGuardianRelationIdName(data.guardian_relationship_name ? data.guardian_relationship_name : '');
+        // setGuardianRelationIdName(data.guardian_relationship_name ? data.guardian_relationship_name : '');
         // setPanNumber(data.guardian_pan != null ? data.guardian_pan : '');
         setGuardianDocumentId(data.guardian_document_id ? data.guardian_document_id : null);
         setSelectedGuardianDocumentName(data?.guardian_document_name ? data.guardian_document_name : '');
@@ -146,17 +146,17 @@ export default function NomineeDetail(props) {
         setCountryId(data.country_id ? data.country_id : null);
         setGuardianCountryId(data.guardian_country_id ? data.guardian_country_id : null);
         setGuardianCountryIdName(data.guardian_countryId_name? data.guardian_countryId_name: '');
-        setGuardianAddressline1(data.guardian_addressline1? data.guardian_addressline1: null),
-        setAddressline1(data.address_line1? data.address_line1: null);
-        setStateId(data.state_id ? data.state_id : null);
-        setStateName(data.state_name ? data.state_name : '');
-        setGuardianStateId(data.guardian_state_id ? data.guardian_state_id : null);
-        setGuardianStateName(data.guardian_state_name ? data.guardian_state_name : '');
-        setCityId(data.city_id ? data.city_id : null);
-        setCityName(data.city_name ? data.city_name : '');
-        setGuardianCityId(data.guardian_city_id ? data.guardian_city_id : null);
-        setGuardianCityName(data.guardian_city_name ? data.guardian_city_name : '');
-        setGuardianPincode(data.guardian_pincode? data.guardian_pincode: '');
+        setGuardianAddressline1(data?.guardian_addressline1? data.guardian_addressline1: null),
+        setAddressline1(data?.address_line1? data.address_line1: null);
+        setStateId(data?.state_id ? data.state_id : null);
+        setStateName(data?.state_name ? data.state_name : '');
+        setGuardianStateId(data?.guardian_state_id ? data.guardian_state_id : null);
+        setGuardianStateName(data?.guardian_state_name ? data.guardian_state_name : '');
+        setCityId(data?.city_id ? data.city_id : null);
+        setCityName(data?.city_name ? data.city_name : '');
+        setGuardianCityId(data?.guardian_city_id ? data.guardian_city_id : null);
+        setGuardianCityName(data?.guardian_city_name ? data.guardian_city_name : '');
+        setGuardianPincode(data?.guardian_pincode? data.guardian_pincode: '');
     }, [props.data]);
 
     //date picker
@@ -177,13 +177,12 @@ export default function NomineeDetail(props) {
     }, [props.isAllocationMismatched]);
 
     useEffect(() => {
-        console.log('guardianStateId:', guardianStateId);
-        console.log('state id::', stateId);
-        
+        console.log('guardianStateId', guardianStateId);
+        console.log('stateId:', stateId);
          if ((stateId != null && countryId == 12)|| (guardianStateId !=null && guardianCountryId == 12)) {
             _getCityList(1);
         }
-    },[cityId, guardianCityId]);
+    },[stateId, guardianStateId]);
 
     useEffect(() => {
         setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
@@ -192,6 +191,8 @@ export default function NomineeDetail(props) {
 
     useEffect(() => {
         if (Object.keys(nomineeErrors).length == 0) {
+            console.log('nomineeErrors:', nomineeErrors);
+            
      setNameError('');
             setRelationIdError('');
             setAllocationError('');
@@ -224,55 +225,50 @@ export default function NomineeDetail(props) {
         } else if (nomineeErrors != undefined) {
             if (nomineeErrors.name) {
                 setNameError(nomineeErrors.name);
-                nameRef.current.focus();
-            } else if (nomineeErrors.relation_id) {
-                setRelationIdError(nomineeErrors.relation_id);
+                nameRef?.current.focus();
+            } else if (nomineeErrors.relationId) {
+                setRelationIdError(nomineeErrors.relationId);
             } else if (nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
-                allocationRef.current.focus();
-            } else if (nomineeErrors.dob) {
-                setDateofBirthError(nomineeErrors.dob);
-                // dateofbirthRef.current.focus();
+                allocationRef?.current.focus();
+            } else if (nomineeErrors.dateofbirth) {
+                setDateofBirthError(nomineeErrors.dateofbirth);
             }
             if (isMinor == true) {
-                console.log('minor true');
-                
-                if (nomineeErrors.guardian_name) {
-                    setGuardianNameError(nomineeErrors.guardian_name);
+                if (nomineeErrors.guardianname) {
+                    setGuardianNameError(nomineeErrors.guardianname);
                     
                     guardianNameRef.current.focus();
-                } else if (nomineeErrors.guardian_relationship_id) {
-                    setGuardianRelationIdError(nomineeErrors.guardian_relationship_id);
-                } else if (nomineeErrors.guardian_document_id) {
-                    setGuardianDocumentIdError(nomineeErrors.guardian_document_id);
-                } else if (nomineeErrors.guardian_document_name) {
-                    setGuardianDocumentNameError(nomineeErrors.guardian_document_name);
+                } else if (nomineeErrors.guardianrelationid) {
+                    setGuardianRelationIdError(nomineeErrors.guardianrelationid);
+                } else if (nomineeErrors.guardiandocumentid) {
+                    setGuardianDocumentIdError(nomineeErrors.guardiandocumentid);
+                } else if (nomineeErrors.guardiandocumentname) {
+                    setGuardianDocumentNameError(nomineeErrors.guardiandocumentname);
                     guardianDocumentNameRef.current.focus();
-                } else if (nomineeErrors.guardian_phone) {
-                    setGuardianPhoneError(nomineeErrors.guardian_phone)
+                } else if (nomineeErrors?.guardianphone) {
+                    setGuardianPhoneError(nomineeErrors.guardianphone)
                     guardianPhoneRef.current.blur();
-                } else if (nomineeErrors.guardian_email_id) {
-                    console.log('email :::');
-                    
-                    setGuardianEmailError(nomineeErrors.guardian_email_id);
+                } else if (nomineeErrors?.guardianemail) {
+                    setGuardianEmailError(nomineeErrors.guardianemail);
                     guardianEmailRef.current.blur();
-                } else if (nomineeErrors.guardian_country_id) {
-                    console.log('guardian country');
+                } else if (nomineeErrors?.guardiancountryid) {
+                    console.log('guardian country ---');
                     
-                    setGuardianCountryIdError(nomineeErrors.guardian_country_id);
-                } else if (nomineeErrors.guardian_addressline1) {
-                    setGuardianAddressline1Error(nomineeErrors.guardian_addressline1);
+                    setGuardianCountryIdError(nomineeErrors.guardiancountryid);
+                } else if (nomineeErrors?.guardianaddressline) {
+                    setGuardianAddressline1Error(nomineeErrors.guardianaddressline);
                     guardianAddressline1Ref.current.blur();
-                } else if (nomineeErrors.guardian_state_id) {
-                    setGuardianStateIdError(nomineeErrors.guardian_state_id);
-                } else if (nomineeErrors.guardian_state_name) {
-                    setGuardianStateNameError(nomineeErrors.guardian_state_name);
-                } else if (nomineeErrors.guardian_city_id) {
-                    setGuardianCityIdError(nomineeErrors.guardian_city_id);
-                } else if (nomineeErrors.guardian_city_name) {
-                    setGuardianCityNameError(nomineeErrors.guardian_city_name);
-                } else if (nomineeErrors.guardian_pincode) {
-                    setGuardianPincodeError(nomineeErrors.guardian_pincode);
+                } else if (nomineeErrors?.guardianstateid) {
+                    setGuardianStateIdError(nomineeErrors.guardianstateid);
+                } else if (nomineeErrors?.graudianstatename) {
+                    setGuardianStateNameError(nomineeErrors.graudianstatename);
+                } else if (nomineeErrors?.guardiancityid) {
+                    setGuardianCityIdError(nomineeErrors.guardiancityid);
+                } else if (nomineeErrors?.guardiancityname) {
+                    setGuardianCityNameError(nomineeErrors.guardiancityname);
+                } else if (nomineeErrors?.guardianpincode) {
+                    setGuardianPincodeError(nomineeErrors.guardianpincode);
                 }
             } else {
                 console.log('else =====');
@@ -282,30 +278,26 @@ export default function NomineeDetail(props) {
                 } else if (nomineeErrors.document_name) {
                     setDocumentNameError(nomineeErrors.document_name);
                     documentNameRef?.current?.focus();
-                } else if (nomineeErrors.phone_number) {
-                    setPhoneError(nomineeErrors.phone_number)
+                } else if (nomineeErrors?.phonenumber) {
+                    setPhoneError(nomineeErrors.phonenumber)
                     phoneRef.current.blur();
-                } else if (nomineeErrors.email_id) {
-                    setEmailError(nomineeErrors.email_id);
+                } else if (nomineeErrors?.emailid) {
+                    setEmailError(nomineeErrors.emailid);
                     emailRef.current.blur();
-                } else if (nomineeErrors.country_id) {
-                    setCountryIdError(nomineeErrors.country_id);
-                } else if (nomineeErrors.address_line1) {
-                    setAddressline1Error(nomineeErrors.address_line1);
-                } else if (nomineeErrors.state_id) {
-                    setStateIdError(nomineeErrors.state_id);
-                } else if (nomineeErrors.state_name) {
-                    setStateNameError(nomineeErrors.state_name);
-                } else if (nomineeErrors.city_id) {
-                    console.log('city id error msg');
-                    
-                    setCityIdError(nomineeErrors.city_id);
-                } else if (nomineeErrors.city_name) {
-                    console.log('city name error msg');
-                    
-                    setCityNameError(nomineeErrors.city_name);
-                } else if (nomineeErrors.nominee_pincode) {
-                    setPincodeError(nomineeErrors.nominee_pincode);
+                } else if (nomineeErrors?.countryid) {
+                    setCountryIdError(nomineeErrors.countryid);
+                } else if (nomineeErrors?.addressline1) {
+                    setAddressline1Error(nomineeErrors.addressline1);
+                } else if (nomineeErrors?.stateid) {
+                    setStateIdError(nomineeErrors.stateid);
+                } else if (nomineeErrors?.statename) {
+                    setStateNameError(nomineeErrors?.statename);
+                } else if (nomineeErrors?.cityid) {
+                    setCityIdError(nomineeErrors?.cityid);
+                } else if (nomineeErrors?.cityname) {
+                    setCityNameError(nomineeErrors?.cityname);
+                } else if (nomineeErrors?.nomineepincode) {
+                    setPincodeError(nomineeErrors.nomineepincode);
                 }
             }
 
@@ -314,44 +306,85 @@ export default function NomineeDetail(props) {
 
     // update nominee to send data back to the parent file
     function _updateNominee() {
-        let data = {
+        // let data = {
+        //     name: name,
+        //     dob: dateofbirth,
+        //     allocation: allocation,
+        //     relation_id: relationId,
+        //     relation_name: relationIdName,
+        //     guardian_name: guardianName,
+        //     guardian_relationship_id: guardianRelationId,
+        //     is_minor:isMinor,
+        //     guardian_relationship_name: guardianRelationIdName,
+        //     nominee_id: nomineeId,
+        //     // guardian_pan: panNumber,
+        //     guardian_document_id: guardianDocumentId,
+        //     selected_guardian_document_name: selectedGuardianDocumentName,
+        //     guardian_document_name: guardianDocumentName,
+        //     guardian_phone: guardianPhone,
+        //     guardian_email_id: guardianEmail,
+        //     guardian_country_id: guardianCountryId,
+        //     guardian_countryId_name:guardianCountryIdName,
+        //     guardian_addressline1: guardianAddressline1,
+        //     guardian_state_id: guardianStateId,
+        //     guardian_state_name: guardianStateName,
+        //     guardian_city_id: guardianCityId,
+        //     guardian_city_name: guardianCityName,
+        //     guardian_pincode: guardianPincode,
+        //     document_id: documentId,
+        //     document_name: documentName,
+        //     nominee_phone: phone,
+        //     nominee_email_id: email,
+        //     country_id: countryId,
+        //     address_line: addressline1,
+        //     state_id: stateId,
+        //     state_name: stateName,
+        //     city_id: cityId,
+        //     city_name: cityName,
+        //     nominee_pincode: pincode,
+        // }
+   let data = {
             name: name,
-            dob: dateofbirth,
+            dateofbirth: dateofbirth,
             allocation: allocation,
-            relation_id: relationId,
-            relation_name: relationIdName,
-            guardian_name: guardianName,
-            guardian_relationship_id: guardianRelationId,
-            is_minor:isMinor,
-            guardian_relationship_name: guardianRelationIdName,
-            nominee_id: nomineeId,
-            // guardian_pan: panNumber,
-            guardian_document_id: guardianDocumentId,
-            selected_guardian_document_name: selectedGuardianDocumentName,
-            guardian_document_name: guardianDocumentName,
-            guardian_phone: guardianPhone,
-            guardian_email_id: guardianEmail,
-            guardian_country_id: guardianCountryId,
-            guardian_countryId_name:guardianCountryIdName,
-            guardian_addressline1: guardianAddressline1,
-            guardian_state_id: guardianStateId,
-            guardian_state_name: guardianStateName,
-            guardian_city_id: guardianCityId,
-            guardian_city_name: guardianCityName,
-            guardian_pincode: guardianPincode,
-            document_id: documentId,
-            document_name: documentName,
-            nominee_phone: phone,
-            nominee_email_id: email,
-            country_id: countryId,
-            address_line: addressline1,
-            state_id: stateId,
-            state_name: stateName,
-            city_id: cityId,
-            city_name: cityName,
-            nominee_pincode: pincode,
+            relationId: relationId,
+            documentid: documentId,
+            documentname: documentName,
+            guardiandocumentid: guardianDocumentId,
+            guardiandocumentname: guardianDocumentName,
+            isMinor: isMinor,
+            guardianname: guardianName,
+            guardianrelationid: guardianRelationId,
+            // pan_number: panNumber,
+            contact_detail:{
+           phonenumber: phone,
+              countrycode: '+91',
+            emailid: email,
+            },
+            nominee_address:{
+            countryid: countryId,
+            addressline: addressline1,
+            stateid: stateId,
+            statename: stateName,
+            cityid: cityId,
+            cityname: cityName,
+            nomineepincode: pincode,
+            },
+            guardian_contact_detail:{
+            guardianphone: guardianPhone,
+               countrycode: '+91',
+            guardianemail: guardianEmail,
+            },
+            guardian_address:{
+            guardiancountryid: guardianCountryId,
+            guardianaddressline: guardianAddressline1,
+            guardianstateid: guardianStateId,
+            graudianstatename: guardianStateName,
+            guardiancityid: guardianCityId,
+            guardiancityname: guardianCityName,
+            guardianpincode: guardianPincode,
+            },
         }
-
         props.dataCallback(data, props.index);
     }
 
@@ -511,8 +544,6 @@ export default function NomineeDetail(props) {
 
     // handling relation dropdown data
     const _handleDropdown = (id, status, type) => {
-        console.log('id::', id);
-        
         if (status == true) {
              if (type == 1) {
                 setRelationId(id);
@@ -631,19 +662,15 @@ export default function NomineeDetail(props) {
             try {
                 if (type == 1) {
                     setCityData([]);
-                    // setCitiesLoader(true);
                 }
                 var response = await Service(isGet, api, params);
-                console.log('response:::', response, params);
+                console.log(api,'response:', response, params);
     
                 if (response.status_code == 200) {
                     let data = response.data;
                     let cities_data = data.map(({ name, ...rest }) => ({ display_name: name, ...rest }));
-                    // console.log('cities_data:::', cities_data);
-    
                     if (type == 1) {
                         setCityData(cities_data);
-                        //  setCitiesLoader(false);
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.message })
