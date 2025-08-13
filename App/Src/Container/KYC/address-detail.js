@@ -194,8 +194,6 @@ export default function AddressDetail() {
   const [corresPincodeError, setCorresPincodeError] = useState('');
 
   useEffect(() => {
-    console.log('isKycCompleted: address', isKycCompleted);
-    
     if (PROGRESS_DATA != null) {
       console.log('PROGRESS_DATA:', PROGRESS_DATA);
       if (
@@ -919,7 +917,7 @@ export default function AddressDetail() {
               contentContainerStyle={[Styles.flexGrowOne]}
               overScrollMode={'never'}>
               {/* progress indicator */}
-              <KYCStepsCard step={2} isKycCompleted={isKycCompleted} />
+              <KYCStepsCard step={2} isKycCompleted={false} />
 
               <View style={[Styles.paddingBottom12]}>
                 <Text
@@ -1224,7 +1222,7 @@ export default function AddressDetail() {
                 error={pincodeError}
                 inputRef={pincodeRef}
                 isMandatory={true}
-                maxLength={6}
+                maxLength={countryId == 12 ? 6: 20}
                 keyboardType="numeric"
                 returnKeyType={'done'}
                 placeHolder={
@@ -1367,7 +1365,7 @@ export default function AddressDetail() {
                     error={corresPincodeError}
                     inputRef={corresPincodeRef}
                     isMandatory={true}
-                    maxLength={6}
+                    // maxLength={6}
                     keyboardType="numeric"
                     returnKeyType={'done'}
                     placeHolder={'Enter your Zipcode'}
@@ -1408,37 +1406,6 @@ export default function AddressDetail() {
                 selectedId={annualIncomeId}
                 onSelect={(id, status) => _handleDropdowns(id, status, 10)}
               />
-
-              {/* <DropdownList name={'Net worth'}
-                                    label={'Select your net worth'}
-                                    error={netWorthError}
-                                    isMandatory={true}
-                                    data={netWorthData}
-                                    selectedId={netWorthId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 13)} /> */}
-
-              {/* <RadioGroup data={POLITICALLY_EXPOSED}
-                                    isMandatory={true}
-                                    label={'Are you a politically exposed person?'}
-                                    selectedId={politicallyExposed}
-                                    error={politicallyExposedError}
-                                    onChange={(id) => setPoliticallyExposed(id)} /> */}
-
-              {/* <CountriesDropdown name={'Citizenship'}
-                                    label={'Select citizenship'}
-                                    error={citizenCountryError}
-                                    isMandatory={true}
-                                    data={countries}
-                                    selectedId={citizenCountry}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 14)} /> */}
-
-              {/* <CountriesDropdown name={'Nationality'}
-                                    label={'Select nationality'}
-                                    error={nationalityIdError}
-                                    isMandatory={true}
-                                    data={countries}
-                                    selectedId={nationalityId}
-                                    onSelect={(id, status) => _handleDropdowns(id, status, 15)} /> */}
             </ScrollView>
 
             {/* primary button */}

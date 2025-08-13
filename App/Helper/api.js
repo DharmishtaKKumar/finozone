@@ -128,7 +128,7 @@ export async function _setGoalDetails(params) {
 export async function _getProfile() {
     return new Promise(async (resolve, reject) => {
 
-        let api = 'profile/get';
+        let api = 'profile/v2/get';
         let isGet = true;
         let parameters = null;
 
@@ -140,6 +140,8 @@ export async function _getProfile() {
                 return;
             }
             var response = await Service(isGet, api, parameters);
+            console.log(api, 'response:', JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 await Store.dispatch({ type: 'USER', payload: response.data });
                 resolve({

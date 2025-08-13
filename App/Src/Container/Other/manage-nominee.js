@@ -247,14 +247,11 @@ export default function ManageNominee(props) {
             local_nominees[i].guardian_contact_detail.guardianemail,
           )
         ) {
-          console.log('email id regex');
           nominee_errors = {guardianemail: 'Please enter a valid email id'};
         } else if (
           local_nominees[i]?.guardian_address.guardiancountryid == null ||
           local_nominees[i]?.guardian_address.guardiancountryid.length == 0
         ) {
-          console.log('scskdcn');
-
           nominee_errors = {guardiancountryid: 'Country is required'};
         } else if (
           local_nominees[i]?.guardian_address?.guardianaddressline == null ||
@@ -300,6 +297,8 @@ export default function ManageNominee(props) {
           nominee_errors = {documentid: 'Document is required'};
           // Keyboard.dismiss();
         } else if (local_nominees[i]['documentname'].length == 0) {
+            console.log('documentid::',local_nominees[i]['documentname'] );
+            
           nominee_errors = {documentname: 'Please enter a document number'};
         } else if (local_nominees[i]?.contact_detail.phonenumber.length == 0) {
           nominee_errors = {phonenumber: 'Please enter your phone number'};
@@ -316,29 +315,28 @@ export default function ManageNominee(props) {
         ) {
           nominee_errors = {emailid: 'Please enter a valid email id'};
         } else if (local_nominees[i]?.nominee_address?.countryid == null) {
+            console.log('sdnckdn country');
+            
           nominee_errors = {countryid: 'Country is required'};
           // Keyboard.dismiss();
-        } else if (local_nominees[i]?.nominee_address.addressline.length == 0) {
-          console.log(
-            'local_nominees[i]?.guardian_address.guardiancountryidsjdnc',
-          );
-
+        } else if (local_nominees[i]?.nominee_address?.addressline == null||local_nominees[i]?.nominee_address?.addressline.length == 0) {
+            console.log('address:: ', local_nominees[i]?.nominee_address?.addressline);
+            
           nominee_errors = {addressline: 'Please enter the address'};
         } else if (
-          local_nominees[i]?.nominee_address?.stateid == null &&
+          (local_nominees[i]?.nominee_address?.stateid == null|| local_nominees[i]?.nominee_address?.stateid.length ==0 )&&
           local_nominees[i]?.nominee_address?.countryid == 12
         ) {
           nominee_errors = {stateid: 'State is required'};
           // Keyboard.dismiss();
         } else if (
-          local_nominees[i]?.nominee_address?.statename == '' ||
-          local_nominees[i]?.nominee_address?.statename.length == 0
+              local_nominees[i]?.nominee_address?.statename == ''|| local_nominees[i]?.nominee_address?.statename.length == 0
         ) {
-          nominee_errors = {state_name: 'State is required'};
+          nominee_errors = {statename: 'State is required'};
           // Keyboard.dismiss();
         } else if (
           local_nominees[i]?.nominee_address?.countryid == 12 &&
-          local_nominees[i]?.nominee_address?.cityid == null
+         ( local_nominees[i]?.nominee_address?.cityid == null ||  local_nominees[i]?.nominee_address?.cityid.length ==0)
         ) {
           nominee_errors = {cityid: 'City is required'};
           // Keyboard.dismiss();
@@ -460,8 +458,8 @@ export default function ManageNominee(props) {
 
       if (compareData(actual_data, updateNominee)) {
         console.log('✅ Changes found - triggering OTP modal');
-        _updateNominee();
-        // setOtpModalVisible(true);
+        // _updateNominee();
+        setOtpModalVisible(true);
         // _getNomineeOtp();
       } else {
         console.log('✅ No changes found - going back');
@@ -493,7 +491,7 @@ export default function ManageNominee(props) {
 
     try {
       var response = await Service(isGet, api, params);
-      // console.log(api + ' response |', JSON.stringify(response));
+    //   console.log(api + ' response |', JSON.stringify(response));
       if (response.status_code == 200) {
         let data = response.data.countries;
         setCountryData(data);
@@ -515,7 +513,7 @@ export default function ManageNominee(props) {
     try {
       // setScreenLoader(true);
       var response = await Service(isGet, api, params);
-      // console.log(api + ' response |', response);
+      console.log(api + ' response |', response);
       if (response.status_code == 200) {
         let data = response.data;
         let states_data = data.map(({name, ...rest}) => ({
@@ -536,12 +534,12 @@ export default function ManageNominee(props) {
   // API - update bank details
   async function _updateNominee(otp) {
     setModalLoader(true);
-    let api = 'profile/upsert-nominee';
+    let api = 'profile/v2/upsert-nominee';
     let get = false;
     let params = {
       is_nominee_available: nomineeData.length > 0,
       nominee_visibility_status: statementSelectedId,
-      // otp: otp,
+      otp: otp,
       nominee: [],
     };
 
@@ -552,7 +550,7 @@ export default function ManageNominee(props) {
         name: item.name,
         nominee_id: item.nominee_id,
         relation_id: item.relationId,
-        dob: item.dob,
+        dob: item.dateofbirth,
         allocation: Number(item.allocation),
         guardian_name: item?.guardianname || null,
         guardian_relationship_id: item.guardian_relationship_id
@@ -610,11 +608,11 @@ export default function ManageNominee(props) {
         api,
         'response updatenominee....',
         JSON.stringify(response),
-        params,
+        JSON.stringify(params),
       );
       if (response.status_code == 200) {
         // _getProfile();
-        navigation.navigate('settings');
+        // navigation.navigate('settings');
         Toast.show({type: 'success', text1: response.message});
         setModalLoader(false);
       } else {

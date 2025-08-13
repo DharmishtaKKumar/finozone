@@ -158,7 +158,7 @@ export default function PersonalDetail() {
             setEmail(data.email != null ? data.email : '');
             setDateOfBirth(data.dob!= null? data.dob:null);
         }
-        setIsKycCompleted(data.is_kyc_compliant != null ? data.is_kyc_compliant : false);
+        // setIsKycCompleted(data.is_kyc_compliant != null ? data.is_kyc_compliant : false);
         setIsInitialStep(data.pan == null ? true : false);
         setIsEmailVerified(data.is_email_verified);
         // if pan is not recorded in the signup progress then 3 steps is assigned
@@ -324,7 +324,7 @@ export default function PersonalDetail() {
                                 <KYCStepsCard step={1}
                                     // isKycCompleted={isKycCompleted}
                                     // initialSteps={isInitialStep}
-                                    isKycCompleted={isKycCompleted} />
+                                    isKycCompleted={false} />
 
                                 <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize16, Styles.lineHeight24]}>
                                     Personal details
@@ -416,7 +416,7 @@ export default function PersonalDetail() {
                                         setEmail(val);
                                     }} />
 
-                                <View style={[Styles.marginTopMinus14, Styles.paddingBottom12]}>
+                                <View style={[Styles.marginTopMinkus14, Styles.paddingBottom12]}>
                                     <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.manropeRegular, Styles.colorBlackishLight]}>
                                         We will send an OTP to the email for the verification purpose.
                                     </Text>
