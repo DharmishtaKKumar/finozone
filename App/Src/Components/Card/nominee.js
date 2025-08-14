@@ -137,7 +137,7 @@ export default function NomineeDetail(props) {
         setSelectedGuardianDocumentName(data?.guardian_id_proof_number ? data.guardian_id_proof_number : '');
         setDocumentId(data.identity_proof_type ? data.identity_proof_type : null);
         setDocumentName(data.id_proof_number ? data.id_proof_number : '');
-        setPhone(data?.contact_detail?.mobile ? data?.contact_detail?.mobile : '');
+        setPhone(data?.contact_detail?.mobile ? data.contact_detail.mobile : '');
         setGuardianPhone(data?.guardian_contact_details?.mobile ? data?.guardian_contact_details?.mobile : '');
         setEmail(data?.contact_detail?.email ? data?.contact_detail.email : '');
         setGuardianEmail(data?.guardian_contact_details?.email ? data?.guardian_contact_details?.email : '');
@@ -155,7 +155,7 @@ export default function NomineeDetail(props) {
         setGuardianCityId(data?.guardian_address?.city_id ? data.guardian_address?.city_id : null);
         setGuardianCityName(data?.guardian_address?.city ? data.guardian_address.city : '');
         setPincode(data?.address?.pincode? data.address.pincode: '');
-        setGuardianPincode(data?.guardian_pincode? data.guardian_pincode: '');
+        setGuardianPincode(data?.guardian_address.pincode? data?.guardian_address.pincode: '');
     }, [props.data]);
 
     //date picker
@@ -569,7 +569,6 @@ export default function NomineeDetail(props) {
         }
     }
 
-    
     //handling phone inputs
     const _handlePhone = (value, type) => {
         if (type == 2) {

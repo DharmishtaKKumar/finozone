@@ -49,7 +49,8 @@ export default function Documents() {
     useEffect(() => {
         const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
             if (!apiLoading) {
-                navigation.popToTop();
+                navigation.goBack();
+                // navigation.popToTop();
                 return true; // Prevent default back behavior
             }
             return false; // Allow back button default if loading
@@ -119,7 +120,7 @@ export default function Documents() {
         const is_valid = _validateFields();
 
         if (is_valid == true) {
-            let api = 'kyc/proof-upload';
+            let api = 'kyc/v2/proof-upload';
             let isGet = false;
             let params = {
                 bank_proof_url: bankProof,

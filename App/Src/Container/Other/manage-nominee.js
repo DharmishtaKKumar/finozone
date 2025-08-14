@@ -118,13 +118,6 @@ export default function ManageNominee(props) {
     return isFocused ? <StatusBar {...props} /> : null;
   }
 
-  // // resend timer
-  // useEffect(() => {
-  //     if (timer > 0) {
-  //         setTimeout(() => setTimer(timer - 1), 1000);
-  //     }
-  // }, [timer]);
-
   // handling nominees
   function _addNewNominee() {
     let nominee_length = nomineeRef.current.length;
@@ -224,6 +217,13 @@ export default function ManageNominee(props) {
             guardiandocumentname: 'Please enter a document number',
           };
         } else if (
+          local_nominees[i].guardiandocumentid == 97 &&
+          local_nominees[i]['guardiandocumentname'].length != 4
+        ) {
+          nominee_errors = {
+            guardiandocumentname: 'Please enter last 4 digit number',
+          };
+        } else if (
           local_nominees[i]?.guardian_contact_detail.guardianphone.length == 0
         ) {
           nominee_errors = {guardianphone: 'Please enter your phone number'};
@@ -297,9 +297,16 @@ export default function ManageNominee(props) {
           nominee_errors = {documentid: 'Document is required'};
           // Keyboard.dismiss();
         } else if (local_nominees[i]['documentname'].length == 0) {
-            console.log('documentid::',local_nominees[i]['documentname'] );
-            
+          console.log('documentid::', local_nominees[i]['documentname']);
+
           nominee_errors = {documentname: 'Please enter a document number'};
+        } else if (
+          local_nominees[i].documentid == 97 &&
+          local_nominees[i]['documentname'].length != 4
+        ) {
+          nominee_errors = {
+            documentname: 'Please enter last 4 digit number',
+          };
         } else if (local_nominees[i]?.contact_detail.phonenumber.length == 0) {
           nominee_errors = {phonenumber: 'Please enter your phone number'};
         } else if (local_nominees[i]?.contact_detail.phonenumber.length != 10) {
@@ -315,28 +322,37 @@ export default function ManageNominee(props) {
         ) {
           nominee_errors = {emailid: 'Please enter a valid email id'};
         } else if (local_nominees[i]?.nominee_address?.countryid == null) {
-            console.log('sdnckdn country');
-            
+          console.log('sdnckdn country');
+
           nominee_errors = {countryid: 'Country is required'};
           // Keyboard.dismiss();
-        } else if (local_nominees[i]?.nominee_address?.addressline == null||local_nominees[i]?.nominee_address?.addressline.length == 0) {
-            console.log('address:: ', local_nominees[i]?.nominee_address?.addressline);
-            
+        } else if (
+          local_nominees[i]?.nominee_address?.addressline == null ||
+          local_nominees[i]?.nominee_address?.addressline.length == 0
+        ) {
+          console.log(
+            'address:: ',
+            local_nominees[i]?.nominee_address?.addressline,
+          );
+
           nominee_errors = {addressline: 'Please enter the address'};
         } else if (
-          (local_nominees[i]?.nominee_address?.stateid == null|| local_nominees[i]?.nominee_address?.stateid.length ==0 )&&
+          (local_nominees[i]?.nominee_address?.stateid == null ||
+            local_nominees[i]?.nominee_address?.stateid.length == 0) &&
           local_nominees[i]?.nominee_address?.countryid == 12
         ) {
           nominee_errors = {stateid: 'State is required'};
           // Keyboard.dismiss();
         } else if (
-              local_nominees[i]?.nominee_address?.statename == ''|| local_nominees[i]?.nominee_address?.statename.length == 0
+          local_nominees[i]?.nominee_address?.statename == '' ||
+          local_nominees[i]?.nominee_address?.statename.length == 0
         ) {
           nominee_errors = {statename: 'State is required'};
           // Keyboard.dismiss();
         } else if (
           local_nominees[i]?.nominee_address?.countryid == 12 &&
-         ( local_nominees[i]?.nominee_address?.cityid == null ||  local_nominees[i]?.nominee_address?.cityid.length ==0)
+          (local_nominees[i]?.nominee_address?.cityid == null ||
+            local_nominees[i]?.nominee_address?.cityid.length == 0)
         ) {
           nominee_errors = {cityid: 'City is required'};
           // Keyboard.dismiss();
@@ -491,7 +507,7 @@ export default function ManageNominee(props) {
 
     try {
       var response = await Service(isGet, api, params);
-    //   console.log(api + ' response |', JSON.stringify(response));
+      //   console.log(api + ' response |', JSON.stringify(response));
       if (response.status_code == 200) {
         let data = response.data.countries;
         setCountryData(data);
@@ -557,8 +573,8 @@ export default function ManageNominee(props) {
           ? item.guardian_relationship_id
           : null,
         guardian_pan: item?.guardian_pan ? item.guardian_pan : null,
-        identity_proof_type: item?.documentid? item?.documentid: null,
-        identity_proof_number: item.documentname? item.documentname: null,
+        identity_proof_type: item?.documentid ? item?.documentid : null,
+        identity_proof_number: item.documentname ? item.documentname : null,
         contact_detail: item.contact_detail?.phonenumber?.trim()
           ? {
               phone_number: item.contact_detail.phonenumber,

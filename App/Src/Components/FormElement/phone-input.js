@@ -44,6 +44,10 @@ export default function PhoneTextInput(props) {
         }
     }, [value]);
 
+    useEffect(() => {
+    console.log('value::::==>', props.value);
+    },[props.value]);
+
     return (
         <View>
             {
@@ -75,7 +79,7 @@ export default function PhoneTextInput(props) {
                         </View>
                     </View>}
 
-                    <TextInput value={value}
+                    <TextInput value={props?.value? props.value: value}
                         style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne, Styles.paddingRight24, Styles.height56, props?.phone_country_code== false && Styles.marginLeft10]}
                         ref={props.inputRef}
                         maxLength={10}

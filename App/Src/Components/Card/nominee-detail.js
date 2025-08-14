@@ -531,12 +531,10 @@ function NomineeDetailCard(props) {
                 setRelationId(id);
                 setRelationIdError('');
             } else if (type == 2) {
-                console.log('sdmcdskmcsdkcmsmsdklcmskcms 8998', id);
-                
                 setGuardianRelationId(id);
                 setGuardianRelationIdError('');
             } else if (type == 3) {
-                setGuardianDocumentId(id);
+            setGuardianDocumentId(id);
                 setGuardianDocumentIdError('');
                 setGuardianDocumentName('');
             } else if (type == 4) {
