@@ -157,6 +157,8 @@ export default function NomineeDetailKyc() {
             guardian_name: guardianName,
             guardian_relationship_id: guardianRelationId,
             guardian_pan: panNumber,
+            is_minor: minor,
+
             ...rest
           }) => ({
             relationId,
@@ -164,6 +166,7 @@ export default function NomineeDetailKyc() {
             guardianName,
             guardianRelationId,
             panNumber,
+            minor,
             ...rest,
           }),
         );
@@ -296,6 +299,14 @@ export default function NomineeDetailKyc() {
           nominee_errors = {
             guardiandocumentname: 'Please enter a document number',
           };
+          local_nominees[i].guardiandocumentid;
+        } else if (
+          local_nominees[i].guardiandocumentid == 97 &&
+          local_nominees[i]['guardiandocumentname'].length != 4
+        ) {
+          nominee_errors = {
+            guardiandocumentname: 'Please enter last 4 digit number',
+          };
         } else if (
           local_nominees[i].guardian_contact_detail.guardianphone == null
         ) {
@@ -344,7 +355,8 @@ export default function NomineeDetailKyc() {
           nominee_errors = {graudianstatename: 'State is required'};
           Keyboard.dismiss();
         } else if (
-          local_nominees[i].guardian_address.guardiancityid == null &&
+          (local_nominees[i].guardian_address.guardiancityid == null ||
+            local_nominees[i].guardian_address.guardiancityid.length == 0) &&
           local_nominees[i].guardian_address.guardiancountryid == 12
         ) {
           console.log('09');
@@ -374,6 +386,13 @@ export default function NomineeDetailKyc() {
           Keyboard.dismiss();
         } else if (local_nominees[i]['documentname'].length == 0) {
           nominee_errors = {documentname: 'Please enter a document number'};
+        } else if (
+          local_nominees[i].documentid == 97 &&
+          local_nominees[i]['documentname'].length != 4
+        ) {
+          nominee_errors = {
+            documentname: 'Please enter last 4 digit number',
+          };
         } else if (local_nominees[i]?.contact_detail.phonenumber.length == 0) {
           nominee_errors = {phonenumber: 'Please enter your phone number'};
         } else if (local_nominees[i]?.contact_detail.phonenumber.length != 10) {
@@ -424,7 +443,7 @@ export default function NomineeDetailKyc() {
       nominee_validation.push(nominee_errors);
       setNomineeErrors(nominee_validation);
       if (Object.keys(nominee_errors).length > 0) {
-       break;
+        break;
       }
     }
 
@@ -433,7 +452,6 @@ export default function NomineeDetailKyc() {
       let allocations = local_nominees.map(item => item.allocation);
       var allocations_percentage;
       if (allocations.length > 0) {
-      
         allocations_percentage = allocations.reduce(
           (a, b) => Number(a) + Number(b),
         );
@@ -529,6 +547,7 @@ export default function NomineeDetailKyc() {
           identity_proof_type: item.documentid,
           identity_proof_number: item.documentname,
           guardian_pan: null,
+          is_minor: item.isMinor,
 
           contact_detail: item.contact_detail?.phonenumber?.trim()
             ? {

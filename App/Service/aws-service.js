@@ -10,6 +10,8 @@ import axios from 'axios';
 
 // AWS service 
 var awsService = async function(params, file, url) {
+    console.log('url:', url);
+    
     try {
 
         let AWS_BASE_URL=  url;

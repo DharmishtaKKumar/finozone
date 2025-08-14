@@ -45,7 +45,7 @@ export default function Settings() {
     const [repeatPinError, setRepeatPinError] = useState('');
     const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
-    console.log('setUserData:::', userData);
+    console.log('setUserData:::', JSON.stringify(userData));
 
     // clearing issues
     useEffect(() => {
@@ -253,7 +253,7 @@ export default function Settings() {
                             {/* Nominee details*/}
                             {
                                 // userData.signup_progress_status == 'LOGGED_IN' || userData.signup_progress_status == 'OTP_REQUESTED' || userData.signup_progress_status == 'PERSONAL_DETAIL_ADDED' ? null : (
-                                (userData.signup_progress_status == 'INVESTED' || userData.signup_progress_status == 'VERIFIED') &&
+                                (userData.signup_progress_status == 'INVESTED' || userData.signup_progress_status == 'VERIFIED'|| userData.signup_progress_status == 'ACCOUNT_CREATED') &&
                                 (
                                     <View style={[Styles.paddingTop16]}>
                                         <View style={[Styles.paddingVertical16, Styles.backgroundColorGreyWhite, Styles.paddingHorizontal16, Styles.borderRadius16]}>

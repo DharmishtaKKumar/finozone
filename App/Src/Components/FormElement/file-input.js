@@ -179,7 +179,7 @@ function FileInput(props) {
                 let aws_url = response.data.upload_info.url;
                 try {
                     let awsResponse = await await AwsService(aws_fields, file, aws_url);
-                    // console.log('awsResponse |', awsResponse);
+                    console.log('awsResponse |', awsResponse);
                     if (awsResponse.status == 'ok') {
                         setFileName(file.name);
                         setFileUrl(response.data.view_info);

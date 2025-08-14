@@ -531,13 +531,12 @@ function NomineeDetailCard(props) {
                 setRelationId(id);
                 setRelationIdError('');
             } else if (type == 2) {
-                console.log('sdmcdskmcsdkcmsmsdklcmskcms 8998', id);
-                
                 setGuardianRelationId(id);
                 setGuardianRelationIdError('');
             } else if (type == 3) {
-                setGuardianDocumentId(id);
+            setGuardianDocumentId(id);
                 setGuardianDocumentIdError('');
+                setGuardianDocumentName('');
             } else if (type == 4) {
                 setGuardianCountryId(id);
                 setGuardianCountryIdError('');
@@ -558,6 +557,7 @@ function NomineeDetailCard(props) {
             } else if (type == 7) {
                 setDocumentId(id);
                 setDocumentIdError('');
+                setDocumentName('');
             } else if (type == 8) {
                 setCountryId(id);
                 setCountryIdError('')
@@ -900,7 +900,7 @@ function NomineeDetailCard(props) {
                                         error={guardianPincodeError}
                                         inputRef={guardianPincodeRef}
                                         isMandatory={true}
-                                        maxLength={6}
+                                        maxLength={guardianCountryId == 12 ? 6 : 20}
                                         keyboardType="numeric"
                                         returnKeyType={'done'}
                                         placeHolder={guardianCountryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}
@@ -1048,7 +1048,7 @@ function NomineeDetailCard(props) {
                                         error={pincodeError}
                                         inputRef={pincodeRef}
                                         isMandatory={true}
-                                        maxLength={6}
+                                        maxLength={countryId == 12 ?6: 20}
                                         keyboardType="numeric"
                                         returnKeyType={'done'}
                                         placeHolder={countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'}

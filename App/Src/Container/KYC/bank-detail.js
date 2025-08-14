@@ -214,7 +214,7 @@ export default function BankDetail() {
           contentContainerStyle={[Styles.paddingHorizontal16]}
           overScrollMode={'never'}>
           {/* progress indicator */}
-          <KYCStepsCard step={3} isKycCompleted={isKycCompleted} />
+          <KYCStepsCard step={3} isKycCompleted={false} />
 
           <Text
             style={[
