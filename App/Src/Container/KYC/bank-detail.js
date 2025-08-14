@@ -194,7 +194,7 @@ export default function BankDetail() {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         enabled={true}
         style={[Styles.flexGrowOne]}>
         {/* navigation bar */}

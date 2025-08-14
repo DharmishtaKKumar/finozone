@@ -149,7 +149,7 @@ export default function SignUp(props) {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 

@@ -436,7 +436,7 @@ export default function Invest(props) {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 

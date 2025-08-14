@@ -891,7 +891,7 @@ export default function AddressDetail() {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         enabled={true}
         style={[Styles.flexOne]}>
         {/* navigation bar */}

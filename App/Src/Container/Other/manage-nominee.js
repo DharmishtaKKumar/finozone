@@ -660,7 +660,7 @@ export default function ManageNominee(props) {
       />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         enabled={true}
         style={[Styles.flexGrowOne]}>
         <View

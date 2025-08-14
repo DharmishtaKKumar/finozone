@@ -197,7 +197,7 @@ export default function Unlock(props) {
                         <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
                     </View>
                 ) : (
-                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                         enabled={true}
                         style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 

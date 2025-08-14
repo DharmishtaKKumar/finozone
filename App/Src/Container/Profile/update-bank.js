@@ -186,7 +186,7 @@ export default function UpdateBank(props) {
 
 
 
-                <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                     enabled={true}
                     style={[Styles.flexOne, Styles.justifyFlexEnd]}>
 

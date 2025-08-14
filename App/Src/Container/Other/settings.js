@@ -172,7 +172,7 @@ export default function Settings() {
                     title={'Account setting'} />
             </View>
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexOne]}>
                 {

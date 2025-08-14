@@ -151,7 +151,7 @@ export default function CancelSip(props) {
             {/* status bar */}
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.MOlDAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundTransparent]}>
 

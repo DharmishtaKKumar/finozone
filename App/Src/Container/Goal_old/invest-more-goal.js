@@ -151,7 +151,7 @@ export default function InvestMoreGoal(props) {
 
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexGrowOne]}>
                 <View style={[Styles.flexOne]} />
