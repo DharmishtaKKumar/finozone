@@ -20,6 +20,7 @@ import { CustomNavBar } from "../../Components/Header";
 import { KYCStatusModal, OrderStatusModal, UpiPaymentLoaderModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { PrimaryButton } from "../../Components/Button";
+import { TouchableOpacity } from "react-native";
 
 export default function Webview(props) {
 
@@ -56,6 +57,11 @@ export default function Webview(props) {
         } else if (status == 'FAILURE') {
             Toast.show({ type: 'failure', text1: msg });
         }
+    }
+
+    //nominee update go back handling
+    const _goBackNominee = () => {
+        navigation.popToTop();
     }
 
     //  handle create mandate success             =>  [ on complete create bank mandate ]
@@ -246,6 +252,35 @@ export default function Webview(props) {
                 backgroundColor={COLORS.WHITE} />
 
             {/* navigation bar */}
+            {
+                (props.route.params.type == 7)?
+                 <View style={[Styles.rowSpaceCenter,Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.paddingVertical16]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.marginRight20]}
+                                    hitSlop={Styles.hitSlop5}
+                                    onPress={() => _goBackNominee()}>
+                                    <Icon name='arrow-left'
+                                        size={16}
+                                        color={COLORS.THEME_BLACK} />
+                                </TouchableOpacity>
+                
+                                {
+                                    <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize24, Styles.lineHeight30]}>
+                                     Nominee Update
+                                    </Text>
+                                }
+                
+                            </View>
+                            <View>
+                                {
+                                    <Icon name={props.rightIcon}
+                                        size={16}
+                                        color={COLORS.THEME_BLACK} />
+                                }
+                            </View>
+                        </View>
+                        :
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
                     title={title}
@@ -253,6 +288,9 @@ export default function Webview(props) {
                     // onPress= {_handleGoback}
                     rightIcon={null} />
             </View>
+
+                
+            }
 
             {/* webview */}
             <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>

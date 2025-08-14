@@ -610,9 +610,9 @@ export default function ManageNominee(props) {
           : null,
         guardian_contact_detail: item.guardian_contact_detail?.phone?.trim()
           ? {
-              phone_number: item.guardian_contact_detail.phone,
+              phone_number: item.guardian_contact_detail.guardianphone,
               country_code: '+91',
-              email: item.guardian_contact_detail.email,
+              email: item.guardian_contact_detail.guardianemail,
             }
           : null,
       };
