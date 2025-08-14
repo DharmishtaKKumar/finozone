@@ -145,8 +145,8 @@ function NomineeDetailCard(props) {
         setGuardianStateName(data?.guardian_address?.state ? data.guardian_address.state : '');
         setCityId(data?.address?.city_id ? data.address.city_id : null);
         setCityName(data?.address?.city ? data.address.city : '');
-        setGuardianCityId(data?.guardian_address?.city_id ? data.guardian_address.city_id : null);
-        setGuardianCityName(data?.guardian_address?.city ? data.guardian_address.city : '');
+        setGuardianCityId(data?.guardian_address?.city_id ? data?.guardian_address?.city_id : null);
+        setGuardianCityName(data?.guardian_address?.city ? data?.guardian_address?.city : '');
         setPincode(data?.address?.pincode ? data.address.pincode : '');
         setGuardianPincode(data?.guardian_address?.pincode ? data.guardian_address.pincode : '');
         setGuardianName(data?.guardianName != null ? data.guardianName : '');
@@ -481,6 +481,7 @@ function NomineeDetailCard(props) {
             pan_number: panNumber,
             contact_detail:{
            phonenumber: phone,
+            country_code: '+91',
             emailid: email,
             },
             nominee_address:{
@@ -494,6 +495,7 @@ function NomineeDetailCard(props) {
             },
             guardian_contact_detail:{
             guardianphone: guardianPhone,
+             country_code: '+91',
             guardianemailid: guardianEmail,
             },
             guardian_address:{
@@ -624,7 +626,7 @@ function NomineeDetailCard(props) {
                 // setCitiesLoader(true);
             }
             var response = await Service(isGet, api, params);
-            console.log(api,'response:::', response, params);
+            // console.log(api,'response:::', response, params);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -799,21 +801,6 @@ function NomineeDetailCard(props) {
                                 onChangeText={val => {
                                     setGuardianEmail(val);
                                 }} />
-                            {/* pan card number input */}
-                            {/* <CustomTextInput label='PAN'
-                            value={panNumber}
-                            error={panNumberError}
-                            inputRef={panRef}
-                            isMandatory={true}
-                            keyboardType={'default'}
-                            returnKeyType={'done'}
-                            placeHolder='ANFJS1231J'
-                            autoCapitalize={'characters'}
-                            maxLength={10}
-                            onSubmitEditing={() => panRef.current.blur()}
-                            onChangeText={val => {
-                                setPanNumber(val);
-                            }} /> */}
 
                             <CountriesDropdown name={'Guardian country'}
                                 label={'Choose country'}

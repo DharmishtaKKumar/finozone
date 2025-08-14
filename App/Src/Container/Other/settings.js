@@ -253,7 +253,7 @@ export default function Settings() {
                             {/* Nominee details*/}
                             {
                                 // userData.signup_progress_status == 'LOGGED_IN' || userData.signup_progress_status == 'OTP_REQUESTED' || userData.signup_progress_status == 'PERSONAL_DETAIL_ADDED' ? null : (
-                                (userData.signup_progress_status == 'INVESTED' || userData.signup_progress_status == 'VERIFIED'|| userData.signup_progress_status == 'ACCOUNT_CREATED') &&
+                                (userData.signup_progress_status == 'INVESTED' || userData.signup_progress_status == 'VERIFIED') &&
                                 (
                                     <View style={[Styles.paddingTop16]}>
                                         <View style={[Styles.paddingVertical16, Styles.backgroundColorGreyWhite, Styles.paddingHorizontal16, Styles.borderRadius16]}>

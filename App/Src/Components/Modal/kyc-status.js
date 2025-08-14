@@ -41,6 +41,11 @@ export default function KYCStatusModal(props) {
                 setDescription('We will notify you once it is approved by the KRA.');
                 setButton('Home');
                 break;
+                   case 4:
+                setTitle('Your KYC request is submitted');
+                setDescription('You have received an email from NSE containing the Account activation link. Please check your inbox, review the document complete the process.');
+                setButton('Home');
+                break;
             default:
                 setTitle('KYC submitted successfully');
                 setDescription('We will notify you once it is approved by the KRA.');
