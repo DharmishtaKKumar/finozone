@@ -261,7 +261,7 @@ export default function Documents() {
             {
                 kycModalVisible == true &&
                 <KYCStatusModal show={kycModalVisible}
-                    type={1}
+                    type={4}
                     onClose={_handleSubmit}
                     onSubmit={_handleSubmit} />
             }

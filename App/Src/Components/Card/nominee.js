@@ -122,6 +122,7 @@ export default function NomineeDetail(props) {
     useEffect(() => {
         let data = props.data;
         console.log('data ::::----', data);
+        
      setNomineeId(data.nominee_id);
         setName(data.name != null ? data.name : '');
         setRelationId(data.relation_id && data.relation_id);
@@ -134,7 +135,7 @@ export default function NomineeDetail(props) {
         // setGuardianRelationIdName(data.guardian_relationship_name ? data.guardian_relationship_name : '');
         // setPanNumber(data.guardian_pan != null ? data.guardian_pan : '');
         setGuardianDocumentId(data?.guardian_proof_type ? data.guardian_proof_type : null);
-        setSelectedGuardianDocumentName(data?.guardian_id_proof_number ? data.guardian_id_proof_number : '');
+        setSelectedGuardianDocumentName(data.guardian_id_proof_number ? data.guardian_id_proof_number : null);
         setDocumentId(data.identity_proof_type ? data.identity_proof_type : null);
         setDocumentName(data.id_proof_number ? data.id_proof_number : '');
         setPhone(data?.contact_detail?.mobile ? data.contact_detail.mobile : '');
@@ -190,8 +191,6 @@ export default function NomineeDetail(props) {
 
     useEffect(() => {
         if (Object.keys(nomineeErrors).length == 0) {
-            console.log('nomineeErrors:', nomineeErrors);
-            
      setNameError('');
             setRelationIdError('');
             setAllocationError('');
@@ -318,7 +317,7 @@ export default function NomineeDetail(props) {
             documentid: documentId,
             documentname: documentName,
             guardiandocumentid: guardianDocumentId,
-            guardiandocumentname: guardianDocumentName,
+            guardiandocumentname: selectedGuardianDocumentName,
             isMinor: isMinor,
             guardianname: guardianName,
             guardianrelationid: guardianRelationId,
@@ -409,7 +408,7 @@ export default function NomineeDetail(props) {
     useEffect(() => {
         setGuardianDocumentNameError('');
         _updateNominee();
-    }, [guardianDocumentName]);
+    }, [selectedGuardianDocumentName]);
 
     useEffect(() => {
         setGuardianPhoneError('');
@@ -620,10 +619,7 @@ export default function NomineeDetail(props) {
     }
 
        const _getCityList = async (type) => {
-            console.log('type:---',type);
             console.log('guardianStateId:', guardianStateId);
-            
-            
             let api = 'general/cities';
             let isGet = false;
             let params = { state_id: type == 1 ? (isMinor == true)? guardianStateId: stateId : null };
@@ -633,7 +629,7 @@ export default function NomineeDetail(props) {
                     setCityData([]);
                 }
                 var response = await Service(isGet, api, params);
-                console.log(api,'response:', response, params);
+                // console.log(api,'response:', response, params);
     
                 if (response.status_code == 200) {
                     let data = response.data;
@@ -803,7 +799,7 @@ export default function NomineeDetail(props) {
                                 {
                                     (guardianDocumentId != null) &&
                                     <CustomTextInput label='Guardian identity document number'
-                                        value={guardianDocumentName}
+                                        value={selectedGuardianDocumentName}
                                         error={guardianDocumentNameError}
                                         inputRef={guardianDocumentNameRef}
                                         isMandatory={true}
