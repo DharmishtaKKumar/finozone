@@ -7,7 +7,7 @@
  */
 
 import React, { useState, createRef, useRef, useEffect } from "react";
-import { View, StatusBar, Alert, Text } from 'react-native';
+import { View, StatusBar, Alert, Text, KeyboardAvoidingView } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from 'react-native-webview';
@@ -240,7 +240,9 @@ export default function Webview(props) {
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
-
+            <KeyboardAvoidingView style={[Styles.flexGrowOne]}
+                                    enabled={true}
+                                    behavior={Platform.OS == 'ios' ? null : 'padding'}>
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
                 backgroundColor={COLORS.WHITE} />
@@ -383,6 +385,7 @@ export default function Webview(props) {
                     onSuccess={_handlePaymentSuccess}
                     onClose={_handlePaymentModalClose} />
             }
+            </KeyboardAvoidingView>
         </SafeAreaView>
     )
 }

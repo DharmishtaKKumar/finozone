@@ -21,6 +21,7 @@ export default function OrderStatusModal(props) {
     const [image, setImage] = useState('');
 
     useEffect(() => {
+        console.log("props.type", props.type)
         switch (props.type) {
             case 1:
                 setTitle('Investment success');
@@ -35,7 +36,8 @@ export default function OrderStatusModal(props) {
             case 3: 
                 setTitle('Payment is in progress');
                 setDescription(`Your ${props.amountType} payment is being processed. We’ll notify you once it’s completed.`);
-                setImage(require('../../../Assets/images/investment-failed.png'));
+                setImage(require('../../../Assets/images/inprogress.png'));
+                break;
             default:
                 setTitle('Investment success');
                 setDescription(`Your ${props.amountType} amount has been successfully paid`);
@@ -86,12 +88,27 @@ export default function OrderStatusModal(props) {
 
                         <View style={[Styles.marginBottom24]}>
                             <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter]}
-                                numberOfLines={2}>
+                                numberOfLines={3}>
                                 {description}
                             </Text>
                         </View>
 
                         {/* buttons */}
+                        {
+                            (props.type === 3) ?
+                            <View style={[Styles.row, Styles.spaceBetween]}>
+
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorPrimary, Styles.height56, Styles.justifyCenter]}
+                                    onPress={() => _handleCancelButton()}>
+                                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.textAlignCenter, Styles.colorWhite]}>
+                                           Okay
+                                        </Text>
+                                </TouchableOpacity>
+                            
+                            </View>
+
+                        : 
                         <View style={[Styles.row, Styles.spaceBetween]}>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -116,6 +133,7 @@ export default function OrderStatusModal(props) {
                                 }
                             </TouchableOpacity>
                         </View>
+                        }
 
                     </View>
                 </View>

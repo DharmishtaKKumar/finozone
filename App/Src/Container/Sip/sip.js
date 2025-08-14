@@ -13,7 +13,7 @@ import Toast from 'react-native-toast-message';
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
-import { Styles, COLORS } from "../../../Theme";
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomNavBar } from "../../Components/Header";
 import { SIPCard } from "../../Components/Card";
 import { CustomTab } from "../../Components/Header";

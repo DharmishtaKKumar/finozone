@@ -59,7 +59,7 @@ function UpiPaymentLoaderModal(props) {
             tickCountRef.current += 1;
 
             // Call API every 2 seconds (2 × 1-second ticks)
-            if (tickCountRef.current % 5 === 0) {
+            if (tickCountRef.current % 10 === 0) {
                 _checkPaymentStatus();
             }
 
