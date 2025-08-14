@@ -29,12 +29,14 @@ export default function CustomNavBar(props) {
             // } else {
                 //navigation.goBack();
             // }
-
-            if (props?.onPress) {
-                props.onPress();
-            } else {
-                navigation.goBack();
-            }
+            // console.log("props.onPress", props?.isPreventBack)
+            // if (props?.isPreventBack) {
+            //     props.onPress();
+            // } else {
+            //     console.log("props.onPress ::", props.onPress())
+                
+            // }
+            navigation.goBack();
         }
     }
     

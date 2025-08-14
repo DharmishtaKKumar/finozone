@@ -7,7 +7,7 @@
  */
 
 import React, { useState, createRef, useRef, useEffect } from "react";
-import { View, StatusBar, Alert } from 'react-native';
+import { View, StatusBar, Alert, Text } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from 'react-native-webview';
@@ -19,6 +19,7 @@ import { ToastView } from "../../Components/Toast";
 import { CustomNavBar } from "../../Components/Header";
 import { KYCStatusModal, OrderStatusModal, UpiPaymentLoaderModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
+import { PrimaryButton } from "../../Components/Button";
 
 export default function Webview(props) {
 
@@ -100,11 +101,12 @@ export default function Webview(props) {
     }
 
     const _handleGoback = () => {
-        if (props.type === 5) {
-            _getSipPayment();
-        } else {
-            navigation.goBack();
-        }
+        console.log("props.route.params.type", props.route.params.type)
+        // if (props.route.params.type === 5) {
+        //     _getSipPayment();
+        // } else {
+        //    navigation.goBack();
+        // }
     }
 
     const _handlePaymentModalClose = () => {
@@ -112,7 +114,7 @@ export default function Webview(props) {
         setOrderStatus(2);
         setTimeout(()=>{
             setOrderStatusModalVisible(true);
-        }, 1000)
+        }, 500)
     }
 
     const _handlePaymentSuccess = () => {
@@ -180,6 +182,7 @@ export default function Webview(props) {
         try {
             setApiLoading(true);
             let response = await Service(is_get, api, params);
+            console.log("response", response, params)
             if (response.status_code == 200) {
                 if (response?.data?.mandate_status) {
                     Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
@@ -201,16 +204,19 @@ export default function Webview(props) {
         let api = 'mf/v2/sip-payment';
         let is_get = false;
         let params = {
-            order_id: props.route.params.orderId
+            sip_order_id: props.route.params.orderId,
+            payment_type: props.route.params?.paymentType,
+            upi_id: props.route.params?.upiId
         };
 
         try {
             setApiLoading(true);
             let response = await Service(is_get, api, params);
+            console.log(" response ..... ", response, params, response.data?.order_id)
             if (response.status_code == 200) {
                 if (props.route.params.paymentId == 1) {
-                    setShowPaymentLoader(true);
                     setOrderId(response.data?.order_id ?? '');
+                    setShowPaymentLoader(true);
                 } else {
                     navigation.replace('webview', {
                         url: response.data.payment_url,
@@ -221,10 +227,13 @@ export default function Webview(props) {
                         amountType: props.route.params.amountType
                     });
                 }
+                setApiLoading(false);
             } else {
+                setApiLoading(false);
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
+            setApiLoading(true);
         }
     }
 
@@ -240,14 +249,15 @@ export default function Webview(props) {
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar navigationEnabled={true}
                     title={title}
-                    onPress= {_handleGoback}
+                    // isPreventBack= {true}
+                    // onPress= {_handleGoback}
                     rightIcon={null} />
             </View>
 
             {/* webview */}
             <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
                 {
-                    (props.route.params.type !== 6) &&
+                    (props.route.params.type !== 6 && webUrl != null) &&
                         <WebView ref={webViewRef}
                             renderLoading={true}
                             style={[Styles.backgroundColorWhite]}
@@ -264,11 +274,14 @@ export default function Webview(props) {
                                 let url_status = '';
                                 let additional_param_status = url.search('&');
 
-                                url = url.split("?");
+                                console.log("url", url)
+                                console.log("url:", props?.route?.params?.callBackUrl, url === props?.route?.params?.callBackUrl)
                                 if (url === props?.route?.params?.callBackUrl) {
                                     _getMandateStaus();
                                     return
                                 }
+
+                                url = url.split("?");
 
                                 if (additional_param_status != -1) {                    // => failure block
                                     url = url.length > 1 && url[1].split("&");
@@ -320,6 +333,18 @@ export default function Webview(props) {
                                     }, 2000);
                                 }
                             }} />
+                }
+                {
+                    (props.route.params.type === 5) &&
+                    <View style= {[Styles.padding16]}>
+                        <Text style={[Styles.manropeSemiBold, Styles.marginBottom10, Styles.colorEgyptianBlue, Styles.fontSize10, Styles.lineHeight20]}>
+                            Complete the SIP confirmation above and continue with the payment.
+                        </Text>
+                        <PrimaryButton label={'Continue Payment'}
+                            type={2}
+                            loading={apiLoading}
+                            onPress={()=> _getSipPayment()} />
+                    </View>
                 }
             </View>
 

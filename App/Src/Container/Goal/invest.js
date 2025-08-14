@@ -454,6 +454,7 @@ export default function Invest(props) {
                     setOtpModalVisible(false);
                     setApiLoading(false);
                     setModalLoader(false);
+                    console.log("response.data?.sip_confirmation_link,", response.data?.sip_confirmation_link)
                     navigation.navigate('webview', {
                         url: response.data.sip_confirmation_link,
                         title: 'Confirmation',
@@ -462,7 +463,9 @@ export default function Invest(props) {
                         orderId: response.data.order_id,
                         from: investFrom,
                         paramsData: params,
-                        amountType: amountType
+                        amountType: amountType,
+                        paymentType: paymentId == 1 ? 'UPI' : 'NETBANKING',
+                        upiId: paymentId == 1 ? upi : null
                     });
                     return;
                 }
@@ -473,6 +476,7 @@ export default function Invest(props) {
                 let payment_url = response?.data?.payment_url;
                 if (paymentId == 1) {
                     setOtpModalVisible(false);
+                    console.log("response.data", response.data)
                     navigation.navigate('webview', {
                         title: 'Payment',
                         type: 6,

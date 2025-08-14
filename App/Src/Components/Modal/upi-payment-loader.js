@@ -25,6 +25,7 @@ function UpiPaymentLoaderModal(props) {
 
     const [timeLeft, setTimeLeft] = useState(TEN_MINUTES);
     const [endTime, setEndTime] = useState(Date.now() + TEN_MINUTES);
+    const [orderId, setOrderId] = useState(props.orderId);
     const intervalRef = useRef(null);
     const appState = useRef(AppState.currentState);
     const tickCountRef = useRef(0);
@@ -45,6 +46,11 @@ function UpiPaymentLoaderModal(props) {
         return () => subscription.remove();
     }, [endTime]);
 
+
+    useEffect(()=> {
+        setOrderId(props.orderId);
+    }, [props.orderId])
+
     // timer
     useEffect(() => {
         intervalRef.current = setInterval(() => {
@@ -54,13 +60,13 @@ function UpiPaymentLoaderModal(props) {
 
             // Call API every 2 seconds (2 × 1-second ticks)
             if (tickCountRef.current % 5 === 0) {
-                _checkPaymentStatus(props.order_id);
+                _checkPaymentStatus();
             }
 
             // last API call if reason required, update it here
             if (remaining === 0 && intervalRef.current) {
                 clearInterval(intervalRef.current);
-                _checkPaymentStatus(props.order_id);
+                _checkPaymentStatus();
             }
         }, 1000);
 
@@ -84,16 +90,17 @@ function UpiPaymentLoaderModal(props) {
 
 
     // API - checking payment status
-    async function _checkPaymentStatus(order_id) {
+    async function _checkPaymentStatus() {
         let get = false;
         let api = "payment/v2/update-payment";
         let token = null;
         let params = {
-            order_id: order_id,
+            order_id: orderId,
         }
 
         try {
             let response = await Service(get, api, params, token);
+            console.log("response :::: ", response, params)
             if (response.status_code == 200) {
                 if (response.data?.payment_status == 'SUCCESS') {
                     clearInterval(intervalRef.current);
