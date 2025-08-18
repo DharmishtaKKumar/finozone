@@ -77,7 +77,7 @@ export default function AboutUs() {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => Linking.openURL('mailto:mfnxt.com@gmail.com')} >
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.manropeRegular, Styles.colorPrimary]}>
-                                mfnxt.com@gmail.com
+                                hello@mfnxt.com
                             </Text>
                         </TouchableOpacity>
                     </View>

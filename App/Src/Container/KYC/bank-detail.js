@@ -25,10 +25,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import {COLORS, CONSTANTS, Styles} from '../../../Theme';
 import {PrimaryButton} from '../../Components/Button';
-import {
-  CustomTextInput,
-  DropdownList,
-} from '../../Components/FormElement';
+import {CustomTextInput, DropdownList} from '../../Components/FormElement';
 import {CustomNavBar} from '../../Components/Header';
 import {KYCStepsCard} from '../../Components/Card';
 import {Store} from '../../../Store';
@@ -38,7 +35,6 @@ import {ToastView} from '../../Components/Toast';
 import {KYCStatusModal} from '../../Components/Modal';
 
 // const STEPS = [1, 2, 3, 4, 5];  // if user is non- KYC complaint then steps will be 5 or else 3
-
 
 export default function BankDetail() {
   // reference declaration
@@ -85,7 +81,7 @@ export default function BankDetail() {
   useEffect(() => {
     setIFSCCodeError('');
   }, [IFSCCode]);
-  
+
   // updating signup progress details
   const _updateDetails = () => {
     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
@@ -155,9 +151,6 @@ export default function BankDetail() {
     navigation.navigate('home');
   };
 
-
-
-
   //API to save the bank details
   const _saveBankDetail = async () => {
     let api = 'kyc/save-bank';
@@ -194,9 +187,10 @@ export default function BankDetail() {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 20}
         enabled={true}
-        style={[Styles.flexGrowOne]}>
+        style={[Styles.flexOne]}>
         {/* navigation bar */}
         <View style={[Styles.paddingHorizontal16]}>
           <CustomNavBar
@@ -211,7 +205,10 @@ export default function BankDetail() {
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.paddingHorizontal16]}
+          contentContainerStyle={[
+            Styles.flexGrowOne,
+            Styles.paddingHorizontal16,
+          ]}
           overScrollMode={'never'}>
           {/* progress indicator */}
           <KYCStepsCard step={3} isKycCompleted={false} />

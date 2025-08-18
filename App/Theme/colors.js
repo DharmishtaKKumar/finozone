@@ -157,6 +157,7 @@ var COLOUR = {
 	TEAL_BLUE: '#0256A7',
 	DARKER_GREEN: '#148362',
 	VIVID_BLUE: '#011EF7',
+	DARK_QUARTZ:'#4A4E55',
 };
 
 module.exports = COLOUR;

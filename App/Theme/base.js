@@ -839,6 +839,9 @@ export default StyleSheet.create({
   colorQuartzBlack: {
     color: COLOURS.QUARTZ,
   },
+    colorDarkQuartz: {
+    color: COLOURS.DARK_QUARTZ,
+  },
   colorSilverFoil: {
     color: COLOURS.SILVER_FOIL,
   },

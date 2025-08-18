@@ -205,7 +205,7 @@ export default function DrawerContent({ navigation }) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             hitSlop={Styles.hitSlop5}
                             style={[Styles.marginLeft16]}
-                            onPress={() => _openURL('https://finvesto.in/terms-conditions')}>
+                            onPress={() => _openURL('https://mfnxt.com/terms-and-conditions.php')}>
                             <Text style={[Styles.manropeRegular, Styles.colorPrimary, Styles.fontSize12, Styles.lineHeight18, Styles.underLine]}>
                                 Terms & Conditions
                             </Text>

@@ -201,7 +201,7 @@ export default function AddressDetail() {
         // PROGRESS_DATA.status == 'PAN_ADDED' ||
         PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' ||
         PROGRESS_DATA.status == 'NOMINEE_ADDED' ||
-        PROGRESS_DATA.status == 'KYC_REJECTED'
+        PROGRESS_DATA.status == 'KYC_REJECTED' || PROGRESS_DATA.status =='NOMINEE_UPDATE'
       ) {
         setPersonsTitleId(PROGRESS_DATA.title_id);
         setUserName(PROGRESS_DATA.name);
@@ -891,7 +891,8 @@ export default function AddressDetail() {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset= {Platform.OS === "ios" ? 20 : 20}
         enabled={true}
         style={[Styles.flexOne]}>
         {/* navigation bar */}

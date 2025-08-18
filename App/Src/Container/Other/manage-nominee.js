@@ -212,7 +212,10 @@ export default function ManageNominee(props) {
           local_nominees[i]['guardiandocumentid'].length == 0
         ) {
           nominee_errors = {guardiandocumentid: 'Document id required'};
-        } else if ( local_nominees[i].guardiandocumentid  != null && local_nominees[i]['guardiandocumentname'].length == 0) {
+        } else if (
+          local_nominees[i].guardiandocumentid != null &&
+          local_nominees[i]['guardiandocumentname'].length == 0
+        ) {
           nominee_errors = {
             guardiandocumentname: 'Please enter a document number',
           };
@@ -296,7 +299,10 @@ export default function ManageNominee(props) {
         if (local_nominees[i]['documentid'] == null) {
           nominee_errors = {documentid: 'Document is required'};
           // Keyboard.dismiss();
-        } else if (local_nominees[i].documentid != null && local_nominees[i]['documentname'].length == 0) {
+        } else if (
+          local_nominees[i].documentid != null &&
+          local_nominees[i]['documentname'].length == 0
+        ) {
           console.log('documentid::', local_nominees[i]['documentname']);
 
           nominee_errors = {documentname: 'Please enter a document number'};
@@ -562,7 +568,6 @@ export default function ManageNominee(props) {
     let nominees = nomineeRef.current.map(item => {
       console.log('nominees; item --->', item);
       console.log('guardian_relationship_id:', item.guardian_relationship_id);
-      
 
       return {
         name: item.name,
@@ -631,21 +636,23 @@ export default function ManageNominee(props) {
       if (response.status_code == 200) {
         // _getProfile();
         // navigation.navigate('settings');
-        console.log(' response.data.confirmation_link,:', response.data.confirmation_link);
-        
+        console.log(
+          ' response.data.confirmation_link,:',
+          response.data.confirmation_link,
+        );
+
         Toast.show({type: 'success', text1: response.message});
-          navigation.navigate('webview', {
-                        url: response.data.confirmation_link,
-                         title: 'Nominee',
-                        type: 7,
-                        // from: investFrom,
-                        // paramsData: params,
-                        // amountType: amountType,
-                        // orderId: response?.data?.order_id ?? '',
-                    });
+        navigation.navigate('webview', {
+          url: response.data.confirmation_link,
+          title: 'Nominee',
+          type: 7,
+          // from: investFrom,
+          // paramsData: params,
+          // amountType: amountType,
+          // orderId: response?.data?.order_id ?? '',
+        });
         setModalLoader(false);
         setOtpModalVisible(false);
-      
       } else {
         setOtpModalVisible(false);
         Toast.show({type: 'failure', text1: response.message});
@@ -675,7 +682,8 @@ export default function ManageNominee(props) {
       />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 20}
         enabled={true}
         style={[Styles.flexGrowOne]}>
         <View

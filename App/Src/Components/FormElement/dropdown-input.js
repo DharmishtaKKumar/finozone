@@ -244,7 +244,7 @@ function DropdownList(props) {
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
                                                 style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorSnowSolid : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
                                                 onPress={() => _handleSelect(item)}>
-                                                <Text style={[Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? [Styles.colorPrimary, Styles.manropeSemiBold] : [Styles.colorGunSmokeGrey, Styles.manropeRegular], Styles.lineHeight24]}>
+                                                <Text style={[Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? [Styles.colorPrimary, Styles.manropeSemiBold] : [Styles.colorDarkQuartz, Styles.manropeRegular], Styles.lineHeight24]}>
                                                     {item.display_name ? item.display_name : item.reason}
                                                 </Text>
 

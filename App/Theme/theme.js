@@ -916,6 +916,9 @@ export default StyleSheet.create({
     colorQuartzBlack: {
         ...BASE.colorQuartzBlack,
     },
+      colorDarkQuartz: {
+        ...BASE.colorDarkQuartz,
+    },
     colorPrimary: {
         ...BASE.colorPrimary,
     },

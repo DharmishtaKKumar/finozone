@@ -90,12 +90,12 @@ const EMPTY_NOMINEE = [
     },
     contact_detail: {
       phone_number: null,
-       country_code: null,
+      country_code: null,
       email_id: null,
     },
     guardian_contact_detail: {
       guardian_phone: null,
-       country_code: null,
+      country_code: null,
       guardian_email_id: null,
     },
   },
@@ -173,7 +173,7 @@ export default function NomineeDetailKyc() {
           }),
         );
         console.log('nomineess:::===>', nominees);
-        
+
         setNomineeData(nominees);
       } else {
         setOptInId(2);
@@ -416,21 +416,30 @@ export default function NomineeDetailKyc() {
           Keyboard.dismiss();
         } else if (local_nominees[i].nominee_address.addressline.length == 0) {
           nominee_errors = {addressline: 'Please enter the address'};
-        } else if (local_nominees[i].nominee_address.countryid  == 12 && local_nominees[i].nominee_address.stateid == null) {
+        } else if (
+          local_nominees[i].nominee_address.countryid == 12 &&
+          local_nominees[i].nominee_address.stateid == null
+        ) {
           nominee_errors = {stateid: 'State is required'};
           Keyboard.dismiss();
-        } else if (local_nominees[i].nominee_address.countryid != 12&&(
-          local_nominees[i].nominee_address.statename == '' ||
-          local_nominees[i].nominee_address.statename.length == 0)
+        } else if (
+          local_nominees[i].nominee_address.countryid != 12 &&
+          (local_nominees[i].nominee_address.statename == '' ||
+            local_nominees[i].nominee_address.statename.length == 0)
         ) {
           nominee_errors = {statename: 'State is required'};
           Keyboard.dismiss();
-        } else if (local_nominees[i].nominee_address.countryid  == 12 && (local_nominees[i].nominee_address.cityid == null || local_nominees[i].nominee_address.cityid == "")) {
+        } else if (
+          local_nominees[i].nominee_address.countryid == 12 &&
+          (local_nominees[i].nominee_address.cityid == null ||
+            local_nominees[i].nominee_address.cityid == '')
+        ) {
           nominee_errors = {cityid: 'City is required'};
           Keyboard.dismiss();
         } else if (
-        local_nominees[i].nominee_address.countryid!= 12&&( local_nominees[i].nominee_address.cityname == '' ||
-          local_nominees[i].nominee_address.cityname.length == 0)
+          local_nominees[i].nominee_address.countryid != 12 &&
+          (local_nominees[i].nominee_address.cityname == '' ||
+            local_nominees[i].nominee_address.cityname.length == 0)
         ) {
           nominee_errors = {cityname: 'City is required'};
           Keyboard.dismiss();
@@ -468,8 +477,6 @@ export default function NomineeDetailKyc() {
     let has_errors = nominee_validation.map(item => Object.keys(item).length);
     let non_zero_index = has_errors.findIndex(item => item != 0);
     if (non_zero_index == -1 && Number(allocations_percentage) == 100) {
-      console.log('100');
-
       _proceedToApi();
     }
   };
@@ -639,9 +646,10 @@ export default function NomineeDetailKyc() {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 20}
         enabled={true}
-        style={[Styles.flexGrowOne]}>
+        style={[Styles.flexOne]}>
         {/* navigation bar */}
         <View style={[Styles.paddingHorizontal16]}>
           <CustomNavBar
@@ -656,7 +664,10 @@ export default function NomineeDetailKyc() {
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.paddingHorizontal16]}
+          contentContainerStyle={[
+            Styles.flexGrowOne,
+            Styles.paddingHorizontal16,
+          ]}
           overScrollMode={'never'}>
           {/* progress indicator */}
           <KYCStepsCard step={4} isKycCompleted={false} />
