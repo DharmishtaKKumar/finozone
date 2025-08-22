@@ -388,7 +388,7 @@ export default function Invest(props) {
     // API - to invest 
     const _investApi = async (otp) => {
         setModalLoader(true);
-        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/invest' : 'mf/v2/invest';
+        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/v2/invest' : 'mf/v2/invest';
         let is_get = false;
         let params = {
             type: props.route.params.data.type,
@@ -465,7 +465,7 @@ export default function Invest(props) {
                         paramsData: params,
                         amountType: amountType,
                         paymentType: paymentId == 1 ? 'UPI' : 'NETBANKING',
-                        upiId: paymentId == 1 ? upi : null
+                        upiId: paymentId == 1 ? upi : null,
                     });
                     return;
                 }
