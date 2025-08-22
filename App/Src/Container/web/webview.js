@@ -207,7 +207,7 @@ export default function Webview(props) {
 
     // API - api to invest in case of failure
     const  _getSipPayment = async () => {
-        let api = props.route.params.from  == 'basket' ? 'basket/v2/sip-payment' : 'mf/v2/sip-payment';
+        let api = props.route.params.from  == 'basket' ? 'baskets/v2/sip-payment' : 'mf/v2/sip-payment';
         let is_get = false;
         let params = {
             sip_order_id: props.route.params.orderId,
