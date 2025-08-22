@@ -859,6 +859,9 @@ export default StyleSheet.create({
     colorRaisinBlack: {
         ...BASE.colorRaisinBlack,
     },
+      colorOuterSpace: {
+        ...BASE.colorOuterSpace,
+    },
     colorFadedBlack: {
         ...BASE.colorFadedBlack,
     },

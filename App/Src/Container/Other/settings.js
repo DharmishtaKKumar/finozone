@@ -203,6 +203,7 @@ export default function Settings() {
             overScrollMode={'never'}>
             {userData.signup_progress_status == 'LOGGED_IN' ||
             userData.signup_progress_status == 'OTP_REQUESTED' ||
+            userData.signup_progress_status=='PAN_ADDED'||
             userData.signup_progress_status ==
               'PERSONAL_DETAIL_ADDED' ? null : (
               <View>

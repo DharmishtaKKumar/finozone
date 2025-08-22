@@ -387,10 +387,19 @@ export default function Invest(props) {
 
     // API - to invest 
     const _investApi = async (otp) => {
-        setModalLoader(true);
-        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/invest' : 'mf/v2/invest';
+       setModalLoader(true);
+        let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/v2/invest' : 'mf/v2/invest';
         let is_get = false;
-        let params = {
+        let params = investFrom == 'basket'?{
+            type: props.route.params.data.type,
+            basket_id: props.route.params.data.id,
+            lumpsum: null,
+            payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
+            sip: null,
+            otp: otp,
+            upi_id: paymentId == 1 ? upi : null
+        }
+        :{
             type: props.route.params.data.type,
             // goal_id: investData.id,
             lumpsum: null,
@@ -562,15 +571,15 @@ export default function Invest(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd,Styles.maxHeightkFull95, Styles.backgroundColorModal]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16,Styles.maxHeightFull95, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                 {/* name and closing */}
                 <View style={[Styles.rowSpace]}>
@@ -597,7 +606,6 @@ export default function Invest(props) {
                         <View style={[Styles.flexOne]}>
                             <ScrollView bounces={false}
                                 showsVerticalScrollIndicator={false}
-                                style={[Styles.flexOne]}
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 keyboardShouldPersistTaps={'always'}>
 
