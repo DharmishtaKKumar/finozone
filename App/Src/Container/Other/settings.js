@@ -288,7 +288,7 @@ export default function Settings() {
                             Styles.lineHeight20,
                           ]}>
                           {`xxxxxxxxxx${String(
-                            userData.bank.account_number,
+                            userData?.bank?.account_number,
                           ).slice(-4)}`}
                         </Text>
 

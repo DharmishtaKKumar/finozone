@@ -121,14 +121,15 @@ function NomineeDetailCard(props) {
     useEffect(() => {
         let data = props.data;
         console.log('data :::====>', data);
+        console.log('data?.guardianrelationid:', data?.guardian_proof_type);
         
         setName(data.name != null ? data.name : '');
         setRelationId(data.relationId && data.relationId);
         setAllocation(data.allocation != null ? `${data.allocation}` : '');
         setDateOfBirth(data.dateofbirth != null ? data.dateofbirth : '');
-        setIsMinor(data.guardianrelationid != null ? true : false);
+        setIsMinor(data.guardian_proof_type != null ? true : false);
         setDocumentId(data?.identity_proof_type ? data.identity_proof_type : null);
-        setDocumentName(data?.id_proof_number ? data?.id_proof_number : '');
+        setDocumentName(data?.id_proof_number ? data?.id_proof_number : null);
         setGuardianDocumentId(data?.guardian_proof_type ? data.guardian_proof_type : null);
         setGuardianDocumentName(data?.guardian_id_proof_number ? data.guardian_id_proof_number : '');
         setPhone(data?.contact_detail?.mobile ? data.contact_detail?.mobile : '');

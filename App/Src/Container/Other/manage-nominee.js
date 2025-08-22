@@ -285,13 +285,13 @@ export default function ManageNominee(props) {
         ) {
           nominee_errors = {guardiancityname: 'City is required'};
         } else if (
-          local_nominees[i]?.guardian_address?.guardianpincode.length == 0
+          local_nominees[i]?.guardian_address?.guardianpincode.length == 0 
         ) {
           nominee_errors = {guardianpincode: 'Please enter your pincode'};
         } else if (
           !pincode_regex.test(
             local_nominees[i]?.guardian_address?.guardianpincode,
-          )
+          ) && local_nominees[i]?.guardian_address.guardiancountryid == 12
         ) {
           nominee_errors = {guardianpincode: 'Please enter a valid pincode'};
         }
@@ -375,7 +375,7 @@ export default function ManageNominee(props) {
         } else if (
           !pincode_regex.test(
             local_nominees[i]?.nominee_address?.nomineepincode,
-          )
+          ) && local_nominees[i]?.nominee_address?.countryid == 12
         ) {
           nominee_errors = {nomineepincode: 'Please enter a valid pincode'};
         }

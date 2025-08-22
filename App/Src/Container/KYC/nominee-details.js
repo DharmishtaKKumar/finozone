@@ -159,7 +159,7 @@ export default function NomineeDetailKyc() {
             guardian_name: guardianName,
             guardian_relationship_id: guardianRelationId,
             guardian_pan: panNumber,
-            is_minor: isMinor,
+            // is_minor: isMinor,
 
             ...rest
           }) => ({
@@ -168,7 +168,7 @@ export default function NomineeDetailKyc() {
             guardianName,
             guardianRelationId,
             panNumber,
-            isMinor,
+            // isMinor,
             ...rest,
           }),
         );
@@ -380,7 +380,7 @@ export default function NomineeDetailKyc() {
         } else if (
           !pincode_regex.test(
             local_nominees[i].guardian_address.guardianpincode,
-          )
+          )&&local_nominees[i].guardian_address.guardiancountryid ==12
         ) {
           nominee_errors = {guardianpincode: 'Please enter a valid pincode'};
         }
@@ -448,7 +448,7 @@ export default function NomineeDetailKyc() {
         ) {
           nominee_errors = {nomineepincode: 'Please enter your pincode'};
         } else if (
-          !pincode_regex.test(local_nominees[i].nominee_address.nomineepincode)
+          !pincode_regex.test(local_nominees[i].nominee_address.nomineepincode) &&local_nominees[i].nominee_address.countryid == 12
         ) {
           nominee_errors = {nomineepincode: 'Please enter a valid pincode'};
         }
@@ -558,7 +558,7 @@ export default function NomineeDetailKyc() {
           identity_proof_type: item.documentid,
           identity_proof_number: item.documentname,
           guardian_pan: null,
-          is_minor: item.isMinor,
+          is_minor: item?.isMinor,
 
           contact_detail: item.contact_detail?.phonenumber?.trim()
             ? {
