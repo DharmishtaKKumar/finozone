@@ -184,7 +184,7 @@ function CountriesDropdown(props) {
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
                                                 style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorLightBlue : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
                                                 onPress={() => _handleSelect(item)}>
-                                                <Text style={[Styles.manropeRegular, Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? Styles.colorPrimary : Styles.colorGunSmokeGrey, Styles.lineHeight24]}>
+                                                <Text style={[Styles.manropeRegular, Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? Styles.colorPrimary : Styles.colorDarkQuartz, Styles.lineHeight24]}>
                                                     {item.name}
                                                 </Text>
                                                 {

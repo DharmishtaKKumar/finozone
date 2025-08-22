@@ -231,7 +231,7 @@ export const _checkKycStatus = async () => {
     let kyc_status = 1;
     try {
         var response = await Service(is_get, api, params);
-        console.log('response:::', response);
+        console.log(api,'response:::', response);
 
         if (response.status_code == 200) {
             let kyc = response.data.kyc;

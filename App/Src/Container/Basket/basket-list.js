@@ -37,7 +37,6 @@ export default function BasketList() {
     const _handleBasketPress = async (id) => {
         let user_status = await _getProfile();
         if (user_status.status == true) {
-            // navigation.navigate(screen, { goal_id: id });
             navigation.navigate('basket-detail', { id: id });
         } else {
             navigation.navigate('signIn');
