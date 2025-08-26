@@ -17,6 +17,7 @@ import { Store } from '../../../Store';
 export default function KYCResume() {
 
     let SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
+    let progress = Store.getState().Reducer.USER_DATA;
 
     // navigation declaration
     const navigation = useNavigation();
@@ -44,13 +45,13 @@ export default function KYCResume() {
                     resizeMode='contain' />
 
                 <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.textAlignCenter]}>
-                    Complete your KYC
+                   {progress.signup_progress_status == 'NOMINEE_UPDATE' ?  'Authorization Pending' : 'Complete your KYC'}
                 </Text>
             </View>
 
             <View style={[Styles.marginBottom38]}>
                 <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorBlackTheme, Styles.textAlignCenter]}>
-                    You almost there. Complete your KYC to start investing.
+                   {progress.signup_progress_status == 'NOMINEE_UPDATE' ? 'NSE has sent an email to your email id for nominee authentication. Please approve it and wait for some time.' : 'You almost there. Complete your KYC to start investing.'}
                 </Text>
             </View>
 
@@ -58,13 +59,17 @@ export default function KYCResume() {
                 <PrimaryButton label={'Finish set-up'}
                     onPress={() => _resumeKYC()} />
             </View> */}
-            <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.marginTop16, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
-                activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => _resumeKYC()}>
-                <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
-                    Finish set-up
-                </Text>
-            </TouchableOpacity>
+
+            {
+                (progress.signup_progress_status != 'NOMINEE_UPDATE') &&
+                    <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.marginTop16, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
+                        activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => _resumeKYC()}>
+                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
+                            Finish set-up
+                        </Text>
+                    </TouchableOpacity>
+            }
         </View>
     );
 };
