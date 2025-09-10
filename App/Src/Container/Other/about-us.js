@@ -47,7 +47,7 @@ export default function AboutUs() {
         Styles.backgroundColorWhite,
         Styles.paddingHorizontal16,
       ]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       {/* custom navbar */}
       <CustomNavBar navigationEnabled={true} title={'About'} />
 
@@ -257,7 +257,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
           </TouchableOpacity>
         </View>
 
-        <View style={[Styles.rowCenter, Styles.center]}>
+        {/* <View style={[Styles.rowCenter, Styles.center]}>
           <Text
             style={[
               Styles.manropeRegular,
@@ -272,8 +272,8 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
             style={[Styles.width104, Styles.height24, Styles.marginLeft16]}
             resizeMode="contain"
           />
-        </View>
-        <Text
+        </View> */}
+        {/* <Text
           style={[
             Styles.manropeRegular,
             Styles.fontSize10,
@@ -285,7 +285,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
           ]}
           onPress={() => _openURL('https://finvesto.in')}>
           Finvesto.in
-        </Text>
+        </Text> */}
       </ScrollView>
     </SafeAreaView>
   );

@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { View, Text, StatusBar, FlatList, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 // manual imports
@@ -235,8 +235,8 @@ export default function Fund(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
@@ -257,8 +257,8 @@ export default function Fund(props) {
                         showsVerticalScrollIndicator={false}
                         bounces={false}
                         overScrollMode={'never'}
-                        style={[Styles.flexOne]}
-                        contentContainerStyle={[Styles.flexOne]}
+                        style={[Styles.flexGrowOne]}
+                        contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom66]}
                         scrollEnabled={searchQuery != null ? false : true}>
 
                         {/* search button */}

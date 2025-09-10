@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground, Image, FlatList, ActivityIndicator, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { check, PERMISSIONS } from 'react-native-permissions';
 import OneSignal from 'react-native-onesignal';
 import Carousel from 'react-native-reanimated-carousel';
@@ -362,8 +362,8 @@ const Home = () => {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
@@ -380,9 +380,10 @@ const Home = () => {
                         <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
                     </View>
                 ) : (
-                    <ScrollView style={[Styles.flexOne]}
+                    <ScrollView style={[Styles.flexGrowOne]}
                         showsVerticalScrollIndicator={false}
                         scrollEnabled={true}
+                        contentContainerStyle={[Styles.flexGrowOne]}
                         bounces={false}
                         overScrollMode={'never'}>
 
@@ -435,7 +436,7 @@ const Home = () => {
                         }
 
                         {/* goal list */}
-                        <View style={[Styles.flexOne, Styles.paddingHorizontal16, Styles.paddingTop24]}>
+                        <View style={[Styles.flexGrowOne, Styles.paddingHorizontal16, Styles.paddingTop24]}>
                             {/* <View style={[Styles.row, Styles.spaceBetween]}>
                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.colorBlackTheme]}>
                                     Invest in life goals
@@ -548,7 +549,7 @@ const Home = () => {
                         </View>
 
                         {/* Explore funds of top AMC's */}
-                        <View style={[Styles.marginBottom32]}>
+                        <View style={[Styles.paddingBottom80]}>
                             <View style={[Styles.marginBottom8, Styles.paddingHorizontal16]}>
                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>
                                     Explore funds of top AMC's

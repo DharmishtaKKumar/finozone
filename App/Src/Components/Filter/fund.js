@@ -14,6 +14,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { Store } from "../../../Store";
 import { LineButton, PrimaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default memo(FundFilter);
 function FundFilter(props) {
@@ -131,7 +132,7 @@ function FundFilter(props) {
             </TouchableWithoutFeedback>
 
 
-            <View style={[Styles.justifyFlexEnd, Styles.backgroundColorModal, Styles.maxHeightFull70]}>
+            <SafeAreaView style={[Styles.justifyFlexEnd, Styles.backgroundColorModal, Styles.maxHeightFull70]}>
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                     <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
                         <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight23]}>
@@ -214,7 +215,7 @@ function FundFilter(props) {
                     </View>
 
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

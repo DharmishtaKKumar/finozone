@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, StatusBar, TouchableOpacity, Image, ActivityIndicator } from 'react-native'
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 
@@ -39,7 +39,7 @@ export default function Introduction() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}

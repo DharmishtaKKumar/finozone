@@ -8,7 +8,7 @@
 
 import React, { useEffect } from "react";
 import { View, Text, Image, Linking, BackHandler } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -53,7 +53,7 @@ export default function Update(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* image */}
             <View style={[Styles.paddingTop56]}>

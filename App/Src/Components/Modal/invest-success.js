@@ -12,6 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, Image } 
 // manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { PrimaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function InvestSuccessModal(props) {
 
@@ -43,7 +44,7 @@ export default function InvestSuccessModal(props) {
                 <View style={[Styles.flexOne, Styles.backgroundColorModal]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16]}>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -73,7 +74,7 @@ export default function InvestSuccessModal(props) {
                         />
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
 
         </Modal>
     );

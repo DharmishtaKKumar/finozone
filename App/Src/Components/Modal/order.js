@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, Image, A
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function OrderStatusModal(props) {
 
@@ -71,7 +72,7 @@ export default function OrderStatusModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorModal]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                     <View style={[Styles.alignItemsCenter]}>
 
@@ -137,7 +138,7 @@ export default function OrderStatusModal(props) {
 
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 } 

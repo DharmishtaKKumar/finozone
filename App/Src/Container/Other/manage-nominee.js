@@ -15,7 +15,7 @@ import {
   ScrollView,
   StatusBar,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import {useIsFocused} from '@react-navigation/native';
@@ -673,7 +673,7 @@ export default function ManageNominee(props) {
         Styles.justifyFlexEnd,
         {backgroundColor: 'transparent'},
       ]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {['top']}>
       {/* status bar */}
       {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
       <FocusAwareStatusBar

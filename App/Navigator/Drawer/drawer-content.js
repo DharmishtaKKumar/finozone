@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, Linking, Image, Platform } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Config from 'react-native-config';
 import Toast from 'react-native-toast-message';
@@ -147,8 +147,7 @@ export default function DrawerContent({ navigation }) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
 
             <View style={[Styles.flexOne, Styles.borderTopRightRadius16, Styles.borderBottomRightRadius16, Styles.padding16]}>
                 <TouchableOpacity hitSlop={Styles.hitSlop5}
@@ -226,7 +225,7 @@ export default function DrawerContent({ navigation }) {
                                 Version - {VersionInfo.appVersion}
                             </Text>
                         </View> */}
-                        <View style={[Styles.rowCenter, Styles.center]}>
+                        {/* <View style={[Styles.rowCenter, Styles.center]}>
                             <Text style={[Styles.manropeRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorBlackTheme]}>
                                 Powered By
                             </Text>
@@ -237,7 +236,7 @@ export default function DrawerContent({ navigation }) {
                         <Text style={[Styles.manropeRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorVividBlue,Styles.textAlignCenter,Styles.underLine,Styles.marginTop8]}
                         onPress={() => _openURL('https://finvesto.in')}>
                             Finvesto.in
-                        </Text>
+                        </Text> */}
                     </View>
                 </View>
             </View>

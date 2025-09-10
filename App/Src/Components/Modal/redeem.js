@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, Image } 
 
 //manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RedeemStatusModal(props) {
 
@@ -65,7 +66,7 @@ export default function RedeemStatusModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorModal]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                 <View style={[Styles.backgroundColorWhite,Styles.paddingVertical24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                     <View style={[Styles.alignItemsCenter, Styles.paddingHorizontal20]}>
 
@@ -107,7 +108,7 @@ export default function RedeemStatusModal(props) {
                         </View>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 } 

@@ -12,6 +12,7 @@ import { View, Modal, Text, AppState, ScrollView } from "react-native";
 import { Styles } from "../../../Theme";
 import { Service } from '../../../Service';
 import { PrimaryButton } from '../Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
 const TEN_MINUTES = 5 * 60 * 1000; // in milliseconds
@@ -123,7 +124,7 @@ function UpiPaymentLoaderModal(props) {
             visible={visible}
             onRequestClose={null}
         >
-            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16]}>
                 <ScrollView style={[Styles.flexOne]}>
                     <View style={[Styles.marginTop100]}>
                         <Text style={[{color: '#282EEB', fontSize: 40}, Styles.manropeSemiBold]}>
@@ -139,7 +140,7 @@ function UpiPaymentLoaderModal(props) {
                     btnStyle= {{backgroundColor: 'white', borderColor: '#282EEB', borderWidth: 1}}
                     textStyle= {{color: '#282EEB'}}
                     onPress={_handleCancelPayment} />
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

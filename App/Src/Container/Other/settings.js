@@ -19,7 +19,7 @@ import {
   Platform,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 
 // manual imports
@@ -176,7 +176,7 @@ export default function Settings() {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       {/* custom navbar */}
       <View style={[Styles.paddingHorizontal16]}>
         <CustomNavBar navigationEnabled={true} title={'Account setting'} />

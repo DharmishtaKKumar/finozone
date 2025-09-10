@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { View, StatusBar, FlatList, ActivityIndicator } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import { useNavigation } from "@react-navigation/native";
 
@@ -94,7 +94,7 @@ export default function Sip() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]} forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]} edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />

@@ -20,7 +20,7 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
@@ -207,22 +207,21 @@ export default function Unlock(props) {
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}>
-      {/* status bar */}
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      edges= {CONSTANTS.edges}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled
+        style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        {/* status bar */}
+        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
-      {screenLoading == true ? (
-        <View style={[Styles.flexOne, Styles.center]}>
-          <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
-        </View>
-      ) : (
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 20}
-          enabled={true}
-          style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        {screenLoading == true ? (
+          <View style={[Styles.flexOne, Styles.center]}>
+            <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+          </View>
+        ) : (
           <ScrollView
-            style={[Styles.flexOne, Styles.marginBottom24]}
+            style={[Styles.flexGrowOne]}
             keyboardShouldPersistTaps={'always'}
             bounces={false}
             showsVerticalScrollIndicator={false}
@@ -252,9 +251,8 @@ export default function Unlock(props) {
                 />
               </View>
             </View>
-          </ScrollView>
 
-          <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
             {/* continue button  */}
             <PrimaryButton
               label="Continue"
@@ -299,8 +297,9 @@ export default function Unlock(props) {
             {/* toast component */}
             <ToastView />
           </View>
-        </KeyboardAvoidingView>
-      )}
+          </ScrollView>
+        )}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

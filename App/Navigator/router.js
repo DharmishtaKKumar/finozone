@@ -9,7 +9,7 @@ import React, { useEffect, useReducer, useMemo } from 'react';
 import { LogBox, Platform, View, StatusBar, Text, TextInput } from 'react-native';
 import { NavigationContainer, useIsFocused } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
@@ -104,7 +104,7 @@ function DrawerScreen({ navigation }) {
             screenOptions={{
                 drawerStyle: {
                     width: CONSTANTS.Width280,
-                    overflow: 'hidden',
+                     overflow: 'hidden',
                 },
                 drawerType: 'front'
             }}>
@@ -120,13 +120,14 @@ function DrawerScreen({ navigation }) {
 
 //tab navigator
 function Tabs() {
+    const insets = useSafeAreaInsets();
     return (
         <Tab.Navigator screenOptions={{
             headerShown: false,
             tabBarShowLabel: false,
             tabBarHideOnKeyboard: true,
             tabBarStyle: {
-                height: CONSTANTS.Height72,
+                height: CONSTANTS.Height60 + (Platform.OS === 'ios' ? 10 : 0),
                 backgroundColor: '#fff',
                 shadowoffset: {
                     width: 0,
@@ -136,6 +137,7 @@ function Tabs() {
                 shadowopacity: 0.58,
                 shadowradius: 6,
                 elevation: 14,
+                paddingBottom: - (1)
             },
         }}>
             <Tab.Screen name='home-screen'
@@ -463,6 +465,7 @@ function SignedIn() {
                 component={CancelSip}
                 options={{
                     headerShown: false,
+                    presentation: 'transparentModal',
                     gestureEnabled: false,
                     ...TransitionPresets.ModalSlideFromBottomIOS
                 }} />
@@ -683,19 +686,21 @@ export default function App() {
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
                 <SafeAreaProvider>
-                    <NavigationContainer>
-                        {
-                            state.completed == true ? (
-                                state.appInstallationStatus == true ? (
-                                    <IntroductionStack />
-                                ) : (
-                                    <SignedIn />
+                    <SafeAreaView style= {[Styles.backgroundColorBlack, Styles.flexGrowOne]} edges= {Platform.OS ==='ios'? [] : ['bottom']}>
+                        <NavigationContainer>
+                            {
+                                state.completed == true ? (
+                                    state.appInstallationStatus == true ? (
+                                        <IntroductionStack />
+                                    ) : (
+                                        <SignedIn />
+                                    )
                                 )
-                            )
-                                :
-                                null
-                        }
-                    </NavigationContainer>
+                                    :
+                                    null
+                            }
+                        </NavigationContainer>
+                    </SafeAreaView>
 
                     <Toast position='bottom'
                         bottomOffset={20}

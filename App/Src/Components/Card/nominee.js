@@ -142,7 +142,7 @@ export default function NomineeDetail(props) {
         setGuardianPhone(data?.guardian_contact_details?.mobile ? data?.guardian_contact_details?.mobile : '');
         setEmail(data?.contact_detail?.email ? data?.contact_detail.email : '');
         setGuardianEmail(data?.guardian_contact_details?.email ? data?.guardian_contact_details?.email : '');
-        setCountryId(data?.address.country_id ? data?.address.country_id : null);
+        setCountryId(data?.address?.country_id ? data?.address?.country_id : null);
         setGuardianCountryId(data?.guardian_address?.country_id ? data.guardian_address?.country_id : null);
         setGuardianCountryIdName(data.guardian_countryId_name? data.guardian_countryId_name: '');
         setGuardianAddressline1(data?.guardian_address?.line1? data.guardian_address.line1: null),
@@ -156,7 +156,7 @@ export default function NomineeDetail(props) {
         setGuardianCityId(data?.guardian_address?.city_id ? data.guardian_address?.city_id : null);
         setGuardianCityName(data?.guardian_address?.city ? data.guardian_address.city : '');
         setPincode(data?.address?.pincode? data.address.pincode: '');
-        setGuardianPincode(data?.guardian_address.pincode? data?.guardian_address.pincode: '');
+        setGuardianPincode(data?.guardian_address?.pincode? data?.guardian_address.pincode: '');
     }, [props.data]);
 
     //date picker

@@ -17,7 +17,7 @@ import {
   ScrollView,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 
 // manual imports
@@ -216,7 +216,7 @@ export default function Redeem(props) {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       <View style={[Styles.paddingHorizontal16]}>
         <CustomNavBar
           navigationEnabled={true}

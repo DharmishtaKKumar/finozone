@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, StatusBar, ScrollView, ActivityIndicator, Image } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -121,7 +121,7 @@ export default function FundInvestmentDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />

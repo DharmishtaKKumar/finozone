@@ -136,7 +136,7 @@ function NomineeDetailCard(props) {
         setGuardianPhone(data?.guardian_contact_details?.mobile ? data?.guardian_contact_details?.mobile : '');
         setEmail(data?.contact_detail?.email ? data.contact_detail?.email : '');
         setGuardianEmail(data?.guardian_contact_details?.email ? data?.guardian_contact_details?.email : "");
-        setCountryId(data?.address?.country_id ? data?.address.country_id : null);
+        setCountryId(data?.address?.country_id ? data?.address?.country_id : null);
         setGuardianCountryId(data?.guardian_address?.country_id ? data?.guardian_address?.country_id : null);
         setAddressline1(data?.address?.line_1 ? data?.address?.line_1 : '');
         setGuardianAddressline1(data?.guardian_address?.line1 ? data.guardian_address.line1 : '');

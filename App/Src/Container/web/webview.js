@@ -8,7 +8,7 @@
 
 import React, { useState, createRef, useRef, useEffect } from "react";
 import { View, StatusBar, Alert, Text, KeyboardAvoidingView } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from 'react-native-webview';
 import Toast from 'react-native-toast-message';
@@ -245,7 +245,7 @@ export default function Webview(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
             <KeyboardAvoidingView style={[Styles.flexGrowOne]}
                                     enabled={true}
                                     behavior={Platform.OS == 'ios' ? null : 'padding'}>

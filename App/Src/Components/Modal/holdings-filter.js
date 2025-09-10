@@ -12,6 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HoldingsFilterModal(props) {
 
@@ -66,7 +67,7 @@ export default function HoldingsFilterModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorModal]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                 <View style={[Styles.backgroundColorWhite, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -124,7 +125,7 @@ export default function HoldingsFilterModal(props) {
                     </View>
 
                 </View>
-            </View>
+            </SafeAreaView>
 
         </Modal>
 

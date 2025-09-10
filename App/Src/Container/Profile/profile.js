@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Image, ActivityIndicator, ImageBackground } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -44,7 +44,7 @@ export default function Profile() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]} forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]} edges= {CONSTANTS.edges}>
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal16]}>

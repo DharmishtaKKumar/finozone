@@ -15,7 +15,7 @@ const LABELS = ["Home", "Baskets", "Explore fund", "My portfolio"];
 
 export default function TabElement(props) {
     return (
-        <View style={[Styles.center, Styles.overFlow, Platform.OS === 'ios' ? [Styles.paddingVertical4, Styles.marginTop10] : [Styles.paddingVertical8]]}>
+        <View style={[Styles.center, Styles.flexOne, Styles.overFlow, Platform.OS === 'ios' ? [Styles.paddingVertical8] : [Styles.paddingVertical8]]}>
 
             {/* icon */}
             <Icon name={ICONS[props.index]}

@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, ScrollView, StatusBar, FlatList, Image, TouchableOpacity, ActivityIndicator, Dimensions } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import Accordion from 'react-native-collapsible/Accordion';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -654,7 +654,7 @@ export default function FundDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />

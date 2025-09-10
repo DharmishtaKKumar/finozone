@@ -15,7 +15,7 @@ import {
   StatusBar,
   Keyboard,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import {useNavigation} from '@react-navigation/native';
 
@@ -113,7 +113,7 @@ export default function ForgotPin(props) {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       {/* status bar */}
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 

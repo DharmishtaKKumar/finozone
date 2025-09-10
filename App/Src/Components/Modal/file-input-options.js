@@ -11,6 +11,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity } from "r
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import SafeAreaView from "react-native-safe-area-view";
 
 export default memo(FileInputOptions)
 function FileInputOptions(props) {
@@ -39,7 +40,7 @@ function FileInputOptions(props) {
                 <View style={[Styles.backgroundColorModal, Styles.flexOne]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal, Styles.maxHeightFull70]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal, Styles.maxHeightFull70]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom32]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlackTheme, Styles.paddingTop4]}>
@@ -89,7 +90,7 @@ function FileInputOptions(props) {
 
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal >
     )
 }

@@ -18,7 +18,7 @@ import {
   ActivityIndicator,
   Keyboard,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
@@ -886,7 +886,7 @@ export default function AddressDetail() {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       {/* status bar */}
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
@@ -1021,7 +1021,7 @@ export default function AddressDetail() {
                 label={'Are you a tax-paying resident in any other country?'}
                 selectedId={taxId}
                 error={taxIdError}
-                onChange={id => setTaxId(id)}
+                onChange={id => {setTaxId(id); console.log("id", id)}}
               />
 
               {taxId == 1 && (
@@ -1036,7 +1036,7 @@ export default function AddressDetail() {
                 />
               )}
 
-              {taxProofId != null && (
+              {taxProofId != null && taxId == 1 && (
                 <CustomTextInput
                   label="Tax proof number"
                   value={taxProofNumber}

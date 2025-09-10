@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, ActivityIndicator, Image } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -136,7 +136,7 @@ export default function BasketDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLightBlue]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.LIGHT_BLUE} />

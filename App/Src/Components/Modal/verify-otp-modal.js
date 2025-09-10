@@ -18,6 +18,7 @@ import Toast from "react-native-toast-message";
 import { toastConfig } from "../../../Navigator/router";
 import { _sendAuthenticationOtp } from "../../../Helper";
 import { Service } from "../../../Service";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function VerifyOtpModal(props) {
 
@@ -226,7 +227,7 @@ export default function VerifyOtpModal(props) {
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingVertical24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                             <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight24]}>
@@ -291,7 +292,7 @@ export default function VerifyOtpModal(props) {
                             </View>
                         </View>
                     </View>
-                </View>
+                </SafeAreaView>
 
 
                 <Toast position='bottom'

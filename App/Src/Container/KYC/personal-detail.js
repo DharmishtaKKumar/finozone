@@ -17,7 +17,7 @@ import {
   ActivityIndicator,
   Keyboard,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
@@ -302,7 +302,7 @@ export default function PersonalDetail() {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       {/* status bar */}
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 

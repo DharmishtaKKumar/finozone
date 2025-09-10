@@ -10,6 +10,7 @@ import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Modal } from 'react-native';
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
 
@@ -53,7 +54,7 @@ export default function SIPCalender(props) {
             visible={visible}
             onRequestClose={() => _onClose()}>
 
-            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorModal]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorModal]}>
                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorWhite, Styles.overFlow, Styles.alignSelfCenter]}>
 
                     {/* header */}
@@ -119,7 +120,7 @@ export default function SIPCalender(props) {
                         </View>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

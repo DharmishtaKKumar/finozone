@@ -8,7 +8,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -133,7 +133,7 @@ export default function NotificationList() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* navigation bar */}
             <View style={[Styles.paddingHorizontal20]}>

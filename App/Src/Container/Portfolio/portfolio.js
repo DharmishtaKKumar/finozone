@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, ScrollView, StatusBar, FlatList, ActivityIndicator, TouchableOpacity } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 
@@ -169,8 +169,8 @@ export default function Portfolio() {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'}
@@ -194,7 +194,7 @@ export default function Portfolio() {
                             color={COLORS.PRIMARY_COLOR} />
                     </View>
                 ) : (
-                    <ScrollView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+                    <ScrollView style={[Styles.flexGrowOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
                         showsVerticalScrollIndicator={false}
                         scrollEnabled={true}
                         bounces={false}
@@ -216,7 +216,7 @@ export default function Portfolio() {
                                         </View>
                                         :
                                         (
-                                            <View>
+                                            <View style= {Styles.paddingBottom80}>
                                                 {/* investment card */}
                                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme]}>
                                                     Summary

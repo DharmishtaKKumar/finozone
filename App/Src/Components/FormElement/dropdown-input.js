@@ -384,6 +384,7 @@ function DropdownList(props) {
                   vertical={true}
                   showsVerticalScrollIndicator={false}
                   keyboardShouldPersistTaps={'always'}
+                  contentContainerStyle= {Styles.paddingBottom24}
                   keyExtractor={(item, i) => `key-${i}`}
                   renderItem={({item, index}) => {
                     return (

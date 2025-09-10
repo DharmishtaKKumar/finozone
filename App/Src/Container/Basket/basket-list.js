@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, ScrollView, StatusBar, FlatList } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -74,7 +74,7 @@ export default function BasketList() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />

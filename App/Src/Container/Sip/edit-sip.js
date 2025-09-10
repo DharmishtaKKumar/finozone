@@ -17,7 +17,7 @@ import {
   Keyboard,
   ScrollView,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation, useIsFocused} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
@@ -225,7 +225,7 @@ export default function EditSip(props) {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.justifyFlexEnd]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {CONSTANTS.edges}>
       {/* status bar */}
       {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} /> */}
       <FocusAwareStatusBar

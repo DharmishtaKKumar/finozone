@@ -178,6 +178,7 @@ function CountriesDropdown(props) {
                                     vertical={true}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle= {Styles.paddingBottom32}
                                     keyboardShouldPersistTaps={'always'}
                                     renderItem={({ item, index }) => {
                                         return (

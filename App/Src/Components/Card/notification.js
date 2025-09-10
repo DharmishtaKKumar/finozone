@@ -7,7 +7,7 @@
  */
 import React, { useEffect, useState } from "react";
 import { View, Text,TouchableOpacity } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -28,7 +28,7 @@ export default function NotificationCard(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexTwo]}>
+
 
             <View style={[Styles.paddingBottom16]}>
 
@@ -68,7 +68,6 @@ export default function NotificationCard(props) {
 
             </View>
 
-        </SafeAreaView>
     )
 
 }

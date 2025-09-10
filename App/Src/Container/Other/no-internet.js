@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import NetInfo from "@react-native-community/netinfo";
 
@@ -71,7 +71,7 @@ export default function NoInternet(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorAliceBlue]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {CONSTANTS.edges}>
 
             <View style={[Styles.center]}>
 

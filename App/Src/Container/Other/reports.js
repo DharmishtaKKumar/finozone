@@ -9,7 +9,7 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, PermissionsAndroid } from "react-native";
 import RNFetchBlob from 'rn-fetch-blob';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import { PERMISSIONS, request } from 'react-native-permissions';
 import DeviceInfo from "react-native-device-info";
@@ -272,7 +272,7 @@ console.log(api, 'respone ::', response);
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges= {CONSTANTS.edges}>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps={'always'}
