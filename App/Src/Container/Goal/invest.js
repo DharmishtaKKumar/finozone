@@ -487,6 +487,7 @@ export default function Invest(props) {
                     setOtpModalVisible(false);
                     console.log("response.data", response.data)
                     navigation.navigate('webview', {
+                        url: payment_url,
                         title: 'Payment',
                         type: 6,
                         from: investFrom,

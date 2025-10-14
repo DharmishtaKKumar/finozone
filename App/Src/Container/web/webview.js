@@ -43,11 +43,11 @@ export default function Webview(props) {
     const [orderId, setOrderId] = useState('');
 
 
-    useEffect(()=> {
-        if (props.route.params.type == 6) {
-            setShowPaymentLoader(true);
-        }
-    }, [props.route.params.type])
+    // useEffect(()=> {
+    //     if (props.route.params.type == 6) {
+    //         setShowPaymentLoader(true);
+    //     }
+    // }, [props.route.params.type])
     
 
     //  handle status from url                      => [ function to handle url_status ]
@@ -297,7 +297,7 @@ export default function Webview(props) {
             {/* webview */}
             <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
                 {
-                    (props.route.params.type !== 6 && webUrl != null) &&
+                    (webUrl != null) &&
                         <WebView ref={webViewRef}
                             renderLoading={true}
                             style={[Styles.backgroundColorWhite]}
