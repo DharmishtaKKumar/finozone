@@ -32,7 +32,7 @@ export default function GoBackModal(props) {
 
   //handling go back
   const _onClose = () => {
-    props.onClose();
+    props.onCancel();
   };
 
   const _handleCancelButton = () => {
@@ -78,7 +78,12 @@ export default function GoBackModal(props) {
             />
           </TouchableOpacity>
 
-          <View style={[Styles.center, Styles.paddingHorizontal16]}>
+          <View
+            style={[
+              Styles.center,
+              Styles.paddingHorizontal16,
+              Styles.marginBottom32,
+            ]}>
             <Image
               source={require('../../../Assets/images/success-image.png')}
               style={[Styles.width104, Styles.height126, Styles.marginBottom14]}
@@ -91,22 +96,17 @@ export default function GoBackModal(props) {
                 Styles.lineHeight24,
                 Styles.textAlignCenter,
               ]}>
-              title
-            </Text>
-            <Text
-              style={[
-                Styles.fontSize14,
-                Styles.manropeRegular,
-                Styles.colorLiteGrey,
-                Styles.lineHeight22,
-                Styles.textAlignCenter,
-                Styles.paddingTop4,
-              ]}>
-              description
+              Are you sure you want to exit?
             </Text>
           </View>
 
-          <View style={[Styles.row, Styles.spaceBetween]}>
+          <View
+            style={[
+              Styles.row,
+              Styles.spaceBetween,
+              Styles.paddingHorizontal16,
+              Styles.marginBottom24,
+            ]}>
             <TouchableOpacity
               activeOpacity={CONSTANTS.activeOpacity}
               style={[
@@ -127,7 +127,7 @@ export default function GoBackModal(props) {
                   Styles.textAlignCenter,
                   Styles.colorPrimary,
                 ]}>
-                Go back
+                No
               </Text>
             </TouchableOpacity>
 
@@ -149,7 +149,7 @@ export default function GoBackModal(props) {
                   Styles.textAlignCenter,
                   Styles.colorWhite,
                 ]}>
-                No need
+                Yes, Please
               </Text>
             </TouchableOpacity>
           </View>

@@ -119,6 +119,15 @@ export default function Webview(props) {
     // statusUpdatedRef.current = true;
   }
 
+  //Handle Webview go back
+  const _handleWebViewGoBack = () => {
+    if (props.route.params.type == 6) {
+      setIsGoBack(true);
+    } else {
+      navigation.goBack();
+    }
+  };
+
   // handling e-sign success modal submit
   const _handleEsignSubmit = () => {
     setESignModalVisible(false);
@@ -201,7 +210,10 @@ export default function Webview(props) {
     }
   };
 
-  const _handleGoBackSubmit = () => {};
+  const _handleGoBackSubmit = () => {
+    setIsGoBack(false);
+    navigation.goBack();
+  };
 
   const _handleGoBack = () => {
     setIsGoBack(false);
@@ -407,14 +419,43 @@ export default function Webview(props) {
             </View>
           </View>
         ) : (
-          <View style={[Styles.paddingHorizontal16]}>
-            <CustomNavBar
-              navigationEnabled={true}
-              title={title}
-              // isPreventBack= {true}
-              // onPress= {_handleGoback}
-              rightIcon={null}
-            />
+          //   <View style={[Styles.paddingHorizontal16]}>
+          //     <CustomNavBar
+          //       navigationEnabled={true}
+          //       title={title}
+          //       // isPreventBack= {true}
+          //       // onPress= {_handleGoback}
+          //       rightIcon={null}
+          //     />
+          //   </View>
+          <View
+            style={[
+              Styles.rowSpaceCenter,
+              Styles.paddingHorizontal16,
+              Styles.backgroundColorWhite,
+              Styles.paddingVertical16,
+            ]}>
+            <View style={[Styles.row, Styles.alignItemsCenter]}>
+              <TouchableOpacity
+                activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.marginRight20]}
+                hitSlop={Styles.hitSlop5}
+                onPress={() => _handleWebViewGoBack()}>
+                <Icon name="arrow-left" size={16} color={COLORS.THEME_BLACK} />
+              </TouchableOpacity>
+
+              {
+                <Text
+                  style={[
+                    Styles.manropeSemiBold,
+                    Styles.colorBlackTheme,
+                    Styles.fontSize24,
+                    Styles.lineHeight30,
+                  ]}>
+                  {title}
+                </Text>
+              }
+            </View>
           </View>
         )}
 
@@ -568,7 +609,7 @@ export default function Webview(props) {
               show={isGoBack}
               type={orderStatus}
               onCancel={() => _handleGoBack()}
-              onSubmit={() => _handleGoBackSubmit()}
+              onPrimaryButton={() => _handleGoBackSubmit()}
             />
           )
         }
