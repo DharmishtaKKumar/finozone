@@ -22,6 +22,7 @@ import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
 import { _sendAuthenticationOtp } from "../../../Helper";
+import { log } from "react-native-reanimated";
 
 const RADIO_DATA = [
     {
@@ -350,6 +351,7 @@ export default function Invest(props) {
                 setSipDatesAllowed(sip_dates_format);
 
                 if (data.sip != null && data.sip.amount > 0 && investData.mandate_status_data == false) {
+                    console.log('_getMandateCheck 2');
                     _getMandateCheck(true, data.sip.amount);
                 } else {
                     setMandateStatus(invest_data.mandate_status_data);
@@ -372,6 +374,8 @@ export default function Invest(props) {
         }
         // if (investData.sip != 0 && mandateStatus == false) {
         if (investData.mandate_status_data == false && investData.sip != 0) {
+            console.log('_getMandateCheck 1');
+            
             _getMandateCheck(true, investData.sip);
             return;
         } else if (otp == 0) {
@@ -485,7 +489,9 @@ export default function Invest(props) {
                 let payment_url = response?.data?.payment_url;
                 if (paymentId == 1) {
                     setOtpModalVisible(false);
-                    console.log("response.data", response.data)
+                    console.log("payment_url:::", payment_url);
+                    
+                    console.log("response.data --->", response.data)
                     navigation.navigate('webview', {
                         url: payment_url,
                         title: 'Payment',

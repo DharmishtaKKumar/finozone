@@ -101,7 +101,7 @@ function UpiPaymentLoaderModal(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log("response :::: ", response, params)
+            console.log(api, "response :::: ", response, params)
             if (response.status_code == 200) {
                 if (response.data?.payment_status == 'SUCCESS') {
                     clearInterval(intervalRef.current);
