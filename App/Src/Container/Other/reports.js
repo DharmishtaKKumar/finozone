@@ -199,7 +199,7 @@ export default function Reports() {
     async function _getHoldingReports() {
         setHoldingsLoader(true);
         let get = true;
-        let api = 'profile/holdings-report';
+        let api = 'profile/v2/holdings-report';
         let params = null;
 
         try {
@@ -221,7 +221,7 @@ export default function Reports() {
     async function _getTransactionReports() {
         setTransactionLoader(true);
         let get = false;
-        let api = 'profile/transaction-report';
+        let api = 'profile/v2/transaction-report';
         let params = {
             from_date: _dateConverter(transactionStartDate),
             till_date: _dateConverter(transactionEndDate)
@@ -247,7 +247,7 @@ console.log(api, 'respone ::', response);
     async function _getCapitalGainReports() {
         setCgLoader(true);
         let get = false;
-        let api = 'profile/capitalgain-report';
+        let api = 'profile/v2/capitalgain-report';
         let params = {
             from_date: _dateConverter(cgStartDate),
             till_date: _dateConverter(cgEndDate),
@@ -255,7 +255,7 @@ console.log(api, 'respone ::', response);
 
         try {
             let response = await Service(get, api, params);
-            console.log('capital response....', response);
+            console.log('capital response....', response, params);
 
             if (response.status_code == 200) {
                 if (response.data.url != null) {
