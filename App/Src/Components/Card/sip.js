@@ -33,7 +33,7 @@ function SIPCard(props) {
     const _cancelSip = () => {
         // setModalVisible(true);
 
-        console.log("data :: ", data)
+        console.log("data ::==>", data)
         let sip_dates = data?.sip_date?.split(',');
         let sip_dates_format = sip_dates?.map((item) => Number(item));
 
@@ -108,8 +108,6 @@ function SIPCard(props) {
             </View>
         );
     }
-
-    console.log("DATA A  A  A A ", data)
 
     return (
         <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16, Styles.borderWidth1,Styles.borderColorGreyishWhite, Styles.boxShadow]}>

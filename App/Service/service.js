@@ -17,8 +17,7 @@ var service = async function (
   api,
   params,
   auth_token,
-  auth,
-  isV2 = false,
+  isV2,
 ) {
   if (auth_token == undefined) {
     auth_token = Store.getState().Reducer.USER_TOKEN;
@@ -27,6 +26,8 @@ var service = async function (
 
   try {
     let BASE_URL = Config.API_URL;
+    console.log('isV2: ==> service', isV2);
+    
     if (isV2 === true) {
       BASE_URL = BASE_URL.replace('/v1/', '/v2/');
       console.log('API_URL |', BASE_URL);
