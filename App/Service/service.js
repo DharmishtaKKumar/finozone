@@ -17,7 +17,7 @@ var service = async function (
   api,
   params,
   auth_token,
-  isV2,
+  // isV2,
 ) {
   if (auth_token == undefined) {
     auth_token = Store.getState().Reducer.USER_TOKEN;
@@ -25,13 +25,14 @@ var service = async function (
   console.log('auth_token', auth_token);
 
   try {
-    let BASE_URL = Config.API_URL;
-    console.log('isV2: ==> service', isV2);
+    // let BASE_URL = Config.API_URL;
+    // console.log('isV2: ==> service', isV2);
     
-    if (isV2 === true) {
-      BASE_URL = BASE_URL.replace('/v1/', '/v2/');
-      console.log('API_URL |', BASE_URL);
-    }
+    // if (isV2 === true) {
+    //   // BASE_URL = BASE_URL.replace('/v1/', '/v2/');
+    //       var API_URL = 'https://8mujunc8vf.execute-api.ap-south-1.amazonaws.com/mfnxt-staging/api/v1/customer/' + api;
+    //   // console.log('API_URL |', BASE_URL);
+    // }
     var API_URL = BASE_URL + api;
     console.log('API_URL ===>:', API_URL);
 

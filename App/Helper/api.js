@@ -14,10 +14,11 @@ export async function _getGeneralData() {
   return new Promise(async (resolve, reject) => {
     let isGet = true;
     let api = 'general/get';
-    let isV2 = true;
+    // let isV2 = true;
 
     try {
-      var response = await Service(isGet, api, null, undefined, isV2);
+      // var response = await Service(isGet, api, null, undefined, isV2);
+            var response = await Service(isGet, api, null);
       console.log(api, 'response |', JSON.stringify(response));
       if (response.status_code == 200) {
         Store.dispatch({type: 'UPDATE_GENERAL_DATA', payload: response.data});

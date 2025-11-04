@@ -218,12 +218,12 @@ export default function Reports() {
     setHoldingsLoader(true);
     let get = true;
     let api = 'profile/holdings-report';
-    let isV2 = true;
+    // let isV2 = true;
     let params = null;
 
     try {
-      let response = await Service(get, api, params,undefined, isV2);
-      console.log(api, 'respone ::', response);
+      let response = await Service(get, api, params);
+      console.log(api, 'respone ::', response, params);
       if (response.status_code == 200) {
         _downloadFile(response.data.url, 3);
       } else {
@@ -241,14 +241,14 @@ export default function Reports() {
     setTransactionLoader(true);
     let get = false;
     let api = 'profile/transaction-report';
-    let isV2 = true;
+    // let isV2 = true;
     let params = {
       from_date: _dateConverter(transactionStartDate),
       till_date: _dateConverter(transactionEndDate),
     };
 
     try {
-      let response = await Service(get, api, params, undefined,isV2);
+      let response = await Service(get, api, params);
       console.log(api, 'respone ::', response);
 
       if (response.status_code == 200) {
@@ -268,15 +268,15 @@ export default function Reports() {
     setCgLoader(true);
     let get = false;
     let api = 'profile/capitalgain-report';
-    let isV2 = true;
+    // let isV2 = true;
     let params = {
       from_date: _dateConverter(cgStartDate),
       till_date: _dateConverter(cgEndDate),
     };
 
     try {
-      let response = await Service(get, api, params,undefined, isV2);
-      console.log('capital response....', response, params);
+      let response = await Service(get, api, params);
+      console.log(api,'response', response, params);
 
       if (response.status_code == 200) {
         if (response.data.url != null) {
