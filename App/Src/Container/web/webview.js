@@ -61,10 +61,11 @@ export default function Webview(props) {
   useEffect(() => {
     console.log('props.route.params.type:', props.route.params.type);
     console.log('callBackUrl::', props.route.params.callBackUrl);
+    console.log('callBackUrl::', props.route.params.url);
   }, [props.route.params.type]);
 
   useEffect(() => {
-    if (props.route.params.type == 6) {
+    if (props.route.params.type == 6 || (props.route.params.type == 3 && props.route.params.paymentId == 1)) {
       intervalRef.current = setInterval(() => {
         const remaining = Math.max(endTime - Date.now(), 0);
         setTimeLeft(remaining);
@@ -74,12 +75,7 @@ export default function Webview(props) {
         if (tickCountRef.current % 10 === 0) {
           _checkPaymentStatus();
         }
-
-        // last API call if reason required, update it here
-        if (remaining === 0 && intervalRef.current) {
-          clearInterval(intervalRef.current);
-          _checkPaymentStatus();
-        }
+        
       }, 1000);
 
       return () => {
@@ -237,6 +233,7 @@ export default function Webview(props) {
           console.log('12');
 
           // props.onSuccess();
+          setOrderStatus(1);
           setOrderStatusModalVisible(true);
         } else if (
           response.data?.payment_status == 'INITIATED' ||
@@ -244,7 +241,7 @@ export default function Webview(props) {
         ) {
           clearInterval(intervalRef.current);
           console.log('123');
-
+          setOrderStatus(2);
           // props.onFailed(response.data?.payment_status);
           setOrderStatusModalVisible(true);
         }
@@ -344,10 +341,13 @@ export default function Webview(props) {
         response.data?.order_id,
       );
       if (response.status_code == 200) {
-        if (props.route.params.paymentId == 1) {
-          setOrderId(response.data?.order_id ?? '');
-          setShowPaymentLoader(true);
-        } else {
+        // if (props.route.params.paymentId == 1) {
+        //   setOrderId(response.data?.order_id ?? '');
+        //   setShowPaymentLoader(true);
+        // } else {
+
+         
+
           navigation.replace('webview', {
             url: response.data.payment_url,
             title: 'Payment',
@@ -355,8 +355,9 @@ export default function Webview(props) {
             from: props.route.params.from,
             paramsData: props.route.params.paramsData,
             amountType: props.route.params.amountType,
+            paymentId: props.route.params.paymentId
           });
-        }
+        //}
         setApiLoading(false);
       } else {
         setApiLoading(false);

@@ -84,10 +84,10 @@ export default function GoBackModal(props) {
               Styles.paddingHorizontal16,
               Styles.marginBottom32,
             ]}>
-            <Image
-              source={require('../../../Assets/images/success-image.png')}
+            {/* <Image
+              source={require('../../../Assets/images/inprogress.png')}
               style={[Styles.width104, Styles.height126, Styles.marginBottom14]}
-            />
+            /> */}
             <Text
               style={[
                 Styles.colorBlackTheme,

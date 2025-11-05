@@ -179,7 +179,7 @@ export default function Settings() {
       edges= {CONSTANTS.edges}>
       {/* custom navbar */}
       <View style={[Styles.paddingHorizontal16]}>
-        <CustomNavBar navigationEnabled={true} title={'Account setting'} />
+        <CustomNavBar navigationEnabled={true} title={'Account settings'} />
       </View>
 
       <KeyboardAvoidingView
