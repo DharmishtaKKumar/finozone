@@ -6,368 +6,478 @@
  *   Version : v1.1
  */
 
-import React, { useState } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, PermissionsAndroid } from "react-native";
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ActivityIndicator,
+  ScrollView,
+  Platform,
+  PermissionsAndroid,
+} from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
-import { SafeAreaView } from "react-native-safe-area-context";
+import {SafeAreaView} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
-import { PERMISSIONS, request } from 'react-native-permissions';
-import DeviceInfo from "react-native-device-info";
+import {PERMISSIONS, request} from 'react-native-permissions';
+import DeviceInfo from 'react-native-device-info';
 
-// manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomNavBar } from "../../Components/Header";
-import { DateRangePicker } from "../../Components/FormElement";
-import { Service } from "../../../Service";
-import { ToastView } from "../../Components/Toast";
+// manual imports
+import {Styles, CONSTANTS, COLORS} from '../../../Theme';
+import {CustomNavBar} from '../../Components/Header';
+import {DateRangePicker} from '../../Components/FormElement';
+import {Service} from '../../../Service';
+import {ToastView} from '../../Components/Toast';
 
 export default function Reports() {
+  // useState variables
+  const [cgStartDate, setCgStartDate] = useState('');
+  const [cgEndDate, setCgEndtDate] = useState('');
+  const [transactionStartDate, setTransactionStartDate] = useState('');
+  const [transactionEndDate, setTransactionEndDate] = useState('');
+  const [loader, setLoader] = useState(false);
+  const [cgLoader, setCgLoader] = useState(false);
+  const [transactionLoader, setTransactionLoader] = useState(false);
+  const [holdingsLoader, setHoldingsLoader] = useState(false);
 
-    // useState variables
-    const [cgStartDate, setCgStartDate] = useState('');
-    const [cgEndDate, setCgEndtDate] = useState('');
-    const [transactionStartDate, setTransactionStartDate] = useState('');
-    const [transactionEndDate, setTransactionEndDate] = useState('');
-    const [loader, setLoader] = useState(false);
-    const [cgLoader, setCgLoader] = useState(false);
-    const [transactionLoader, setTransactionLoader] = useState(false);
-    const [holdingsLoader, setHoldingsLoader] = useState(false);
+  // handle cg startDate
+  const _handleSetCGStartDate = start_date => {
+    setCgStartDate(start_date);
+  };
 
-    // handle cg startDate
-    const _handleSetCGStartDate = (start_date) => {
-        setCgStartDate(start_date);
+  // handle cg endDate
+  const _handleSetCGEndDate = end_date => {
+    setCgEndtDate(end_date);
+  };
+
+  // handle transaction StartDate
+  const _handleSetTransactionStartDate = start_date => {
+    setTransactionStartDate(start_date);
+  };
+
+  // handle transaction EndDate
+  const _handleSetTransactionEndDate = end_date => {
+    setTransactionEndDate(end_date);
+  };
+
+  // change date format from DD-MM-YYYY to YYYY-MM-DD
+  function _dateConverter(val) {
+    let date = val;
+    date = date.split('-').reverse().join('-');
+    return date;
+  }
+
+  // handling the validation of date
+  function _validateFields(startDate, endDate) {
+    const start_date = new Date(startDate);
+    const end_date = new Date(endDate);
+    // console.log('dates |', start_date, end_date, start_date > end_date);
+    if (start_date > end_date) {
+      Toast.show({
+        type: 'failure',
+        text1: 'Start date should be greater than end date',
+      });
+      return false;
     }
 
-    // handle cg endDate
-    const _handleSetCGEndDate = (end_date) => {
-        setCgEndtDate(end_date);
+    return true;
+  }
+
+  // validating the captain gain report
+  function _handleCg() {
+    if (cgStartDate.length == 0) {
+      Toast.show({type: 'failure', text1: 'Start date should not be empty'});
+      return;
     }
-
-    // handle transaction StartDate
-    const _handleSetTransactionStartDate = (start_date) => {
-        setTransactionStartDate(start_date);
+    if (cgEndDate.length == 0) {
+      Toast.show({type: 'failure', text1: 'End date should not be empty'});
+      return;
     }
-
-    // handle transaction EndDate
-    const _handleSetTransactionEndDate = (end_date) => {
-        setTransactionEndDate(end_date);
+    let valid = _validateFields(cgStartDate, cgEndDate);
+    if (valid) {
+      _getCapitalGainReports();
     }
+  }
 
-    // change date format from DD-MM-YYYY to YYYY-MM-DD
-    function _dateConverter(val) {
-        let date = val;
-        date = date.split("-").reverse().join("-");
-        return date;
+  // validating the transaction report
+  function _handleTransaction() {
+    if (transactionStartDate.length == 0) {
+      Toast.show({type: 'failure', text1: 'Start date should not be empty'});
+      return;
     }
-
-    // handling the validation of date
-    function _validateFields(startDate, endDate) {
-        const start_date = new Date(startDate);
-        const end_date = new Date(endDate);
-        // console.log('dates |', start_date, end_date, start_date > end_date);
-        if (start_date > end_date) {
-            Toast.show({ type: 'failure', text1: 'Start date should be greater than end date' });
-            return false;
-        }
-
-        return true;
-    };
-
-    // validating the captain gain report
-    function _handleCg() {
-        if (cgStartDate.length == 0) {
-            Toast.show({ type: 'failure', text1: 'Start date should not be empty' });
-            return;
-        }
-        if (cgEndDate.length == 0) {
-            Toast.show({ type: 'failure', text1: 'End date should not be empty' });
-            return;
-        }
-        let valid = _validateFields(cgStartDate, cgEndDate);
-        if (valid) {
-            _getCapitalGainReports();
-        }
-
-    };
-
-    // validating the transaction report 
-    function _handleTransaction() {
-        if (transactionStartDate.length == 0) {
-            Toast.show({ type: 'failure', text1: 'Start date should not be empty' });
-            return;
-        }
-        if (transactionEndDate.length == 0) {
-            Toast.show({ type: 'failure', text1: 'End date should not be empty' });
-            return;
-        }
-        let valid = _validateFields(transactionStartDate, transactionEndDate);
-        if (valid) {
-            _getTransactionReports();
-        }
-    };
-
-    // validating the current holding report
-    function _handleHolding() {
-        _getHoldingReports();
+    if (transactionEndDate.length == 0) {
+      Toast.show({type: 'failure', text1: 'End date should not be empty'});
+      return;
     }
-
-    // common function to handle loaders
-    const _setLoader = (type, status) => {
-        if (type == 1) {
-            setCgLoader(status);
-            setCgStartDate('');
-            setCgEndtDate('');
-        } else if (type == 2) {
-            setTransactionLoader(status);
-            setTransactionStartDate('');
-            setTransactionEndDate('');
-        } else if (type == 3) {
-            setHoldingsLoader(status);
-        }
+    let valid = _validateFields(transactionStartDate, transactionEndDate);
+    if (valid) {
+      _getTransactionReports();
     }
+  }
 
-    // permission check
-    const _checkPermission = async (type) => {
-        let deviceVersion = DeviceInfo.getSystemVersion();
-        let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-        if (deviceVersion >= 11) {
-            granted = PermissionsAndroid.RESULTS.GRANTED;
-        } else {
-            if (permission_check == false) {
-                return _requestPermission(type);
-            } else {
-                return true;
-            }
+  // validating the current holding report
+  function _handleHolding() {
+    _getHoldingReports();
+  }
 
-        }
+  // common function to handle loaders
+  const _setLoader = (type, status) => {
+    if (type == 1) {
+      setCgLoader(status);
+      setCgStartDate('');
+      setCgEndtDate('');
+    } else if (type == 2) {
+      setTransactionLoader(status);
+      setTransactionStartDate('');
+      setTransactionEndDate('');
+    } else if (type == 3) {
+      setHoldingsLoader(status);
     }
+  };
 
-    // request permission
-    const _requestPermission = async (type) => {
-        let permission_request = await request(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
-        if (permission_request == 'granted' || permission_request == 'unavailable') {
-            return true;
-        } else {
-            _setLoader(type, false)
-            Toast.show({ type: 'failure', text1: 'Please allow storage permission' });
-            return false;
-        }
-    }
-
-    // downloading the file from url
-    async function _downloadFile(file_url, type) {
-        const { config, fs } = RNFetchBlob;
-        if (Platform.OS == 'android') {
-            let is_permission_enabled = await _checkPermission(type);
-            if (is_permission_enabled == false) {
-                return;
-            }
-        }
-
-        let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
-        let RootDir = fs.dirs.DownloadDir;  //assigns rootdir to downloads folder
-        let options = {
-            fileCache: true,
-            addAndroidDownloads: {
-                path: RootDir + '/' + fileName,     //sets file name into downloads folder
-                description: 'Downloading file',
-                notification: true,
-                useDownloadManager: true,
-            },
-            path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
-        };
-        config(options)
-            .fetch('GET', file_url)
-            .then((res) => {
-                if (Platform.OS === 'ios') {
-                    RNFetchBlob.ios.openDocument(res.data);
-                    setTimeout(() => {
-                        _setLoader(type, false);
-                    }, 800);
-                } else {
-                    Toast.show({ type: 'success', text1: 'File downloaded' });
-                    _setLoader(type, false);
-                }
-            })
-            .catch((err) => {
-                Toast.show({ type: 'failure', text1: 'Download failed' });
-                _setLoader(type, false);
-            })
-    }
-
-    // API - Get holding reports
-    async function _getHoldingReports() {
-        setHoldingsLoader(true);
-        let get = true;
-        let api = 'profile/holdings-report';
-        let params = null;
-
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'respone ::', response);
-            if (response.status_code == 200) {
-                _downloadFile(response.data.url, 3);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                _setLoader(3, false);
-            }
-        } catch (err) {
-            // console.log('err', err);
-            setHoldingsLoader(false);
-        }
-    };
-
-    // API - Get transaction report 
-    async function _getTransactionReports() {
-        setTransactionLoader(true);
-        let get = false;
-        let api = 'profile/transaction-report';
-        let params = {
-            from_date: _dateConverter(transactionStartDate),
-            till_date: _dateConverter(transactionEndDate)
-        };
-
-        try {
-            let response = await Service(get, api, params);
-console.log(api, 'respone ::', response);
-
-            if (response.status_code == 200) {
-                _downloadFile(response.data.url, 2);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                _setLoader(2, false);
-            }
-        } catch (err) {
-            // console.log('err', err);
-            setTransactionLoader(false);
-        }
-    };
-
-    // API - Get Capital_gain Report
-    async function _getCapitalGainReports() {
-        setCgLoader(true);
-        let get = false;
-        let api = 'profile/capitalgain-report';
-        let params = {
-            from_date: _dateConverter(cgStartDate),
-            till_date: _dateConverter(cgEndDate),
-        };
-
-        try {
-            let response = await Service(get, api, params);
-            console.log('capital response....', response);
-
-            if (response.status_code == 200) {
-                if (response.data.url != null) {
-                    _downloadFile(response.data.url, 1);
-                }
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                _setLoader(1, false);
-            }
-        } catch (err) {
-            // console.log('err', err);
-            setCgLoader(false);
-        }
-    };
-
-    return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges= {CONSTANTS.edges}>
-
-            <ScrollView showsVerticalScrollIndicator={false}
-                keyboardShouldPersistTaps={'always'}
-                bounces={false}
-                contentContainerStyle={[Styles.paddingHorizontal16]}
-                 overScrollMode={'never'}>
-
-                {/* custom navbar */}
-                <CustomNavBar navigationEnabled={true}
-                    title={'Reports'} />
-
-                {/* capital gain card */}
-                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
-                    <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
-                        Capital gain
-                    </Text>
-                    <DateRangePicker startDate={cgStartDate}
-                        endDate={cgEndDate}
-                        onSetStartDate={_handleSetCGStartDate}
-                        onSetEndDate={_handleSetCGEndDate} />
-
-                    {/* primary button for capital gain */}
-                    <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
-                        activeOpacity={CONSTANTS.activeOpacity}
-                        disabled={cgLoader}
-                        onPress={() => _handleCg()}>
-                        {
-                            cgLoader == true ? (
-                                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-                            ) : (
-                                <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
-                                    Download
-                                </Text>
-                            )
-                        }
-                    </TouchableOpacity>
-                </View>
-
-                {/* Transaction card */}
-                <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
-                        <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme]}>
-                            Transaction
-                        </Text>
-                        <DateRangePicker startDate={transactionStartDate}
-                            endDate={transactionEndDate}
-                            onSetStartDate={_handleSetTransactionStartDate}
-                            onSetEndDate={_handleSetTransactionEndDate} />
-
-                        {/* primary button for transaction */}
-                        <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
-                            activeOpacity={CONSTANTS.activeOpacity}
-                            disabled={transactionLoader}
-                            onPress={() => _handleTransaction()}>
-                            {
-                                transactionLoader == true ? (
-                                    <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-                                ) : (
-                                    <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
-                                        Download
-                                    </Text>
-                                )
-                            }
-                        </TouchableOpacity>
-                    </View>
-                </View>
-
-                {/* primary button */}
-                <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
-                        <Text style={[Styles.manropeSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackTheme, Styles.paddingBottom24]}>
-                            Current holding report
-                        </Text>
-
-                        {/* primary button for holding data */}
-                        <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.alignSelfFlexStart, Styles.Width146, Styles.height40, Styles.center, Styles.borderRadius10]}
-                            activeOpacity={CONSTANTS.activeOpacity}
-                            disabled={holdingsLoader}
-                            onPress={() => _handleHolding()}>
-                            {
-                                holdingsLoader == true ? (
-                                    <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-                                ) : (
-                                    <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
-                                        Download
-                                    </Text>
-                                )
-                            }
-                        </TouchableOpacity>
-                    </View>
-                </View>
-            </ScrollView>
-
-            {/* toaster */}
-            <ToastView />
-        </SafeAreaView>
+  // permission check
+  const _checkPermission = async type => {
+    let deviceVersion = DeviceInfo.getSystemVersion();
+    let permission_check = await PermissionsAndroid.check(
+      PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
     );
+    if (deviceVersion >= 11) {
+      granted = PermissionsAndroid.RESULTS.GRANTED;
+    } else {
+      if (permission_check == false) {
+        return _requestPermission(type);
+      } else {
+        return true;
+      }
+    }
+  };
+
+  // request permission
+  const _requestPermission = async type => {
+    let permission_request = await request(
+      PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
+    );
+    if (
+      permission_request == 'granted' ||
+      permission_request == 'unavailable'
+    ) {
+      return true;
+    } else {
+      _setLoader(type, false);
+      Toast.show({type: 'failure', text1: 'Please allow storage permission'});
+      return false;
+    }
+  };
+
+  // downloading the file from url
+  async function _downloadFile(file_url, type) {
+    const {config, fs} = RNFetchBlob;
+    if (Platform.OS == 'android') {
+      let is_permission_enabled = await _checkPermission(type);
+      if (is_permission_enabled == false) {
+        return;
+      }
+    }
+
+    let fileName = file_url
+      .substring(file_url.lastIndexOf('/') + 1, file_url.length)
+      .split('?')[0]
+      .trim(); //get file name from link
+    let RootDir = fs.dirs.DownloadDir; //assigns rootdir to downloads folder
+    let options = {
+      fileCache: true,
+      addAndroidDownloads: {
+        path: RootDir + '/' + fileName, //sets file name into downloads folder
+        description: 'Downloading file',
+        notification: true,
+        useDownloadManager: true,
+      },
+      path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
+    };
+    config(options)
+      .fetch('GET', file_url)
+      .then(res => {
+        if (Platform.OS === 'ios') {
+          RNFetchBlob.ios.openDocument(res.data);
+          setTimeout(() => {
+            _setLoader(type, false);
+          }, 800);
+        } else {
+          Toast.show({type: 'success', text1: 'File downloaded'});
+          _setLoader(type, false);
+        }
+      })
+      .catch(err => {
+        Toast.show({type: 'failure', text1: 'Download failed'});
+        _setLoader(type, false);
+      });
+  }
+
+  // API - Get holding reports
+  async function _getHoldingReports() {
+    setHoldingsLoader(true);
+    let get = true;
+    let api = 'profile/holdings-report';
+    // let isV2 = true;
+    let params = null;
+
+    try {
+      let response = await Service(get, api, params);
+      console.log(api, 'respone ::', response, params);
+      if (response.status_code == 200) {
+        _downloadFile(response.data.url, 3);
+      } else {
+        Toast.show({type: 'failure', text1: response.message});
+        _setLoader(3, false);
+      }
+    } catch (err) {
+      // console.log('err', err);
+      setHoldingsLoader(false);
+    }
+  }
+
+  // API - Get transaction report
+  async function _getTransactionReports() {
+    setTransactionLoader(true);
+    let get = false;
+    let api = 'profile/transaction-report';
+    // let isV2 = true;
+    let params = {
+      from_date: _dateConverter(transactionStartDate),
+      till_date: _dateConverter(transactionEndDate),
+    };
+
+    try {
+      let response = await Service(get, api, params);
+      console.log(api, 'respone ::', response);
+
+      if (response.status_code == 200) {
+        _downloadFile(response.data.url, 2);
+      } else {
+        Toast.show({type: 'failure', text1: response.message});
+        _setLoader(2, false);
+      }
+    } catch (err) {
+      // console.log('err', err);
+      setTransactionLoader(false);
+    }
+  }
+
+  // API - Get Capital_gain Report
+  async function _getCapitalGainReports() {
+    setCgLoader(true);
+    let get = false;
+    let api = 'profile/capitalgain-report';
+    // let isV2 = true;
+    let params = {
+      from_date: _dateConverter(cgStartDate),
+      till_date: _dateConverter(cgEndDate),
+    };
+
+    try {
+      let response = await Service(get, api, params);
+      console.log(api,'response', response, params);
+
+      if (response.status_code == 200) {
+        if (response.data.url != null) {
+          _downloadFile(response.data.url, 1);
+        }
+      } else {
+        Toast.show({type: 'failure', text1: response.message});
+        _setLoader(1, false);
+      }
+    } catch (err) {
+      // console.log('err', err);
+      setCgLoader(false);
+    }
+  }
+
+  return (
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      edges={CONSTANTS.edges}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        contentContainerStyle={[Styles.paddingHorizontal16]}
+        overScrollMode={'never'}>
+        {/* custom navbar */}
+        <CustomNavBar navigationEnabled={true} title={'Reports'} />
+
+        {/* capital gain card */}
+        <View
+          style={[
+            Styles.paddingTop16,
+            Styles.backgroundColorWhite,
+            Styles.borderRadius16,
+            Styles.paddingHorizontal16,
+            Styles.paddingBottom16,
+            Styles.borderWidth1,
+            Styles.borderColorGreyishWhite,
+            Styles.boxShadow,
+          ]}>
+          <Text
+            style={[
+              Styles.manropeSemiBold,
+              Styles.fontSize16,
+              Styles.lineHeight20,
+              Styles.colorBlackTheme,
+            ]}>
+            Capital gain
+          </Text>
+          <DateRangePicker
+            startDate={cgStartDate}
+            endDate={cgEndDate}
+            onSetStartDate={_handleSetCGStartDate}
+            onSetEndDate={_handleSetCGEndDate}
+          />
+
+          {/* primary button for capital gain */}
+          <TouchableOpacity
+            style={[
+              Styles.backgroundColorPrimary,
+              Styles.alignSelfFlexStart,
+              Styles.Width146,
+              Styles.height40,
+              Styles.center,
+              Styles.borderRadius10,
+            ]}
+            activeOpacity={CONSTANTS.activeOpacity}
+            disabled={cgLoader}
+            onPress={() => _handleCg()}>
+            {cgLoader == true ? (
+              <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+            ) : (
+              <Text
+                style={[
+                  Styles.fontSize16,
+                  Styles.manropeBold,
+                  Styles.lineHeight24,
+                  Styles.colorWhite,
+                ]}>
+                Download
+              </Text>
+            )}
+          </TouchableOpacity>
+        </View>
+
+        {/* Transaction card */}
+        <View style={[Styles.paddingTop16]}>
+          <View
+            style={[
+              Styles.paddingTop16,
+              Styles.backgroundColorWhite,
+              Styles.borderRadius16,
+              Styles.paddingHorizontal16,
+              Styles.paddingBottom16,
+              Styles.borderWidth1,
+              Styles.borderColorGreyishWhite,
+              Styles.boxShadow,
+            ]}>
+            <Text
+              style={[
+                Styles.manropeSemiBold,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.colorBlackTheme,
+              ]}>
+              Transaction
+            </Text>
+            <DateRangePicker
+              startDate={transactionStartDate}
+              endDate={transactionEndDate}
+              onSetStartDate={_handleSetTransactionStartDate}
+              onSetEndDate={_handleSetTransactionEndDate}
+            />
+
+            {/* primary button for transaction */}
+            <TouchableOpacity
+              style={[
+                Styles.backgroundColorPrimary,
+                Styles.alignSelfFlexStart,
+                Styles.Width146,
+                Styles.height40,
+                Styles.center,
+                Styles.borderRadius10,
+              ]}
+              activeOpacity={CONSTANTS.activeOpacity}
+              disabled={transactionLoader}
+              onPress={() => _handleTransaction()}>
+              {transactionLoader == true ? (
+                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+              ) : (
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.manropeBold,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
+                  ]}>
+                  Download
+                </Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* primary button */}
+        <View style={[Styles.paddingTop16]}>
+          <View
+            style={[
+              Styles.paddingTop16,
+              Styles.backgroundColorWhite,
+              Styles.borderRadius16,
+              Styles.paddingHorizontal16,
+              Styles.paddingBottom16,
+              Styles.borderWidth1,
+              Styles.borderColorGreyishWhite,
+              Styles.boxShadow,
+            ]}>
+            <Text
+              style={[
+                Styles.manropeSemiBold,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.colorBlackTheme,
+                Styles.paddingBottom24,
+              ]}>
+              Current holding report
+            </Text>
+
+            {/* primary button for holding data */}
+            <TouchableOpacity
+              style={[
+                Styles.backgroundColorPrimary,
+                Styles.alignSelfFlexStart,
+                Styles.Width146,
+                Styles.height40,
+                Styles.center,
+                Styles.borderRadius10,
+              ]}
+              activeOpacity={CONSTANTS.activeOpacity}
+              disabled={holdingsLoader}
+              onPress={() => _handleHolding()}>
+              {holdingsLoader == true ? (
+                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+              ) : (
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.manropeBold,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
+                  ]}>
+                  Download
+                </Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
+
+      {/* toaster */}
+      <ToastView />
+    </SafeAreaView>
+  );
 }

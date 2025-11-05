@@ -112,7 +112,7 @@ export default function CancelSip(props) {
 
     try {
       let response = await Service(get, api, params);
-      // console.log('response,,,', response);
+      // console.log(api,'response', response, params);
       if (response.status_code == 200) {
         setReasonData(response.data);
       } else {
@@ -128,6 +128,7 @@ export default function CancelSip(props) {
     setApiLoading(true);
     let get = false;
     let api = 'sip/cancel';
+    // let isV2 = true;
     let params = {
       sip_id: data.id,
       cancelled_reason_id: reasonId,
@@ -135,7 +136,6 @@ export default function CancelSip(props) {
 
     try {
       let response = await Service(get, api, params);
-      console.log(api, 'response::', JSON.stringify(response), params);
       if (response.status_code == 200) {
         Toast.show({type: 'success', text1: 'SIP cancelled successfully'});
         navigation.goBack();

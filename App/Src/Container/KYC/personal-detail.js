@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -18,27 +18,27 @@ import {
   Keyboard,
 } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
 // manual imports
-import {COLORS, CONSTANTS, Styles} from '../../../Theme';
-import {PrimaryButton} from '../../Components/Button';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { PrimaryButton } from '../../Components/Button';
 import {
   CustomDatePicker,
   CustomTextInput,
   DropdownList,
   RadioGroup,
 } from '../../Components/FormElement';
-import {CustomNavBar} from '../../Components/Header';
-import {KYCStepsCard} from '../../Components/Card';
-import {Store} from '../../../Store';
-import {_getAge} from '../../../Helper/converter';
-import {Service} from '../../../Service';
-import {_getSignupProgress, _getGeneralData} from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
-import {PhoneTextInput} from '../../Components/FormElement';
-import {VerifyOtpModal} from '../../Components/Modal';
+import { CustomNavBar } from '../../Components/Header';
+import { KYCStepsCard } from '../../Components/Card';
+import { Store } from '../../../Store';
+import { _getAge } from '../../../Helper/converter';
+import { Service } from '../../../Service';
+import { _getSignupProgress, _getGeneralData } from '../../../Helper';
+import { ToastView } from '../../Components/Toast';
+import { PhoneTextInput } from '../../Components/FormElement';
+import { VerifyOtpModal } from '../../Components/Modal';
 
 const IS_NSE = [
   {
@@ -290,7 +290,7 @@ export default function PersonalDetail() {
         // }
         setApiLoading(false);
       } else {
-        Toast.show({type: 'failure', text1: response.message});
+        Toast.show({ type: 'failure', text1: response.message });
         setApiLoading(false);
       }
     } catch (error) {
@@ -302,7 +302,7 @@ export default function PersonalDetail() {
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      edges= {CONSTANTS.edges}>
+      edges={CONSTANTS.edges}>
       {/* status bar */}
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
 
@@ -399,11 +399,12 @@ export default function PersonalDetail() {
                 keyboardType={'default'}
                 returnKeyType={'done'}
                 placeHolder="ANFJS1231J"
-                autoCapitalize={'characters'}
+                autoCapitalize="characters"
                 maxLength={10}
                 onSubmitEditing={() => panRef.current.blur()}
                 onChangeText={val => {
-                  setPanNumber(val);
+                  const upper = val.toUpperCase();
+                  setPanNumber(upper);
                 }}
               />
 
@@ -534,8 +535,8 @@ export default function PersonalDetail() {
           type={'email'}
           emailId={email}
           onClose={() => _handleCloseOtpModal(false)}
-          // onResendOtp={() => _handleResendOtp()}
-          // onSubmit={_verifyEmail}
+        // onResendOtp={() => _handleResendOtp()}
+        // onSubmit={_verifyEmail}
         />
       )}
 
