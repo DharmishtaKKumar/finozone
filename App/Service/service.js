@@ -9,8 +9,8 @@
 import Config from 'react-native-config';
 import axios from 'axios';
 
-import {Store} from '../Store';
-import {log} from 'react-native-reanimated';
+import { Store } from '../Store';
+import { log } from 'react-native-reanimated';
 
 var service = async function (
   is_get,
@@ -27,13 +27,15 @@ var service = async function (
   try {
     // let BASE_URL = Config.API_URL;
     // console.log('isV2: ==> service', isV2);
-    
+
     // if (isV2 === true) {
     //   // BASE_URL = BASE_URL.replace('/v1/', '/v2/');
     //       var API_URL = 'https://8mujunc8vf.execute-api.ap-south-1.amazonaws.com/mfnxt-staging/api/v1/customer/' + api;
     //   // console.log('API_URL |', BASE_URL);
     // }
+    let BASE_URL = Config.API_URL;
     var API_URL = BASE_URL + api;
+    // var API_URL = BASE_URL + api;
     console.log('API_URL ===>:', API_URL);
 
     if (is_get) {
