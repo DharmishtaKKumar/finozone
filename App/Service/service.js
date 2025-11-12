@@ -10,7 +10,6 @@ import Config from 'react-native-config';
 import axios from 'axios';
 
 import { Store } from '../Store';
-import { log } from 'react-native-reanimated';
 
 var service = async function (
   is_get,
@@ -22,7 +21,7 @@ var service = async function (
   if (auth_token == undefined) {
     auth_token = Store.getState().Reducer.USER_TOKEN;
   }
-  console.log('auth_token', auth_token);
+  // console.log('auth_token', auth_token);
 
   try {
     // let BASE_URL = Config.API_URL;
@@ -36,7 +35,7 @@ var service = async function (
     let BASE_URL = Config.API_URL;
     var API_URL = BASE_URL + api;
     // var API_URL = BASE_URL + api;
-    console.log('API_URL ===>:', API_URL);
+    // console.log('API_URL ===>:', API_URL);
 
     if (is_get) {
       // get request

@@ -179,7 +179,7 @@ export default function Redeem(props) {
   async function _handleRedeem(otp) {
     Keyboard.dismiss();
     let is_get = false;
-    let api = redeemType == 'Fund' ? 'mf/redeem' : 'goal/redeem';
+    let api = redeemType == 'Fund' ? 'mf/v2/redeem' : 'baskets/v2/redeem';
     let params = {
       amount: Number(redeemAmount),
       redeem_all: redeemAll,
