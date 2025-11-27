@@ -16,7 +16,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import OneSignal from 'react-native-onesignal';
 import Config from 'react-native-config';
-import CodePush from 'react-native-code-push';
+// import CodePush from 'react-native-code-push';
 import { Provider as ReduxProvider } from 'react-redux';
 import Toast, { BaseToast } from 'react-native-toast-message';
 
