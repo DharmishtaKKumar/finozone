@@ -26,16 +26,17 @@ var service = async function (
   try {
     // let BASE_URL = Config.API_URL;
     // console.log('isV2: ==> service', isV2);
+    let BASE_URL = Config.API_URL;
 
     // if (isV2 === true) {
-    //   // BASE_URL = BASE_URL.replace('/v1/', '/v2/');
-    //       var API_URL = 'https://8mujunc8vf.execute-api.ap-south-1.amazonaws.com/mfnxt-staging/api/v1/customer/' + api;
-    //   // console.log('API_URL |', BASE_URL);
+    //   BASE_URL = BASE_URL.replace('/v1/', '/v2/');
+    //       // var API_URL = 'https://s3pru6nuy4.execute-api.ap-south-1.amazonaws.com/dev-ondc/api/v2/customer/';
+    //   console.log('API_URL |', BASE_URL);
     // }
-    let BASE_URL = Config.API_URL;
-    var API_URL = BASE_URL + api;
+    
+    API_URL = BASE_URL + api;
     // var API_URL = BASE_URL + api;
-    // console.log('API_URL ===>:', API_URL);
+    console.log('API_URL ===>:', API_URL);
 
     if (is_get) {
       // get request
@@ -51,7 +52,7 @@ var service = async function (
           return response.data;
         })
         .catch(function (error) {
-          // console.log(api + ' error |', error.response);
+          console.log(api + ' error |', error.response);
           if (error.response.data.status_code === 400) {
             return error.response.data;
           } else if (error.response.data.status_code === 401) {
@@ -103,7 +104,7 @@ var service = async function (
           return response.data;
         })
         .catch(function (error) {
-          // console.log(api + ' error |', error.response.data);
+          console.log(api + ' error |', error.response);
           if (error.response.data.status_code === 400) {
             return error.response.data;
           } else if (error.response.data.status_code === 401) {

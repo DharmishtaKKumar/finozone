@@ -110,16 +110,14 @@ export default function NomineeDetailKyc() {
 
   // useStates declaration
   const [apiLoading, setApiLoading] = useState(false);
-  const [isKycCompleted, setIsKycCompleted] = useState(null);
+  const [isKycCompleted, setIsKycCompleted] = useState(false);
   const [kycModalVisible, setKycModalVisible] = useState(false);
   const [optInId, setOptInId] = useState(YES_NO_DATA[0].id);
   const [optInIdError, setOptInIdError] = useState('');
   const [nomineeData, setNomineeData] = useState(EMPTY_NOMINEE);
   const [allocationsMismatching, setAllocationsMismatching] = useState(false);
 
-  const [statementSelectedId, setStatementSelectedId] = useState(
-    Store.getState().Reducer.GENERAL_DATA.nominee_visibility_status[0].id,
-  );
+  const [statementSelectedId, setStatementSelectedId] = useState(YES_NO_DATA[0].id);
   const [statementSelectedError, setStatementSelectedError] = useState('');
 
   const [generalData, setGeneralData] = useState(
@@ -129,6 +127,8 @@ export default function NomineeDetailKyc() {
   const [stateData, setStateData] = useState([]);
 
   const [nomineeErrors, setNomineeErrors] = useState([]);
+  console.log('generalData______::', JSON.stringify(generalData));
+  
 
   useEffect(() => {
     const subscribe = navigation.addListener('focus', async () => {
@@ -179,7 +179,7 @@ export default function NomineeDetailKyc() {
         setOptInId(2);
       }
     }
-    setIsKycCompleted(data.is_kyc_compliant);
+    setIsKycCompleted(data?.is_kyc_compliant ?? false);
   };
 
   // handling account type dropdown data
@@ -617,17 +617,17 @@ export default function NomineeDetailKyc() {
       var response = await Service(isGet, api, params);
       console.log(
         api,
-        'response',
-        JSON.stringify(response),
+        'response___save_NOMINEEE_!!!!',
+        JSON.stringify(response), '++++++++', 
         JSON.stringify(params),
       );
       if (response.status_code == 200) {
         await _getSignupProgress();
-        // if (isKycCompleted == true) {
-        //     // setKycModalVisible(true);
+        if (isKycCompleted) {
+            setKycModalVisible(true);
         // } else {
-        navigation.navigate('documents');
-        // }
+        // navigation.navigate('documents');
+        }
       } else {
         Toast.show({type: 'failure', text1: response.message});
       }
@@ -670,7 +670,7 @@ export default function NomineeDetailKyc() {
           ]}
           overScrollMode={'never'}>
           {/* progress indicator */}
-          <KYCStepsCard step={4} isKycCompleted={false} />
+          <KYCStepsCard step={isKycCompleted ? 4 : 5} isKycCompleted={isKycCompleted} />
 
           <Text
             style={[
@@ -737,7 +737,7 @@ export default function NomineeDetailKyc() {
           <View>
             <RadioGroup
               data={
-                Store.getState().Reducer.GENERAL_DATA.nominee_visibility_status
+                YES_NO_DATA
               }
               label={'Nominee visibility on account statement*'}
               selectedId={statementSelectedId}

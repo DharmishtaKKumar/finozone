@@ -12,5 +12,6 @@ import BankDetail from "./bank-detail";
 import Documents from "./documents";
 import IpvVideo from "./ipv-video";
 import NomineeDetailKyc from "./nominee-details";
+import DigiLocker from "./digilocker";
 
-export { PersonalDetail, AddressDetail, BankDetail, Documents, IpvVideo , NomineeDetailKyc};
+export { PersonalDetail, AddressDetail, BankDetail, Documents, IpvVideo , NomineeDetailKyc, DigiLocker};

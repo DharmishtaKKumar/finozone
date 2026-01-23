@@ -92,7 +92,7 @@ export default function ForgotPin(props) {
     };
 
     try {
-      let response = await Service(get, api, params, token, true);
+      let response = await Service(get, api, params);
       console.log(api, 'RESET PIN', response, params);
 
       if (response.status_code == 200) {

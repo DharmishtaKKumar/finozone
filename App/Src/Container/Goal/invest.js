@@ -25,11 +25,11 @@ import { _sendAuthenticationOtp } from "../../../Helper";
 import { log } from "react-native-reanimated";
 
 const RADIO_DATA = [
-    {
-        id: 1,
-        value: 'UPI',
-        display_name: 'UPI'
-    },
+    // {
+    //     id: 1,
+    //     value: 'UPI',
+    //     display_name: 'UPI'
+    // },
     {
         id: 2,
         value: 'NETBANKING',
@@ -368,10 +368,10 @@ export default function Invest(props) {
     // API - handling primary button and api to invest
     const _handlePrimaryButton = async () => {
         Keyboard.dismiss();
-        if (paymentId == 1 && upi?.length == 0) {
-            setUpiError('Please Enter the UPI ID');
-            return
-        }
+        // if (paymentId == 1 && upi?.length == 0) {
+        //     setUpiError('Please Enter the UPI ID');
+        //     return
+        // }
         // if (investData.sip != 0 && mandateStatus == false) {
         if (investData.mandate_status_data == false && investData.sip != 0) {
             console.log('_getMandateCheck 1');
@@ -401,7 +401,8 @@ export default function Invest(props) {
             payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
             sip: null,
             otp: otp,
-            upi_id: paymentId == 1 ? upi : null
+            upi_id: null
+            // upi_id: paymentId == 1 ? upi : null
         }
         :{
             type: props.route.params.data.type,
@@ -410,7 +411,8 @@ export default function Invest(props) {
             payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
             sip: null,
             otp: otp,
-            upi_id: paymentId == 1 ? upi : null
+            upi_id: null
+            // upi_id: paymentId == 1 ? upi : null
         }
 
         if (investData.lumpsum != 0) {
@@ -463,55 +465,72 @@ export default function Invest(props) {
 
 
                 // sip - sip_confirmation_link
-                if (params.sip !== null) {
-                    setOtpModalVisible(false);
-                    setApiLoading(false);
-                    setModalLoader(false);
-                    console.log("response.data?.sip_confirmation_link,", response.data?.sip_confirmation_link)
-                    navigation.navigate('webview', {
-                        url: response.data.sip_confirmation_link,
-                        title: 'Confirmation',
-                        type: 5,
-                        paymentId: paymentId,
-                        orderId: response.data.order_id,
-                        from: investFrom,
-                        paramsData: params,
-                        amountType: amountType,
-                        paymentType: paymentId == 1 ? 'UPI' : 'NETBANKING',
-                        upiId: paymentId == 1 ? upi : null,
-                    });
-                    return;
-                }
+                // if (params.sip !== null) {
+                //     setOtpModalVisible(false);
+                //     setApiLoading(false);
+                //     setModalLoader(false);
+                //     console.log("response.data?.sip_confirmation_link,", response.data?.sip_confirmation_link)
+                //     navigation.navigate('webview', {
+                //         url: response.data.sip_confirmation_link,
+                //         title: 'Confirmation',
+                //         type: 5,
+                //         paymentId: paymentId,
+                //         orderId: response.data.order_id,
+                //         from: investFrom,
+                //         paramsData: params,
+                //         amountType: amountType,
+                //         paymentType: paymentId == 1 ? 'UPI' : 'NETBANKING',
+                //         upiId: null,
+                //         // upiId: paymentId == 1 ? upi : null,
+                //     });
+                //     return;
+                // }
 
 
                 setModalLoader(false);
                 // setModalVisible(true);
                 let payment_url = response?.data?.payment_url;
-                if (paymentId == 1) {
-                    setOtpModalVisible(false);
-                    console.log("payment_url:::", payment_url);
+                navigation.navigate('webview', {
+                    url: payment_url,
+                    title: 'Payment',
+                    type: 3,
+                    from: investFrom,
+                    paramsData: params,
+                    amountType: amountType,
+                    orderId: response?.data?.order_id ?? '',
+                });
+
+
+
+                //==============
+
+
+
+                // if (paymentId == 1) {
+                //     setOtpModalVisible(false);
+                //     console.log("payment_url:::", payment_url);
                     
-                    console.log("response.data --->", response.data)
-                    navigation.navigate('webview', {
-                        url: payment_url,
-                        title: 'Payment',
-                        type: 6,
-                        from: investFrom,
-                        paramsData: params,
-                        amountType: amountType,
-                        orderId: response?.data?.order_id ?? '',
-                    });
-                } else if (payment_url != null && payment_url?.length != 0) {
-                    setOtpModalVisible(false);
-                    navigation.navigate('webview', {
-                        url: payment_url,
-                        title: 'Payment',
-                        type: 3,
-                        from: investFrom,
-                        paramsData: params,
-                        amountType: amountType
-                    });
-                }
+                //     console.log("response.data --->", response.data)
+                //     navigation.navigate('webview', {
+                //         url: payment_url,
+                //         title: 'Payment',
+                //         type: 6,
+                //         from: investFrom,
+                //         paramsData: params,
+                //         amountType: amountType,
+                //         orderId: response?.data?.order_id ?? '',
+                //     });
+                // } else if (payment_url != null && payment_url?.length != 0) {
+                //     setOtpModalVisible(false);
+                //     navigation.navigate('webview', {
+                //         url: payment_url,
+                //         title: 'Payment',
+                //         type: 3,
+                //         from: investFrom,
+                //         paramsData: params,
+                //         amountType: amountType
+                //     });
+                // }
                 setApiLoading(false);
                 setModalLoader(false);
             } else {
@@ -736,7 +755,7 @@ export default function Invest(props) {
                                                 error={paymentIdError}
                                                 onChange={_handlePaymentChange} />
                                             {
-                                                (paymentId == 1) &&
+                                                (paymentId == 1) && false &&
                                                     <CustomTextInput label='UPI ID'
                                                         value={upi}
                                                         error={upiError}

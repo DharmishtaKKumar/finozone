@@ -105,7 +105,7 @@ export default function PersonalDetail() {
   const [genderId, setGenderId] = useState(GENDER_DATA[0].id);
   const [genderIdError, setGenderIdError] = useState('');
   const [phone, setPhone] = useState(
-    USER_DETAIL.phone.number ? USER_DETAIL.phone.number : '',
+    USER_DETAIL?.phone?.number ?? '',
   );
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -173,7 +173,7 @@ export default function PersonalDetail() {
       setEmail(data.email != null ? data.email : '');
       setDateOfBirth(data.dob != null ? data.dob : null);
     }
-    // setIsKycCompleted(data.is_kyc_compliant != null ? data.is_kyc_compliant : false);
+    setIsKycCompleted(data?.is_kyc_compliant != null ? data?.is_kyc_compliant : false);
     setIsInitialStep(data.pan == null ? true : false);
     setIsEmailVerified(data.is_email_verified);
     // if pan is not recorded in the signup progress then 3 steps is assigned
@@ -267,7 +267,7 @@ export default function PersonalDetail() {
   // API - Api to check the kyc pan
   const _checkPan = async () => {
     setApiLoading(true);
-    let api = 'kyc/check-pan';
+    let api = 'kyc/v2/check-pan';
     let is_get = false;
     let params = {
       pan: panNumber,
@@ -279,8 +279,10 @@ export default function PersonalDetail() {
       if (response.status_code == 200) {
         if (response.data.is_email_verified == false) {
           setOtpModalVisible(true);
-        } else if (response.data.is_email_verified == true) {
-          navigation.navigate('addressDetail');
+        } else if (response.data.kyc_compliant) {
+           navigation.navigate('addressDetail');
+        } else if (response.data.is_email_verified == true && response.data.kyc_compliant == false) {
+          navigation.navigate('digiLocker');
         }
         // else {
         //     navigation.navigate('webview', {
@@ -339,9 +341,9 @@ export default function PersonalDetail() {
               {/* progress indicator */}
               <KYCStepsCard
                 step={1}
-                // isKycCompleted={isKycCompleted}
+                isKycCompleted={isKycCompleted}
                 // initialSteps={isInitialStep}
-                isKycCompleted={false}
+                // isKycCompleted={false}
               />
 
               <Text

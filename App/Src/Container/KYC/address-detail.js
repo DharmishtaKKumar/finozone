@@ -92,7 +92,7 @@ export default function AddressDetail() {
   const [screenLoader, setScreenLoader] = useState(true);
   const [citiesLoader, setCitiesLoader] = useState(false);
   const [corresCitiesLoader, setCorresCitiesLoader] = useState(false);
-  const [isKycCompleted, setIsKycCompleted] = useState(false);
+  const [isKycCompleted, setIsKycCompleted] = useState(PROGRESS_DATA?.is_kyc_compliant ?? false);
   const [userName, setUserName] = useState('');
   const [userNameError, setUserNameError] = useState('');
   const [citizenId, setCitizenId] = useState(YES_NO_DATA[0].id);
@@ -101,9 +101,9 @@ export default function AddressDetail() {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [dateOfBirthError, setDateOfBirthError] = useState('');
   const [minorStatus, setMinorStatus] = useState(false);
-  const [titleData, setTitleData] = useState(
-    Store.getState().Reducer.GENERAL_DATA.title,
-  );
+  // const [titleData, setTitleData] = useState(
+  //   Store.getState().Reducer.GENERAL_DATA.title,
+  // );
   const [personsTitleId, setPersonsTitleId] = useState(null);
   const [personsTitleIdError, setPersonTitleIdError] = useState('');
   const [politicallyExposed, setPoliticallyExposed] = useState(
@@ -198,49 +198,50 @@ export default function AddressDetail() {
       console.log('PROGRESS_DATA:', PROGRESS_DATA);
       if (
         PROGRESS_DATA.status == 'PERSONAL_DETAIL_ADDED' ||
-        // PROGRESS_DATA.status == 'PAN_ADDED' ||
+        PROGRESS_DATA.status == 'PAN_ADDED' ||
         PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' ||
         PROGRESS_DATA.status == 'NOMINEE_ADDED' ||
-        PROGRESS_DATA.status == 'KYC_REJECTED' || PROGRESS_DATA.status =='NOMINEE_UPDATE'
+        PROGRESS_DATA.status == 'KYC_REJECTED' || 
+        PROGRESS_DATA.status =='NOMINEE_UPDATE'
       ) {
-        setPersonsTitleId(PROGRESS_DATA.title_id);
-        setUserName(PROGRESS_DATA.name);
-        setFatherName(PROGRESS_DATA.father_name);
-        setMotherName(PROGRESS_DATA.mother_name);
-        setDateOfBirth(PROGRESS_DATA.dob);
-        setBirthCountry(PROGRESS_DATA.country_code);
-        setBirthPlace(PROGRESS_DATA.place_of_birth);
-        setTaxId(PROGRESS_DATA.is_indian_tax_payer == false ? 1 : 2);
-        if (PROGRESS_DATA.is_indian_tax_payer == false) {
-          setTaxProofId(PROGRESS_DATA.reference_proof_id);
-          setTaxProofNumber(PROGRESS_DATA.tax_reference_number);
-        }  let permanent_address = PROGRESS_DATA.address.permanent_address;
-        setAddressline1(permanent_address.address_line1);
-        setAddressline2(permanent_address.address_line2);
-        setCountryId(permanent_address.country_id);
-        if (permanent_address.country_id == 12) {
-          setStateId(permanent_address.state_id);
-          setCityId(permanent_address.city_id);
-          setCity(permanent_address.city);
+        // setPersonsTitleId(PROGRESS_DATA.title_id);
+        setUserName(PROGRESS_DATA?.name ?? '');
+        setFatherName(PROGRESS_DATA?.father_name ?? '');
+        setMotherName(PROGRESS_DATA?.mother_name ?? '');
+        setDateOfBirth(PROGRESS_DATA?.dob ?? '');
+        setBirthCountry(PROGRESS_DATA?.country_code ?? null);
+        setBirthPlace(PROGRESS_DATA?.place_of_birth ?? '');
+        setTaxId(PROGRESS_DATA?.is_indian_tax_payer == false ? 1 : 2);
+        if (PROGRESS_DATA?.is_indian_tax_payer == false) {
+          setTaxProofId(PROGRESS_DATA?.reference_proof_id ?? null);
+          setTaxProofNumber(PROGRESS_DATA?.tax_reference_number ?? '');
+        }  let permanent_address = PROGRESS_DATA?.address?.permanent_address ?? {};
+        setAddressline1(permanent_address?.address_line1 ?? '');
+        setAddressline2(permanent_address?.address_line2 ?? '');
+        setCountryId(permanent_address?.country_id ?? null);
+        if (permanent_address?.country_id == 12) {
+          setStateId(permanent_address?.state_id ?? null);
+          setCityId(permanent_address?.city_id ?? null);
+          setCity(permanent_address?.city ?? '');
         } else {
-          setState(permanent_address.state);
-          setCity(permanent_address.city);
+          setState(permanent_address?.state ?? '');
+          setCity(permanent_address?.city ?? '');
         }
-        setPincode(permanent_address.pincode);
-        let overseas_address = PROGRESS_DATA.address.overseas_address;
+        setPincode(permanent_address?.pincode ?? '');
+        let overseas_address = PROGRESS_DATA?.address.overseas_address ?? null;
         if (overseas_address != null) {
-          setCorresAddressline1(overseas_address.address_line1);
-          setCorresAddressline2(overseas_address.address_line2);
-          setCorresCountryId(overseas_address.country_id);
-          setCorresState(overseas_address.state);
-          setCorresCity(overseas_address.city);
-          setCorresPincode(overseas_address.pincode);
+          setCorresAddressline1(overseas_address?.address_line1 ?? '');
+          setCorresAddressline2(overseas_address?.address_line2 ?? '');
+          setCorresCountryId(overseas_address?.country_id ?? null);
+          setCorresState(overseas_address?.state ?? '');
+          setCorresCity(overseas_address?.city ?? null);
+          setCorresPincode(overseas_address?.pincode ?? '');
         }
-        setCitizenId(PROGRESS_DATA.is_indian_citizen == true ? 1 : 2);
-        setTaxId(PROGRESS_DATA.is_indian_tax_payer == true ? 2 : 1);
-        setOccupation(PROGRESS_DATA.occupation_id);
-        setIncomeSource(PROGRESS_DATA.income_source_id);
-        setAnnualIncomeId(PROGRESS_DATA.annual_income_id);
+        setCitizenId(PROGRESS_DATA?.is_indian_citizen == true ? 1 : 2);
+        setTaxId(PROGRESS_DATA?.is_indian_tax_payer == true ? 2 : 1);
+        setOccupation(PROGRESS_DATA?.occupation_id ?? null);
+        setIncomeSource(PROGRESS_DATA?.income_source_id ?? null);
+        setAnnualIncomeId(PROGRESS_DATA?.annual_income_id ?? null);
       }
     }
   }, [PROGRESS_DATA]);
@@ -375,7 +376,7 @@ export default function AddressDetail() {
   const _updateDetails = async () => {
     setScreenLoader(true);
     let general_data = await _getGeneralData();
-    setTitleData(Store.getState().Reducer.GENERAL_DATA.title);
+    // setTitleData(Store.getState().Reducer.GENERAL_DATA.title);
     setTaxProof(
       Store.getState().Reducer.GENERAL_DATA.individual_identity_proof,
     );
@@ -464,10 +465,12 @@ export default function AddressDetail() {
       } else if (type == 11) {
         setTaxProofId(id);
         setTaxProofIdError('');
-      } else if (type == 12) {
-        setPersonsTitleId(id);
-        setPersonTitleIdError('');
-      } else if (type == 13) {
+      } 
+      // else if (type == 12) {
+      //   setPersonsTitleId(id);
+      //   setPersonTitleIdError('');
+      // } 
+      else if (type == 13) {
         setNetWorthId(id);
         setNetWorthError('');
       } else if (type == 14) {
@@ -482,12 +485,12 @@ export default function AddressDetail() {
 
   // validating
   const _validateFields = () => {
-    if (personsTitleId == null) {
-      Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
-      Keyboard.dismiss();
-      setPersonTitleIdError(`Customer's title is required`);
-      return false;
-    }
+    // if (personsTitleId == null) {
+    //   Keyboard.isVisible() && Keyboard.dismiss(); //? dismiss keyBoard if its enabled
+    //   Keyboard.dismiss();
+    //   setPersonTitleIdError(`Customer's title is required`);
+    //   return false;
+    // }
     if (userName.length == 0) {
       setUserNameError('User name cannot be empty');
       userNameRef.current.focus();
@@ -743,10 +746,10 @@ export default function AddressDetail() {
       }
       console.log('csdcnskdjn');
 
-      let api = 'kyc/verify-personal-data';
+      let api = 'kyc/v2/verify-personal-data';
       let isGet = false;
       let params = {
-        title: personsTitleId,
+        title: null,
         father_name: fatherName,
         mother_name: motherName,
         // dob: props.route.params.date_of_birth,
@@ -918,7 +921,7 @@ export default function AddressDetail() {
               contentContainerStyle={[Styles.flexGrowOne]}
               overScrollMode={'never'}>
               {/* progress indicator */}
-              <KYCStepsCard step={2} isKycCompleted={false} />
+              <KYCStepsCard step={isKycCompleted ? 2 : 3} isKycCompleted={isKycCompleted} />
 
               <View style={[Styles.paddingBottom12]}>
                 <Text
@@ -943,7 +946,7 @@ export default function AddressDetail() {
                   As per SEBI norms, your income details are mandatory.
                 </Text>
               </View>
-              <DropdownList
+              {/* <DropdownList
                 name={'Title'}
                 label={'Select your title'}
                 error={personsTitleIdError}
@@ -951,7 +954,7 @@ export default function AddressDetail() {
                 data={titleData}
                 selectedId={personsTitleId}
                 onSelect={(id, status) => _handleDropdowns(id, status, 12)}
-              />
+              /> */}
 
               <CustomTextInput
                 label="Name (Must be same as the PAN)"

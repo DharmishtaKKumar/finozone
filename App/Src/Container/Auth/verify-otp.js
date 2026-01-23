@@ -166,7 +166,7 @@ export default function VerifyOtp(props) {
     };
 
     try {
-      let response = await Service(get, api, params, token);
+      let response = await Service(get, api, params);
       console.log(api, 'VERIFY OTP', response, params);
       if (response.status_code == 200) {
         Toast.show({type: 'success', text1: 'OTP has send successfully'});
@@ -192,7 +192,7 @@ export default function VerifyOtp(props) {
       type: props.route.params.isReset ? 'RESET' : null,
     };
     try {
-      let response = await Service(get, api, params, token, true);
+      let response = await Service(get, api, params);
       console.log('verify phone otp --->', response, params);
 
       // let refresh_token = response.data.refresh_token;

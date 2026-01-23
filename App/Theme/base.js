@@ -2115,6 +2115,9 @@ export default StyleSheet.create({
   height28: {
     height: CONSTANTS.Width28,
   },
+  height30: {
+    height: CONSTANTS.Width30,
+  },
   height32: {
     height: CONSTANTS.Width32,
   },

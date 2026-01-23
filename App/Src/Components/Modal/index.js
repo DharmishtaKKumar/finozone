@@ -17,6 +17,7 @@ import VerifyOtpModal from './verify-otp-modal';
 import FileInputOptions from './file-input-options';
 import UpiPaymentLoaderModal from './upi-payment-loader';
 import GoBackModal from './go-back';
+import DigiLockerStatusModal from './digilocker-status';
 
 export {
   OrderStatusModal,
@@ -30,4 +31,5 @@ export {
   InvestSuccessModal,
   VerifyOtpModal,
   GoBackModal,
+  DigiLockerStatusModal
 };

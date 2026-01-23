@@ -2100,6 +2100,9 @@ export default StyleSheet.create({
     height28: {
         ...BASE.height28,
     },
+    height30: {
+        ...BASE.height30,
+    },
     height32: {
         ...BASE.height32,
     },
@@ -2803,6 +2806,9 @@ export default StyleSheet.create({
     right0: {
         right: 0,
     },
+    left0: {
+        left: 0,
+  },
     right8: {
         ...BASE.right8,
     },

@@ -47,7 +47,7 @@ export default function BankDetail() {
 
   // useStates declaration
   const [apiLoading, setApiLoading] = useState(false);
-  const [isKycCompleted, setIsKycCompleted] = useState(null);
+  const [isKycCompleted, setIsKycCompleted] = useState(false);
   const [kycModalVisible, setKycModalVisible] = useState(false);
   const [accountNumber, setAccountNumber] = useState('');
   const [accountNumberError, setAccountNumberError] = useState('');
@@ -85,6 +85,7 @@ export default function BankDetail() {
   // updating signup progress details
   const _updateDetails = () => {
     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
+    // console.log('DATA___::', JSON.stringify(data));
     if (data['status'] != 'PERSONAL_DETAIL_ADDED') {
       let bank_details = data.bank_details;
       setAccountNumber(bank_details.account_number);
@@ -92,7 +93,7 @@ export default function BankDetail() {
       setAccountHolderName(bank_details.account_holder_name);
       setIFSCCode(bank_details.ifsc);
     }
-    setIsKycCompleted(data.is_kyc_compliant);
+    setIsKycCompleted(data?.is_kyc_compliant ?? false);
   };
 
   // handling account type dropdown data
@@ -153,7 +154,7 @@ export default function BankDetail() {
 
   //API to save the bank details
   const _saveBankDetail = async () => {
-    let api = 'kyc/save-bank';
+    let api = 'kyc/v2/save-bank';
     let isGet = false;
     let params = {
       account_number: accountNumber,
@@ -165,7 +166,7 @@ export default function BankDetail() {
       Keyboard.dismiss();
       setApiLoading(true);
       var response = await Service(isGet, api, params);
-      console.log(api, 'response', JSON.stringify(response), params);
+      console.log(api, 'response____||r', JSON.stringify(response), params);
       if (response.status_code == 200) {
         await _getSignupProgress();
         navigation.navigate('nominee-details');
@@ -211,7 +212,7 @@ export default function BankDetail() {
           ]}
           overScrollMode={'never'}>
           {/* progress indicator */}
-          <KYCStepsCard step={3} isKycCompleted={false} />
+          <KYCStepsCard step={isKycCompleted ? 3 : 4} isKycCompleted={isKycCompleted} />
 
           <Text
             style={[

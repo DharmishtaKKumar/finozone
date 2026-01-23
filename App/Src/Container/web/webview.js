@@ -4,7 +4,237 @@
  *   Description : Common webview screen
  *   Integrations : react-native-webview
  *   Version : v1.1
- */
+*/
+
+// import React, { useEffect, useState } from "react";
+// import { BackHandler, View } from "react-native";
+// import { SafeAreaView } from "react-native-safe-area-context";
+// import { useNavigation, StackActions } from "@react-navigation/native";
+// import WebView from "react-native-webview";
+
+// //manual import
+// import { CONSTANTS, Styles } from "../../../Theme";
+// import { DigiLockerStatusModal, ESignStatusModal } from "../../Components/Modal";
+// import { Statusbar } from "../../Components/Banner";
+// import { _getKYCStatus } from "../../../Helper";
+// import { OrderStatusModal, MandateStatus } from "../../Components/Modal";
+
+// export default function Webview(props) {
+
+//     //useNavigation
+//     const navigation = useNavigation();
+    
+
+//     // useState variables
+//     const [webUrl, setWebUrl] = useState(props.route.params.url);
+//     const [type, setType] = useState(props.route.params.type);
+//     const [investmentType, setInvestmentType] = useState(props.route.params.investment_type);
+//     const [status, setStatus] = useState(null);
+//     const [message, setMessage] = useState(null);
+//     const [showDigiLockerModal, setDigiLockerStatus] = useState(false);
+//     const [showESignModal, setShowESignModal] = useState(false);
+//     const [showSuccessModal, setShowSuccessModal] = useState(false);
+//     const [showMandateStatus, setShowMandateStatus] = useState(false);
+
+//     useEffect(() => {
+//         setStatus(null);
+//         setMessage(null);
+//     }, []);
+
+//     useEffect(() => {
+//         if (type === 'ESIGN') {
+//             const subscription = BackHandler.addEventListener(
+//                 "hardwareBackPress",
+//                 handleBackButtonClick
+//             );
+
+//             return () => subscription.remove();
+//         }
+//     }, []);
+
+//     function handleBackButtonClick() {
+//         if (type === 'ESIGN') {
+//             navigation.dispatch(StackActions.popToTop());
+//             return true;
+//         }
+//     };
+
+//      // handle view TAT
+//      const _handleViewTAT = () => {
+//         setShowSuccessModal(false);
+//         navigation.dispatch(StackActions.popToTop());
+//         navigation.navigate("category-tat", { investment_type: 'MF' });
+//     };
+
+//     // common function to manage Webview URL change
+//     const _manageStatusModal = (status, message) => {
+//         setStatus(status);
+//         if (type === 'DIGILOCKER') {
+//             setStatus(status);
+//             setMessage(message);
+//             // show digilocker modal
+//             setTimeout(() => {
+//                 _getKYCStatus();
+//                 setDigiLockerStatus(true);
+//             }, 100);
+//         } else if (type === 'ESIGN') {
+//             setStatus(status);
+//             setMessage(message);
+//             // show Esign status modal
+//             setTimeout(() => {
+//                 setShowESignModal(true);
+//             }, 100);
+//         } else if (type === 'MANDATE') {
+//             setMessage(message);
+//             setTimeout(() => {
+//                 setShowMandateStatus(true);
+//             }, 100);
+//         } else if (type === 'PAYMENT') {
+//             setMessage(message);
+//             setTimeout(() => {
+//                 setShowSuccessModal(true);
+//             }, 100);
+//         }
+//     }
+
+//     const _cancelModal = (status) => {
+//         setDigiLockerStatus(false);
+//         setShowESignModal(false);
+//         if (status == false) {
+//             navigation.goBack();
+//         }
+//     }
+
+//     // Function - handle dashboard 
+//     const _handleDashboard = () => {
+//         setShowSuccessModal(false);
+//         if (status == "SUCCESS") {
+//             navigation.dispatch(StackActions.popToTop());
+//             navigation.navigate('portfolio');
+//         } else {
+//             navigation.goBack();
+//         }
+//     };
+
+//     // Function - handle view order 
+//     const _handleViewOrder = () => {
+//         setShowSuccessModal(false);
+//         navigation.dispatch(StackActions.popToTop());
+//         navigation.navigate('order-listing', { investment_type: investmentType });
+//     };
+
+//     // Function - handle back button 
+//     const _handleBack = () => {
+//         setShowMandateStatus(false);
+//         navigation.goBack();
+//     };
+
+//     return (
+//         <SafeAreaView style={[Styles.flexOne]}
+//         edges={CONSTANTS.edges}>
+//             <Statusbar type={1} />
+//             <WebView source={{ uri: webUrl }}
+//                 renderLoading={true}
+//                 ignoreSslError={true}
+//                 javaScriptEnabled={true}
+//                 domStorageEnabled={true}
+//                 incognito={true}
+//                 textZoom={100}
+//                 style={[Styles.flexOne]}
+//                 onNavigationStateChange={async (navState) => {
+//                     console.log("navState?.url", navState?.url)
+//                     try {
+//                          var url = navState?.url;
+//                         let additional_param_status = url?.search('&');
+//                         let url_status = null;
+//                         url = url?.split("?");
+//                         if (additional_param_status != -1) {
+//                             url = url?.length > 1 && url[1]?.split("&");
+//                             url_status = url[0] ?? '';
+//                             url_status = url_status?.split("=")[1];
+//                         }
+//                         else {
+//                             url = url?.length > 1 && url[1]?.split("=");
+//                             url_status = url?.length > 1 && url[1]?.split("=")[0];
+//                         };
+
+//                         if (url_status == 'FAILURE') {
+//                             let url_message = url?.length > 1 && url[1].split("=");
+//                             url_message = url_message.length > 1 ? decodeURI(url_message[1]) : '';
+//                             setTimeout(() => {
+//                                 _manageStatusModal(url_status, url_message);
+//                             }, 100);
+//                         } else if (url_status == 'SUCCESS') {
+//                             setTimeout(() => {
+//                                 _manageStatusModal(url_status, null);
+//                             }, 100);
+//                         } else if (url_status == "CANCELLED") {
+//                             let url_message = url.length > 1 && url[1].split("=");
+//                             url_message = url_message.length > 1 ? decodeURI(url_message[1]) : '';
+//                             // console.log('payment url_status ::=>', url_message);
+//                             setTimeout(() => {
+//                                 _manageStatusModal(url_status, url_message);
+//                             }, 100);
+//                         }
+//                     } catch (e) {
+//                         console.log("e", e)
+//                     }
+                   
+
+//                 }} />
+
+//             {
+//                 showDigiLockerModal == true &&
+//                 <DigiLockerStatusModal status={status === 'SUCCESS'}
+//                     message={message}
+//                     onCancel={_cancelModal} />
+//             }
+//             {
+//                 (showESignModal == true) &&
+//                 <ESignStatusModal status={status === 'SUCCESS'}
+//                     message={message}
+//                     onCancel={_cancelModal} />
+//             }
+
+//             {/* success modal */}
+//             {
+//                 (showSuccessModal) &&
+//                 <OrderStatusModal visible={showSuccessModal}
+//                     status={(status == "SUCCESS") ? 1 : 3}
+//                     description={(status == "FAILURE") && message}
+//                     onPressViewTAT={_handleViewTAT}
+//                     onPress={_handleDashboard}
+//                     onClose={_handleViewOrder} />
+//             }
+
+//             {/* mandate status */}
+//             {
+//                 (showMandateStatus == true) &&
+//                 <MandateStatus visible={showMandateStatus}
+//                     status={(status == "SUCCESS") ? 1 : 2}
+//                     description={message}
+//                     onPress={_handleBack} />
+//             }
+//         </SafeAreaView>
+//     )
+// };
+
+
+
+
+
+
+
+// ---------------------------------- OLD-CODE ---------------------------------- //
+/*
+TYPES
+-----
+
+3: Payment
+
+
+
+*/
 
 import React, {useState, createRef, useRef, useEffect} from 'react';
 import {View, StatusBar, Alert, Text, KeyboardAvoidingView} from 'react-native';
@@ -46,6 +276,7 @@ export default function Webview(props) {
   const [orderStatus, setOrderStatus] = useState(null);
   const [orderStatusModalVisible, setOrderStatusModalVisible] = useState(false);
   const [isGoBack, setIsGoBack] = useState(false);
+  const [showDigiLockerModal, setDigiLockerStatus] = useState(false);
   const [eSignModalVisible, setESignModalVisible] = useState(false);
   const [showPaymentLoader, setShowPaymentLoader] = useState(false);
   const [orderId, setOrderId] = useState('');
@@ -480,12 +711,6 @@ export default function Webview(props) {
                 let url_status = '';
                 let additional_param_status = url.search('&');
 
-                console.log('url', url);
-                console.log(
-                  'url: ==>',
-                  props?.route?.params?.callBackUrl,
-                  url === props?.route?.params?.callBackUrl,
-                );
                 if (url === props?.route?.params?.callBackUrl) {
                   _getMandateStaus();
                   return;

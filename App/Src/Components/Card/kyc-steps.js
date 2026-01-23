@@ -20,18 +20,22 @@ const NON_KYC_STEPS = [
   },
   {
     step: 2,
-    screen: 'addressDetail',
+    screen: 'digiLocker',
   },
   {
     step: 3,
-    screen: 'bankDetail',
+    screen: 'addressDetail',
   },
   {
     step: 4,
-    screen: 'documents',
+    screen: 'bankDetail',
   },
   {
     step: 5,
+    screen: 'nominee-details',
+  },
+  {
+    step: 6,
     screen: 'ipv-video',
   },
 ];
@@ -48,6 +52,10 @@ const KYC_STEPS = [
   {
     step: 3,
     screen: 'bankDetail',
+  },
+  {
+    step: 4,
+    screen: 'nominee-details',
   },
 ];
 
