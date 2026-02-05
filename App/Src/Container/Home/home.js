@@ -470,7 +470,7 @@ const Home = () => {
                                 // (USER_TOKEN != null) &&
                                 <View>
                                     {
-                                        (homeData.investment_data != null) &&
+                                        (homeData.investment_data != null) && (kyc.status == 6) &&  // condition to show investment summary card if kyc is completed and homeData.investment_Data is not null
                                         <View style={[Styles.marginBottom8]}>
                                             <View style={[Styles.row, Styles.spaceBetween]}>
                                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>

@@ -63,21 +63,23 @@ export default function DigiLocker() {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            console.log(api, `response__________:::::`, JSON.stringify(response), params, token);
+            console.log(api, `response || get-aadhaar ::`, JSON.stringify(response), params, token);
             if (response.status_code == 200) {
                 let url = response.data.redirect_url;
 
                 let update_signup_progress = await _getSignupProgress();
-                if (update_signup_progress.status_code == 200) {
-                    if (response.data.status == "SUCCESSFUL") {
-                        navigation.navigate('addressDetail');
-                    } else {
-                        navigation.navigate('webview', {
-                            type: 'DIGILOCKER',
-                            url: url
-                        });
-                    }
-                };
+                console.log("gg_ff ||", update_signup_progress);
+                
+                // if (update_signup_progress.status_code == 200) {
+                //     if (response.data.status == "SUCCESSFUL") {
+                //         navigation.navigate('addressDetail');
+                //     } else {
+                //         navigation.navigate('webview', {
+                //             type: 'DIGILOCKER',
+                //             url: url
+                //         });
+                //     }
+                // };
 
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
