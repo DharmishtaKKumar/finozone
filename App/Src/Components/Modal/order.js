@@ -19,7 +19,7 @@ export default function OrderStatusModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
-    const [image, setImage] = useState('');
+    const [image, setImage] = useState(require('../../../Assets/images/inprogress.png'));
 
     useEffect(() => {
         console.log("props.type", props.type)
@@ -34,7 +34,7 @@ export default function OrderStatusModal(props) {
                 setDescription(`Your ${props.amountType} order payment has been failed`);
                 setImage(require('../../../Assets/images/investment-failed.png'));
                 break;
-            case 3: 
+            case 3:
                 setTitle('Payment is in progress');
                 setDescription(`Your ${props.amountType} payment is being processed. We’ll notify you once it’s completed.`);
                 setImage(require('../../../Assets/images/inprogress.png'));
@@ -77,10 +77,10 @@ export default function OrderStatusModal(props) {
                     <View style={[Styles.alignItemsCenter]}>
 
                         {/* success or failure image */}
-                            <Image source={image}
-                                defaultSource={image}
-                                style={[Styles.width110, Styles.height130]}
-                                resizeMode='contain' />
+                        <Image source={image}
+                            defaultSource={image}
+                            style={[Styles.width110, Styles.height130]}
+                            resizeMode='contain' />
                         <View style={[Styles.marginVertical8]}>
                             <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight24, Styles.textAlignCenter]}>
                                 {title}
@@ -97,43 +97,43 @@ export default function OrderStatusModal(props) {
                         {/* buttons */}
                         {
                             (props.type === 3) ?
-                            <View style={[Styles.row, Styles.spaceBetween]}>
+                                <View style={[Styles.row, Styles.spaceBetween]}>
 
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorPrimary, Styles.height56, Styles.justifyCenter]}
-                                    onPress={() => _handleCancelButton()}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorPrimary, Styles.height56, Styles.justifyCenter]}
+                                        onPress={() => _handleCancelButton()}>
                                         <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.textAlignCenter, Styles.colorWhite]}>
-                                           Okay
+                                            Okay
                                         </Text>
-                                </TouchableOpacity>
-                            
-                            </View>
+                                    </TouchableOpacity>
 
-                        : 
-                        <View style={[Styles.row, Styles.spaceBetween]}>
+                                </View>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorPrimary, Styles.marginRight24, Styles.height56, Styles.justifyCenter]}
-                                onPress={() => _handleCancelButton()}>
-                                <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.textAlignCenter, Styles.colorPrimary]}>
-                                    {props.type == 1 ? 'Go Home' : 'Go Back'}
-                                </Text>
-                            </TouchableOpacity>
+                                :
+                                <View style={[Styles.row, Styles.spaceBetween]}>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorPrimary, Styles.height56, Styles.justifyCenter]}
-                                onPress={() => _handlePrimaryButton()}>
-                                {
-                                    props.apiLoading == true ? (
-                                        <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-                                    ) : (
-                                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.textAlignCenter, Styles.colorWhite]}>
-                                            {props.type == 1 ? 'View orders ' : 'Retry'}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorPrimary, Styles.marginRight24, Styles.height56, Styles.justifyCenter]}
+                                        onPress={() => _handleCancelButton()}>
+                                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.textAlignCenter, Styles.colorPrimary]}>
+                                            {props.type == 1 ? 'Go Home' : 'Go Back'}
                                         </Text>
-                                    )
-                                }
-                            </TouchableOpacity>
-                        </View>
+                                    </TouchableOpacity>
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.flexTwo, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorPrimary, Styles.height56, Styles.justifyCenter]}
+                                        onPress={() => _handlePrimaryButton()}>
+                                        {
+                                            props.apiLoading == true ? (
+                                                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                                            ) : (
+                                                <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.textAlignCenter, Styles.colorWhite]}>
+                                                    {props.type == 1 ? 'View orders ' : 'Retry'}
+                                                </Text>
+                                            )
+                                        }
+                                    </TouchableOpacity>
+                                </View>
                         }
 
                     </View>
