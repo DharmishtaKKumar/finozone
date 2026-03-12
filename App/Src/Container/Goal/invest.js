@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, TouchableOpacity, ActivityIndicator, Keyboard, BackHandler } from 'react-native';
+import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, TouchableOpacity, ActivityIndicator, Keyboard, BackHandler, NativeModules, Image } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -22,7 +22,15 @@ import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
 import { _sendAuthenticationOtp } from "../../../Helper";
-import { log } from "react-native-reanimated";
+
+// Hardcoded UPI Intent URL - update with your payment provider's UPI URI
+const UPI_INTENT_URL = 'upi://pay?pa=merchant@upi&pn=Merchant%20Name&am=100&cu=INR';
+
+const UPI_IMAGES = [
+    { ios: 'phonepe', image: require('../../../Assets/images/phonepe.png'), android: 'com.phonepe.app' },
+    { ios: 'gpay', image: require('../../../Assets/images/googlepay.png'), android: 'com.google.android.apps.nbu.paisa.user' },
+    { ios: 'paytmmp', image: require('../../../Assets/images/paytm.png'), android: 'net.one97.paytm' },
+];
 
 const RADIO_DATA = [
     // {
@@ -41,6 +49,9 @@ export default function Invest(props) {
 
     // useRef variables
     const otpRef = useRef();
+
+    // Native Modules - UPI Intent
+    const { UpiIntent } = NativeModules;
 
     // navigation declaration
     const navigation = useNavigation();
@@ -70,6 +81,8 @@ export default function Invest(props) {
     const [modalLoader, setModalLoader] = useState(false);
     const [upi, setUpi] = useState('');
     const [upiError, setUpiError] = useState('');
+    const [upiData, setUpiData] = useState([]);
+    const [upiType, setUpiType] = useState({ type: '', pkg: '' });
 
     useEffect(() => {
         setInvestFrom(props.route.params.from);
@@ -179,6 +192,13 @@ export default function Invest(props) {
         setUpiError('');
     }, [upi])
 
+    // Fetch installed UPI apps on mount
+    useEffect(() => {
+        if (UpiIntent && typeof UpiIntent.getInstalledUpiApps === 'function') {
+            _getUpiApps();
+        }
+    }, []);
+
     // resend timer
     useEffect(() => {
         if (timer > 0) {
@@ -245,6 +265,69 @@ export default function Invest(props) {
     // handling payment methods
     const _handlePaymentChange = (id) => {
         setPaymentId(id);
+    }
+
+    // Fetch installed UPI apps from native module
+    const _getUpiApps = async () => {
+        try {
+            const installedApps = await UpiIntent.getInstalledUpiApps();
+            if (Platform.OS === 'android') {
+                const appsArray = JSON.parse(installedApps);
+                const upiAppLabels = {
+                    "net.one97.paytm": "Paytm",
+                    "com.google.android.apps.nbu.paisa.user": "Google Pay",
+                    "com.phonepe.app": "PhonePe",
+                    "in.amazon.mShop.android.shopping": "Amazon Pay",
+                    "in.org.npci.upiapp": "BHIM",
+                };
+                const mappedApps = appsArray.map((pkg) => ({
+                    name: upiAppLabels[pkg] || "Unknown UPI App",
+                    package: pkg,
+                }));
+                setUpiData(mappedApps);
+            } else {
+                const upiAppLabels = {
+                    "paytmmp": "Paytm",
+                    "gpay": "Google Pay",
+                    "phonepe": "PhonePe",
+                    "amazonpay": "Amazon Pay",
+                    "bhim": "BHIM",
+                };
+                const mappedApps = installedApps.map((pkg) => ({
+                    name: upiAppLabels[pkg] || pkg,
+                    package: pkg,
+                }));
+                setUpiData(mappedApps);
+            }
+        } catch (e) {
+            console.warn("Error fetching UPI apps:", e);
+        }
+    };
+
+    // Handle UPI app selection
+    const _handleUpiSelect = (pkg, type, name) => {
+        setUpiType({ type, pkg });
+        setUpiError('');
+        Keyboard.dismiss();
+    };
+
+    // Open UPI app with hardcoded intent URL
+    const _handleOpenUpi = async () => {
+        if (!UpiIntent) {
+            Toast.show({ type: 'failure', text1: 'UPI Intent not available' });
+            return;
+        }
+        try {
+            const uri = UPI_INTENT_URL;
+            if (upiType.pkg && upiType.pkg !== 'other') {
+                await UpiIntent.launchApp(uri, upiType.pkg);
+            } else {
+                await UpiIntent.launchUpi(uri);
+            }
+            Toast.show({ type: 'success', text1: 'Opening UPI app' });
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error.message || 'Failed to open UPI app' });
+        }
     }
 
     const _handleCloseOtpModal = (status) => {
@@ -754,18 +837,82 @@ export default function Invest(props) {
                                                 selectedId={paymentId}
                                                 error={paymentIdError}
                                                 onChange={_handlePaymentChange} />
-                                            {
-                                                (paymentId == 1) && false &&
-                                                    <CustomTextInput label='UPI ID'
-                                                        value={upi}
-                                                        error={upiError}
-                                                        isMandatory={true}
-                                                        keyboardType={'default'}
-                                                        returnKeyType={'done'}
-                                                        placeHolder='Enter UPI ID'
-                                                        onChangeText={val => setUpi(val)} />
-                                            }
                                         </View>
+
+                                        {/* UPI Intent - Available UPI apps and Open UPI button */}
+                                        {UpiIntent && false && (
+                                        <View style={[Styles.marginTop16]}>
+                                            <Text style={[Styles.manropeSemiBold, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20, Styles.marginBottom8]}>
+                                                Pay with UPI
+                                            </Text>
+                                            {upiData.length > 0 && (
+                                                <View style={[Styles.row, Styles.flexWrap, Styles.marginBottom12]}>
+                                                    {upiData.map((item) => {
+                                                        const imgIndex = UPI_IMAGES.findIndex((img) =>
+                                                            Platform.OS === 'ios' ? img.ios === item.package : img.android === item.package
+                                                        );
+                                                        const img = UPI_IMAGES[imgIndex]?.image;
+                                                        return (
+                                                            imgIndex !== -1 && (
+                                                                <TouchableOpacity
+                                                                    key={item.package}
+                                                                    activeOpacity={CONSTANTS.activeOpacity}
+                                                                    onPress={() => _handleUpiSelect(item.package, 'uri', item.name)}
+                                                                    style={[
+                                                                        Styles.row,
+                                                                        Styles.padding12,
+                                                                        Styles.borderRadius8,
+                                                                        Styles.borderWidth1,
+                                                                        Styles.marginRight8,
+                                                                        Styles.marginBottom8,
+                                                                        upiType.pkg === item.package ? { borderColor: COLORS.PRIMARY_COLOR } : Styles.borderColorLiteDarkGreyish
+                                                                    ]}>
+                                                                    {img && <Image source={img} style={[Styles.heightWidth40]} resizeMode="contain" />}
+                                                                    <Text style={[Styles.manropeSemiBold, Styles.fontSize12, Styles.marginLeft8, upiType.pkg === item.package ? { color: COLORS.PRIMARY_COLOR } : Styles.colorBlackTheme]}>
+                                                                        {item.name}
+                                                                    </Text>
+                                                                    <View style={[{ position: 'absolute', top: 8, right: 8 }]}>
+                                                                        <Icon name={upiType.pkg === item.package ? 'radio-on' : 'radio-off'}
+                                                                            color={upiType.pkg === item.package ? COLORS.PRIMARY_COLOR : COLORS.GUN_SMOKE_GREY}
+                                                                            size={CONSTANTS.Width16} />
+                                                                    </View>
+                                                                </TouchableOpacity>
+                                                            )
+                                                        );
+                                                    })}
+                                                    <TouchableOpacity
+                                                        activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => _handleUpiSelect('other', 'uri')}
+                                                        style={[
+                                                            Styles.row,
+                                                            Styles.padding12,
+                                                            Styles.borderRadius8,
+                                                            Styles.borderWidth1,
+                                                            Styles.marginBottom8,
+                                                            upiType.pkg === 'other' ? { borderColor: COLORS.PRIMARY_COLOR } : Styles.borderColorLiteDarkGreyish
+                                                        ]}>
+                                                        <Text style={[Styles.manropeSemiBold, Styles.fontSize12, upiType.pkg === 'other' ? { color: COLORS.PRIMARY_COLOR } : Styles.colorBlackTheme]}>
+                                                            Other UPI App
+                                                        </Text>
+                                                        <View style={[Styles.marginLeft8]}>
+                                                            <Icon name={upiType.pkg === 'other' ? 'radio-on' : 'radio-off'}
+                                                                color={upiType.pkg === 'other' ? COLORS.PRIMARY_COLOR : COLORS.GUN_SMOKE_GREY}
+                                                                size={CONSTANTS.Width16} />
+                                                        </View>
+                                                    </TouchableOpacity>
+                                                </View>
+                                            )}
+                                            <TouchableOpacity
+                                                activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={_handleOpenUpi}
+                                                style={[Styles.rowCenter, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.backgroundColorGreyWhite]}>
+                                                <Icon name={'bank'} size={CONSTANTS.Width20} color={COLORS.PRIMARY_COLOR} style={[Styles.marginRight8]} />
+                                                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, { color: COLORS.PRIMARY_COLOR }]}>
+                                                    Open UPI
+                                                </Text>
+                                            </TouchableOpacity>
+                                        </View>
+                                        )}
 
                                     </Fragment>
                                 }
