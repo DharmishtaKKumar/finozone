@@ -97,6 +97,40 @@ export default function Webview(props) {
         }
     }, [orderId, endTime]);
 
+    // API - api to invest in case of failure
+    const _retryInvestment = async () => {
+        let api =
+        props.route.params.from == 'goal'
+            ? 'goal/invest'
+            : props.route.params.from == 'basket'
+            ? 'baskets/invest'
+            : 'mf/invest';
+        let is_get = false;
+        let params = props.route.params.paramsData;
+
+        try {
+        setApiLoading(true);
+        let response = await Service(is_get, api, params);
+        console.log(api + ' response |', params, JSON.stringify(response));
+        if (response.status_code == 200) {
+            statusUpdatedRef.current = false; // on retry turn on the listening to the url changes
+
+            let payment_url = response.data.payment_url;
+            if (payment_url != null && payment_url.length != 0) {
+            setWebUrl(payment_url);
+            }
+            setApiLoading(false);
+        } else {
+            Toast.show({type: 'failure', text1: response.message});
+            setApiLoading(false);
+        }
+        setOrderStatusModalVisible(false);
+        } catch (error) {
+        setApiLoading(false);
+        console.log(api + ' error |', error);
+        }
+    };
+
     // API Function - get payment status
     async function _getPaymentStatus(order_id, reason = null) {
         if (isSuccessRef.current) return;
@@ -111,7 +145,7 @@ export default function Webview(props) {
 
         try {
             const response = await Service(get, api, params, token);
-            console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+            console.log(api, 'payment ==>', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
                 if (response.data?.payment_status === 'SUCCESS') {
@@ -122,7 +156,15 @@ export default function Webview(props) {
                         setStatus('SUCCESS');
                         setShowSuccessModal(true);
                     }, 1000);
-                } else if (response.data?.payment_status === 'INITIATED' || response.data?.payment_status === 'FAILED') {
+                } else if ( response.data?.payment_status === 'FAILED') {
+                    isSuccessRef.current = true;
+                    if (intervalRef.current) clearInterval(intervalRef.current);
+
+                    setTimeout(() => {
+                        setStatus('FAILURE');
+                        setShowSuccessModal(true);
+                    }, 1000);
+                } else if (response.data?.payment_status === 'INITIATED') {
                     if (intervalRef.current) clearInterval(intervalRef.current);
                     navigation.goBack();
                 }
@@ -179,6 +221,7 @@ export default function Webview(props) {
             }
         }
     }
+console.log('status !!!', status);
 
     const _cancelModal = (status) => {
         setDigiLockerStatus(false);
@@ -190,20 +233,35 @@ export default function Webview(props) {
 
     // Function - handle dashboard 
     const _handleDashboard = () => {
-        setShowSuccessModal(false);
         if (status == "SUCCESS") {
-            navigation.dispatch(StackActions.popToTop());
-            navigation.navigate('portfolio');
+            navigation.popToTop();
+            navigation.navigate('home-screen');
         } else {
-            navigation.goBack();
+                navigation.goBack();
         }
+        setShowSuccessModal(false);
     };
 
     // Function - handle view order 
     const _handleViewOrder = () => {
-        setShowSuccessModal(false);
-        navigation.dispatch(StackActions.popToTop());
-        navigation.navigate('order-listing', { investment_type: investmentType });
+        if (status == "SUCCESS") {
+            setShowSuccessModal(false);
+            navigation.popToTop();
+            navigation.navigate('orders', {
+                fund_tab:
+                props.route.params.from == 'goal' ||
+                props.route.params.from == 'basket'
+                    ? false
+                    : true,
+            });
+        } else {
+            // => if payment fails and retries, calling invest api again
+            if (props.route.params.type == 6) {
+                navigation.goBack(); // for UPI goback
+            } else {
+                _retryInvestment(); //    replacing the url
+            }
+        }
     };
 
     // Function - handle back button 
@@ -296,10 +354,8 @@ export default function Webview(props) {
             {
                 (showSuccessModal) &&
                 <OrderStatusModal visible={showSuccessModal}
-                    status={(status == "SUCCESS") ? 1 : 3}
-                    description={(status == "FAILURE") ? message : ((type === 'PAYMENT' || type === 3) ? 'Payment is successfully done' : 'Process completed successfully')}
-                    type={1}
-                    onPressViewTAT={_handleViewTAT}
+                    type={(status == "SUCCESS") ? 1 : 2}
+                    amountType={props.route.params.amountType}
                     onCancel={_handleDashboard}
                     onSubmit={_handleViewOrder}
                     />
