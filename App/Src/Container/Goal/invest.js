@@ -654,7 +654,7 @@ export default function Invest(props) {
                         navigation.navigate('webview', {
                             url: response.data.mandate_url,
                             title: 'Create Mandate',
-                            type: 1,
+                            type: 'MANDATE',
                             from: investFrom,
                             paramsData: investData,
                             mandateId: response.data?.mandate_id,

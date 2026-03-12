@@ -19,6 +19,8 @@ import { Statusbar } from "../../Components/Banner";
 // import { _getKYCStatus } from "../../../Helper";
 import { _getSignupProgress } from '../../../Helper';
 import { OrderStatusModal } from "../../Components/Modal";
+import Toast from "react-native-toast-message";
+import { toastConfig } from "../../../Navigator/router";
 // import { OrderStatusModal, MandateStatus } from "../../Components/Modal";
 
 export default function Webview(props) {
@@ -202,10 +204,14 @@ export default function Webview(props) {
                 setShowESignModal(true);
             }, 100);
         } else if (type === 'MANDATE') {
-            setMessage(message);
-            setTimeout(() => {
-                setShowMandateStatus(true);
-            }, 100);
+            if (status === 'SUCCESS') {
+                Toast.show({type: 'success', text1: 'Mandate created successfully'});
+            } else {
+                Toast.show({type: 'failure', text1: message || 'Mandate creation failed'});
+            }
+            setTimeout(()=> {
+                navigation.goBack();
+            }, 2000);
         } else if (type === 'PAYMENT' || type === 3) {
             setMessage(message);
             setTimeout(() => {
@@ -221,7 +227,7 @@ export default function Webview(props) {
             }
         }
     }
-console.log('status !!!', status);
+
 
     const _cancelModal = (status) => {
         setDigiLockerStatus(false);
@@ -361,14 +367,8 @@ console.log('status !!!', status);
                     />
             }
 
-            {/* mandate status */}
-            {
-                // (showMandateStatus == true) &&
-                // <MandateStatus visible={showMandateStatus}
-                //     status={(status == "SUCCESS") ? 1 : 2}
-                //     description={message}
-                //     onPress={_handleBack} />
-            }
+            
+            <Toast config={toastConfig} position="bottom" />
         </SafeAreaView>
     )
 };
