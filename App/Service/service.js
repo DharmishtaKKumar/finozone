@@ -36,7 +36,7 @@ var service = async function (
     
     API_URL = BASE_URL + api;
     // var API_URL = BASE_URL + api;
-    console.log('API_URL ===>:', API_URL);
+    console.log('API_URL ===>:', API_URL, auth_token);
 
     if (is_get) {
       // get request

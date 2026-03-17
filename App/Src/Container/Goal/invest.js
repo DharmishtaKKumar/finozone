@@ -23,21 +23,33 @@ import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
 import { _sendAuthenticationOtp } from "../../../Helper";
 
-// Hardcoded UPI Intent URL - update with your payment provider's UPI URI
-const UPI_INTENT_URL = 'upi://pay?pa=merchant@upi&pn=Merchant%20Name&am=100&cu=INR';
-
-const UPI_IMAGES = [
-    { ios: 'phonepe', image: require('../../../Assets/images/phonepe.png'), android: 'com.phonepe.app' },
-    { ios: 'gpay', image: require('../../../Assets/images/googlepay.png'), android: 'com.google.android.apps.nbu.paisa.user' },
-    { ios: 'paytmmp', image: require('../../../Assets/images/paytm.png'), android: 'net.one97.paytm' },
+const UPI_APPS = [
+    {
+        name: 'Google Pay',
+        icon: require('../../../Assets/images/googlepay.png'),
+        ios: 'gpay',
+        android: 'com.google.android.apps.nbu.paisa.user',
+    },
+    {
+        name: 'PhonePe',
+        icon: require('../../../Assets/images/phonepe.png'),
+        ios: 'phonepe',
+        android: 'com.phonepe.app',
+    },
+    {
+        name: 'Paytm',
+        icon: require('../../../Assets/images/paytm.png'),
+        ios: 'paytmmp',
+        android: 'net.one97.paytm',
+    },
 ];
 
 const RADIO_DATA = [
-    // {
-    //     id: 1,
-    //     value: 'UPI',
-    //     display_name: 'UPI'
-    // },
+    {
+        id: 1,
+        value: 'UPI',
+        display_name: 'UPI'
+    },
     {
         id: 2,
         value: 'NETBANKING',
@@ -81,8 +93,9 @@ export default function Invest(props) {
     const [modalLoader, setModalLoader] = useState(false);
     const [upi, setUpi] = useState('');
     const [upiError, setUpiError] = useState('');
-    const [upiData, setUpiData] = useState([]);
     const [upiType, setUpiType] = useState({ type: '', pkg: '' });
+    const [showUpiLoader, setShowUpiLoader] = useState(false);
+    const [orderId, setOrderId] = useState('');
 
     useEffect(() => {
         setInvestFrom(props.route.params.from);
@@ -192,13 +205,6 @@ export default function Invest(props) {
         setUpiError('');
     }, [upi])
 
-    // Fetch installed UPI apps on mount
-    useEffect(() => {
-        if (UpiIntent && typeof UpiIntent.getInstalledUpiApps === 'function') {
-            _getUpiApps();
-        }
-    }, []);
-
     // resend timer
     useEffect(() => {
         if (timer > 0) {
@@ -267,43 +273,6 @@ export default function Invest(props) {
         setPaymentId(id);
     }
 
-    // Fetch installed UPI apps from native module
-    const _getUpiApps = async () => {
-        try {
-            const installedApps = await UpiIntent.getInstalledUpiApps();
-            if (Platform.OS === 'android') {
-                const appsArray = JSON.parse(installedApps);
-                const upiAppLabels = {
-                    "net.one97.paytm": "Paytm",
-                    "com.google.android.apps.nbu.paisa.user": "Google Pay",
-                    "com.phonepe.app": "PhonePe",
-                    "in.amazon.mShop.android.shopping": "Amazon Pay",
-                    "in.org.npci.upiapp": "BHIM",
-                };
-                const mappedApps = appsArray.map((pkg) => ({
-                    name: upiAppLabels[pkg] || "Unknown UPI App",
-                    package: pkg,
-                }));
-                setUpiData(mappedApps);
-            } else {
-                const upiAppLabels = {
-                    "paytmmp": "Paytm",
-                    "gpay": "Google Pay",
-                    "phonepe": "PhonePe",
-                    "amazonpay": "Amazon Pay",
-                    "bhim": "BHIM",
-                };
-                const mappedApps = installedApps.map((pkg) => ({
-                    name: upiAppLabels[pkg] || pkg,
-                    package: pkg,
-                }));
-                setUpiData(mappedApps);
-            }
-        } catch (e) {
-            console.warn("Error fetching UPI apps:", e);
-        }
-    };
-
     // Handle UPI app selection
     const _handleUpiSelect = (pkg, type, name) => {
         setUpiType({ type, pkg });
@@ -311,23 +280,26 @@ export default function Invest(props) {
         Keyboard.dismiss();
     };
 
-    // Open UPI app with hardcoded intent URL
-    const _handleOpenUpi = async () => {
-        if (!UpiIntent) {
-            Toast.show({ type: 'failure', text1: 'UPI Intent not available' });
-            return;
-        }
+    // Launch UPI app with payment URL
+    const _launchUpiApp = async (uri) => {
         try {
-            const uri = UPI_INTENT_URL;
-            if (upiType.pkg && upiType.pkg !== 'other') {
-                await UpiIntent.launchApp(uri, upiType.pkg);
-            } else {
-                await UpiIntent.launchUpi(uri);
-            }
-            Toast.show({ type: 'success', text1: 'Opening UPI app' });
-        } catch (error) {
-            Toast.show({ type: 'failure', text1: error.message || 'Failed to open UPI app' });
+            const response = await UpiIntent.launchApp(uri, upiType.pkg);
+            console.log('UPI launchApp response:', response);
+        } catch (e) {
+            console.warn('Error launching UPI:', e);
         }
+    }
+
+    // UPI payment success callback
+    const _handleUpiSuccess = () => {
+        setShowUpiLoader(false);
+        setModalVisible(true);
+    }
+
+    // UPI payment failed callback
+    const _handleUpiFailed = (reason) => {
+        setShowUpiLoader(false);
+        Toast.show({ type: 'failure', text1: reason || 'Payment failed' });
     }
 
     const _handleCloseOtpModal = (status) => {
@@ -484,8 +456,6 @@ export default function Invest(props) {
             payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
             sip: null,
             otp: otp,
-            upi_id: null
-            // upi_id: paymentId == 1 ? upi : null
         }
         :{
             type: props.route.params.data.type,
@@ -494,8 +464,14 @@ export default function Invest(props) {
             payment_type: paymentId == 1 ? 'UPI' : 'NETBANKING',
             sip: null,
             otp: otp,
-            upi_id: null
-            // upi_id: paymentId == 1 ? upi : null
+        }
+
+        if (paymentId == 1) {
+            params.upi_method = (upiType.pkg !== '') ? 'uri' : 'collect';
+            params.upi_id = (upiType.pkg !== '') ? null : upi;
+        } else {
+            params.upi_method = null;
+            params.upi_id = null;
         }
 
         if (investData.lumpsum != 0) {
@@ -571,49 +547,29 @@ export default function Invest(props) {
 
 
                 setModalLoader(false);
-                // setModalVisible(true);
+                setOtpModalVisible(false);
                 let payment_url = response?.data?.payment_url;
-                navigation.navigate('webview', {
-                    url: payment_url,
-                    title: 'Payment',
-                    type: 3,
-                    from: investFrom,
-                    paramsData: params,
-                    amountType: amountType,
-                    orderId: response?.data?.order_id ?? '',
-                });
+                let order_id = response?.data?.order_id ?? '';
 
-
-
-                //==============
-
-
-
-                // if (paymentId == 1) {
-                //     setOtpModalVisible(false);
-                //     console.log("payment_url:::", payment_url);
-                    
-                //     console.log("response.data --->", response.data)
-                //     navigation.navigate('webview', {
-                //         url: payment_url,
-                //         title: 'Payment',
-                //         type: 6,
-                //         from: investFrom,
-                //         paramsData: params,
-                //         amountType: amountType,
-                //         orderId: response?.data?.order_id ?? '',
-                //     });
-                // } else if (payment_url != null && payment_url?.length != 0) {
-                //     setOtpModalVisible(false);
-                //     navigation.navigate('webview', {
-                //         url: payment_url,
-                //         title: 'Payment',
-                //         type: 3,
-                //         from: investFrom,
-                //         paramsData: params,
-                //         amountType: amountType
-                //     });
-                // }
+                if (paymentId == 1) {
+                    // UPI payment - show loader modal and launch UPI app
+                    setOrderId(order_id);
+                    setShowUpiLoader(true);
+                    if (upiType.pkg !== '' && payment_url && payment_url?.includes("upi://")) {
+                        _launchUpiApp(payment_url);
+                    }
+                } else {
+                    // Net banking - navigate to webview
+                    navigation.navigate('webview', {
+                        url: payment_url,
+                        title: 'Payment',
+                        type: 3,
+                        from: investFrom,
+                        paramsData: params,
+                        amountType: amountType,
+                        orderId: order_id,
+                    });
+                }
                 setApiLoading(false);
                 setModalLoader(false);
             } else {
@@ -637,7 +593,9 @@ export default function Invest(props) {
         let is_get = false;
         let params = {
             create: is_create,
-            amount: is_create == true ? invest_amt : null
+            amount: is_create == true ? invest_amt : null,
+            mandate_type: paymentId == 1 ? 'UPI' : 'E_MANDATE',
+            upi_method: paymentId == 1 ? 'uri' : null
         }
 
         if (is_create == true) {
@@ -650,16 +608,26 @@ export default function Invest(props) {
             if (response.status_code == 200) {
                 setMandateStatus(response.data.status);
                 if (is_create) {
-                    if (response.data.mandate_url != null) {
-                        navigation.navigate('webview', {
-                            url: response.data.mandate_url,
-                            title: 'Create Mandate',
-                            type: 'MANDATE',
-                            from: investFrom,
-                            paramsData: investData,
-                            mandateId: response.data?.mandate_id,
-                            callBackUrl: response.data?.status_url
-                        });
+                    if (response.data?.mandate_url != null) {
+                        if (paymentId == 1 && response.data?.mandate_url?.includes("upi://")) {
+                            // UPI intent - launch UPI app
+                            setOrderId(response.data?.mandate_id ?? '');
+                            setShowUpiLoader(true);
+                            if (upiType.pkg !== '') {
+                                _launchUpiApp(response.data.mandate_url);
+                            }
+                        } else {
+                            // Netbanking or non-UPI - open webview
+                            navigation.navigate('webview', {
+                                url: response.data.mandate_url,
+                                title: 'Create Mandate',
+                                type: 'MANDATE',
+                                from: investFrom,
+                                paramsData: investData,
+                                mandateId: response.data?.mandate_id,
+                                callBackUrl: response.data?.status_url
+                            });
+                        }
                     } else {
                         Toast.show({ type: 'failure', text1: 'unable to create mandate, please try again later' });
                     }
@@ -839,79 +807,47 @@ export default function Invest(props) {
                                                 onChange={_handlePaymentChange} />
                                         </View>
 
-                                        {/* UPI Intent - Available UPI apps and Open UPI button */}
-                                        {UpiIntent && false && (
-                                        <View style={[Styles.marginTop16]}>
-                                            <Text style={[Styles.manropeSemiBold, Styles.colorSecondaryGrey, Styles.fontSize14, Styles.lineHeight20, Styles.marginBottom8]}>
-                                                Pay with UPI
-                                            </Text>
-                                            {upiData.length > 0 && (
-                                                <View style={[Styles.row, Styles.flexWrap, Styles.marginBottom12]}>
-                                                    {upiData.map((item) => {
-                                                        const imgIndex = UPI_IMAGES.findIndex((img) =>
-                                                            Platform.OS === 'ios' ? img.ios === item.package : img.android === item.package
-                                                        );
-                                                        const img = UPI_IMAGES[imgIndex]?.image;
+                                        {/* UPI Apps - shown when UPI payment method is selected */}
+                                        {paymentId == 1 && (
+                                            <View style={[Styles.marginTop16, Styles.padding16, Styles.borderRadius8, {backgroundColor: '#F6F6F6'}]}>
+                                                <View style={[Styles.rowCenter, Styles.marginBottom12]}>
+                                                    <Image source={require('../../../Assets/images/upi.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[{ width: 26, height: 26, marginRight: 8 }]} />
+                                                    <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight20, {color: '#495654'}]}>
+                                                        Pay using UPI app
+                                                    </Text>
+                                                </View>
+                                                <View>
+                                                    {UPI_APPS.map((item, index) => {
+                                                        const pkg = Platform.OS === 'ios' ? item.ios : item.android;
+                                                        const is_selected = upiType.pkg === pkg;
                                                         return (
-                                                            imgIndex !== -1 && (
+                                                            <Fragment key={index}>
                                                                 <TouchableOpacity
-                                                                    key={item.package}
                                                                     activeOpacity={CONSTANTS.activeOpacity}
-                                                                    onPress={() => _handleUpiSelect(item.package, 'uri', item.name)}
-                                                                    style={[
-                                                                        Styles.row,
-                                                                        Styles.padding12,
-                                                                        Styles.borderRadius8,
-                                                                        Styles.borderWidth1,
-                                                                        Styles.marginRight8,
-                                                                        Styles.marginBottom8,
-                                                                        upiType.pkg === item.package ? { borderColor: COLORS.PRIMARY_COLOR } : Styles.borderColorLiteDarkGreyish
-                                                                    ]}>
-                                                                    {img && <Image source={img} style={[Styles.heightWidth40]} resizeMode="contain" />}
-                                                                    <Text style={[Styles.manropeSemiBold, Styles.fontSize12, Styles.marginLeft8, upiType.pkg === item.package ? { color: COLORS.PRIMARY_COLOR } : Styles.colorBlackTheme]}>
+                                                                    disabled={is_selected}
+                                                                    style={[Styles.row, Styles.alignItemsCenter, { paddingVertical: 12 }]}
+                                                                    onPress={() => _handleUpiSelect(pkg, 'uri', item.name)}>
+                                                                    <Image source={item.icon}
+                                                                        resizeMode={'contain'}
+                                                                        style={[Styles.heightWidth24]} />
+
+                                                                    <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.flexOne, Styles.marginLeft8, { color: '#181614' }]}>
                                                                         {item.name}
                                                                     </Text>
-                                                                    <View style={[{ position: 'absolute', top: 8, right: 8 }]}>
-                                                                        <Icon name={upiType.pkg === item.package ? 'radio-on' : 'radio-off'}
-                                                                            color={upiType.pkg === item.package ? COLORS.PRIMARY_COLOR : COLORS.GUN_SMOKE_GREY}
-                                                                            size={CONSTANTS.Width16} />
-                                                                    </View>
+                                                                    <Icon name={is_selected ? 'radio-checked' : 'radio-unchecked'}
+                                                                        color={is_selected ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
+                                                                        size={CONSTANTS.Width18} />
                                                                 </TouchableOpacity>
-                                                            )
-                                                        );
+                                                                {index < UPI_APPS.length - 1 && (
+                                                                    <View style={[{ height: 1, backgroundColor: '#E5E5E5' }]} />
+                                                                )}
+                                                            </Fragment>
+                                                        )
                                                     })}
-                                                    <TouchableOpacity
-                                                        activeOpacity={CONSTANTS.activeOpacity}
-                                                        onPress={() => _handleUpiSelect('other', 'uri')}
-                                                        style={[
-                                                            Styles.row,
-                                                            Styles.padding12,
-                                                            Styles.borderRadius8,
-                                                            Styles.borderWidth1,
-                                                            Styles.marginBottom8,
-                                                            upiType.pkg === 'other' ? { borderColor: COLORS.PRIMARY_COLOR } : Styles.borderColorLiteDarkGreyish
-                                                        ]}>
-                                                        <Text style={[Styles.manropeSemiBold, Styles.fontSize12, upiType.pkg === 'other' ? { color: COLORS.PRIMARY_COLOR } : Styles.colorBlackTheme]}>
-                                                            Other UPI App
-                                                        </Text>
-                                                        <View style={[Styles.marginLeft8]}>
-                                                            <Icon name={upiType.pkg === 'other' ? 'radio-on' : 'radio-off'}
-                                                                color={upiType.pkg === 'other' ? COLORS.PRIMARY_COLOR : COLORS.GUN_SMOKE_GREY}
-                                                                size={CONSTANTS.Width16} />
-                                                        </View>
-                                                    </TouchableOpacity>
                                                 </View>
-                                            )}
-                                            <TouchableOpacity
-                                                activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={_handleOpenUpi}
-                                                style={[Styles.rowCenter, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.backgroundColorGreyWhite]}>
-                                                <Icon name={'bank'} size={CONSTANTS.Width20} color={COLORS.PRIMARY_COLOR} style={[Styles.marginRight8]} />
-                                                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, { color: COLORS.PRIMARY_COLOR }]}>
-                                                    Open UPI
-                                                </Text>
-                                            </TouchableOpacity>
-                                        </View>
+                                            </View>
                                         )}
 
                                     </Fragment>
@@ -938,6 +874,7 @@ export default function Invest(props) {
                                     // <PrimaryButton label={'Invest'}
                                     type={2}
                                     loading={apiLoading}
+                                    disabled={paymentId == 1 && upiType.pkg === ''}
                                     onPress={_handlePrimaryButton} />
                             </View>
                         </View>
@@ -975,6 +912,16 @@ export default function Invest(props) {
                     onClose={() => _handleCloseOtpModal(false)}
                     onResendOtp={() => _handleResendOTP()}
                     onSubmit={_investApi}
+                />
+            }
+
+            {
+                showUpiLoader == true &&
+                <UpiPaymentLoaderModal visible={showUpiLoader}
+                    orderId={orderId}
+                    onClose={() => setShowUpiLoader(false)}
+                    onSuccess={_handleUpiSuccess}
+                    onFailed={_handleUpiFailed}
                 />
             }
 
