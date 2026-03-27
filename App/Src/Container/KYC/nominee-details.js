@@ -625,8 +625,8 @@ export default function NomineeDetailKyc() {
         await _getSignupProgress();
         if (isKycCompleted) {
             setKycModalVisible(true);
-        // } else {
-        // navigation.navigate('documents');
+        } else {
+            navigation.navigate('digiLocker');
         }
       } else {
         Toast.show({type: 'failure', text1: response.message});
@@ -670,7 +670,7 @@ export default function NomineeDetailKyc() {
           ]}
           overScrollMode={'never'}>
           {/* progress indicator */}
-          <KYCStepsCard step={isKycCompleted ? 4 : 5} isKycCompleted={isKycCompleted} />
+          <KYCStepsCard step={4} isKycCompleted={isKycCompleted} />
 
           <Text
             style={[

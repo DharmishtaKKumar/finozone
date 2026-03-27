@@ -116,6 +116,10 @@ export default function AddressDetail() {
   const [nationalityIdError, setNationalityIdError] = useState('');
   const [taxId, setTaxId] = useState(YES_NO_DATA[1].id);
   const [taxIdError, setTaxIdError] = useState('');
+  const [maritalStatusList, setMaritalStatusList] = useState(
+    Store.getState().Reducer.GENERAL_DATA.marital_statuses,
+  );
+  const [maritalStatus, setMaritalStatus] = useState(null);
   const [taxProof, setTaxProof] = useState(
     Store.getState().Reducer.GENERAL_DATA.individual_identity_proof,
   );
@@ -380,6 +384,7 @@ export default function AddressDetail() {
     setTaxProof(
       Store.getState().Reducer.GENERAL_DATA.individual_identity_proof,
     );
+    setMaritalStatusList(Store.getState().Reducer.GENERAL_DATA.marital_statuses);
     setOccupationData(Store.getState().Reducer.GENERAL_DATA.occupation);
     setAnnualIncome(Store.getState().Reducer.GENERAL_DATA.annual_income);
     setIncomeSourceData(
@@ -769,9 +774,11 @@ export default function AddressDetail() {
         tax_country_id: taxId == 1 ? corresCountryId : null,
         place_of_birth: birthPlace,
         country_of_birth: birthCountry,
+        marital_status_id: maritalStatus,
       };
       console.log('params:', params);
-
+      console.log('maritalStatusList |', maritalStatusList, {maritalStatus});
+      
       try {
         Keyboard.dismiss();
         setApiLoader(true);
@@ -921,7 +928,7 @@ export default function AddressDetail() {
               contentContainerStyle={[Styles.flexGrowOne]}
               overScrollMode={'never'}>
               {/* progress indicator */}
-              <KYCStepsCard step={isKycCompleted ? 2 : 3} isKycCompleted={isKycCompleted} />
+              <KYCStepsCard step={2} isKycCompleted={isKycCompleted} />
 
               <View style={[Styles.paddingBottom12]}>
                 <Text
@@ -1017,6 +1024,16 @@ export default function AddressDetail() {
                 maxDate={maxDate}
                 onConfirm={_handleUpdateDOB}
               />
+
+              <View style={[Styles.paddingTop2]}>
+                <RadioGroup
+                  data={maritalStatusList}
+                  isMandatory={true}
+                  label={'Marital status'}
+                  selectedId={maritalStatus}
+                  onChange={id => setMaritalStatus(id)}
+                />
+              </View>
 
               <RadioGroup
                 data={YES_NO_DATA}

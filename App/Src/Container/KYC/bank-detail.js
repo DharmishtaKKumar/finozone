@@ -39,11 +39,23 @@ import {KYCStatusModal} from '../../Components/Modal';
 export default function BankDetail() {
   // reference declaration
   const accountNumberRef = useRef();
-  const IFSCCodeRef = useRef();
+  const ifscCodeRef = useRef();
   const accountHolderNameRef = useRef();
 
   // navigation declaration
   const navigation = useNavigation();
+
+  // keyboard state
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardVisible(true));
+    const hideSub = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardVisible(false));
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
 
   // useStates declaration
   const [apiLoading, setApiLoading] = useState(false);
@@ -131,7 +143,7 @@ export default function BankDetail() {
     }
     if (IFSC_Regex.test(IFSCCode) == false) {
       setIFSCCodeError('Enter a valid IFSC code');
-      IFSCCodeRef.current.focus();
+      ifscCodeRef.current.focus();
       return false;
     }
     return true;
@@ -201,18 +213,19 @@ export default function BankDetail() {
           />
         </View>
 
+        <View style={[Styles.flexOne]}>
         <ScrollView
+          contentContainerStyle={[
+            // Styles.flexGrowOne,
+            Styles.paddingHorizontal16,
+          ]}
           style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[
-            Styles.flexGrowOne,
-            Styles.paddingHorizontal16,
-          ]}
           overScrollMode={'never'}>
           {/* progress indicator */}
-          <KYCStepsCard step={isKycCompleted ? 3 : 4} isKycCompleted={isKycCompleted} />
+          <KYCStepsCard step={3} isKycCompleted={isKycCompleted} />
 
           <Text
             style={[
@@ -276,7 +289,7 @@ export default function BankDetail() {
             returnKeyType={'next'}
             placeHolder="John Honai"
             autoCapitalize={'words'}
-            onSubmitEditing={() => IFSCCodeRef.current.focus()}
+            onSubmitEditing={() => ifscCodeRef.current.focus()}
             onChangeText={val => {
               setAccountHolderName(val);
             }}
@@ -287,21 +300,21 @@ export default function BankDetail() {
             label="IFSC code"
             value={IFSCCode}
             error={IFSCCodeError}
-            inputRef={IFSCCodeRef}
+            inputRef={ifscCodeRef}
             isMandatory={true}
             keyboardType={'default'}
             returnKeyType={'done'}
             maxLength={11}
             autoCapitalize={'characters'}
             placeHolder="Enter the IFSC code"
-            onSubmitEditing={() => IFSCCodeRef.current.blur()}
+            onSubmitEditing={() => ifscCodeRef.current.blur()}
             onChangeText={val => {
               setIFSCCode(val);
             }}
           />
 
           {/* fixed height to avoid button from blocking */}
-          <View style={[Styles.marginBottom16]} />
+          <View style={[Styles.marginBottom16, isKeyboardVisible && {height: 150}]} />
         </ScrollView>
 
         {/* primary button */}
@@ -312,6 +325,7 @@ export default function BankDetail() {
             loading={apiLoading}
             onPress={_handlePrimaryButton}
           />
+        </View>
         </View>
       </KeyboardAvoidingView>
 

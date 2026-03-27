@@ -20,23 +20,23 @@ const NON_KYC_STEPS = [
   },
   {
     step: 2,
-    screen: 'digiLocker',
+    screen: 'addressDetail', // 'digiLocker'
   },
   {
     step: 3,
-    screen: 'addressDetail',
+    screen: 'bankDetail', // 'addressDetail'
   },
   {
     step: 4,
-    screen: 'bankDetail',
+    screen: 'nominee-details', // 'digiLocker' 'bankDetail'
   },
   {
     step: 5,
-    screen: 'nominee-details',
+    screen: 'digiLocker', // 'nominee-details'
   },
   {
     step: 6,
-    screen: 'ipv-video',
+    screen: 'eSign',
   },
 ];
 

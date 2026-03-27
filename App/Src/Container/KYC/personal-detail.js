@@ -279,11 +279,17 @@ export default function PersonalDetail() {
       if (response.status_code == 200) {
         if (response.data.is_email_verified == false) {
           setOtpModalVisible(true);
-        } else if (response.data.kyc_compliant) {
+        } else {
            navigation.navigate('addressDetail');
-        } else if (response.data.is_email_verified == true && response.data.kyc_compliant == false) {
-          navigation.navigate('digiLocker');
         }
+        
+         //old
+        //  else if (response.data.kyc_compliant) {
+        //    navigation.navigate('addressDetail');
+        // } else if (response.data.is_email_verified == true && response.data.kyc_compliant == false) {
+        //   navigation.navigate('digiLocker');
+        // }
+
         // else {
         //     navigation.navigate('webview', {
         //         url: response.data.kyc_registration_url,

@@ -13,5 +13,6 @@ import Documents from "./documents";
 import IpvVideo from "./ipv-video";
 import NomineeDetailKyc from "./nominee-details";
 import DigiLocker from "./digilocker";
+import ESign from "./e-sign";
 
-export { PersonalDetail, AddressDetail, BankDetail, Documents, IpvVideo , NomineeDetailKyc, DigiLocker};
+export { PersonalDetail, AddressDetail, BankDetail, Documents, IpvVideo , NomineeDetailKyc, DigiLocker, ESign};

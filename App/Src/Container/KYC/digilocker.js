@@ -8,7 +8,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity, StatusBar, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import Toast from "react-native-toast-message";
+import Toast from 'react-native-toast-message';
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -19,6 +19,7 @@ import { KYCStepsCard } from '../../Components/Card';
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
 import { _getSignupProgress } from "../../../Helper";
+import { toastConfig } from "../../../Navigator/router";
 
 export default function DigiLocker() {
 
@@ -69,19 +70,23 @@ export default function DigiLocker() {
 
                 let update_signup_progress = await _getSignupProgress();
                 console.log("gg_ff ||", update_signup_progress);
-                
-                // if (update_signup_progress.status_code == 200) {
-                //     if (response.data.status == "SUCCESSFUL") {
-                //         navigation.navigate('addressDetail');
-                //     } else {
-                //         navigation.navigate('webview', {
-                //             type: 'DIGILOCKER',
-                //             url: url
-                //         });
-                //     }
-                // };
+
+                if (response.data.status == "SUCCESSFUL") {
+                    navigation.navigate('addressDetail');
+                } else if (url == null) {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong. Please try again.' });
+                } else {
+                    navigation.navigate('webview', {
+                        type: 'DIGILOCKER',
+                        url: url,
+                        callBackUrl: 'https://finvesto-s-payment.netlify.app/'
+                    });
+                }
 
             } else {
+                console.log('EROO |', response.message);
+                
+                // Toast.show({ type: 'failure', text1: response.message });
                 Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
@@ -147,9 +152,7 @@ export default function DigiLocker() {
                                 Styles.paddingHorizontal16,]}>
                     {/* progress indicator */}
                     <KYCStepsCard
-                    step={2}
-                    // isKycCompleted={isKycCompleted}
-                    // initialSteps={isInitialStep}
+                    step={5}
                     isKycCompleted={false}
                     />
 
@@ -212,6 +215,12 @@ export default function DigiLocker() {
                     </View>
                 </View>
             }
+
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </SafeAreaView>
     )
 }
