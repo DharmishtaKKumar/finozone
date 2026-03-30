@@ -304,7 +304,8 @@ export default function Webview(props) {
                     try {
                         const url = navState?.url;
                         if (!url) return;
-
+                        console.log('url ====>', url);
+                        
                         if (url === props?.route?.params?.callBackUrl) {
                             // If this is the callback URL (e.g. mandate), the status is known on backend
                             if (intervalRef.current) clearInterval(intervalRef.current);

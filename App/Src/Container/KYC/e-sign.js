@@ -131,7 +131,7 @@ export default function ESign() {
             <View style={[Styles.paddingHorizontal16]}>
                 <CustomNavBar
                 navigationEnabled={true}
-                title={'Aadhaar verification'}
+                title={'eSign'}
                 rightIcon={null}
                 />
             </View>
@@ -171,12 +171,12 @@ export default function ESign() {
                         {/* image and gif */}
                         <View style={[Styles.center, Styles.marginTop40]}>
 
-                            <View style={[Styles.marginBottom12]}>
+                            {/* <View style={[Styles.marginBottom12]}>
                                 <Image source={require('../../../Assets/images/digi_locker_image.png')}
                                     style={[Styles.Width132, Styles.height124]}
                                     resizeMode="contain">
                                 </Image>
-                            </View>
+                            </View> */}
 
                             {/* <Image source={require('../../../Assets/images/digi_locker-logo.png')}
                                 style={[Styles.Width148, Styles.height30]}

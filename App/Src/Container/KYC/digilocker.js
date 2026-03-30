@@ -52,8 +52,12 @@ export default function DigiLocker() {
     console.log('er_________::', JSON.stringify(SIGNUP_PROGRESS_DATA));
     
     const _handleProceed = () => {
-        setApiLoading(true);
-        _getAadhaarDetail();
+        if (SIGNUP_PROGRESS_DATA?.status == "KYC_ESIGN_REQUIRED") {
+            navigation.navigate('eSign');
+        } else {
+            setApiLoading(true);
+            _getAadhaarDetail();
+        }
     };
 
     // API Function - get aadhaar details
