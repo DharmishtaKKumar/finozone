@@ -30,7 +30,7 @@ import {KYCStepsCard} from '../../Components/Card';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
 import {_getSignupProgress} from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
+
 import {KYCStatusModal} from '../../Components/Modal';
 
 export default function Documents() {
@@ -49,6 +49,8 @@ export default function Documents() {
   const [bankProofError, setBankProofError] = useState('');
   const [panCard, setPanCard] = useState('');
   const [panCardError, setPanCardError] = useState('');
+  const [signatureProof, setSignatureProof] = useState('');
+  const [signatureProofError, setSignatureProofError] = useState('');
   // const [iinProof, setIinProof] = useState('');
   const [iinProofError, setIinProofError] = useState('');
   const [kycModalVisible, setKycModalVisible] = useState(false);
@@ -84,6 +86,7 @@ export default function Documents() {
     if (data['status'] != 'NOMINEE_ADDED') {
       setBankProof(data.bank_proof_url);
       setPanCard(data.identity_proof_url);
+      setSignatureProof(data.signature_proof_url);
       // setPhoto(data.photo_proof_url);
       // setIinProof(data.iin_proof_url);
     }
@@ -98,9 +101,9 @@ export default function Documents() {
       } else if (type == 2) {
         setPanCardError('');
         setPanCard(data);
-        // } else if (type == 3) {
-        //     setIinProofError('');
-        //     setIinProof(data);
+      } else if (type == 3) {
+        setSignatureProofError('');
+        setSignatureProof(data);
       }
     }
   };
@@ -113,12 +116,12 @@ export default function Documents() {
 
   // field validation
   const _validateFields = () => {
-    if (bankProof == null || bankProof.length == 0) {
-      setBankProofError('Bank proof is required');
-      return false;
-    }
     if (panCard == null || panCard.length == 0) {
       setPanCardError('PAN card proof is required');
+      return false;
+    }
+    if (signatureProof == null || signatureProof.length == 0) {
+      setSignatureProofError('Signature proof is required');
       return false;
     }
     return true;
@@ -132,9 +135,9 @@ export default function Documents() {
       let api = 'kyc/v2/proof-upload';
       let isGet = false;
       let params = {
-        bank_proof_url: bankProof,
+        bank_proof_url: bankProof || null,
         identity_proof_url: panCard,
-        // iin_proof_url: iinProof
+        signature_proof_url: signatureProof,
       };
 
       try {
@@ -144,8 +147,7 @@ export default function Documents() {
         console.log(api + ' response |', JSON.stringify(response), params);
         if (response.status_code == 200) {
           await _getSignupProgress();
-          setKycModalVisible(true);
-          // navigation.navigate('ipv-video', { otp: response.data.otp });
+          navigation.navigate('digiLocker');
         } else {
           setTimeout(() => {
             Toast.show({type: 'failure', text1: response.message});
@@ -226,6 +228,18 @@ export default function Documents() {
             onPress={(status, data) => _handleFileUploads(status, data, 2)}
           />
 
+          <FileInput
+            label={'Upload signature proof'}
+            isMandatory={true}
+            error={signatureProofError}
+            defaultValue={signatureProof}
+            type={'jpeg-png-pdf'} // image or doc
+            title={'Upload document'}
+            isBackgroundColor={COLORS.WHITE}
+            onRemoveDoc={() => setSignatureProof('')}
+            onPress={(status, data) => _handleFileUploads(status, data, 3)}
+          />
+
           {/* <View style={[Styles.row, Styles.margksinTop16, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
                         <Icon name={'info'}
                             size={CONSTANTS.Width24}
@@ -275,8 +289,8 @@ export default function Documents() {
         </View>
       </KeyboardAvoidingView>
 
-      {/* toaster */}
-      <ToastView />
+
+
 
       {/* modal for kyc status */}
       {kycModalVisible == true && (

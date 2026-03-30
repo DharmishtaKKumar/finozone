@@ -30,7 +30,6 @@ import {COLORS, CONSTANTS, Styles} from '../../../Theme';
 import {Authbanner} from '../../Components/Banner';
 import {PrimaryButton} from '../../Components/Button';
 import {OtpInput} from '../../Components/FormElement';
-import {ToastView} from '../../Components/Toast';
 import {Service} from '../../../Service';
 import {Store} from '../../../Store';
 import {_getSignupProgress} from '../../../Helper';
@@ -294,8 +293,6 @@ export default function Unlock(props) {
               </View>
             </View>
 
-            {/* toast component */}
-            <ToastView />
           </View>
           </ScrollView>
         )}

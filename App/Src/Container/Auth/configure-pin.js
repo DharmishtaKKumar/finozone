@@ -24,7 +24,6 @@ import {Authbanner} from '../../Components/Banner';
 import {PrimaryButton} from '../../Components/Button';
 import {OtpInput} from '../../Components/FormElement';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 
 export default function ConfigurePin(props) {
   // reference declaration
@@ -177,7 +176,6 @@ export default function ConfigurePin(props) {
           />
         </View>
       </KeyboardAvoidingView>
-      <ToastView />
     </SafeAreaView>
   );
 }

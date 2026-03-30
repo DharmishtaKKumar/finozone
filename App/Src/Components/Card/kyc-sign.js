@@ -16,7 +16,6 @@ import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../Button';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
-import { ToastView } from "../../Components/Toast";
 
 export default function KYCEsign(props) {
 
@@ -82,7 +81,6 @@ export default function KYCEsign(props) {
                     onPress={_getEsign}
                     label={'E-sign'} />
             </View>
-            <ToastView />
         </View>
     );
 };

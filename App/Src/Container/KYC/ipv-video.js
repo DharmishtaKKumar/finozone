@@ -33,7 +33,7 @@ import {Store} from '../../../Store';
 import {AwsService, Service} from '../../../Service';
 import {KYCStatusModal} from '../../Components/Modal';
 import {_getSignupProgress} from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
+
 
 export default function IpvVideo(props) {
   // navigation declaration
@@ -468,8 +468,8 @@ export default function IpvVideo(props) {
         </View>
       </KeyboardAvoidingView>
 
-      {/* toast */}
-      <ToastView />
+
+
 
       {/* modal for kyc status */}
       {kycModalVisible == true && (

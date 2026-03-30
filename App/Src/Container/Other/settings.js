@@ -33,7 +33,6 @@ import {_getProfile, _getGeneralData} from '../../../Helper';
 import {useEffect} from 'react';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 
 export default function Settings() {
   // useRef variables
@@ -483,8 +482,6 @@ export default function Settings() {
         )}
       </KeyboardAvoidingView>
 
-      {/* ToastView */}
-      <ToastView />
     </SafeAreaView>
   );
 }

@@ -24,7 +24,6 @@ import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
 import { Service } from "../../../Service";
 import { _checkKycStatus, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
-import { ToastView } from "../../Components/Toast";
 
 const COMPARISON_DATA = [
     {
@@ -909,8 +908,6 @@ export default function FundDetail(props) {
                 )
             }
 
-            {/* toaster */}
-            <ToastView />
         </SafeAreaView>
     )
 }

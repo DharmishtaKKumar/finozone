@@ -27,7 +27,6 @@ import {AmountTextInput, CustomTextInput} from '../../Components/FormElement';
 import {PrimaryButton} from '../../Components/Button';
 import {InvestSuccessModal, SIPCalender} from '../../Components/Modal';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 import {_sendAuthenticationOtp} from '../../../Helper';
 
 export default function EditSip(props) {
@@ -494,8 +493,6 @@ export default function EditSip(props) {
         />
       }
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

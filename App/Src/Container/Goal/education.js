@@ -40,7 +40,6 @@ import {
   _getGoalDetails,
   _setGoalDetails,
 } from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
 import {Store} from '../../../Store';
 
 export default function Education(props) {
@@ -531,8 +530,6 @@ export default function Education(props) {
         )}
       </KeyboardAvoidingView>
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

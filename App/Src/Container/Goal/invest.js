@@ -19,7 +19,6 @@ import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { InvestSuccessModal, SIPCalender, UpiPaymentLoaderModal, VerifyOtpModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
-import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
 import { _sendAuthenticationOtp } from "../../../Helper";
 
@@ -882,8 +881,6 @@ export default function Invest(props) {
                 }
             </KeyboardAvoidingView>
 
-            {/* toaster */}
-            <ToastView />
 
             {
                 // sip date picker

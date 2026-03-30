@@ -152,7 +152,7 @@ export default function DigiLocker() {
                                 Styles.paddingHorizontal16,]}>
                     {/* progress indicator */}
                     <KYCStepsCard
-                    step={5}
+                    step={6}
                     isKycCompleted={false}
                     />
 

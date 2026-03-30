@@ -52,48 +52,42 @@ export default function ESign() {
     console.log('er_________::', JSON.stringify(SIGNUP_PROGRESS_DATA));
 
     const _handleProceed = () => {
-        console.log('Esign flow');
-        
-        // setApiLoading(true);
-        // _getAadhaarDetail();
+        setApiLoading(true);
+        _getEsignUrl();
     };
 
-    // API Function - get aadhaar details
-    // async function _getAadhaarDetail() {
-    //     let get = true;
-    //     let api = "kyc/v2/get-aadhaar";
-    //     let token = null;
-    //     let params = null;
-    //     try {
-    //         let response = await Service(get, api, params);
-    //         console.log(api, `response || get-aadhaar ::`, JSON.stringify(response), params, token);
-    //         if (response.status_code == 200) {
-    //             let url = response.data.redirect_url;
+    // API Function - get esign url
+    async function _getEsignUrl() {
+        let get = true;
+        let api = "kyc/v2/create-esign";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, `response || create-esign ::`, JSON.stringify(response));
+            if (response.status_code == 200) {
+                let url = response.data.redirect_url;
 
-    //             let update_signup_progress = await _getSignupProgress();
-    //             console.log("gg_ff ||", update_signup_progress);
+                let update_signup_progress = await _getSignupProgress();
+                console.log("update_signup_progress ||", update_signup_progress);
 
-    //             if (response.data.status == "SUCCESSFUL") {
-    //                 navigation.navigate('addressDetail');
-    //             } else {
-    //                 navigation.navigate('webview', {
-    //                     type: 'ESIGN',
-    //                     url: url
-    //                 });
-    //             }
-
-    //         } else {
-    //             console.log('EROO |', response.message);
-
-    //             // Toast.show({ type: 'failure', text1: response.message });
-    //             Toast.show({ type: 'failure', text1: response.message });
-    //         }
-    //         setApiLoading(false);
-    //     } catch (err) {
-    //         console.log('Something went wrong while fetching data. ', err);
-    //         setApiLoading(false);
-    //     }
-    // };
+                if (url == null) {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong. Please try again.' });
+                } else {
+                    navigation.navigate('webview', {
+                        type: 'ESIGN',
+                        url: url,
+                        callBackUrl: 'https://finvesto-s-payment.netlify.app/'
+                    });
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
 
     // KYC Error-card
     const KYCErrorCard = ({data}) => {
@@ -151,7 +145,7 @@ export default function ESign() {
                                 Styles.paddingHorizontal16,]}>
                     {/* progress indicator */}
                     <KYCStepsCard
-                    step={5}
+                    step={7}
                     isKycCompleted={false}
                     />
 

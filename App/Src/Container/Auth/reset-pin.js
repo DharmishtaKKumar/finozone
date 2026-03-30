@@ -25,7 +25,6 @@ import {Authbanner} from '../../Components/Banner';
 import {PrimaryButton} from '../../Components/Button';
 import {PhoneTextInput} from '../../Components/FormElement';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 
 export default function ForgotPin(props) {
   //navigation declaration
@@ -165,7 +164,6 @@ export default function ForgotPin(props) {
           />
         </View>
       </KeyboardAvoidingView>
-      <ToastView />
     </SafeAreaView>
   );
 }

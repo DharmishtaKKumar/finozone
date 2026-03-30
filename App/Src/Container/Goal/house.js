@@ -30,7 +30,6 @@ import {_formatToRupees} from '../../../Helper/converter';
 import {GoalReturnsChart} from '../../Components/Charts';
 import {PrimaryButton} from '../../Components/Button';
 import {ActivityIndicator} from 'react-native';
-import {ToastView} from '../../Components/Toast';
 import {
   _checkKycStatus,
   _getCorpus,
@@ -469,8 +468,6 @@ export default function House(props) {
         )}
       </KeyboardAvoidingView>
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

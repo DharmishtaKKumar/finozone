@@ -36,7 +36,7 @@ import {KYCStepsCard, NomineeDetailCard} from '../../Components/Card';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
 import {_getSignupProgress} from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
+
 import {KYCStatusModal} from '../../Components/Modal';
 
 // const STEPS = [1, 2, 3, 4, 5];  // if user is non- KYC complaint then steps will be 5 or else 3
@@ -626,7 +626,7 @@ export default function NomineeDetailKyc() {
         if (isKycCompleted) {
             setKycModalVisible(true);
         } else {
-            navigation.navigate('digiLocker');
+            navigation.navigate('documents');
         }
       } else {
         Toast.show({type: 'failure', text1: response.message});
@@ -772,8 +772,6 @@ export default function NomineeDetailKyc() {
         />
       )}
 
-      {/* toast */}
-      <ToastView />
     </SafeAreaView>
   );
 }

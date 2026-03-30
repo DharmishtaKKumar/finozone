@@ -715,7 +715,7 @@ export default function App() {
                     </SafeAreaView>
 
                     <Toast position='bottom'
-                        bottomOffset={20}
+                        bottomOffset={42}
                         config={toastConfig}
                         autoHide={true}
                         onPress={() => Toast.hide()} />

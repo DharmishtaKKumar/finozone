@@ -17,7 +17,6 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { _formatToRupees } from "../../../Helper";
 import { AmountTextInput, Slider } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { ToastView } from "../../Components/Toast";
 import { Service } from "../../../Service";
 
 export default function InvestMoreGoal(props) {
@@ -279,8 +278,6 @@ export default function InvestMoreGoal(props) {
                 </View>
             </KeyboardAvoidingView>
 
-            {/* toaster */}
-            <ToastView />
         </SafeAreaView>
     )
 }

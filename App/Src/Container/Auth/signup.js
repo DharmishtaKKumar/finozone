@@ -27,7 +27,6 @@ import {Authbanner} from '../../Components/Banner';
 import {PrimaryButton} from '../../Components/Button';
 import {CustomTextInput, PhoneTextInput} from '../../Components/FormElement';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 
 export default function SignUp(props) {
   //navigation declaration
@@ -261,7 +260,6 @@ export default function SignUp(props) {
           </View>
         </View>
       </KeyboardAvoidingView>
-      <ToastView />
     </SafeAreaView>
   );
 }

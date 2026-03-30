@@ -27,7 +27,6 @@ import {DropdownList} from '../../Components/FormElement';
 import {LineButton, PrimaryButton} from '../../Components/Button';
 import {SIPCancelModal} from '../../Components/Modal';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 import {_sendAuthenticationOtp} from '../../../Helper';
 
 export default function CancelSip(props) {
@@ -267,8 +266,6 @@ export default function CancelSip(props) {
         />
       )}
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

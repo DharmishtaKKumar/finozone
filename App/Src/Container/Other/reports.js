@@ -27,7 +27,6 @@ import {Styles, CONSTANTS, COLORS} from '../../../Theme';
 import {CustomNavBar} from '../../Components/Header';
 import {DateRangePicker} from '../../Components/FormElement';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 
 export default function Reports() {
   // useState variables
@@ -476,8 +475,6 @@ export default function Reports() {
         </View>
       </ScrollView>
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

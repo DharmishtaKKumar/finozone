@@ -25,7 +25,6 @@ import { _formatToRupees } from "../../../Helper/converter";
 import { Service } from "../../../Service";
 import { Store } from '../../../Store';
 import { _getProfile, _getSignupProgress } from "../../../Helper";
-import { ToastView } from "../../Components/Toast";
 import { useSelector } from "react-redux";
 import InvestmentSummaryCard from "../../Components/Card/investment-summary";
 import { _getNotificationCount } from "../../../Helper/api";
@@ -567,7 +566,6 @@ const Home = () => {
                     </ScrollView>
                 )
             }
-            <ToastView />
         </SafeAreaView>
     )
 }

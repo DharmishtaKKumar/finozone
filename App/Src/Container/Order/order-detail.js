@@ -83,7 +83,7 @@ export default function OrderDetail(props) {
                 </Text>
                 <View style={[Styles.marginTop4, props.isChip == true && Styles.row]}>
                     {
-                        props.isChip == true ?
+                        (props.isChip == true && props.value != '-') ?
                             <Chip name={props.value}
                                 type={3}
                                 disabled={true} />

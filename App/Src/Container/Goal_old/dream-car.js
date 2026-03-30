@@ -21,7 +21,6 @@ import { _formatToRupees } from '../../../Helper/converter';
 import { GoalReturnsChart } from '../../Components/Charts';
 import { PrimaryButton } from '../../Components/Button';
 import { _checkAuthStatus, _getCorpus, _getFdReturns, _getFinvestoReturns, _getGoalDetails, _getProfile, _setGoalDetails } from '../../../Helper';
-import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
 
 export default function DreamCar(props) {
@@ -367,8 +366,6 @@ export default function DreamCar(props) {
                 }
             </KeyboardAvoidingView>
 
-            {/* toaster */}
-            <ToastView />
         </SafeAreaView>
     )
 }

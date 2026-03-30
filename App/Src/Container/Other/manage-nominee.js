@@ -28,7 +28,6 @@ import {_getAge} from '../../../Helper/converter';
 import NomineeDetail from '../../Components/Card/nominee';
 import {_getProfile, _sendAuthenticationOtp} from '../../../Helper';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 import {VerifyOtpModal} from '../../Components/Modal';
 import {Store} from '../../../Store';
 import RadioGroup from '../../Components/FormElement/radio-group';
@@ -834,8 +833,6 @@ export default function ManageNominee(props) {
         />
       )}
 
-      {/* Toast view */}
-      <ToastView />
     </SafeAreaView>
   );
 }

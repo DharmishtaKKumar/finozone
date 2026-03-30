@@ -228,17 +228,18 @@ export default function Portfolio() {
                                                 {
                                                     portfolio?.summary?.processing_amount.total > 0 &&
 
-                                                    <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius8, assetsAllocationData.length != 0 && Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}>
+                                                    <TouchableOpacity style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius8, assetsAllocationData.length != 0 && Styles.marginBottom16, Styles.borderWidth1, Styles.borderColorGreyishWhite, Styles.boxShadow]}
+                                                        activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={_handleProcessAmt}>
                                                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16, Styles.paddingBottom8]}>
                                                             <Text style={[Styles.fontSize16, Styles.manropeSemiBold, Styles.colorRaisinBlack, Styles.lineHeight20]}>
                                                                 Processing amount
                                                             </Text>
-                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                onPress={_handleProcessAmt}>
+                                                            <View>
                                                                 <Icon name={'chevron-right'}
                                                                     size={CONSTANTS.Width24}
                                                                     color={COLORS.THEME_BLACK} />
-                                                            </TouchableOpacity>
+                                                            </View>
                                                         </View>
 
                                                         <Text style={[Styles.manropeBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorGreen]}>
@@ -282,7 +283,7 @@ export default function Portfolio() {
                                                                 </View>
                                                             </View>
                                                         </View>
-                                                    </View>
+                                                    </TouchableOpacity>
                                                 }
 
                                                 {/* scheme distribution */}

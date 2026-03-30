@@ -26,7 +26,6 @@ import {PrimaryButton} from '../../Components/Button';
 import {PhoneTextInput} from '../../Components/FormElement';
 import {Service} from '../../../Service';
 import {COLORS, CONSTANTS, Styles} from '../../../Theme';
-import {ToastView} from '../../Components/Toast';
 
 export default function Login(props) {
   // reference declarations
@@ -246,8 +245,6 @@ export default function Login(props) {
           </View>
         </View>
       </KeyboardAvoidingView>
-      {/* toast component */}
-      <ToastView />
     </SafeAreaView>
   );
 }

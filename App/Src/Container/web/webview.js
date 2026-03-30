@@ -14,7 +14,7 @@ import { Service } from '../../../Service';
 
 //manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import { DigiLockerStatusModal } from "../../Components/Modal";
+import { DigiLockerStatusModal, KYCStatusModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
 // import { _getKYCStatus } from "../../../Helper";
 import { _getSignupProgress } from '../../../Helper';
@@ -270,7 +270,18 @@ export default function Webview(props) {
         }
     };
 
-    // Function - handle back button 
+    // Function - handle esign modal submit/close
+    const _handleEsignSubmit = () => {
+        setShowESignModal(false);
+        navigation.dispatch(
+            CommonActions.reset({
+                index: 0,
+                routes: [{ name: 'DrawerScreen' }],
+            })
+        );
+    };
+
+    // Function - handle back button
     const _handleBack = () => {
         setShowMandateStatus(false);
         navigation.goBack();
@@ -297,9 +308,18 @@ export default function Webview(props) {
                         if (url === props?.route?.params?.callBackUrl) {
                             // If this is the callback URL (e.g. mandate), the status is known on backend
                             if (intervalRef.current) clearInterval(intervalRef.current);
-                            setTimeout(() => {
-                                navigation.goBack();
-                            }, 2000);
+                            if (props?.route?.params?.type === 'ESIGN') {
+                                await _getSignupProgress();
+                                setShowESignModal(true);
+                            } else {
+                                setTimeout(() => {
+                                    if (props?.route?.params?.type === 'DIGILOCKER') {
+                                        navigation.navigate('eSign');
+                                    } else {
+                                        navigation.goBack();
+                                    }
+                                }, 2000);
+                            }
                             return;
                         }
 
@@ -348,13 +368,14 @@ export default function Webview(props) {
                 //     message={message}
                 //     onCancel={_cancelModal} />
             }
-            {
-                (showESignModal == true) &&
-                <View style={[Styles.heightWidth64, Styles.backgroundColorChartGreen]} />
-                // <ESignStatusModal status={status === 'SUCCESS'}
-                //     message={message}
-                //     onCancel={_cancelModal} />
-            }
+            {showESignModal == true && (
+                <KYCStatusModal
+                    show={showESignModal}
+                    // type={2}
+                    onClose={_handleEsignSubmit}
+                    onSubmit={_handleEsignSubmit}
+                />
+            )}
 
             {/* success modal */}
             {

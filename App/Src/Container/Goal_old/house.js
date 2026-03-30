@@ -20,7 +20,6 @@ import { _formatToRupees } from '../../../Helper/converter';
 import { GoalReturnsChart } from '../../Components/Charts';
 import { PrimaryButton } from '../../Components/Button';
 import { ActivityIndicator } from 'react-native';
-import { ToastView } from "../../Components/Toast";
 import { _checkAuthStatus, _getCorpus, _getFdReturns, _getFinvestoReturns, _getGoalDetails, _getProfile, _setGoalDetails } from '../../../Helper';
 import { Store } from '../../../Store';
 
@@ -369,8 +368,6 @@ export default function House(props) {
                 }
             </KeyboardAvoidingView>
 
-            {/* toaster */}
-            <ToastView />
         </SafeAreaView >
     )
 }

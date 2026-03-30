@@ -36,7 +36,7 @@ import { Store } from '../../../Store';
 import { _getAge } from '../../../Helper/converter';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData } from '../../../Helper';
-import { ToastView } from '../../Components/Toast';
+
 import { PhoneTextInput } from '../../Components/FormElement';
 import { VerifyOtpModal } from '../../Components/Modal';
 
@@ -548,8 +548,6 @@ export default function PersonalDetail() {
         />
       )}
 
-      {/* Toast view */}
-      <ToastView />
     </SafeAreaView>
   );
 }

@@ -38,7 +38,7 @@ import {DropdownList} from '../../Components/FormElement';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
 import {_getAge, _getSignupProgress, _getGeneralData} from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
+
 
 const YES_NO_DATA = [
   {
@@ -116,10 +116,15 @@ export default function AddressDetail() {
   const [nationalityIdError, setNationalityIdError] = useState('');
   const [taxId, setTaxId] = useState(YES_NO_DATA[1].id);
   const [taxIdError, setTaxIdError] = useState('');
+  const [taxCountryId, setTaxCountryId] = useState(null);
+  const [taxCountryIdError, setTaxCountryIdError] = useState('');
   const [maritalStatusList, setMaritalStatusList] = useState(
     Store.getState().Reducer.GENERAL_DATA.marital_statuses,
   );
-  const [maritalStatus, setMaritalStatus] = useState(null);
+  const [maritalStatus, setMaritalStatus] = useState(
+    Store.getState().Reducer.GENERAL_DATA.marital_statuses?.[1]?.id ?? null
+  );
+  const [maritalStatusError, _setMaritalStatusError] = useState('');
   const [taxProof, setTaxProof] = useState(
     Store.getState().Reducer.GENERAL_DATA.individual_identity_proof,
   );
@@ -217,6 +222,7 @@ export default function AddressDetail() {
         setBirthPlace(PROGRESS_DATA?.place_of_birth ?? '');
         setTaxId(PROGRESS_DATA?.is_indian_tax_payer == false ? 1 : 2);
         if (PROGRESS_DATA?.is_indian_tax_payer == false) {
+          setTaxCountryId(PROGRESS_DATA?.tax_country_id ?? null);
           setTaxProofId(PROGRESS_DATA?.reference_proof_id ?? null);
           setTaxProofNumber(PROGRESS_DATA?.tax_reference_number ?? '');
         }  let permanent_address = PROGRESS_DATA?.address?.permanent_address ?? {};
@@ -246,6 +252,7 @@ export default function AddressDetail() {
         setOccupation(PROGRESS_DATA?.occupation_id ?? null);
         setIncomeSource(PROGRESS_DATA?.income_source_id ?? null);
         setAnnualIncomeId(PROGRESS_DATA?.annual_income_id ?? null);
+        setMaritalStatus(PROGRESS_DATA?.marital_status_id ?? Store.getState().Reducer.GENERAL_DATA.marital_statuses?.[1]?.i);
       }
     }
   }, [PROGRESS_DATA]);
@@ -543,6 +550,11 @@ export default function AddressDetail() {
         taxProofNumberRef.current.focus();
         return false;
       }
+      if (taxCountryId == null) {
+        setTaxCountryIdError('Please select the tax country');
+        Keyboard.dismiss();
+        return false;
+      }
     }
 
     if (birthCountry == null) {
@@ -771,7 +783,7 @@ export default function AddressDetail() {
         country_code: countryId,
         reference_proof_id: taxId == 1 ? taxProofId : null,
         tax_reference_number: taxId == 1 ? taxProofNumber : null,
-        tax_country_id: taxId == 1 ? corresCountryId : null,
+        tax_country_id: taxId == 1 ? taxCountryId : null,
         place_of_birth: birthPlace,
         country_of_birth: birthCountry,
         marital_status_id: maritalStatus,
@@ -1031,6 +1043,7 @@ export default function AddressDetail() {
                   isMandatory={true}
                   label={'Marital status'}
                   selectedId={maritalStatus}
+                  error={maritalStatusError}
                   onChange={id => setMaritalStatus(id)}
                 />
               </View>
@@ -1043,6 +1056,21 @@ export default function AddressDetail() {
                 error={taxIdError}
                 onChange={id => {setTaxId(id); console.log("id", id)}}
               />
+
+              {taxId == 1 && (
+                <CountriesDropdown
+                  name={'Tax Country'}
+                  label={'Select tax country'}
+                  error={taxCountryIdError}
+                  isMandatory={true}
+                  data={countries}
+                  selectedId={taxCountryId}
+                  onSelect={(id) => {
+                    setTaxCountryId(id);
+                    setTaxCountryIdError('');
+                  }}
+                />
+              )}
 
               {taxId == 1 && (
                 <DropdownList
@@ -1442,8 +1470,6 @@ export default function AddressDetail() {
         )}
       </KeyboardAvoidingView>
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

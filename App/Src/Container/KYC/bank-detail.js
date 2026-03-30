@@ -31,7 +31,7 @@ import {KYCStepsCard} from '../../Components/Card';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
 import {_getGeneralData, _getSignupProgress} from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
+
 import {KYCStatusModal} from '../../Components/Modal';
 
 // const STEPS = [1, 2, 3, 4, 5];  // if user is non- KYC complaint then steps will be 5 or else 3
@@ -339,8 +339,6 @@ export default function BankDetail() {
         />
       )}
 
-      {/* toast */}
-      <ToastView />
     </SafeAreaView>
   );
 }

@@ -38,7 +38,6 @@ import {
   _getGoalDetails,
   _setGoalDetails,
 } from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
 import {Store} from '../../../Store';
 
 export default function DreamCar(props) {
@@ -465,8 +464,6 @@ export default function DreamCar(props) {
         )}
       </KeyboardAvoidingView>
 
-      {/* toaster */}
-      <ToastView />
     </SafeAreaView>
   );
 }

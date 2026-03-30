@@ -18,7 +18,6 @@ import { CustomNavBar } from "../../Components/Header";
 import { SIPCard } from "../../Components/Card";
 import { CustomTab } from "../../Components/Header";
 import { Service } from "../../../Service";
-import { ToastView } from "../../Components/Toast";
 import { ListEmptyComponent } from "../../Components/ListEmptyComponent";
 
 const TABS_DATA = [
@@ -146,8 +145,6 @@ export default function Sip() {
                 )
             }
 
-            {/* toaster */}
-            <ToastView />
         </SafeAreaView>
     );
 }

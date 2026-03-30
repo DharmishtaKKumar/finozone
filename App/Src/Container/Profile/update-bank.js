@@ -29,7 +29,6 @@ import {CustomTextInput, DropdownList} from '../../Components/FormElement';
 import {PrimaryButton, LineButton} from '../../Components/Button';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
-import {ToastView} from '../../Components/Toast';
 
 export default function UpdateBank(props) {
   // useRef variables
@@ -343,8 +342,6 @@ export default function UpdateBank(props) {
           </View>
         </KeyboardAvoidingView>
 
-        {/* toast */}
-        <ToastView />
       </SafeAreaView>
     </SafeAreaView>
   );
