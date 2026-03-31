@@ -33,15 +33,19 @@ function FileInput(props) {
 
     useEffect(() => {
         setFileUrl(props.defaultValue == null ? '' : props.defaultValue);
-        if (props.type == 'image/png') {
-            setFileType('png');
-        } else if (props.type == 'image/jpg') {
-            setFileType('jpg');
-        } else if (props.type == 'image/jpeg') {
-            setFileType('jpeg');
-        } else if (props.type == 'doc') {
-            // setFileName(props.label);
-            setFileName((props.defaultValue != null) && props.defaultValue.substring(props.defaultValue.lastIndexOf('/') + 1, props.defaultValue.length).split('?')[0].trim());
+        if (props.defaultValue != null && props.defaultValue.length > 0) {
+            // Extract filename from URL (handles S3 signed URLs)
+            let extractedName = props.defaultValue.substring(props.defaultValue.lastIndexOf('/') + 1).split('?')[0].split('%3F')[0].trim();
+            extractedName = decodeURIComponent(extractedName);
+            setFileName(extractedName);
+
+            // Detect file type from extension
+            let ext = extractedName.split('.').pop().toLowerCase();
+            if (ext === 'pdf') {
+                setFileType('doc');
+            } else {
+                setFileType(ext);
+            }
         }
     }, [props.defaultValue]);
 

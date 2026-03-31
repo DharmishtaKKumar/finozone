@@ -306,19 +306,36 @@ export default function Webview(props) {
                         if (!url) return;
                         console.log('url ====>', url);
                         
-                        if (url === props?.route?.params?.callBackUrl) {
-                            // If this is the callback URL (e.g. mandate), the status is known on backend
+                        if (props?.route?.params?.callBackUrl && url.startsWith(props.route.params.callBackUrl)) {
                             if (intervalRef.current) clearInterval(intervalRef.current);
-                            if (props?.route?.params?.type === 'ESIGN') {
+
+                            // Extract status from callback URL query params
+                            const callbackQuery = url.split('?')[1];
+                            let callbackStatus = null;
+                            if (callbackQuery) {
+                                callbackQuery.split('&').forEach(param => {
+                                    const [key, value] = param.split('=');
+                                    if (key?.toLowerCase() === 'status') {
+                                        callbackStatus = value?.toUpperCase();
+                                    }
+                                });
+                            }
+
+                            if ((props?.route?.params?.type === 'ESIGN' || props?.route?.params?.type === 'DIGILOCKER') && callbackStatus === 'FAILURE') {
+                                Toast.show({ type: 'failure', text1: 'Verification failed. Please try again.' });
+                                setTimeout(() => {
+                                    navigation.goBack();
+                                }, 2500);
+                            } else if (props?.route?.params?.type === 'ESIGN') {
                                 await _getSignupProgress();
                                 setShowESignModal(true);
+                            } else if (props?.route?.params?.type === 'DIGILOCKER') {
+                                setTimeout(() => {
+                                    navigation.navigate('eSign');
+                                }, 2000);
                             } else {
                                 setTimeout(() => {
-                                    if (props?.route?.params?.type === 'DIGILOCKER') {
-                                        navigation.navigate('eSign');
-                                    } else {
-                                        navigation.goBack();
-                                    }
+                                    navigation.goBack();
                                 }, 2000);
                             }
                             return;

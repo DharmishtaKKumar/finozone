@@ -51,6 +51,7 @@ export default function Documents() {
   const [panCardError, setPanCardError] = useState('');
   const [signatureProof, setSignatureProof] = useState('');
   const [signatureProofError, setSignatureProofError] = useState('');
+  const originalProofs = useRef({ bankProof: '', panCard: '', signatureProof: '' });
   // const [iinProof, setIinProof] = useState('');
   const [iinProofError, setIinProofError] = useState('');
   const [kycModalVisible, setKycModalVisible] = useState(false);
@@ -73,7 +74,8 @@ export default function Documents() {
   }, [apiLoading, navigation]);
 
   useEffect(() => {
-    const subscribe = navigation.addListener('focus', () => {
+    const subscribe = navigation.addListener('focus', async () => {
+      await _getSignupProgress();
       _updateDetails();
     });
     return subscribe;
@@ -84,11 +86,13 @@ export default function Documents() {
     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
     console.log('data |', data);
     if (data['status'] != 'NOMINEE_ADDED') {
-      setBankProof(data.bank_proof_url);
-      setPanCard(data.identity_proof_url);
-      setSignatureProof(data.signature_proof_url);
-      // setPhoto(data.photo_proof_url);
-      // setIinProof(data.iin_proof_url);
+      let bp = data.bank_proof_url ?? '';
+      let pc = data.identity_proof_url ?? '';
+      let sp = data.signature_proof_url ?? '';
+      setBankProof(bp);
+      setPanCard(pc);
+      setSignatureProof(sp);
+      originalProofs.current = { bankProof: bp, panCard: pc, signatureProof: sp };
     }
   };
 
@@ -132,6 +136,19 @@ export default function Documents() {
     const is_valid = _validateFields();
 
     if (is_valid == true) {
+      // Skip API call if files are unchanged from what was fetched
+      let orig = originalProofs.current;
+      if (
+        orig.bankProof === bankProof &&
+        orig.panCard === panCard &&
+        orig.signatureProof === signatureProof &&
+        panCard.length > 0 &&
+        signatureProof.length > 0
+      ) {
+        navigation.navigate('digiLocker');
+        return;
+      }
+
       let api = 'kyc/v2/proof-upload';
       let isGet = false;
       let params = {
@@ -206,7 +223,7 @@ export default function Documents() {
 
           <FileInput
             label={'Upload bank proof'}
-            isMandatory={true}
+            isMandatory={false}
             error={bankProofError}
             defaultValue={bankProof}
             type={'jpeg-png-pdf'} // image or doc
