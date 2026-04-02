@@ -210,8 +210,10 @@ export default function AddressDetail() {
         PROGRESS_DATA.status == 'PAN_ADDED' ||
         PROGRESS_DATA.status == 'BANK_DETAIL_ADDED' ||
         PROGRESS_DATA.status == 'NOMINEE_ADDED' ||
-        PROGRESS_DATA.status == 'KYC_REJECTED' || 
-        PROGRESS_DATA.status =='NOMINEE_UPDATE'
+        PROGRESS_DATA.status == 'KYC_REJECTED' ||
+        PROGRESS_DATA.status == 'NOMINEE_UPDATE' ||
+        PROGRESS_DATA.status == 'KYC_PROOFS_UPLOADED' ||
+        PROGRESS_DATA.status == 'KYC_ESIGN_REQUIRED'
       ) {
         // setPersonsTitleId(PROGRESS_DATA.title_id);
         setUserName(PROGRESS_DATA?.name ?? '');

@@ -100,10 +100,10 @@ export default function BankDetail() {
     // console.log('DATA___::', JSON.stringify(data));
     if (data['status'] != 'PERSONAL_DETAIL_ADDED') {
       let bank_details = data.bank_details;
-      setAccountNumber(bank_details.account_number);
-      setAccountTypeId(bank_details.account_type_id);
-      setAccountHolderName(bank_details.account_holder_name);
-      setIFSCCode(bank_details.ifsc);
+      setAccountNumber(bank_details?.account_number);
+      setAccountTypeId(bank_details?.account_type_id);
+      setAccountHolderName(bank_details?.account_holder_name);
+      setIFSCCode(bank_details?.ifsc);
     }
     setIsKycCompleted(data?.is_kyc_compliant ?? false);
   };
