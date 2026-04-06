@@ -133,6 +133,12 @@ export default function Documents() {
 
   // API - handling primary button to save the data
   const _handlePrimaryButton = async () => {
+    let status = Store.getState().Reducer.SIGNUP_PROGRESS?.status;
+    if (status == 'KYC_PROOFS_UPLOADED') {
+      navigation.navigate('digiLocker');
+      return;
+    }
+
     const is_valid = _validateFields();
 
     if (is_valid == true) {
