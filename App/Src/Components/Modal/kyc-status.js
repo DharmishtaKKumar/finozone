@@ -44,7 +44,7 @@ export default function KYCStatusModal(props) {
                 break;
                    case 4:
                 setTitle('Your KYC request is submitted');
-                setDescription('You have received an email from NSE containing the Account activation link. Please check your inbox, review the document complete the process.');
+                setDescription('Your KYC request has been submitted successfully');
                 setButton('Home');
                 break;
             default:

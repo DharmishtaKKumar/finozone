@@ -51,7 +51,10 @@ export default function KYCResume() {
 
             <View style={[Styles.marginBottom38]}>
                 <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorBlackTheme, Styles.textAlignCenter]}>
-                   {progress.signup_progress_status == 'NOMINEE_UPDATE' ? 'NSE has sent an email to your email id for nominee authentication. Please approve it and wait for some time.' : 'You almost there. Complete your KYC to start investing.'}
+                   {
+                //    progress.signup_progress_status == 'NOMINEE_UPDATE' ? 'NSE has sent an email to your email id for nominee authentication. Please approve it and wait for some time.' : 
+                   'You almost there. Complete your KYC to start investing.'
+                   }
                 </Text>
             </View>
 

@@ -43,20 +43,19 @@ export default function KycPersonalDetailStatus(props) {
             case 'success':
                 setStatusImage(require('../../../Assets/images/investment-success.png'));
                 setStatusHeading('Success');
-                setStatusText('Your KYC has been successfully submitted to NSE');
+                setStatusText('Your KYC has been successfully submitted to KRA');
                 setButtonName('Invest now')
                 break;
             case 'failed':
                 setStatusImage(require('../../../Assets/images/kyc-failed.png'));
                 setStatusHeading('Failed');
-                setStatusText('Your KYC has been rejected by by NSE');
+                setStatusText('Your KYC has been rejected by by KRA');
                 setButtonName('Re-do KYC')
                 break;
             case 'processing':
                 setStatusImage(require('../../../Assets/images/processing-status.png'));
                 setStatusHeading('Pending');
-                // setStatusText('Your KYC has been submitted to NSE and needs to approve');
-                setStatusText("NSE account activation is pending")
+                setStatusText("Account activation is pending")
                 setButtonName('Continue')
                 break;
         }

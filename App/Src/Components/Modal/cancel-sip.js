@@ -46,10 +46,6 @@ export default function SIPCancelModal(props) {
             <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.paddingTop24]}>
 
-                    <Text style={[Styles.colorBlackTheme, Styles.fontSize16, Styles.manropeSemiBold, Styles.lineHeight24, Styles.paddingHorizontal16, Styles.textAlignCenter]}>
-                        {/* Are you sure to cancel the sip for {props.name}? */}
-                        You will receive an email from NSE for confirming the SIP cancellation. Please approve this through the link provided in the email to complete the cancellation process
-                    </Text>
 
                     {/* <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal24, Styles.paddingVertical24]}>
                       

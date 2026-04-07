@@ -25,14 +25,14 @@ export default function KycVerification(props) {
                     resizeMode='contain' />
                 <View style={[Styles.paddingHorizontal38]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.manropeSemiBold, Styles.colorRaisinBlack, Styles.textAlignCenter]}>
-                        Your KYC has been submitted to NSE
+                        Your KYC has been submitted to KRA
                     </Text>
                 </View>
 
             </View>
             <View style={[Styles.paddingTop8, Styles.paddingHorizontal18, Styles.paddingBottom16]}>
                 <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorRaisinBlack, Styles.textAlignCenter]}>
-                    Your KYC application has been successfully submitted to NSE. Once it has been approved, we will notify you.
+                    Your KYC application has been successfully submitted to KRA. Once it has been approved, we will notify you.
                 </Text>
             </View>
         </View>

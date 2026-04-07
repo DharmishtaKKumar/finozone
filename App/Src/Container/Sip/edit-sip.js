@@ -482,11 +482,7 @@ export default function EditSip(props) {
               ? 'SIP Activation Initiated'
               : 'Investment successful'
           }
-          description={
-            props.route?.params?.data?.isRestart
-              ? 'You will receive an email from NSE for confirming the SIP Activation. Please approve this through the link provided in the email to complete the activation process'
-              : 'Your SIP has been successfully edited. '
-          }
+          description={'Your SIP has been successfully edited.'}
           onClose={_closeModal}
           label={'Go back'}
           onPrimaryButton={_onNavigation}

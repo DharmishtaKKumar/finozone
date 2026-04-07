@@ -491,7 +491,7 @@ export default function PersonalDetail() {
 
               {/* fixed height to avoid button from blocking */}
 
-              <View
+              {/* <View
                 style={[
                   Styles.row,
                   Styles.center,
@@ -518,7 +518,7 @@ export default function PersonalDetail() {
                   process. This step is required to start investing through our
                   platform.
                 </Text>
-              </View>
+              </View> */}
               <View style={[Styles.marginBottom16]} />
             </ScrollView>
 
