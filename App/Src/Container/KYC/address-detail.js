@@ -266,30 +266,13 @@ export default function AddressDetail() {
         setMaritalStatus(PROGRESS_DATA?.marital_status_id ?? Store.getState().Reducer.GENERAL_DATA.marital_statuses?.[1]?.i);
 
         // FATCA / CRS pre-fill
+        setNationalityId(PROGRESS_DATA?.nationality_id ?? PROGRESS_DATA?.nationality ?? null);
         setTaxResidencyFromDate(PROGRESS_DATA?.tax_residency_from_date ?? '');
         setTaxResidencyToDate(PROGRESS_DATA?.tax_residency_to_date ?? '');
         setTaxResidencyOngoing(PROGRESS_DATA?.tax_residency_to_date ? YES_NO_DATA[1].id : YES_NO_DATA[0].id);
       }
     }
   }, [PROGRESS_DATA]);
-
-  // Resolve nationality (ISO alpha-2 from backend) to dropdown id once countries are loaded
-  useEffect(() => {
-    const nationality_iso = PROGRESS_DATA?.nationality;
-    if (nationality_iso && countries.length > 0 && nationalityId == null) {
-      const match = countries.find(
-        c =>
-          c.iso_code == nationality_iso ||
-          c.code == nationality_iso ||
-          c.alpha_2 == nationality_iso ||
-          c.alpha2 == nationality_iso ||
-          c.ansi_code == nationality_iso,
-      );
-      if (match != null) {
-        setNationalityId(match.id);
-      }
-    }
-  }, [countries, PROGRESS_DATA]);
 
   // cities list
   useEffect(() => {
@@ -835,17 +818,6 @@ export default function AddressDetail() {
       }
       console.log('csdcnskdjn');
 
-      // Resolve nationality dropdown id to ISO 3166-1 alpha-2 expected by backend.
-      // Try common field names on the country object; omit if none resolves.
-      const nationality_country = countries.find(c => c.id == nationalityId);
-      const nationality_iso =
-        nationality_country?.iso_code ??
-        nationality_country?.ansi_code ??
-        nationality_country?.code ??
-        nationality_country?.alpha_2 ??
-        nationality_country?.alpha2 ??
-        null;
-
       let api = 'kyc/v2/verify-personal-data';
       let isGet = false;
       let params = {
@@ -872,7 +844,7 @@ export default function AddressDetail() {
         place_of_birth_city: birthPlace,
         country_of_birth: birthCountry,
         marital_status_id: maritalStatus,
-        nationality: nationality_iso,
+        nationality: nationalityId,
         tax_residency_from_date: taxId == 1 ? taxResidencyFromDate : null,
         tax_residency_to_date:
           taxId == 1 && taxResidencyOngoing == YES_NO_DATA[1].id
