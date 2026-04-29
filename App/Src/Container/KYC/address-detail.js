@@ -202,6 +202,15 @@ export default function AddressDetail() {
   const [corresPincode, setCorresPincode] = useState('');
   const [corresPincodeError, setCorresPincodeError] = useState('');
 
+  // FATCA / CRS fields (RTA 26-Apr-2026)
+  const [taxResidencyFromDate, setTaxResidencyFromDate] = useState('');
+  const [taxResidencyFromDateError, setTaxResidencyFromDateError] = useState('');
+  const [taxResidencyToDate, setTaxResidencyToDate] = useState('');
+  const [taxResidencyToDateError, setTaxResidencyToDateError] = useState('');
+  const [taxResidencyOngoing, setTaxResidencyOngoing] = useState(YES_NO_DATA[0].id);
+  const taxResidencyFromDateRef = useRef();
+  const taxResidencyToDateRef = useRef();
+
   useEffect(() => {
     if (PROGRESS_DATA != null) {
       console.log('PROGRESS_DATA:', PROGRESS_DATA);
@@ -255,9 +264,32 @@ export default function AddressDetail() {
         setIncomeSource(PROGRESS_DATA?.income_source_id ?? null);
         setAnnualIncomeId(PROGRESS_DATA?.annual_income_id ?? null);
         setMaritalStatus(PROGRESS_DATA?.marital_status_id ?? Store.getState().Reducer.GENERAL_DATA.marital_statuses?.[1]?.i);
+
+        // FATCA / CRS pre-fill
+        setTaxResidencyFromDate(PROGRESS_DATA?.tax_residency_from_date ?? '');
+        setTaxResidencyToDate(PROGRESS_DATA?.tax_residency_to_date ?? '');
+        setTaxResidencyOngoing(PROGRESS_DATA?.tax_residency_to_date ? YES_NO_DATA[1].id : YES_NO_DATA[0].id);
       }
     }
   }, [PROGRESS_DATA]);
+
+  // Resolve nationality (ISO alpha-2 from backend) to dropdown id once countries are loaded
+  useEffect(() => {
+    const nationality_iso = PROGRESS_DATA?.nationality;
+    if (nationality_iso && countries.length > 0 && nationalityId == null) {
+      const match = countries.find(
+        c =>
+          c.iso_code == nationality_iso ||
+          c.code == nationality_iso ||
+          c.alpha_2 == nationality_iso ||
+          c.alpha2 == nationality_iso ||
+          c.ansi_code == nationality_iso,
+      );
+      if (match != null) {
+        setNationalityId(match.id);
+      }
+    }
+  }, [countries, PROGRESS_DATA]);
 
   // cities list
   useEffect(() => {
@@ -386,6 +418,21 @@ export default function AddressDetail() {
     setNetWorthError('');
   }, [netWorthId]);
 
+  useEffect(() => {
+    setTaxResidencyFromDateError('');
+  }, [taxResidencyFromDate]);
+
+  useEffect(() => {
+    setTaxResidencyToDateError('');
+  }, [taxResidencyToDate]);
+
+  useEffect(() => {
+    if (taxResidencyOngoing == YES_NO_DATA[0].id) {
+      setTaxResidencyToDate('');
+      setTaxResidencyToDateError('');
+    }
+  }, [taxResidencyOngoing]);
+
   const _updateDetails = async () => {
     setScreenLoader(true);
     let general_data = await _getGeneralData();
@@ -425,6 +472,16 @@ export default function AddressDetail() {
     } else {
       setMinorStatus(false);
     }
+  };
+
+  const _handleTaxResidencyFromDate = (type, data) => {
+    setTaxResidencyFromDateError('');
+    setTaxResidencyFromDate(data.string);
+  };
+
+  const _handleTaxResidencyToDate = (type, data) => {
+    setTaxResidencyToDateError('');
+    setTaxResidencyToDate(data.string);
   };
 
   // handling all the dropdowns
@@ -554,6 +611,19 @@ export default function AddressDetail() {
       }
       if (taxCountryId == null) {
         setTaxCountryIdError('Please select the tax country');
+        Keyboard.dismiss();
+        return false;
+      }
+      if (taxResidencyFromDate.length == 0) {
+        setTaxResidencyFromDateError('Tax residency start date is required');
+        Keyboard.dismiss();
+        return false;
+      }
+      if (
+        taxResidencyOngoing == YES_NO_DATA[1].id &&
+        taxResidencyToDate.length == 0
+      ) {
+        setTaxResidencyToDateError('Tax residency end date is required');
         Keyboard.dismiss();
         return false;
       }
@@ -765,6 +835,17 @@ export default function AddressDetail() {
       }
       console.log('csdcnskdjn');
 
+      // Resolve nationality dropdown id to ISO 3166-1 alpha-2 expected by backend.
+      // Try common field names on the country object; omit if none resolves.
+      const nationality_country = countries.find(c => c.id == nationalityId);
+      const nationality_iso =
+        nationality_country?.iso_code ??
+        nationality_country?.ansi_code ??
+        nationality_country?.code ??
+        nationality_country?.alpha_2 ??
+        nationality_country?.alpha2 ??
+        null;
+
       let api = 'kyc/v2/verify-personal-data';
       let isGet = false;
       let params = {
@@ -787,8 +868,16 @@ export default function AddressDetail() {
         tax_reference_number: taxId == 1 ? taxProofNumber : null,
         tax_country_id: taxId == 1 ? taxCountryId : null,
         place_of_birth: birthPlace,
+        // Mirror until Cybrilla spec is final; backend keeps both fields in sync.
+        place_of_birth_city: birthPlace,
         country_of_birth: birthCountry,
         marital_status_id: maritalStatus,
+        nationality: nationality_iso,
+        tax_residency_from_date: taxId == 1 ? taxResidencyFromDate : null,
+        tax_residency_to_date:
+          taxId == 1 && taxResidencyOngoing == YES_NO_DATA[1].id
+            ? taxResidencyToDate
+            : null,
       };
       console.log('params:', params);
       console.log('maritalStatusList |', maritalStatusList, {maritalStatus});
@@ -1104,6 +1193,47 @@ export default function AddressDetail() {
                 />
               )}
 
+              {taxId == 1 && (
+                <Fragment>
+                  <CustomDatePicker
+                    label="Tax residency from"
+                    type={1}
+                    value={taxResidencyFromDate}
+                    error={taxResidencyFromDateError}
+                    inputRef={taxResidencyFromDateRef}
+                    isMandatory={true}
+                    editable={false}
+                    icon={'calendar'}
+                    placeHolder="DD-MM-YYYY"
+                    onConfirm={_handleTaxResidencyFromDate}
+                  />
+
+                  <RadioGroup
+                    data={YES_NO_DATA}
+                    isMandatory={true}
+                    label={'Is your tax residency ongoing?'}
+                    selectedId={taxResidencyOngoing}
+                    error={''}
+                    onChange={id => setTaxResidencyOngoing(id)}
+                  />
+
+                  {taxResidencyOngoing == YES_NO_DATA[1].id && (
+                    <CustomDatePicker
+                      label="Tax residency to"
+                      type={1}
+                      value={taxResidencyToDate}
+                      error={taxResidencyToDateError}
+                      inputRef={taxResidencyToDateRef}
+                      isMandatory={true}
+                      editable={false}
+                      icon={'calendar'}
+                      placeHolder="DD-MM-YYYY"
+                      onConfirm={_handleTaxResidencyToDate}
+                    />
+                  )}
+                </Fragment>
+              )}
+
               <CountriesDropdown
                 name={'Country of Birth'}
                 label={'Select your birth country'}
@@ -1140,6 +1270,16 @@ export default function AddressDetail() {
                   onChange={id => setCitizenId(id)}
                 />
               </View>
+
+              <CountriesDropdown
+                name={'Nationality'}
+                label={'Select your nationality'}
+                error={nationalityIdError}
+                isMandatory={false}
+                data={countries}
+                selectedId={nationalityId}
+                onSelect={(id, status) => _handleDropdowns(id, status, 15)}
+              />
 
               <View>
                 <Text
