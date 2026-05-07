@@ -15,6 +15,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Keyboard,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
@@ -140,7 +141,7 @@ export default function Login(props) {
 
   return (
     <SafeAreaView
-      style={[Styles.flexOne, , Styles.backgroundColorWhite]}
+      style={[Styles.flexOne, Styles.backgroundColorWhite]}
       edges= {CONSTANTS.edges}>
       {/* status bar */}
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />

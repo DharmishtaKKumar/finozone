@@ -167,7 +167,7 @@ export default function SignUp(props) {
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.flexGrowOne, Styles.spaceBetween]}
+          contentContainerStyle={[Styles.flexGrowOne]}
           overScrollMode={'never'}>
           <View>
             {/* auth banner */}
