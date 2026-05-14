@@ -547,13 +547,18 @@ export default function Invest(props) {
 
                 setModalLoader(false);
                 setOtpModalVisible(false);
-                let payment_url = response?.data?.payment_url;
+                let payment_url = response?.data?.payment_url;     
                 let order_id = response?.data?.order_id ?? '';
 
                 if (paymentId == 1) {
                     // UPI payment - show loader modal and launch UPI app
                     setOrderId(order_id);
-                    setShowUpiLoader(true);
+                    if (payment_url != null && payment_url && payment_url?.includes("upi://")) {
+                        setShowUpiLoader(true);
+                    } else {
+                        Toast.show({ type: 'failure', text1: 'Payment URL not found' });
+                    }
+
                     if (upiType.pkg !== '' && payment_url && payment_url?.includes("upi://")) {
                         _launchUpiApp(payment_url);
                     }
