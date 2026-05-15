@@ -279,13 +279,18 @@ export default function Invest(props) {
         Keyboard.dismiss();
     };
 
-    // Launch UPI app with payment URL
+    // Launch UPI app with payment URL. Returns true if the launch succeeded,
+    // false otherwise (e.g. selected UPI app not installed on the device).
+    // Callers are expected to check the result and surface a user-visible
+    // toast / route reset on failure — don't leave the user on the UPI loader.
     const _launchUpiApp = async (uri) => {
         try {
             const response = await UpiIntent.launchApp(uri, upiType.pkg);
             console.log('UPI launchApp response:', response);
+            return true;
         } catch (e) {
             console.warn('Error launching UPI:', e);
+            return false;
         }
     }
 
@@ -299,6 +304,25 @@ export default function Invest(props) {
     const _handleUpiFailed = (reason) => {
         setShowUpiLoader(false);
         Toast.show({ type: 'failure', text1: reason || 'Payment failed' });
+    }
+
+    // UPI timer expired with no terminal status. Tell the user the payment is
+    // still being processed and route them to Orders to track final state.
+    const _handleUpiTimeout = () => {
+        setShowUpiLoader(false);
+        Toast.show({
+            type: 'success',
+            text1: 'Payment is being processed',
+            text2: 'Check the Orders tab for the final status.',
+        });
+        // Drop back to the orders list — main stack should have a route for it.
+        // Use navigate (not reset) so the user can still navigate back if they want.
+        try {
+            navigation.navigate('orders');
+        } catch (e) {
+            console.log('orders navigation failed, falling back to home', e);
+            try { navigation.navigate('home'); } catch (_) {}
+        }
     }
 
     const _handleCloseOtpModal = (status) => {
@@ -443,7 +467,96 @@ export default function Invest(props) {
     }
 
 
-    // API - to invest 
+    // Poll BE for the basket payment URL when /invest didn't return one inline.
+    // BE: GET /api/v1/customer/baskets/v2/payment/get-uri/{order_id}
+    //   { ready: bool, payment_url: str|null, payment_status: str, payment_id, vpa }
+    const _pollBasketPaymentUri = (orderId, isUpi, paramsData) => {
+        const POLL_INTERVAL_MS = 2500;
+        const POLL_TIMEOUT_MS = 60000;
+        const startedAt = Date.now();
+        const TERMINAL_FAILURES = ['FAILED', 'EXPIRED', 'CANCELLED', 'REJECTED'];
+
+        const stopLoader = () => setShowUpiLoader(false);
+
+        const tick = async () => {
+            try {
+                const response = await Service(true, `baskets/v2/payment/get-uri/${orderId}`);
+                if (response?.status_code === 200) {
+                    const data = response.data || {};
+                    const status = String(data.payment_status || '').toUpperCase();
+
+                    console.log('[POLL] response', { ready: data.ready, has_url: !!data.payment_url, status, upi_pkg: upiType.pkg });
+                    if (data.ready && data.payment_url) {
+                        if (isUpi) {
+                            if (typeof data.payment_url === 'string' && data.payment_url.includes('upi://')) {
+                                if (upiType.pkg !== '') {
+                                    console.log('[POLL] calling _launchUpiApp pkg=', upiType.pkg);
+                                    const launched = await _launchUpiApp(data.payment_url);
+                                    console.log('[POLL] _launchUpiApp returned', launched);
+                                    if (!launched) {
+                                        console.log('[POLL] launch failed — stopping loader, showing toast');
+                                        stopLoader();
+                                        Toast.show({ type: 'failure', text1: 'UPI app not available. Please install the selected app or pick a different one.' });
+                                        return;
+                                    }
+                                    // launched OK — leave the loader visible so the user
+                                    // can see the "waiting for payment" state while they
+                                    // complete payment in the UPI app.
+                                } else {
+                                    // upi collect flow (no pkg) — loader stays visible
+                                }
+                            } else {
+                                stopLoader();
+                                Toast.show({ type: 'failure', text1: 'Invalid UPI payment URL received' });
+                            }
+                        } else {
+                            stopLoader();
+                            navigation.navigate('webview', {
+                                url: data.payment_url,
+                                title: 'Payment',
+                                type: 3,
+                                from: investFrom,
+                                paramsData: paramsData,
+                                amountType: amountType,
+                                orderId: orderId,
+                            });
+                        }
+                        return;
+                    }
+
+                    if (TERMINAL_FAILURES.includes(status)) {
+                        stopLoader();
+                        Toast.show({ type: 'failure', text1: 'Payment ' + status.toLowerCase() + '. Please try again.' });
+                        return;
+                    }
+                } else if (response?.status_code === 404) {
+                    stopLoader();
+                    Toast.show({ type: 'failure', text1: 'Order not found' });
+                    return;
+                }
+
+                if (Date.now() - startedAt > POLL_TIMEOUT_MS) {
+                    stopLoader();
+                    Toast.show({ type: 'failure', text1: 'Taking longer than expected. Please retry from orders.' });
+                    return;
+                }
+
+                setTimeout(tick, POLL_INTERVAL_MS);
+            } catch (error) {
+                console.log('payment/get-uri poll error |', error);
+                if (Date.now() - startedAt > POLL_TIMEOUT_MS) {
+                    stopLoader();
+                    Toast.show({ type: 'failure', text1: 'Unable to fetch payment status. Please retry.' });
+                    return;
+                }
+                setTimeout(tick, POLL_INTERVAL_MS);
+            }
+        };
+
+        tick();
+    };
+
+    // API - to invest
     const _investApi = async (otp) => {
        setModalLoader(true);
         let api = investFrom == 'goal' ? 'goal/invest' : investFrom == 'basket' ? 'baskets/v2/invest' : 'mf/v2/invest';
@@ -547,32 +660,54 @@ export default function Invest(props) {
 
                 setModalLoader(false);
                 setOtpModalVisible(false);
-                let payment_url = response?.data?.payment_url;     
+                let payment_url = response?.data?.payment_url;
                 let order_id = response?.data?.order_id ?? '';
 
                 if (paymentId == 1) {
-                    // UPI payment - show loader modal and launch UPI app
+                    // UPI payment - try to launch UPI app first; only show the
+                    // loader if the launch actually succeeded.
                     setOrderId(order_id);
                     if (payment_url != null && payment_url && payment_url?.includes("upi://")) {
+                        if (upiType.pkg !== '') {
+                            const launched = await _launchUpiApp(payment_url);
+                            if (launched) {
+                                setShowUpiLoader(true);
+                            } else {
+                                Toast.show({ type: 'failure', text1: 'UPI app not available. Please install the selected app or pick a different one.' });
+                            }
+                        } else {
+                            // upi collect flow (no pkg) — just show the loader
+                            setShowUpiLoader(true);
+                        }
+                    } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
+                        // FP's ONDC UPI URI generation is async — /invest often returns
+                        // payment_url=null. Poll the BE polling endpoint until the URI
+                        // is ready, then launch UPI. Same flow for basket + single fund.
                         setShowUpiLoader(true);
+                        _pollBasketPaymentUri(order_id, true, params);
                     } else {
                         Toast.show({ type: 'failure', text1: 'Payment URL not found' });
                     }
-
-                    if (upiType.pkg !== '' && payment_url && payment_url?.includes("upi://")) {
-                        _launchUpiApp(payment_url);
-                    }
                 } else {
-                    // Net banking - navigate to webview
-                    navigation.navigate('webview', {
-                        url: payment_url,
-                        title: 'Payment',
-                        type: 3,
-                        from: investFrom,
-                        paramsData: params,
-                        amountType: amountType,
-                        orderId: order_id,
-                    });
+                    // Net banking - navigate to webview when URL is ready.
+                    if (payment_url) {
+                        navigation.navigate('webview', {
+                            url: payment_url,
+                            title: 'Payment',
+                            type: 3,
+                            from: investFrom,
+                            paramsData: params,
+                            amountType: amountType,
+                            orderId: order_id,
+                        });
+                    } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
+                        // ONDC netbanking URL is also generated async; poll and
+                        // navigate once ready. Same for basket + single fund.
+                        setShowUpiLoader(true);
+                        _pollBasketPaymentUri(order_id, false, params);
+                    } else {
+                        Toast.show({ type: 'failure', text1: 'Payment URL not found' });
+                    }
                 }
                 setApiLoading(false);
                 setModalLoader(false);
@@ -870,6 +1005,19 @@ export default function Invest(props) {
                                         </View>
                                     )
                                 }
+
+                                {/* Mandate fee notice — only shown when a new mandate
+                                    will be created in this flow. Some banks charge
+                                    a one-time setup fee that we cannot waive. */}
+                                {
+                                    (investData.sip != 0 && investData.mandate_status_data == false) && (
+                                        <View style={[Styles.padding8, Styles.borderRadius8, Styles.marginTop8, { backgroundColor: '#FFF7E6', borderWidth: 1, borderColor: '#FFD591' }]}>
+                                            <Text style={[Styles.fontSize12, Styles.manropeMedium, Styles.lineHeight18, { color: '#7A4B00' }]}>
+                                                Note: some banks charge a one-time mandate setup fee. This is charged by your bank and not by us.
+                                            </Text>
+                                        </View>
+                                    )
+                                }
                             </ScrollView>
 
                             {/* primary button */}
@@ -924,6 +1072,7 @@ export default function Invest(props) {
                     onClose={() => setShowUpiLoader(false)}
                     onSuccess={_handleUpiSuccess}
                     onFailed={_handleUpiFailed}
+                    onTimeout={_handleUpiTimeout}
                 />
             }
 

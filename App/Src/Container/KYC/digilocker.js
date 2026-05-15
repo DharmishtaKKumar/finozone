@@ -177,6 +177,17 @@ export default function DigiLocker() {
                                     Securely link your address & other credentials from Aadhaar using Digilocker.
                                 </Text>
                             </View>
+
+                            {/* Prerequisites info — DigiLocker fetch fails silently if Aadhaar
+                                isn't linked in DigiLocker. Show this upfront. */}
+                            <View style={[Styles.marginTop12, Styles.padding12, Styles.borderRadius12, { backgroundColor: '#FFF7E6', borderWidth: 1, borderColor: '#FFD591' }]}>
+                                <Text style={[Styles.fontSize12, Styles.manropeSemiBold, Styles.lineHeight18, { color: '#7A4B00' }]}>
+                                    Before you continue
+                                </Text>
+                                <Text style={[Styles.fontSize12, Styles.manropeMedium, Styles.lineHeight18, Styles.marginTop4, { color: '#7A4B00' }]}>
+                                    Make sure the DigiLocker app is installed and your Aadhaar is linked there (visible under Issued Documents). If Aadhaar isn't linked in DigiLocker yet, verification will fail.
+                                </Text>
+                            </View>
                         </View>
 
                         {/* image and gif */}

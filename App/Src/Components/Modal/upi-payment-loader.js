@@ -67,7 +67,7 @@ function UpiPaymentLoaderModal(props) {
             // last API call if reason required, update it here
             if (remaining === 0 && intervalRef.current) {
                 clearInterval(intervalRef.current);
-                _checkPaymentStatus();
+                _checkPaymentStatus(true);
             }
         }, 1000);
 
@@ -91,7 +91,7 @@ function UpiPaymentLoaderModal(props) {
 
 
     // API - checking payment status
-    async function _checkPaymentStatus() {
+    async function _checkPaymentStatus(isFinal = false) {
         let get = false;
         let api = "payment/v2/update-payment";
         let token = null;
@@ -103,17 +103,40 @@ function UpiPaymentLoaderModal(props) {
             let response = await Service(get, api, params, token);
             console.log(api, "response :::: ", response, params)
             if (response.status_code == 200) {
-                if (response.data?.payment_status == 'SUCCESS') {
+                const status = response.data?.payment_status;
+                if (status == 'SUCCESS') {
                     clearInterval(intervalRef.current);
                     props.onSuccess();
-                } else if (response.data?.payment_status == 'INITIATED' || response.data?.payment_status == 'FAILED')  {
+                    return;
+                } else if (status == 'INITIATED' || status == 'FAILED')  {
                     clearInterval(intervalRef.current);
-                    props.onFailed(response.data?.payment_status);
+                    props.onFailed(status);
+                    return;
                 }
             }
 
+            // Timer expired and the last status check is still non-terminal —
+            // tell the parent so it can show a "processing, check Orders" UX
+            // instead of leaving the user stuck on a 00:00 screen.
+            if (isFinal) {
+                clearInterval(intervalRef.current);
+                if (typeof props.onTimeout === 'function') {
+                    props.onTimeout();
+                } else {
+                    // Fallback for callers that haven't wired onTimeout yet.
+                    props.onClose();
+                }
+            }
         } catch (error) {
             console.log("error in", api, "=>", error);
+            if (isFinal) {
+                clearInterval(intervalRef.current);
+                if (typeof props.onTimeout === 'function') {
+                    props.onTimeout();
+                } else {
+                    props.onClose();
+                }
+            }
         }
     };
 
