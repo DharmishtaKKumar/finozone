@@ -95,10 +95,30 @@ export default function Invest(props) {
     const [upiType, setUpiType] = useState({ type: '', pkg: '' });
     const [showUpiLoader, setShowUpiLoader] = useState(false);
     const [orderId, setOrderId] = useState('');
+    const [installedUpiApps, setInstalledUpiApps] = useState([]);
 
     useEffect(() => {
         setInvestFrom(props.route.params.from);
     }, [props.route.params.from]);
+
+    // Query the device for UPI apps that can actually handle a UPI intent so
+    // we don't render rows for apps that aren't installed / set up. Android
+    // returns a JSON string; iOS returns an array of URL schemes.
+    useEffect(() => {
+        const _fetchInstalledUpiApps = async () => {
+            try {
+                const result = await UpiIntent.getInstalledUpiApps();
+                const packages = Platform.OS === 'android'
+                    ? (typeof result === 'string' ? JSON.parse(result) : (result || []))
+                    : (result || []);
+                setInstalledUpiApps(Array.isArray(packages) ? packages : []);
+            } catch (e) {
+                console.warn('Error fetching installed UPI apps:', e);
+                setInstalledUpiApps([]);
+            }
+        };
+        _fetchInstalledUpiApps();
+    }, []);
 
     useEffect(() => {
         let today = new Date();
@@ -481,6 +501,7 @@ export default function Invest(props) {
         const tick = async () => {
             try {
                 const response = await Service(true, `baskets/v2/payment/get-uri/${orderId}`);
+                // console.log('_pollBasketPaymentUri ||', response.data);              
                 if (response?.status_code === 200) {
                     const data = response.data || {};
                     const status = String(data.payment_status || '').toUpperCase();
@@ -958,33 +979,46 @@ export default function Invest(props) {
                                                     </Text>
                                                 </View>
                                                 <View>
-                                                    {UPI_APPS.map((item, index) => {
-                                                        const pkg = Platform.OS === 'ios' ? item.ios : item.android;
-                                                        const is_selected = upiType.pkg === pkg;
-                                                        return (
-                                                            <Fragment key={index}>
-                                                                <TouchableOpacity
-                                                                    activeOpacity={CONSTANTS.activeOpacity}
-                                                                    disabled={is_selected}
-                                                                    style={[Styles.row, Styles.alignItemsCenter, { paddingVertical: 12 }]}
-                                                                    onPress={() => _handleUpiSelect(pkg, 'uri', item.name)}>
-                                                                    <Image source={item.icon}
-                                                                        resizeMode={'contain'}
-                                                                        style={[Styles.heightWidth24]} />
+                                                    {(() => {
+                                                        const available_apps = UPI_APPS.filter((item) => {
+                                                            const pkg = Platform.OS === 'ios' ? item.ios : item.android;
+                                                            return installedUpiApps.includes(pkg);
+                                                        });
+                                                        if (available_apps.length === 0) {
+                                                            return (
+                                                                <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.textAlignCenter, { color: '#495654', paddingVertical: 12 }]}>
+                                                                    UPI apps not available
+                                                                </Text>
+                                                            );
+                                                        }
+                                                        return available_apps.map((item, index) => {
+                                                            const pkg = Platform.OS === 'ios' ? item.ios : item.android;
+                                                            const is_selected = upiType.pkg === pkg;
+                                                            return (
+                                                                <Fragment key={index}>
+                                                                    <TouchableOpacity
+                                                                        activeOpacity={CONSTANTS.activeOpacity}
+                                                                        disabled={is_selected}
+                                                                        style={[Styles.row, Styles.alignItemsCenter, { paddingVertical: 12 }]}
+                                                                        onPress={() => _handleUpiSelect(pkg, 'uri', item.name)}>
+                                                                        <Image source={item.icon}
+                                                                            resizeMode={'contain'}
+                                                                            style={[Styles.heightWidth24]} />
 
-                                                                    <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.flexOne, Styles.marginLeft8, { color: '#181614' }]}>
-                                                                        {item.name}
-                                                                    </Text>
-                                                                    <Icon name={is_selected ? 'radio-checked' : 'radio-unchecked'}
-                                                                        color={is_selected ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
-                                                                        size={CONSTANTS.Width18} />
-                                                                </TouchableOpacity>
-                                                                {index < UPI_APPS.length - 1 && (
-                                                                    <View style={[{ height: 1, backgroundColor: '#E5E5E5' }]} />
-                                                                )}
-                                                            </Fragment>
-                                                        )
-                                                    })}
+                                                                        <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.flexOne, Styles.marginLeft8, { color: '#181614' }]}>
+                                                                            {item.name}
+                                                                        </Text>
+                                                                        <Icon name={is_selected ? 'radio-checked' : 'radio-unchecked'}
+                                                                            color={is_selected ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
+                                                                            size={CONSTANTS.Width18} />
+                                                                    </TouchableOpacity>
+                                                                    {index < available_apps.length - 1 && (
+                                                                        <View style={[{ height: 1, backgroundColor: '#E5E5E5' }]} />
+                                                                    )}
+                                                                </Fragment>
+                                                            );
+                                                        });
+                                                    })()}
                                                 </View>
                                             </View>
                                         )}
