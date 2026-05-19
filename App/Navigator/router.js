@@ -1,7 +1,7 @@
 /*  File : router.js
  *   Author URI : https://evoqins.com
  *  Description : initial screen for the app
- *  Integrations : @react-navigation, react-native-vector-icons, react-native-onesignal, react-native-config, react-native-code-push
+ *  Integrations : @react-navigation, react-native-vector-icons, react-native-onesignal, react-native-config
  *  Version : v1.1
  */
 
@@ -14,9 +14,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import OneSignal from 'react-native-onesignal';
+import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
-// import CodePush from 'react-native-code-push';
 import { Provider as ReduxProvider } from 'react-redux';
 import Toast, { BaseToast } from 'react-native-toast-message';
 
@@ -595,65 +594,23 @@ export default function App() {
 
 
     // initializing onesignal
-    const _initializeOneSignal = () => {
-        let onesignal_id = Config.ONESIGNAL_APPID;
-        OneSignal.setAppId(onesignal_id);
-        OneSignal.promptForPushNotificationsWithUserResponse(response => {
-            console.log("Prompt response:", response);
-          });
-        // OneSignal.promptForPushNotificationsWithUserResponse();
+    const _initializeOneSignal = async () => {
+        try {
+            OneSignal.initialize(Config.ONESIGNAL_APPID);
+            const granted = await OneSignal.Notifications.requestPermission(true);
+            console.log('OneSignal permission granted:', granted);
 
-        OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
-            let notification = notificationReceivedEvent.getNotification();
-            const data = notification.additionalData
-            notificationReceivedEvent.complete(notification);
-        });
+            OneSignal.Notifications.addEventListener('foregroundWillDisplay', event => {
+                const notification = event.getNotification();
+                event.preventDefault();
+                notification.display();
+            });
 
-        OneSignal.setNotificationOpenedHandler(notification => {
-            console.log("OneSignal: notification opened:", notification);
-        });
-    }
-
-    // code push update
-    function _syncCodepush() {
-        CodePush.sync({
-            updateDialog: false,
-            installMode: CodePush.InstallMode.ON_NEXT_RESUME,
-            minimumBackgroundDuration: 60 * 1,
-            rollbackRetryOptions: {
-                delayInHours: 1,
-                maxRetryAttempts: 3
-            },
-        }, _codePushStatusDidChange.bind());
-    }
-
-    // for development purpose function
-    function _codePushStatusDidChange(syncStatus) {
-        switch (syncStatus) {
-            case CodePush.SyncStatus.CHECKING_FOR_UPDATE:
-                console.log("Checking for update.")
-                break;
-            case CodePush.SyncStatus.DOWNLOADING_PACKAGE:
-                console.log('Downloading package.')
-                break;
-            case CodePush.SyncStatus.AWAITING_USER_ACTION:
-                console.log('Awaiting user action.')
-                break;
-            case CodePush.SyncStatus.INSTALLING_UPDATE:
-                console.log('Installing update')
-                break;
-            case CodePush.SyncStatus.UP_TO_DATE:
-                console.log('App up to date.')
-                break;
-            case CodePush.SyncStatus.UPDATE_IGNORED:
-                console.log('Update cancelled by user')
-                break;
-            case CodePush.SyncStatus.UPDATE_INSTALLED:
-                console.log('Update installed and will be applied on restart.')
-                break;
-            case CodePush.SyncStatus.UNKNOWN_ERROR:
-                console.log('An unknown error occurred.')
-                break;
+            OneSignal.Notifications.addEventListener('click', event => {
+                console.log('OneSignal: notification opened:', event);
+            });
+        } catch (error) {
+            console.error('OneSignal initialization error:', error);
         }
     }
 
@@ -688,10 +645,6 @@ export default function App() {
 
         _initializeOneSignal();
         _bootStrapAsync();
-
-        // if (Config.ENV == 'prod') {
-        // _syncCodepush();
-        // }
     }, []);
 
     return (

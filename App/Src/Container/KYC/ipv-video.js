@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
-import {Camera, useCameraDevices} from 'react-native-vision-camera';
+import {Camera, useCameraDevice} from 'react-native-vision-camera';
 import Video from 'react-native-video';
 import Toast from 'react-native-toast-message';
 
@@ -42,7 +42,7 @@ export default function IpvVideo(props) {
   // reference declarations
   const cameraRef = useRef();
   const videoRef = useRef();
-  const devices = useCameraDevices();
+  const device = useCameraDevice('front');
 
   // useStates declarations
   const [isKycCompleted, setIsKycCompleted] = useState(null);
@@ -83,10 +83,9 @@ export default function IpvVideo(props) {
 
   // check permission status
   async function _checkPermission() {
-    const camera_permission = await Camera.getCameraPermissionStatus();
-    // console.log('camera_permission |', camera_permission);
+    const camera_permission = Camera.getCameraPermissionStatus();
 
-    if (camera_permission != 'authorized') {
+    if (camera_permission !== 'granted') {
       _requestPermission();
     } else {
       setIsCameraPermitted(true);
@@ -99,7 +98,7 @@ export default function IpvVideo(props) {
     const Camera_permission_request = await Camera.requestCameraPermission();
     console.log('Camera_permission_request |', Camera_permission_request);
 
-    if (Camera_permission_request == 'authorized') {
+    if (Camera_permission_request === 'granted') {
       setIsCameraPermitted(true);
     } else {
       // console.log('permission denied');
@@ -327,29 +326,31 @@ export default function IpvVideo(props) {
                 isCameraPermitted == true ? (
                   <View>
                     {videoFile == '' ? (
-                      <Camera
-                        style={[Styles.fullWidth, Styles.height336]}
-                        device={devices?.front}
-                        isActive={true}
-                        video={true}
-                        audio={false}
-                        ref={cameraRef}
-                        fps={60}
-                        videoStabilizationMode={'off'}
-                        orientation={'portrait'}
-                        onError={err => console.log('camera error |', err)}
-                      />
+                      device != null ? (
+                        <Camera
+                          style={[Styles.fullWidth, Styles.height336]}
+                          device={device}
+                          isActive={true}
+                          video={true}
+                          audio={false}
+                          ref={cameraRef}
+                          onError={err => console.log('camera error |', err)}
+                        />
+                      ) : (
+                        <View style={[Styles.fullWidth, Styles.height336, Styles.center]}>
+                          <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
+                        </View>
+                      )
                     ) : (
                       <View>
                         <Video
                           source={{uri: videoFile.path}}
                           ref={videoRef}
-                          poster={videoFile.path}
+                          poster={{ source: { uri: videoFile.path }, resizeMode: 'cover' }}
                           paused={videoPaused}
                           repeat={false}
                           style={[Styles.fullWidth, Styles.height336]}
                           resizeMode={'cover'}
-                          posterResizeMode={'cover'}
                           onEnd={() => setVideoPaused(true)}
                         />
 

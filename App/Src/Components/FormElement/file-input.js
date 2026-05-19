@@ -9,7 +9,7 @@
 import React, { useEffect, useState, memo, Fragment } from "react";
 import { View, Text, TouchableOpacity, Image, ActivityIndicator, Keyboard,Platform,PermissionsAndroid } from 'react-native'
 import { _formatToRupees } from "../../../Helper/converter";
-import DocumentPicker from 'react-native-document-picker';
+import { pick, types, errorCodes, isErrorWithCode } from '@react-native-documents/picker';
 import { launchCamera, launchImageLibrary } from "react-native-image-picker";
 import Toast from 'react-native-toast-message';
 
@@ -28,8 +28,7 @@ function FileInput(props) {
     const [fileLoading, setFileLoading] = useState(false);
     const [selectorModalVisible, setSelectorModalVisible] = useState(false);
 
-    // const DOC_TYPE = (props.type) == 'image' ? DocumentPicker.types.images : (props.type) == 'doc' ? DocumentPicker.types.pdf : [DocumentPicker.types.pdf, DocumentPicker.types.images];
-    const DOC_TYPE = (props.type) == 'jpeg-png-pdf' ? [DocumentPicker.types.pdf, DocumentPicker.types.images] : [];
+    const DOC_TYPE = (props.type) == 'jpeg-png-pdf' ? [types.pdf, types.images] : [];
 
     useEffect(() => {
         setFileUrl(props.defaultValue == null ? '' : props.defaultValue);
@@ -134,25 +133,20 @@ function FileInput(props) {
             return false;
         }
         try {
-            DocumentPicker.pick({
-                type: DOC_TYPE
-            }).then((document) => {
-                let file = {
-                    name: document[0].name,
-                    uri: document[0].uri,
-                    type: document[0].type
-                }
-                _uploadFile(file);
-            })
-                .catch((err) => {
-                    if (DocumentPicker.isCancel(err)) {
-                        console.log('picker cancelled');
-                    } else {
-                        props.onPress(false, 'Something went wrong');
-                    }
-                })
-        } catch (error) {
-            console.log('failed', error);
+            const [document] = await pick({ type: DOC_TYPE });
+            let file = {
+                name: document.name,
+                uri: document.uri,
+                type: document.type,
+            };
+            _uploadFile(file);
+        } catch (err) {
+            if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) {
+                console.log('picker cancelled');
+            } else {
+                console.log('failed', err);
+                props.onPress(false, 'Something went wrong');
+            }
         }
     }
 

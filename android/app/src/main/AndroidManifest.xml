@@ -20,8 +20,9 @@
       android:icon="@mipmap/ic_launcher"
       android:roundIcon="@mipmap/ic_launcher_round"
       android:allowBackup="false"
-      android:theme="@style/AppTheme">
-
+      android:theme="@style/AppTheme"
+      android:usesCleartextTraffic="${usesCleartextTraffic}"
+      android:supportsRtl="true">
       <activity
         android:name=".MainActivity"
         android:theme="@style/SplashTheme"
@@ -31,8 +32,8 @@
         android:windowSoftInputMode="adjustResize"
         android:exported="true"
         android:screenOrientation="portrait">
-           <meta-data android:name="com.onesignal.NotificationAccentColor.DEFAULT"
-          android:value="145DA0" />
+        <meta-data android:name="com.onesignal.NotificationAccentColor.DEFAULT"
+            android:value="145DA0" />
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

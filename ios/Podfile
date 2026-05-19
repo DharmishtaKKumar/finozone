@@ -1,9 +1,9 @@
-require_relative '../node_modules/react-native/scripts/react_native_pods'
-require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
-
-permissions_path = '../node_modules/react-native-permissions/ios'
-pod 'Permission-LocationAlways', :path => "#{permissions_path}/LocationAlways/Permission-LocationAlways.podspec"
-pod 'Permission-LocationWhenInUse', :path => "#{permissions_path}/LocationWhenInUse/Permission-LocationWhenInUse.podspec"
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
 
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
@@ -19,25 +19,23 @@ ENVFILES = {
   'Release' => '$(PODS_ROOT)/../../.env.prod',
 }
 
-target 'MFnxt' do
+target 'RNmfnxt' do
   config = use_native_modules!
-  flags = get_default_flags()
 
   use_react_native!(
     :path => config[:reactNativePath],
-    :hermes_enabled => false,
-    :fabric_enabled => flags[:fabric_enabled],
+    # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'MFnxtTests' do
-    inherit! :complete
-  end
-
   post_install do |installer|
-    react_native_post_install(installer, :mac_catalyst_enabled => false)
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+    )
 
-    # Set ENVFILE for react-native-config
+    # Set ENVFILE for react-native-config per build configuration
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         if target.name == 'react-native-config'
@@ -46,29 +44,25 @@ target 'MFnxt' do
       end
     end
 
-    # 🚫 Explicitly remove duplicate AccessibilityResources target
-    targets_to_remove = [
-      'React-Core-AccessibilityResources',
-      'React-Core-60309c9c-AccessibilityResources' # or any similar hash-named variant
-    ]
-
-    installer.pods_project.targets.each do |target|
-      if targets_to_remove.include?(target.name)
-        puts "🗑️ Removing duplicate target: #{target.name}"
-        target.remove_from_project
+    # Disable User Script Sandboxing for OneSignalNotificationServiceExtension
+    project_path = File.join(File.dirname(installer.sandbox.root), 'RNmfnxt.xcodeproj')
+    if File.exist?(project_path)
+      project = Xcodeproj::Project.open(project_path)
+      project.targets.each do |target|
+        if target.name == 'OneSignalNotificationServiceExtension'
+          target.build_configurations.each do |config|
+            config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'NO'
+          end
+        end
       end
+      project.save
     end
-
-    files_to_patch = Dir["Pods/Target Support Files/**/Pods-*-resources*.sh"]
-    files_to_patch.each do |file|
-      text = File.read(file)
-      cleaned = text.gsub(/^.*AccessibilityResources\.bundle.*\n/, '')
-      if text != cleaned
-        File.write(file, cleaned)
-        puts "🧹 Patched stale AccessibilityResources.bundle in #{file}"
-      end
-    end
-
-    __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
 end
+
+# OneSignal Notification Service Extension target — uncomment after
+# adding the "OneSignalNotificationServiceExtension" target in Xcode (see README/MIGRATION).
+# target 'OneSignalNotificationServiceExtension' do
+#   platform :ios, '15.7'
+#   pod 'OneSignalXCFramework', '5.4.2'
+# end

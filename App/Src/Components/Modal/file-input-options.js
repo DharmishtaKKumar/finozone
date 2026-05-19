@@ -11,7 +11,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity } from "r
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import SafeAreaView from "react-native-safe-area-view";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default memo(FileInputOptions)
 function FileInputOptions(props) {

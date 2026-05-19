@@ -1,10 +1,3 @@
 <resources>
     <string name="app_name">MFnxt</string>
-    
-    <!-- production key -->
-    <string moduleConfig="true" name="CodePushDeploymentKey">XrfhtMFZK0pTXhtkPkGB10ZSvK9lpNTxwJ_v9F</string>
-      <string name="onesignal_notification_accent_color">145DA0</string>
-    
-    <!-- staging key -->
-    <!-- <string moduleConfig="true" name="CodePushDeploymentKey">mDDpdXOA43G4IBihV81kVmgfoZQr4xvo9hdX-C</string> -->
 </resources>

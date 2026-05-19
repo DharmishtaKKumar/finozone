@@ -11,7 +11,7 @@ import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground, I
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { check, PERMISSIONS } from 'react-native-permissions';
-import OneSignal from 'react-native-onesignal';
+import { OneSignal } from 'react-native-onesignal';
 import Carousel from 'react-native-reanimated-carousel';
 import NetInfo from "@react-native-community/netinfo";
 import Toast from 'react-native-toast-message';
@@ -240,12 +240,12 @@ const Home = () => {
             return;
         }
 
-        let device_state = await OneSignal.getDeviceState();
+        let device_id = await OneSignal.User.pushSubscription.getIdAsync();
 
         let is_get = false;
         let api = 'notification/save-id';
         let params = {
-            player_id: device_state.userId,
+            player_id: device_id,
             platform: Platform.OS
         };
 
@@ -403,12 +403,10 @@ const Home = () => {
                                     width={CONSTANTS.Width}
                                     height={CONSTANTS.Width178}
                                     autoPlay={bannersData.length > 1}
-                                    // autoPlay={false}
                                     data={bannersData}
                                     scrollAnimationDuration={500}
                                     onSnapToItem={(index) => setBannerIndex(index)}
                                     ref={bannerRef}
-                                    autoFillData={false}
                                     renderItem={({ item, index }) => (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             disabled={(item.redirection_url == null)}       //? disable banner if "url === null" instead of showing toast

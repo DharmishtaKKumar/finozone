@@ -140,7 +140,7 @@ export default function OtpInput(props) {
                     keyboardType={'number-pad'}
                     returnKeyType={'done'}
                     allowFontScaling={false}
-                    style={[Styles.width32, Styles.height52, { color: 'transparent' }]}
+                    style={[Styles.width32, Styles.height52, { color: 'white' }]}
                     autoFocus={props.autoFocus}
                     onFocus={() => _onFocus()}
                     onChangeText={(val) => setValue(val)} />

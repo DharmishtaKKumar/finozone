@@ -2,7 +2,7 @@
  *   File : reports.js
  *   Author URI : https://evoqins.com
  *   Description : reports screen
- *   Integrations : RNFetchBlob, react-native-toast-message, react-native-permissions
+ *   Integrations : ReactNativeBlobUtil, react-native-toast-message, react-native-permissions
  *   Version : v1.1
  */
 
@@ -16,7 +16,7 @@ import {
   Platform,
   PermissionsAndroid,
 } from 'react-native';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import {PERMISSIONS, request} from 'react-native-permissions';
@@ -170,13 +170,7 @@ export default function Reports() {
 
   // downloading the file from url
   async function _downloadFile(file_url, type) {
-    const {config, fs} = RNFetchBlob;
-    if (Platform.OS == 'android') {
-      let is_permission_enabled = await _checkPermission(type);
-      if (is_permission_enabled == false) {
-        return;
-      }
-    }
+    const {config, fs} = ReactNativeBlobUtil;
 
     let fileName = file_url
       .substring(file_url.lastIndexOf('/') + 1, file_url.length)
@@ -191,13 +185,13 @@ export default function Reports() {
         notification: true,
         useDownloadManager: true,
       },
-      path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
+      path: ReactNativeBlobUtil.fs.dirs.DocumentDir + '/' + fileName,
     };
     config(options)
       .fetch('GET', file_url)
       .then(res => {
         if (Platform.OS === 'ios') {
-          RNFetchBlob.ios.openDocument(res.data);
+          ReactNativeBlobUtil.ios.openDocument(res.data);
           setTimeout(() => {
             _setLoader(type, false);
           }, 800);
