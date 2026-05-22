@@ -2621,76 +2621,98 @@ export default StyleSheet.create({
 
     // border radius
     borderRadius2: {
-        ...BASE.borderRadius2,
+        // ...BASE.borderRadius2,
+        borderRadius: 2,
     },
     borderRadius4: {
-        ...BASE.borderRadius4,
+        // ...BASE.borderRadius4,
+        borderRadius: 4,
     },
     borderRadius5: {
-        ...BASE.borderRadius5,
+        // ...BASE.borderRadius5,
+        borderRadius: 5,
     },
     borderRadius6: {
-        ...BASE.borderRadius6,
+        // ...BASE.borderRadius6,
+        borderRadius: 6,
     },
     borderRadius8: {
-        ...BASE.borderRadius8,
+        // ...BASE.borderRadius8,
+        borderRadius: 8,
     },
     borderRadius10: {
-        ...BASE.borderRadius10,
+        // ...BASE.borderRadius10,
+        borderRadius: 10,
     },
     borderRadius12: {
-        ...BASE.borderRadius12,
+        // ...BASE.borderRadius12,
+        borderRadius: 12,
     },
     borderRadius13: {
-        ...BASE.borderRadius13,
+        // ...BASE.borderRadius13,
+        borderRadius: 13,
     },
     borderRadius15: {
-        ...BASE.borderRadius15,
+        // ...BASE.borderRadius15,
+        borderRadius: 15,
     },
     borderRadius16: {
-        ...BASE.borderRadius16,
+        // ...BASE.borderRadius16,
+        borderRadius: 16,
     },
     borderRadius18: {
-        ...BASE.borderRadius18,
+        // ...BASE.borderRadius18,
+        borderRadius: 18,
     },
     borderRadius20: {
-        borderRadius: CONSTANTS.Width20,
+        borderRadius: 20,
     },
     borderRadius25: {
-        borderRadius: CONSTANTS.Width25,
+        borderRadius: 25,
     },
     borderRadius30: {
-        ...BASE.borderRadius30,
+        // ...BASE.borderRadius30,
+        borderRadius: 30,
     },
     borderRadius32: {
-        ...BASE.borderRadius32,
+        // ...BASE.borderRadius32,
+        borderRadius: 32,
     },
     borderRadius100: {
-        ...BASE.borderRadius100,
+        // ...BASE.borderRadius100,
+        borderRadius: 100,
     },
     borderTopLeftRadius16: {
-        ...BASE.borderTopLeftRadius16,
+        // ...BASE.borderTopLeftRadius16,
+        borderTopLeftRadius: 16,
     },
     borderTopRightRadius16: {
-        ...BASE.borderTopRightRadius16,
+        // ...BASE.borderTopRightRadius16,
+        borderTopRightRadius: 16,
     },
     borderBottomRightRadius16: {
-        ...BASE.borderBottomRightRadius16,
+        // ...BASE.borderBottomRightRadius16,
+        borderBottomRightRadius: 16,
     },
     borderBottomLeftRadius16: {
-        ...BASE.borderBottomLeftRadius16,
+        // ...BASE.borderBottomLeftRadius16,
+        borderBottomLeftRadius: 16,
     },
     borderTopRightRadius8: {
-        ...BASE.borderTopRightRadius8,
+        // ...BASE.borderTopRightRadius8,
+        borderTopRightRadius: 8,
     },
     borderTopLeftRadius8: {
-        ...BASE.borderTopLeftRadius8,
+        // ...BASE.borderTopLeftRadius8,
+        borderTopLeftRadius: 8,
     },
     borderBottomLeftRadius8: {
-        ...BASE.borderBottomLeftRadius8,
+        // ...BASE.borderBottomLeftRadius8,
+        borderBottomLeftRadius: 8,
     },
     borderBottomRightRadius8: {
-        ...BASE.borderBottomRightRadius8,
+        // ...BASE.borderBottomRightRadius8,
+        borderBottomRightRadius: 8,
     },
 
     // maxWidth

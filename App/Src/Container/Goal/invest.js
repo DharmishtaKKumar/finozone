@@ -816,7 +816,7 @@ export default function Invest(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16,Styles.maxHeightFull95, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16,Styles.maxHeightFull95]}>
 
                 {/* name and closing */}
                 <View style={[Styles.rowSpace]}>
@@ -840,7 +840,7 @@ export default function Invest(props) {
                             <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
                         </View>
                     ) : (
-                        <View style={[Styles.flexOne]}>
+                        <View style={[Styles.flexOne, Styles.backgroundColorWhite]}>
                             <ScrollView bounces={false}
                                 showsVerticalScrollIndicator={false}
                                 contentContainerStyle={[Styles.flexGrowOne]}
@@ -1055,7 +1055,7 @@ export default function Invest(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.paddingVertical16]}>
+                            <View style={[Styles.paddingVertical16, Styles.flexOne]}>
                                 <PrimaryButton label={(investData.mandate_status_data == false && investData.sip != 0) ? 'Create mandate' : 'Invest'}
                                     // <PrimaryButton label={'Invest'}
                                     type={2}

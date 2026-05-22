@@ -278,7 +278,7 @@ export default function VerifyOtpModal(props) {
                             </TouchableOpacity>
                         </View>
 
-                        <View style={[Styles.backgroundColorWhite, Styles.row, Styles.marginTop16]}>
+                        <View style={[Styles.backgroundColorWhite, Styles.row, Styles.marginTop16,]}>
                             <View style={[Styles.flexOne, Styles.marginRight8]}>
                                 <LineButton label={'Cancel'}
                                     color={COLORS.PRIMARY_COLOR}
