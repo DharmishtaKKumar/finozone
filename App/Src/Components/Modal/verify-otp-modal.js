@@ -227,7 +227,7 @@ export default function VerifyOtpModal(props) {
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
-                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]} edges={[]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingVertical24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                             <Text style={[Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.fontSize18, Styles.lineHeight24]}>
