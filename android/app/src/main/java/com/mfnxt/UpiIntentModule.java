@@ -1,6 +1,7 @@
 package com.mfnxt;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.content.pm.PackageInfo;
@@ -65,14 +66,24 @@ public class UpiIntentModule extends ReactContextBaseJavaModule implements Activ
             mPromise = promise;
 
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+            boolean hasPackage = packageName != null
+                    && !packageName.equals("other")
+                    && !packageName.isEmpty();
 
-            if (packageName != null && !packageName.equals("other") && !packageName.isEmpty()) {
-                intent.setPackage(packageName); // Lock to specific app
+            if (hasPackage) {
+                // User picked a specific UPI app — launch it directly. Wrapping a
+                // setPackage'd intent in createChooser is unreliable on Android 11+
+                // and on some OEMs renders an empty chooser.
+                intent.setPackage(packageName);
+                currentActivity.startActivityForResult(intent, UPI_PAYMENT_REQUEST);
+            } else {
+                Intent chooser = Intent.createChooser(intent, "Pay with");
+                currentActivity.startActivityForResult(chooser, UPI_PAYMENT_REQUEST);
             }
 
-            Intent chooser = Intent.createChooser(intent, "Pay with");
-            currentActivity.startActivityForResult(chooser, UPI_PAYMENT_REQUEST);
-
+        } catch (ActivityNotFoundException e) {
+            mPromise = null;
+            promise.reject("UPI_APP_NOT_FOUND", "No UPI app available to handle this payment");
         } catch (Exception e) {
             mPromise = null;
             promise.reject("UPI_INTENT_FAILED", e.getMessage());
