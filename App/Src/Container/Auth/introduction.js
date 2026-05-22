@@ -68,10 +68,11 @@ export default function Introduction() {
                             <ActivityIndicator color={COLORS.WHITE}
                                 size={'small'} />
                         ) : (
-                            <Icon name={'arrow-left'}
-                                size={CONSTANTS.Width16}
-                                color={COLORS.WHITE}
-                                style={[Styles.transForm180]} />
+                            <View style={[Styles.transForm180]}>
+                                <Icon name={'arrow-left'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.WHITE} />
+                            </View>
                         )
                     }
                 </TouchableOpacity>

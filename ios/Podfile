@@ -1,3 +1,10 @@
+# Pin the React Native architecture for `pod install`. Must match the
+# RCTNewArchEnabled value in ios/MFnxt/Info.plist — if they diverge, the
+# pods compile with Fabric/TurboModule bindings while the runtime starts
+# the legacy bridge, and the first JSI call throws std::exception during
+# JS bootstrap (which surfaces as "MFnxt has not been registered").
+ENV['RCT_NEW_ARCH_ENABLED'] = '0'
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -19,13 +26,20 @@ ENVFILES = {
   'Release' => '$(PODS_ROOT)/../../.env.prod',
 }
 
-target 'RNmfnxt' do
+target 'MFnxt' do
   config = use_native_modules!
 
+  # Explicit legacy-arch flags (mirrors the ifsh setup). These must stay in
+  # sync with RCTNewArchEnabled in ios/MFnxt/Info.plist and the env var above.
+  # Passing them here is stronger than relying on RCT_NEW_ARCH_ENABLED alone:
+  # it disables the Fabric/TurboModule wiring at every layer of RN's pod
+  # scripts, which is what prevents the std::exception-on-bootstrap mismatch.
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :fabric_enabled => false,
+    :hermes_enabled => true,
+    :new_arch_enabled => false,
   )
 
   post_install do |installer|
@@ -45,7 +59,7 @@ target 'RNmfnxt' do
     end
 
     # Disable User Script Sandboxing for OneSignalNotificationServiceExtension
-    project_path = File.join(File.dirname(installer.sandbox.root), 'RNmfnxt.xcodeproj')
+    project_path = File.join(File.dirname(installer.sandbox.root), 'MFnxt.xcodeproj')
     if File.exist?(project_path)
       project = Xcodeproj::Project.open(project_path)
       project.targets.each do |target|
@@ -60,9 +74,7 @@ target 'RNmfnxt' do
   end
 end
 
-# OneSignal Notification Service Extension target — uncomment after
-# adding the "OneSignalNotificationServiceExtension" target in Xcode (see README/MIGRATION).
-# target 'OneSignalNotificationServiceExtension' do
-#   platform :ios, '15.7'
-#   pod 'OneSignalXCFramework', '5.4.2'
-# end
+target 'OneSignalNotificationServiceExtension' do
+  platform :ios, min_ios_version_supported
+  pod 'OneSignalXCFramework', '5.2.15'
+end
