@@ -82,7 +82,6 @@ export default function AddressDetail() {
   const dateOfBirthRef = useRef();
   const birthPlaceRef = useRef();
   const taxProofNumberRef = useRef();
-  const userNameRef = useRef();
 
   // navigation declaration
   const navigation = useNavigation();
@@ -93,8 +92,6 @@ export default function AddressDetail() {
   const [citiesLoader, setCitiesLoader] = useState(false);
   const [corresCitiesLoader, setCorresCitiesLoader] = useState(false);
   const [isKycCompleted, setIsKycCompleted] = useState(PROGRESS_DATA?.is_kyc_compliant ?? false);
-  const [userName, setUserName] = useState('');
-  const [userNameError, setUserNameError] = useState('');
   const [citizenId, setCitizenId] = useState(YES_NO_DATA[0].id);
   const [citizenIdError, setCitizenIdError] = useState('');
   const [maxDate, setMaxDate] = useState('');
@@ -225,7 +222,6 @@ export default function AddressDetail() {
         PROGRESS_DATA.status == 'KYC_ESIGN_REQUIRED'
       ) {
         // setPersonsTitleId(PROGRESS_DATA.title_id);
-        setUserName(PROGRESS_DATA?.name ?? '');
         setFatherName(PROGRESS_DATA?.father_name ?? '');
         setMotherName(PROGRESS_DATA?.mother_name ?? '');
         setDateOfBirth(PROGRESS_DATA?.dob ?? '');
@@ -316,10 +312,6 @@ export default function AddressDetail() {
     });
     return subscribe;
   }, [navigation]);
-
-  useEffect(() => {
-    setUserNameError('');
-  }, [userName]);
 
   useEffect(() => {
     setFatherNameError('');
@@ -545,16 +537,6 @@ export default function AddressDetail() {
     //   setPersonTitleIdError(`Customer's title is required`);
     //   return false;
     // }
-    if (userName.length == 0) {
-      setUserNameError('User name cannot be empty');
-      userNameRef.current.focus();
-      return false;
-    }
-    if (/^[a-zA-Z ]+$/.test(userName) == false) {
-      setUserNameError('User name cannot be empty');
-      userNameRef.current.focus();
-      return false;
-    }
     if (fatherName.length == 0) {
       setFatherNameError('Father name cannot be empty');
       fatherNameRef.current.focus();
@@ -1037,22 +1019,6 @@ export default function AddressDetail() {
                 selectedId={personsTitleId}
                 onSelect={(id, status) => _handleDropdowns(id, status, 12)}
               /> */}
-
-              <CustomTextInput
-                label="Name (Must be same as the PAN)"
-                value={userName}
-                error={userNameError}
-                inputRef={userNameRef}
-                isMandatory={true}
-                keyboardType={'default'}
-                returnKeyType={'done'}
-                autoCapitalize={'words'}
-                placeHolder="Enter your name "
-                onSubmitEditing={() => userNameRef.current.blur()}
-                onChangeText={val => {
-                  setUserName(val);
-                }}
-              />
 
               <CustomTextInput
                 label="Father's full name"

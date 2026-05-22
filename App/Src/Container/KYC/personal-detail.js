@@ -79,6 +79,7 @@ export default function PersonalDetail() {
 
   // reference declarations
   const userNameRef = useRef();
+  const nameAsPanRef = useRef();
   const panRef = useRef();
   const emailRef = useRef();
   const phoneRef = useRef();
@@ -96,6 +97,8 @@ export default function PersonalDetail() {
   const [personsTitleIdError, setPersonTitleIdError] = useState('');
   const [userName, setUserName] = useState('');
   const [userNameError, setUserNameError] = useState('');
+  const [nameAsPan, setNameAsPan] = useState('');
+  const [nameAsPanError, setNameAsPanError] = useState('');
   const [panNumber, setPanNumber] = useState('');
   const [panNumberError, setPanNumberError] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -127,6 +130,10 @@ export default function PersonalDetail() {
   useEffect(() => {
     setUserNameError('');
   }, [userName]);
+
+  useEffect(() => {
+    setNameAsPanError('');
+  }, [nameAsPan]);
 
   useEffect(() => {
     setPanNumberError('');
@@ -166,6 +173,8 @@ export default function PersonalDetail() {
 
     await _getSignupProgress();
     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
+    // prefill name as per PAN from signup name regardless of status (available right after signup in LOGGED_IN state)
+    setNameAsPan(data.name != null && data.name != '' ? data.name : '');
     if (data['status'] != 'LOGGED_IN') {
       setPersonsTitleId(data.title_id != null ? data.title_id : null);
       setUserName(data.name != '' ? data.name : '');
@@ -215,6 +224,16 @@ export default function PersonalDetail() {
     if (!pan_regex.test(panNumber)) {
       setPanNumberError('Enter a valid PAN number');
       panRef.current.focus();
+      return false;
+    }
+    if (nameAsPan.trim().length == 0) {
+      setNameAsPanError('Name as per PAN is required');
+      nameAsPanRef.current.focus();
+      return false;
+    }
+    if (/^[a-zA-Z ]+$/.test(nameAsPan.trim()) == false) {
+      setNameAsPanError('Enter a valid name');
+      nameAsPanRef.current.focus();
       return false;
     }
     // if (dateOfBirth.length == 0) {
@@ -272,6 +291,7 @@ export default function PersonalDetail() {
     let params = {
       pan: panNumber,
       email: email,
+      name_as_pan: nameAsPan.trim(),
     };
     try {
       var response = await Service(is_get, api, params);
@@ -405,14 +425,31 @@ export default function PersonalDetail() {
                 inputRef={panRef}
                 isMandatory={true}
                 keyboardType={'default'}
-                returnKeyType={'done'}
+                returnKeyType={'next'}
                 placeHolder="ANFJS1231J"
                 autoCapitalize="characters"
                 maxLength={10}
-                onSubmitEditing={() => panRef.current.blur()}
+                onSubmitEditing={() => nameAsPanRef.current.focus()}
                 onChangeText={val => {
                   const upper = val.toUpperCase();
                   setPanNumber(upper);
+                }}
+              />
+
+              {/* name as per PAN input */}
+              <CustomTextInput
+                label="Name as per PAN"
+                value={nameAsPan}
+                error={nameAsPanError}
+                inputRef={nameAsPanRef}
+                isMandatory={true}
+                keyboardType={'default'}
+                returnKeyType={'done'}
+                autoCapitalize={'words'}
+                placeHolder="Enter name as on PAN"
+                onSubmitEditing={() => nameAsPanRef.current.blur()}
+                onChangeText={val => {
+                  setNameAsPan(val);
                 }}
               />
 
