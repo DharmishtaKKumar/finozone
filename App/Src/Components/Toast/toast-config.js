@@ -18,12 +18,12 @@ export default function ToastView(props) {
             <>
                 {
                     props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
-                    <View style={[Styles.row, Styles.backgroundColorPrimary, Styles.borderRadius8, Styles.margin8, Styles.height48]}>
+                    <View style={[Styles.row, Styles.backgroundColorPrimary, Styles.borderRadius8, Styles.margin8, { minHeight: 48 }]}>
                         <BaseToast {...props}
                             style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorPrimary]}
                             contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorPrimary]}
                             text1Style={[Styles.fontSize12, Styles.manropeRegular, Styles.lineHeight22, Styles.colorWhite]}
-                            text1NumberOfLines={10}
+                            text1NumberOfLines={3}
                             renderTrailingIcon={() =>
                                 <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorPrimary, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8]}>
                                     <Icon name={'close'}
@@ -37,12 +37,12 @@ export default function ToastView(props) {
         ),
 
         failure: (props) => (
-            <View style={[Styles.row, Styles.backgroundColorErrRed, Styles.borderRadius8, Styles.margin8, Styles.height48]}>
+            <View style={[Styles.row, Styles.backgroundColorErrRed, Styles.borderRadius8, Styles.margin8, { minHeight: 48 }]}>
                 <BaseToast {...props}
                     style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorErrRed]}
                     contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorErrRed]}
                     text1Style={[Styles.fontSize12, Styles.manropeRegular, Styles.lineHeight22, Styles.colorWhite]}
-                    text1NumberOfLines={10}
+                    text1NumberOfLines={3}
                     renderTrailingIcon={() =>
                         <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorErrRed, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8]}>
                             <Icon name={'close'}
