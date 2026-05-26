@@ -1082,7 +1082,7 @@ export default function Invest(props) {
             {
                 <InvestSuccessModal show={modalVisible}
                     title={'Investment successful'}
-                    description={'Your goal investment order payment has been successful. You can track the order in the orders listing. Wait for T+5 days to get the allocation updated in your account. '}
+                    description={'Your investment order payment has been successful. You can track the order in the orders listing. Wait for Today + 5 days to get the allocation updated in your account.'}
                     onClose={_closeModal}
                     label={'View order'}
                     onPrimaryButton={_onNavigation} />

@@ -236,7 +236,7 @@ export default function FundInvestmentDetail(props) {
                                                 style={[Styles.paddingHorizontal8]} />
                                             <View style={[Styles.Width245]}>
                                                 <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorSecondaryGrey]}>
-                                                    Wait for T+5 days to get reflected in your account.
+                                                    Wait for Today + 5 days to get reflected in your account.
                                                 </Text>
                                             </View>
                                         </View>

@@ -53,18 +53,17 @@ var service = async function (
         })
         .catch(function (error) {
           console.log(api + ' error |', error.response);
-          if (error.response.data.status_code === 400) {
+          var statusCode = error.response?.data?.status_code;
+          var errorMessage = error.response?.data?.message;
+          if (statusCode === 400) {
             return error.response.data;
-          } else if (error.response.data.status_code === 401) {
-            // sign out code goes here
+          } else if (statusCode === 401) {
             return error.response.data;
-          } else if (error.response.data.status_code === 410) {
+          } else if (statusCode === 410) {
             return error.response.data;
-          } else if (error.response.data.status_code === 422) {
-            // sign out code goes here
+          } else if (statusCode === 422) {
             return error.response.data;
-          } else if (error.response.data.status_code === 504) {
-            // sign out code goes here
+          } else if (statusCode === 504) {
             return {
               status: 'error',
               message:
@@ -72,21 +71,19 @@ var service = async function (
               data: null,
               status_code: 500,
             };
-          } else if (error.response.data.status_code === 500) {
+          } else if (statusCode === 500) {
             return {
               status: 'error',
-              message: error.response.data.message,
+              message: errorMessage || 'Something went wrong. Please try again.',
               data: null,
               status_code: 500,
             };
           } else {
-            // request not found
             return {
               status: 'error',
-              message:
-                'We are facing a server outage error now. Please try later or contact our support team.',
+              message: errorMessage || 'Something went wrong. Please try again later.',
               data: null,
-              status_code: 500,
+              status_code: error.response?.status || 500,
             };
           }
         });
@@ -105,18 +102,17 @@ var service = async function (
         })
         .catch(function (error) {
           console.log(api + ' error |', error.response);
-          if (error.response.data.status_code === 400) {
+          var statusCode = error.response?.data?.status_code;
+          var errorMessage = error.response?.data?.message;
+          if (statusCode === 400) {
             return error.response.data;
-          } else if (error.response.data.status_code === 401) {
-            // sign out code goes here
+          } else if (statusCode === 401) {
             return error.response.data;
-          } else if (error.response.data.status_code === 410) {
+          } else if (statusCode === 410) {
             return error.response.data;
-          } else if (error.response.data.status_code === 422) {
-            // sign out code goes here
+          } else if (statusCode === 422) {
             return error.response.data;
-          } else if (error.response.data.status_code === 504) {
-            // sign out code goes here
+          } else if (statusCode === 504) {
             return {
               status: 'error',
               message:
@@ -124,22 +120,19 @@ var service = async function (
               data: null,
               status_code: 504,
             };
-          } else if (error.response.data.status_code === 500) {
+          } else if (statusCode === 500) {
             return {
               status: 'error',
-              message: error.response.data.message,
+              message: errorMessage || 'Something went wrong. Please try again.',
               data: null,
               status_code: 500,
             };
           } else {
-            // request not found
-            // console.log("err : ", error, API_URL)
             return {
               status: 'error',
-              message:
-                'We are facing a server outage error now. Please try later or contact our support team.',
+              message: errorMessage || 'Something went wrong. Please try again later.',
               data: null,
-              status_code: 500,
+              status_code: error.response?.status || 500,
             };
           }
         });
