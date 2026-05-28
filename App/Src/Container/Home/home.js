@@ -29,6 +29,50 @@ import { useSelector } from "react-redux";
 import InvestmentSummaryCard from "../../Components/Card/investment-summary";
 import { _getNotificationCount } from "../../../Helper/api";
 
+// Hoisted OUT of the Home component so its function identity stays stable
+// across Home re-renders. Previously this was defined inside Home(), which
+// meant every Home re-render (e.g. the banner Carousel autoplay calling
+// setBannerIndex every 2s) created a brand-new KycCards function reference.
+// React treated each as a different component type → unmount+remount of the
+// entire KycCards subtree → KYCResume's intro animation restarted from 0,
+// producing the visible "banner blink" every 2 seconds.
+// React.memo on KYCResume can't help when the subtree is being torn down.
+const KycCards = React.memo(function KycCards({ data, onCreateAccount }) {
+    if (data.status == 0) {
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={onCreateAccount}>
+                <ImageBackground source={require('../../../Assets/images/creataccountbg.png')}
+                    style={[Styles.width328, Styles.height144, Styles.borderRadius16, Styles.paddingHorizontal16]}
+                    resizeMode='contain'>
+                    <Text style={[Styles.manropeSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorWhite, Styles.paddingTop24]}>
+                        Start your wealth creation today
+                    </Text>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary, Styles.marginRight10]}>
+                            Create your account
+                        </Text>
+                        <Icon name={'arrow-left'}
+                            size={CONSTANTS.Width14}
+                            color={COLORS.PRIMARY_COLOR}
+                            style={[Styles.transForm180]} />
+                    </View>
+                </ImageBackground>
+            </TouchableOpacity>
+        );
+    } else if (data.status == 1) {
+        return (<KYCResume />);
+    } else if (data.status == 2) {
+        return (<KycFailed data={data} errors={data.errors} />);
+    } else if (data.status == 3) {
+        return (<KycVerification data={data} />);
+    } else if (data.status == 4) {
+        return (<KYCSuccess data={data} />);
+    }
+    // status 5/6 render nothing here.
+    return null;
+});
+
 const Home = () => {
 
     //reference declaration
@@ -310,55 +354,8 @@ const Home = () => {
     };
 
     // INLINE COMPONENT - component to switch the kyc card
-    const KycCards = (kyc_props) => {
-        let data = kyc_props.data;
-        // console.log('home kyc data :::', data);
-
-        // console.log('home kyc card :::', data.status);
-
-        // console.log('data:::', data);
-        // let data = temp_data;  //tempt data
-        // if (data.status == 0 || (data.status == 1 && PROGRESS_DATA.is_email_verified == false)) {
-        if (data.status == 0) {
-            return (
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleAccountNavigation()}>
-                    <ImageBackground source={require('../../../Assets/images/creataccountbg.png')}
-                        style={[Styles.width328, Styles.height144, Styles.borderRadius16, Styles.paddingHorizontal16]}
-                        resizeMode='contain'>
-                        <Text style={[Styles.manropeSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorWhite, Styles.paddingTop24]}>
-                            Start your wealth creation today
-                        </Text>
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                            <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary, Styles.marginRight10]}>
-                                Create your account
-                            </Text>
-                            <Icon name={'arrow-left'}
-                                size={CONSTANTS.Width14}
-                                color={COLORS.PRIMARY_COLOR}
-                                style={[Styles.transForm180]} />
-                        </View>
-                    </ImageBackground>
-                </TouchableOpacity>
-            )
-        } else if (data.status == 1) {
-            return (<KYCResume />)
-        } else if (data.status == 2) {
-            // console.log('kyc :::', kyc);
-            return (
-                <KycFailed data={kyc}
-                    errors={data.errors} />)
-            return (<KycVerification data={kyc} />)
-        } else if (data.status == 3) {
-            return (<KycVerification data={kyc} />)
-
-        } else if (data.status == 4) {
-            return (<KYCSuccess data={kyc} />)
-        } else if (data.status == 5) {
-            // return (<KYCSuccess data={kyc} />)   // for now
-            // return (<KYCResume />)
-        }
-    }
+    // KycCards is hoisted to module scope (above) so it isn't redefined on
+    // every Home render — see the comment on the hoisted definition.
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -401,7 +398,7 @@ const Home = () => {
                             see the normal banner carousel here instead. */}
                         {kyc.status == 0 && (
                             <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
-                                <KycCards data={kyc} />
+                                <KycCards data={kyc} onCreateAccount={_handleAccountNavigation} />
                             </View>
                         )}
 
@@ -450,7 +447,7 @@ const Home = () => {
                             render nothing inside KycCards. */}
                         {(kyc.status == 1 || kyc.status == 2 || kyc.status == 3 || kyc.status == 4) && (
                             <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                                <KycCards data={kyc} />
+                                <KycCards data={kyc} onCreateAccount={_handleAccountNavigation} />
                             </View>
                         )}
 
