@@ -969,19 +969,36 @@ export default function AddressDetail() {
       const ok = response?.status === true && response?.status_code === 200 && response?.data;
       const state_id = ok ? response.data.state_id : null;
       const city_id = ok ? response.data.city_id : null;
+      const city_name = ok ? response.data.city_name : null;
 
       // Always overwrite when the lookup succeeds — the pincode is the
       // geographic source of truth, so changing it implies the prior
       // state/city are stale. (Previous "only if null" guard meant the
       // very first lookup populated the fields and every subsequent
       // pincode change was silently ignored.)
+      //
+      // Also mirror manual dropdown selection by setting the city NAME
+      // string alongside cityId. The validator has a defensive double-
+      // check (`cityId != null && city.length == 0` → "City name is
+      // required") that catches a stale display when manual selection
+      // forgets to update one of the two; without the autofill setting
+      // both, that guard fires and blocks Continue even when the city
+      // is clearly populated on screen.
       if (ok) {
         if (type === 1) {
           if (state_id != null) setStateId(state_id);
-          if (city_id != null) setCityId(city_id);
+          if (city_id != null) {
+            setCityId(city_id);
+            if (city_name) setCity(city_name);
+            setCityIdError('');
+          }
         } else if (type === 2) {
           if (state_id != null) setCorresStateId(state_id);
-          if (city_id != null) setCorresCityId(city_id);
+          if (city_id != null) {
+            setCorresCityId(city_id);
+            if (city_name) setCorresCity(city_name);
+            setCorresCityIdError('');
+          }
         }
       }
 
