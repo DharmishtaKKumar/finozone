@@ -970,13 +970,18 @@ export default function AddressDetail() {
       const state_id = ok ? response.data.state_id : null;
       const city_id = ok ? response.data.city_id : null;
 
+      // Always overwrite when the lookup succeeds — the pincode is the
+      // geographic source of truth, so changing it implies the prior
+      // state/city are stale. (Previous "only if null" guard meant the
+      // very first lookup populated the fields and every subsequent
+      // pincode change was silently ignored.)
       if (ok) {
         if (type === 1) {
-          if (stateId == null && state_id != null) setStateId(state_id);
-          if (cityId == null && city_id != null) setCityId(city_id);
+          if (state_id != null) setStateId(state_id);
+          if (city_id != null) setCityId(city_id);
         } else if (type === 2) {
-          if (corresStateId == null && state_id != null) setCorresStateId(state_id);
-          if (corresCityId == null && city_id != null) setCorresCityId(city_id);
+          if (state_id != null) setCorresStateId(state_id);
+          if (city_id != null) setCorresCityId(city_id);
         }
       }
 
