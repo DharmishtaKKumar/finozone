@@ -109,7 +109,7 @@ export default function AddressDetail() {
   const [politicallyExposedError, setPoliticallyExposedError] = useState('');
   const [citizenCountry, setCitizenCountry] = useState(null);
   const [citizenCountryError, setCitizenCountryError] = useState('');
-  const [nationalityId, setNationalityId] = useState(null);
+  const [nationalityId, setNationalityId] = useState(12); // default: India (country.id=12) — overwhelmingly the common case for mfnxt
   const [nationalityIdError, setNationalityIdError] = useState('');
   const [taxId, setTaxId] = useState(YES_NO_DATA[1].id);
   const [taxIdError, setTaxIdError] = useState('');
@@ -135,7 +135,7 @@ export default function AddressDetail() {
   const [motherNameError, setMotherNameError] = useState('');
   const [birthPlace, setBirthPlace] = useState('');
   const [birthPlaceError, setBirthPlaceError] = useState('');
-  const [birthCountry, setBirthCountry] = useState(null);
+  const [birthCountry, setBirthCountry] = useState(12); // default: India (country.id=12) — common case
   const [birthCountryError, setBirthCountryError] = useState('');
   const [addressline1, setAddressline1] = useState('');
   const [addressline1Error, setAddressline1Error] = useState('');
@@ -225,7 +225,7 @@ export default function AddressDetail() {
         setFatherName(PROGRESS_DATA?.father_name ?? '');
         setMotherName(PROGRESS_DATA?.mother_name ?? '');
         setDateOfBirth(PROGRESS_DATA?.dob ?? '');
-        setBirthCountry(PROGRESS_DATA?.country_code ?? null);
+        setBirthCountry(PROGRESS_DATA?.country_code ?? 12);
         setBirthPlace(PROGRESS_DATA?.place_of_birth ?? '');
         setTaxId(PROGRESS_DATA?.is_indian_tax_payer == false ? 1 : 2);
         if (PROGRESS_DATA?.is_indian_tax_payer == false) {
@@ -262,7 +262,7 @@ export default function AddressDetail() {
         setMaritalStatus(PROGRESS_DATA?.marital_status_id ?? Store.getState().Reducer.GENERAL_DATA.marital_statuses?.[1]?.i);
 
         // FATCA / CRS pre-fill
-        setNationalityId(PROGRESS_DATA?.nationality_id ?? PROGRESS_DATA?.nationality ?? null);
+        setNationalityId(PROGRESS_DATA?.nationality_id ?? PROGRESS_DATA?.nationality ?? 12);
         setTaxResidencyFromDate(PROGRESS_DATA?.tax_residency_from_date ?? '');
         setTaxResidencyToDate(PROGRESS_DATA?.tax_residency_to_date ?? '');
         setTaxResidencyOngoing(PROGRESS_DATA?.tax_residency_to_date ? YES_NO_DATA[1].id : YES_NO_DATA[0].id);

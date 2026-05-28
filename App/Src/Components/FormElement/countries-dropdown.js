@@ -147,7 +147,7 @@ function CountriesDropdown(props) {
                                             <TextInput style={[Styles.manropeRegular, Styles.fontSize14, Styles.colorBlack, Styles.marginLeft10, Styles.marginRight10, Styles.height44, Styles.fullWidth80]}
                                                 caretHidden={false}
                                                 contextMenuHidden={true}
-                                                autoFocus={false}
+                                                autoFocus={true}
                                                 autoCorrect={false}
                                                 spellCheck={false}
                                                 returnKeyType={'search'}
