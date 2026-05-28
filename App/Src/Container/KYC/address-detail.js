@@ -385,6 +385,23 @@ export default function AddressDetail() {
     setCorresPincodeError('');
   }, [corresPincode]);
 
+  // E7: Pincode auto-populate for permanent address (India only).
+  // Calls POST /general/pincode-lookup once the pincode is 6 valid digits
+  // and resolves state_id/city_id from the FP pincode service. Only fills
+  // dropdowns the user hasn't already manually selected.
+  useEffect(() => {
+    if (countryId == 12 && /^[1-9][0-9]{5}$/.test(pincode)) {
+      _lookupPincode(pincode, 1);
+    }
+  }, [pincode]);
+
+  // E7: Same for overseas/correspondence address.
+  useEffect(() => {
+    if (corresCountryId == 12 && /^[1-9][0-9]{5}$/.test(corresPincode)) {
+      _lookupPincode(corresPincode, 2);
+    }
+  }, [corresPincode]);
+
   useEffect(() => {
     setAnnualIncomeError('');
   }, [annualIncomeId]);
@@ -552,17 +569,8 @@ export default function AddressDetail() {
       motherNameRef.current.focus();
       return false;
     }
-    if (dateOfBirth.length == 0) {
-      setDateOfBirthError('Date of birth is required');
-      dateOfBirthRef.current.focus();
-      Keyboard.dismiss();
-      return false;
-    }
-    if (minorStatus == true) {
-      setDateOfBirthError('Age must be minimum of 18 years');
-      dateOfBirthRef.current.focus();
-      return false;
-    }
+    // DOB validation removed — collected and validated on the PAN screen
+    // (personal-detail), where FP's strict pan+name+dob preverification fires.
     if (taxId == 1) {
       if (taxProofId == null) {
         setTaxProofIdError('Please select the proof');
@@ -950,6 +958,27 @@ export default function AddressDetail() {
     }
   };
 
+  // E7: Lookup pincode via FP and auto-populate state/city dropdowns.
+  // type 1 = permanent address, type 2 = overseas/correspondence address.
+  // Silent fail — user can still pick state/city manually if the lookup misses.
+  const _lookupPincode = async (pincodeValue, type) => {
+    try {
+      let response = await Service(false, 'general/pincode-lookup', { pincode: pincodeValue });
+      if (response?.status === true && response?.data) {
+        const { state_id, city_id } = response.data;
+        if (type === 1) {
+          if (stateId == null && state_id != null) setStateId(state_id);
+          if (cityId == null && city_id != null) setCityId(city_id);
+        } else if (type === 2) {
+          if (corresStateId == null && state_id != null) setCorresStateId(state_id);
+          if (corresCityId == null && city_id != null) setCorresCityId(city_id);
+        }
+      }
+    } catch (error) {
+      // Silently fail — user can still pick manually
+    }
+  };
+
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -1052,19 +1081,10 @@ export default function AddressDetail() {
                 }}
               />
 
-              <CustomDatePicker
-                label="Date of birth"
-                type={1}
-                value={dateOfBirth}
-                error={dateOfBirthError}
-                inputRef={dateOfBirthRef}
-                isMandatory={true}
-                editable={false}
-                icon={'calendar'}
-                placeHolder="DD-MM-YYYY"
-                maxDate={maxDate}
-                onConfirm={_handleUpdateDOB}
-              />
+              {/* DOB now collected on the PAN screen (personal-detail) so
+                  /check-pan can run FP's strict triplet match (pan + name + dob)
+                  at the gate. The value is preserved in PROGRESS_DATA.dob and
+                  still posted to verify-personal-data via the dateOfBirth state. */}
 
               <View style={[Styles.paddingTop2]}>
                 <RadioGroup

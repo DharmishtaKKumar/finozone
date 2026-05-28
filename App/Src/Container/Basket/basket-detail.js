@@ -44,8 +44,12 @@ export default function BasketDetail(props) {
     }
 
     //navigation to fundDetails screen
+    // can_invest:true lets the standalone fund-detail "Start SIP / Lumpsum" CTA
+    // render — same purchase flow as Explore -> fund-detail. Lets users buy a
+    // single fund directly from inside a basket. The order-details + goal-funds
+    // screens still pass false intentionally (read-only contexts).
     const _handleFund = (id) => {
-        navigation.navigate('fundDetail', { can_invest: false, mf_id: id });
+        navigation.navigate('fundDetail', { can_invest: true, mf_id: id });
     }
 
     // API - handle Invest
