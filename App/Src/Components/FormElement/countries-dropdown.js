@@ -183,6 +183,11 @@ function CountriesDropdown(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
+                                                accessibilityRole="button"
+                                                // Announces "selected, ..." to screen readers — colorblind /
+                                                // low-vision users who use VoiceOver/TalkBack get an explicit
+                                                // state instead of relying on visual cues alone.
+                                                accessibilityState={{ selected: item.id == props.selectedId }}
                                                 style={[
                                                     Styles.row,
                                                     Styles.spaceBetween,
@@ -192,6 +197,12 @@ function CountriesDropdown(props) {
                                                     // Blue (#DEDFFF) is in-palette and clearly readable for older
                                                     // users without breaking the brand look.
                                                     item.id == props.selectedId ? Styles.backgroundColorLavenderLightBlue : Styles.backgroundColorWhite,
+                                                    // Left-edge accent bar — a pure SHAPE cue, immune to every
+                                                    // colorblindness type AND to grayscale (where the lavender
+                                                    // tint above has only ~1.06:1 luminance contrast). 4px is
+                                                    // always present (transparent when unselected) so the row
+                                                    // text doesn't shift horizontally on select.
+                                                    { borderLeftWidth: 4, borderLeftColor: item.id == props.selectedId ? COLORS.PRIMARY_COLOR : 'transparent' },
                                                     Styles.paddingVertical12,
                                                 ]}
                                                 onPress={() => _handleSelect(item)}>
