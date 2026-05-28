@@ -128,6 +128,19 @@ export default function PersonalDetail() {
   }, [navigation]);
 
   useEffect(() => {
+    // Cap DOB picker at today so users can't select future dates.
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    setMaxDate(`${yyyy}-${mm}-${dd}`);
+  }, []);
+
+  useEffect(() => {
+    setDateOfBirthError('');
+  }, [dateOfBirth]);
+
+  useEffect(() => {
     setUserNameError('');
   }, [userName]);
 
@@ -236,17 +249,15 @@ export default function PersonalDetail() {
       nameAsPanRef.current.focus();
       return false;
     }
-    // if (dateOfBirth.length == 0) {
-    //     setDateOfBirthError('Date of birth is required');
-    //     dateOfBirthRef.current.focus();
-    //     Keyboard.dismiss();
-    //     return false;
-    // }
-    // if (minorStatus == true) {
-    //     setDateOfBirthError('Age must be minimum of 18 years');
-    //     dateOfBirthRef.current.focus();
-    //     return false;
-    // }
+    if (!dateOfBirth || dateOfBirth.length == 0) {
+      setDateOfBirthError('Date of birth is required');
+      Keyboard.dismiss();
+      return false;
+    }
+    if (minorStatus == true) {
+      setDateOfBirthError('Age must be at least 18 years');
+      return false;
+    }
     if (email.length == 0) {
       setEmailError('Email is required');
       emailRef.current.focus();
@@ -292,6 +303,7 @@ export default function PersonalDetail() {
       pan: panNumber,
       email: email,
       name_as_pan: nameAsPan.trim(),
+      date_of_birth: dateOfBirth,
     };
     try {
       var response = await Service(is_get, api, params);
@@ -463,17 +475,17 @@ export default function PersonalDetail() {
                 onChangeStatus={false}
               />
 
-              {/* <CustomDatePicker label='Date of birth'
-                                    type={1}
-                                    value={dateOfBirth}
-                                    error={dateOfBirthError}
-                                    inputRef={dateOfBirthRef}
-                                    isMandatory={true}
-                                    editable={false}
-                                    icon={'calendar'}
-                                    placeHolder='DD-MM-YYYY'
-                                    maxDate={maxDate}
-                                    onConfirm={_handleUpdateDOB} /> */}
+              <CustomDatePicker label='Date of birth'
+                type={1}
+                value={dateOfBirth}
+                error={dateOfBirthError}
+                inputRef={dateOfBirthRef}
+                isMandatory={true}
+                editable={false}
+                icon={'calendar'}
+                placeHolder='DD-MM-YYYY'
+                maxDate={maxDate}
+                onConfirm={_handleUpdateDOB} />
 
               {/* <RadioGroup data={GENDER_DATA}
                                     label={'Gender'}
