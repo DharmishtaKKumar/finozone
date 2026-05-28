@@ -142,7 +142,7 @@ export default function AddressDetail() {
   const [addressline2, setAddressline2] = useState('');
   const [addressline2Error, setAddressline2Error] = useState('');
   const [countries, setCountries] = useState([]);
-  const [countryId, setCountryId] = useState(null); // assigned india as default, 12 is india id hardcoded in the backend
+  const [countryId, setCountryId] = useState(12); // default: India (country.id=12). Pincode auto-populate only fires when countryId==12, and the BE address payload requires a country.
   const [countryError, setCountryError] = useState('');
 
   const [states, setStates] = useState([]);
@@ -184,7 +184,7 @@ export default function AddressDetail() {
   const [corresAddressline2, setCorresAddressline2] = useState('');
   const [corresAddressline2Error, setCorresAddressline2Error] = useState('');
   const [corresCountries, setCorresCountries] = useState([]);
-  const [corresCountryId, setCorresCountryId] = useState(null); // assigned india as default, 12 is india id hardcoded in the backend
+  const [corresCountryId, setCorresCountryId] = useState(12); // default: India (country.id=12). Same reasoning as countryId above.
   const [corresCountryError, setCorresCountryError] = useState('');
 
   const [corresStateId, setCorresStateId] = useState(null);
@@ -960,12 +960,17 @@ export default function AddressDetail() {
 
   // E7: Lookup pincode via FP and auto-populate state/city dropdowns.
   // type 1 = permanent address, type 2 = overseas/correspondence address.
-  // Silent fail — user can still pick state/city manually if the lookup misses.
+  // If FP doesn't recognise the pincode (or our DB can't match state/city
+  // from FP's response), show a toast so the user knows to pick manually
+  // instead of silently failing.
   const _lookupPincode = async (pincodeValue, type) => {
     try {
       let response = await Service(false, 'general/pincode-lookup', { pincode: pincodeValue });
-      if (response?.status === true && response?.data) {
-        const { state_id, city_id } = response.data;
+      const ok = response?.status === true && response?.status_code === 200 && response?.data;
+      const state_id = ok ? response.data.state_id : null;
+      const city_id = ok ? response.data.city_id : null;
+
+      if (ok) {
         if (type === 1) {
           if (stateId == null && state_id != null) setStateId(state_id);
           if (cityId == null && city_id != null) setCityId(city_id);
@@ -974,8 +979,20 @@ export default function AddressDetail() {
           if (corresCityId == null && city_id != null) setCorresCityId(city_id);
         }
       }
+
+      // Toast whenever we couldn't get BOTH state_id and city_id.
+      // Covers: BE 404 (pincode unknown to FP), BE 200 with null
+      // state/city (FP returned a name our DB doesn't have), Service
+      // helper wrapping 4xx as {status:'error'}, etc.
+      if (!state_id || !city_id) {
+        Toast.show({
+          type: 'failure',
+          text1: "Couldn't auto-detect this pincode — please pick state and city manually.",
+          visibilityTime: 3500,
+        });
+      }
     } catch (error) {
-      // Silently fail — user can still pick manually
+      // Network/other failure — quiet, user can still pick manually
     }
   };
 
@@ -1293,6 +1310,28 @@ export default function AddressDetail() {
                 onSelect={(id, status) => _handleDropdowns(id, status, 1)}
               />
 
+              {/* Pincode moved above State/City so the auto-populate
+                  (POST /general/pincode-lookup) fills State + City visibly
+                  for the user instead of changing fields they've already
+                  passed. State/City below are still editable for override. */}
+              <CustomTextInput
+                label={countryId == 12 ? 'Pincode' : 'Zipcode'}
+                value={pincode}
+                error={pincodeError}
+                inputRef={pincodeRef}
+                isMandatory={true}
+                maxLength={countryId == 12 ? 6: 20}
+                keyboardType="numeric"
+                returnKeyType={'next'}
+                placeHolder={
+                  countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'
+                }
+                onSubmitEditing={() => pincodeRef.current.blur()}
+                onChangeText={val => {
+                  setPincode(val);
+                }}
+              />
+
               {countryId != null &&
                 (countryId == 12 ? (
                   <View>
@@ -1357,31 +1396,12 @@ export default function AddressDetail() {
                       returnKeyType={'next'}
                       autoCapitalize={'sentences'}
                       placeHolder="Enter the city"
-                      onSubmitEditing={() => pincodeRef.current.focus()}
                       onChangeText={val => {
                         setCity(val);
                       }}
                     />
                   </View>
                 ))}
-
-              <CustomTextInput
-                label={countryId == 12 ? 'Pincode' : 'Zipcode'}
-                value={pincode}
-                error={pincodeError}
-                inputRef={pincodeRef}
-                isMandatory={true}
-                maxLength={countryId == 12 ? 6: 20}
-                keyboardType="numeric"
-                returnKeyType={'done'}
-                placeHolder={
-                  countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'
-                }
-                onSubmitEditing={() => pincodeRef.current.blur()}
-                onChangeText={val => {
-                  setPincode(val);
-                }}
-              />
 
               {taxId == 1 && (
                 <View>

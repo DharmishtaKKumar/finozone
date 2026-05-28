@@ -394,6 +394,17 @@ const Home = () => {
                         </View> */}
                         {/* </TouchableOpacity> */}
 
+                        {/* Account-opening CTA for fresh users (status=0):
+                            render at the very top so a user who hasn't even
+                            started signup sees "Create your account" before
+                            anything else. Mid-flow / fully-onboarded users
+                            see the normal banner carousel here instead. */}
+                        {kyc.status == 0 && (
+                            <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
+                                <KycCards data={kyc} />
+                            </View>
+                        )}
+
                         {/* banner */}
                         {
                             bannersData.length != 0 &&
@@ -431,6 +442,17 @@ const Home = () => {
                                 }
                             </View>
                         }
+
+                        {/* Continue-KYC CTA right below the banner for any
+                            in-progress KYC status (1=resume, 2=failed,
+                            3=verifying, 4=success-pending-investor-creation).
+                            status 0 is rendered above the banner; status 5/6
+                            render nothing inside KycCards. */}
+                        {(kyc.status == 1 || kyc.status == 2 || kyc.status == 3 || kyc.status == 4) && (
+                            <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                                <KycCards data={kyc} />
+                            </View>
+                        )}
 
                         {/* goal list */}
                         <View style={[Styles.flexGrowOne, Styles.paddingHorizontal16, Styles.paddingTop24]}>
@@ -536,12 +558,9 @@ const Home = () => {
                                     )
                                 }} />
 
-                            {/* create account card */}
-                            {
-                                <View style={[kyc.status != 6 && Styles.marginBottom24]}>
-                                    <KycCards data={kyc} />
-                                 </View>
-                            }
+                            {/* KYC CTA moved up: status=0 → above banner;
+                                status 1-4 → right below banner. Nothing to
+                                render here anymore for any status. */}
 
                         </View>
 

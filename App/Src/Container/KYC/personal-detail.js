@@ -465,15 +465,8 @@ export default function PersonalDetail() {
                 }}
               />
 
-              <PhoneTextInput
-                label={'Enter phone number linked with PAN'}
-                value={phone}
-                editable={false}
-                phone_country_code={true}
-                isMandatory={true}
-                inputRef={phoneRef}
-                onChangeStatus={false}
-              />
+              {/* Phone number removed — already linked via login/OTP, no
+                  reason to re-show on PAN screen (user can't edit anyway). */}
 
               <CustomDatePicker label='Date of birth'
                 type={1}
@@ -493,13 +486,19 @@ export default function PersonalDetail() {
                                     error={genderIdError}
                                     onChange={_handleGenderButton} /> */}
 
-              {/* email Id input */}
+              {/* email Id input
+                  When the email is already verified by FP/our flow, lock the
+                  input and show a green check on the right side so the user
+                  isn't prompted to re-verify or asked for an OTP. */}
               <CustomTextInput
                 label="Email ID"
                 value={email}
                 error={emailError}
                 inputRef={emailRef}
                 isMandatory={true}
+                editable={!isEmailVerified}
+                icon={isEmailVerified ? 'confirm' : null}
+                iconColor={isEmailVerified ? COLORS.GREEN : null}
                 keyboardType={'email-address'}
                 returnKeyType={'done'}
                 autoCapitalize={'none'}
@@ -510,17 +509,19 @@ export default function PersonalDetail() {
                 }}
               />
 
-              <View style={[Styles.marginTopMinkus14, Styles.paddingBottom12]}>
-                <Text
-                  style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight18,
-                    Styles.manropeRegular,
-                    Styles.colorBlackishLight,
-                  ]}>
-                  We will send an OTP to the email for the verification purpose.
-                </Text>
-              </View>
+              {!isEmailVerified && (
+                <View style={[Styles.marginTopMinkus14, Styles.paddingBottom12]}>
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight18,
+                      Styles.manropeRegular,
+                      Styles.colorBlackishLight,
+                    ]}>
+                    We will send an OTP to the email for the verification purpose.
+                  </Text>
+                </View>
+              )}
 
               {/* <View>
                                     <RadioGroup data={IS_NSE}
