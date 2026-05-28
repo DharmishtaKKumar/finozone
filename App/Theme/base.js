@@ -397,6 +397,9 @@ export default StyleSheet.create({
   backgroundColorLavenderBlue: {
     backgroundColor: COLOURS.LAVENDER_BLUE
   },
+  backgroundColorLavenderLightBlue: {
+    backgroundColor: COLOURS.LAVENDER_LIGHT_BLUE
+  },
   backgroundColorLavenderBlush: {
     backgroundColor: COLOURS.LAVENDER_BLUSH
   },
