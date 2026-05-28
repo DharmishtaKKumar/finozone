@@ -1348,7 +1348,16 @@ export default function AddressDetail() {
                 placeHolder={
                   countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'
                 }
-                onSubmitEditing={() => pincodeRef.current.blur()}
+                onSubmitEditing={() => {
+                  // For India, State/City are dropdowns (no keyboard target)
+                  // so the best we can do is dismiss. For non-India, jump
+                  // to the State text input next in the flow.
+                  if (countryId == 12) {
+                    pincodeRef.current?.blur();
+                  } else {
+                    stateRef.current?.focus();
+                  }
+                }}
                 onChangeText={val => {
                   setPincode(val);
                 }}
@@ -1415,9 +1424,10 @@ export default function AddressDetail() {
                       inputRef={cityRef}
                       isMandatory={true}
                       keyboardType={'default'}
-                      returnKeyType={'next'}
+                      returnKeyType={'done'}
                       autoCapitalize={'sentences'}
                       placeHolder="Enter the city"
+                      onSubmitEditing={() => cityRef.current?.blur()}
                       onChangeText={val => {
                         setCity(val);
                       }}
