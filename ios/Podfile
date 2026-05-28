@@ -29,6 +29,16 @@ ENVFILES = {
 target 'MFnxt' do
   config = use_native_modules!
 
+  # react-native-document-picker and react-native-video are Swift pods that
+  # need to import glog + DoubleConversion. Those C++ pods don't define
+  # module maps by default, so static linkage from Swift fails with:
+  #   "The Swift pod X depends upon glog and DoubleConversion,
+  #    which do not define modules"
+  # Re-declare with RN's own vendor podspec path + :modular_headers => true
+  # so we don't conflict with the source RN injects via use_react_native!().
+  pod 'glog', :podspec => '../node_modules/react-native/third-party-podspecs/glog.podspec', :modular_headers => true
+  pod 'DoubleConversion', :podspec => '../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec', :modular_headers => true
+
   # Explicit legacy-arch flags (mirrors the ifsh setup). These must stay in
   # sync with RCTNewArchEnabled in ios/MFnxt/Info.plist and the env var above.
   # Passing them here is stronger than relying on RCT_NEW_ARCH_ENABLED alone:
@@ -72,14 +82,16 @@ target 'MFnxt' do
           config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = existing
         end
 
-        # hermes-engine ships as a prebuilt xcframework; without DWARF
-        # with dSYM in Release, the archive lacks hermes.framework.dSYM
-        # and Xcode's "Upload Symbols" step fails (crashes inside the JS
-        # engine won't symbolicate). Forcing dwarf-with-dsym on Release
-        # configs makes the dSYM land in the .xcarchive's dSYMs/ folder.
-        if target.name == 'hermes-engine'
-          config.build_settings['DEBUG_INFORMATION_FORMAT'] = 'dwarf-with-dsym'
-        end
+        # NOTE: hermes-engine in RN 0.81 is a PBXAggregateTarget (it runs
+        # the xcframework-copy script; it doesn't compile anything), so
+        # setting DEBUG_INFORMATION_FORMAT here would be a no-op. The
+        # prebuilt dSYM lives inside the xcframework at
+        # Pods/hermes-engine/destroot/Library/Frameworks/.../dSYMs/.
+        # The "Upload Symbols Failed" warning during archive needs a
+        # copy-script Build Phase to move that dSYM into the .xcarchive
+        # — TODO when there's time. The warning is non-blocking for
+        # TestFlight acceptance (it just means hermes-internal crashes
+        # won't symbolicate in the Apple crash dashboard).
       end
     end
 
