@@ -388,21 +388,34 @@ function DropdownList(props) {
                   keyExtractor={(item, i) => `key-${i}`}
                   renderItem={({item, index}) => {
                     return (
-                      //  selection of item
+                      // Selection of item — four independent visual channels so
+                      // the active row reads on monochrome / low-contrast
+                      // screens and for users with any colorblindness type.
+                      // Matches the treatment in countries-dropdown.js.
                       <TouchableOpacity
                         activeOpacity={CONSTANTS.activeOpacity7}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: item.id == props.selectedId }}
                         style={[
                           Styles.row,
                           Styles.spaceBetween,
+                          Styles.alignItemsCenter,
+                          // Was backgroundColorSnowSolid (#FFF6F6) — effectively
+                          // invisible against the white modal. Lavender Light
+                          // Blue (#DEDFFF) is in-palette and clearly readable.
                           item.id == props.selectedId
-                            ? Styles.backgroundColorSnowSolid
+                            ? Styles.backgroundColorLavenderLightBlue
                             : Styles.backgroundColorWhite,
-                          Styles.paddingBottom12,
+                          // 4px primary-color left bar — pure shape cue,
+                          // immune to every colorblindness type. Always present
+                          // (transparent when unselected) so row text doesn't
+                          // shift horizontally on select.
+                          { borderLeftWidth: 4, borderLeftColor: item.id == props.selectedId ? COLORS.PRIMARY_COLOR : 'transparent' },
+                          Styles.paddingVertical12,
                         ]}
                         onPress={() => _handleSelect(item)}>
                         <Text
                           style={[
-                            Styles.paddingTop6,
                             Styles.fontSize16,
                             Styles.paddingHorizontal16,
                             item.id == props.selectedId
@@ -416,7 +429,7 @@ function DropdownList(props) {
                         {item.id == props.selectedId && (
                           <Icon
                             name="done"
-                            style={[Styles.paddingRight16, Styles.paddingTop10]}
+                            style={[Styles.paddingRight16]}
                             size={CONSTANTS.Width18}
                             color={COLORS.PRIMARY_COLOR}
                           />

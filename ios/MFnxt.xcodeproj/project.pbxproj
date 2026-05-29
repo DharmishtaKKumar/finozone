@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		00876CE49D86490B93BF7B56 /* Manrope-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C9D84E40C15BD802A77C6B1E /* Manrope-ExtraBold.ttf */; };
 		06672745D0F87C9058273969 /* Catamaran-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0870F451F5B41A881E19752F /* Catamaran-ExtraLight.ttf */; };
-		0C80B921A6F3F58F76C31292 /* libPods-MFnxt.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-MFnxt.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		18EBB9332F1678DF8EE9F148 /* Catamaran-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A9383A6B5E66410E4C5840AB /* Catamaran-ExtraBold.ttf */; };
 		28FDD66F3673627C4A5B0284 /* Catamaran-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EEE511E731648A234FAB6B7 /* Catamaran-Medium.ttf */; };
@@ -20,7 +19,6 @@
 		484E38333D927E9A27A41A5E /* Catamaran-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5AEC48610EC2032AFA260872 /* Catamaran-Light.ttf */; };
 		4B03773CEC638A9C920E4086 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 78348A167872048C3C4066AA /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4F9517B0D677C5D4DFE39037 /* Catamaran-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C3C5DFBE35D1F085468E380 /* Catamaran-Regular.ttf */; };
-		52F0C9E54F40F4D812D33285 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E2C4E8F4DFFAB4B8B000BAC7 /* libPods-OneSignalNotificationServiceExtension.a */; };
 		6BB3A582694B94DE2045A887 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		6CDB7FA963876B857E9B6981 /* Manrope-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3D4F076A6C7ECF42171C6771 /* Manrope-Regular.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
@@ -29,10 +27,12 @@
 		80DC32C1D388B88A3D42E32A /* Manrope-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5C8D066EF8EE348E24F02ACB /* Manrope-Light.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		8743106DF46A94AC3926BADE /* icomoon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FD3BED0BF422A9435AAA0982 /* icomoon.ttf */; };
+		87EBC250F64F3DC39728E928 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D25F318247F7ECB2FA1BC98A /* libPods-OneSignalNotificationServiceExtension.a */; };
 		9DC07B2386ADF289CA15982F /* Catamaran-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 34938BACA2F8706E9D1D5C39 /* Catamaran-Bold.ttf */; };
 		AB74365B36FE6CA5E56DEEF4 /* Manrope-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BBFFB5A43BD5054D71F94A7D /* Manrope-ExtraLight.ttf */; };
 		B9291B7480FDFC2F2AB76114 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6015891E7B828A7F50C2585C /* Foundation.framework */; };
 		E8EB08FE024C7307D11776FC /* Catamaran-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AEEEAC2EE38D77A0D6DDDC6A /* Catamaran-Thin.ttf */; };
+		F373EC24FB76931A04191C1E /* libPods-MFnxt.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 95F24EEBC2472F4FE514B657 /* libPods-MFnxt.a */; };
 		UPI0012E2FCAED0076ECA4A1 /* UpiIntent.m in Sources */ = {isa = PBXBuildFile; fileRef = UPI0012E2FCAED0076ECA4B2 /* UpiIntent.m */; };
 		UPI0012E2FCB080076ECA4A3 /* UpiIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPI0012E2FCB080076ECA4B4 /* UpiIntent.swift */; };
 /* End PBXBuildFile section */
@@ -81,20 +81,20 @@
 		5709B34CF0A7D63546082F79 /* Pods-MFnxt.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MFnxt.release.xcconfig"; path = "Target Support Files/Pods-MFnxt/Pods-MFnxt.release.xcconfig"; sourceTree = "<group>"; };
 		5AEC48610EC2032AFA260872 /* Catamaran-Light.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Catamaran-Light.ttf"; path = "MFnxt/Catamaran-Light.ttf"; sourceTree = "<group>"; };
 		5C8D066EF8EE348E24F02ACB /* Manrope-Light.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Manrope-Light.ttf"; path = "MFnxt/Manrope-Light.ttf"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-MFnxt.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MFnxt.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5F455C181540DEAFF70811F8 /* Catamaran-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Catamaran-SemiBold.ttf"; path = "MFnxt/Catamaran-SemiBold.ttf"; sourceTree = "<group>"; };
 		6015891E7B828A7F50C2585C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = MFnxt/AppDelegate.swift; sourceTree = "<group>"; };
 		78348A167872048C3C4066AA /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7DFC31738753E712CFA86C20 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = MFnxt/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		95F24EEBC2472F4FE514B657 /* libPods-MFnxt.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MFnxt.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9383A6B5E66410E4C5840AB /* Catamaran-ExtraBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Catamaran-ExtraBold.ttf"; path = "MFnxt/Catamaran-ExtraBold.ttf"; sourceTree = "<group>"; };
 		A9C00E9AB128FF88EBE83099 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		AEEEAC2EE38D77A0D6DDDC6A /* Catamaran-Thin.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Catamaran-Thin.ttf"; path = "MFnxt/Catamaran-Thin.ttf"; sourceTree = "<group>"; };
 		AFCDA21C8E4861795D3BB546 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BBFFB5A43BD5054D71F94A7D /* Manrope-ExtraLight.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Manrope-ExtraLight.ttf"; path = "MFnxt/Manrope-ExtraLight.ttf"; sourceTree = "<group>"; };
 		C9D84E40C15BD802A77C6B1E /* Manrope-ExtraBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Manrope-ExtraBold.ttf"; path = "MFnxt/Manrope-ExtraBold.ttf"; sourceTree = "<group>"; };
-		E2C4E8F4DFFAB4B8B000BAC7 /* libPods-OneSignalNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-OneSignalNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D25F318247F7ECB2FA1BC98A /* libPods-OneSignalNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-OneSignalNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		FD3BED0BF422A9435AAA0982 /* icomoon.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = icomoon.ttf; path = MFnxt/icomoon.ttf; sourceTree = "<group>"; };
 		UPI0012E2FCAED0076ECA4B2 /* UpiIntent.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = UpiIntent.m; path = MFnxt/UpiIntent.m; sourceTree = "<group>"; };
@@ -106,7 +106,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-MFnxt.a in Frameworks */,
+				F373EC24FB76931A04191C1E /* libPods-MFnxt.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -115,7 +115,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B9291B7480FDFC2F2AB76114 /* Foundation.framework in Frameworks */,
-				52F0C9E54F40F4D812D33285 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */,
+				87EBC250F64F3DC39728E928 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -141,9 +141,9 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-MFnxt.a */,
 				5C82EA86585A18A80574E307 /* iOS */,
-				E2C4E8F4DFFAB4B8B000BAC7 /* libPods-OneSignalNotificationServiceExtension.a */,
+				95F24EEBC2472F4FE514B657 /* libPods-MFnxt.a */,
+				D25F318247F7ECB2FA1BC98A /* libPods-OneSignalNotificationServiceExtension.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -489,7 +489,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.14;
+				MARKETING_VERSION = 1.0.15;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -517,7 +517,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.14;
+				MARKETING_VERSION = 1.0.15;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -610,6 +610,19 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers/react/nativemodule/core",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-Fabric/React_Fabric.framework/Headers/react/renderer/components/view/platform/cxx",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-NativeModulesApple/React_NativeModulesApple.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers/react/renderer/graphics/platform/ios",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
@@ -679,6 +692,19 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers/react/nativemodule/core",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-Fabric/React_Fabric.framework/Headers/react/renderer/components/view/platform/cxx",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-NativeModulesApple/React_NativeModulesApple.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers/react/renderer/graphics/platform/ios",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,

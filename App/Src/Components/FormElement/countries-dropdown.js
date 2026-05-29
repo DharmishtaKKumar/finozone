@@ -147,7 +147,7 @@ function CountriesDropdown(props) {
                                             <TextInput style={[Styles.manropeRegular, Styles.fontSize14, Styles.colorBlack, Styles.marginLeft10, Styles.marginRight10, Styles.height44, Styles.fullWidth80]}
                                                 caretHidden={false}
                                                 contextMenuHidden={true}
-                                                autoFocus={false}
+                                                autoFocus={true}
                                                 autoCorrect={false}
                                                 spellCheck={false}
                                                 returnKeyType={'search'}
@@ -183,15 +183,45 @@ function CountriesDropdown(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity7}
-                                                style={[Styles.row, Styles.spaceBetween, item.id == props.selectedId ? Styles.backgroundColorLightBlue : Styles.backgroundColorWhite, Styles.paddingBottom12,]}
+                                                accessibilityRole="button"
+                                                // Announces "selected, ..." to screen readers — colorblind /
+                                                // low-vision users who use VoiceOver/TalkBack get an explicit
+                                                // state instead of relying on visual cues alone.
+                                                accessibilityState={{ selected: item.id == props.selectedId }}
+                                                style={[
+                                                    Styles.row,
+                                                    Styles.spaceBetween,
+                                                    Styles.alignItemsCenter,
+                                                    // Selection background: was backgroundColorLightBlue (#F6F6FF —
+                                                    // effectively invisible against the white modal). Lavender Light
+                                                    // Blue (#DEDFFF) is in-palette and clearly readable for older
+                                                    // users without breaking the brand look.
+                                                    item.id == props.selectedId ? Styles.backgroundColorLavenderLightBlue : Styles.backgroundColorWhite,
+                                                    // Left-edge accent bar — a pure SHAPE cue, immune to every
+                                                    // colorblindness type AND to grayscale (where the lavender
+                                                    // tint above has only ~1.06:1 luminance contrast). 4px is
+                                                    // always present (transparent when unselected) so the row
+                                                    // text doesn't shift horizontally on select.
+                                                    { borderLeftWidth: 4, borderLeftColor: item.id == props.selectedId ? COLORS.PRIMARY_COLOR : 'transparent' },
+                                                    Styles.paddingVertical12,
+                                                ]}
                                                 onPress={() => _handleSelect(item)}>
-                                                <Text style={[Styles.manropeRegular, Styles.paddingTop6, Styles.fontSize16, Styles.paddingHorizontal16, item.id == props.selectedId ? Styles.colorPrimary : Styles.colorDarkQuartz, Styles.lineHeight24]}>
+                                                <Text style={[
+                                                    Styles.manropeRegular,
+                                                    Styles.fontSize16,
+                                                    Styles.paddingHorizontal16,
+                                                    // Bold + primary color when selected, so the active row reads
+                                                    // distinctly even on monochrome / low-contrast displays.
+                                                    item.id == props.selectedId ? Styles.manropeBold : null,
+                                                    item.id == props.selectedId ? Styles.colorPrimary : Styles.colorDarkQuartz,
+                                                    Styles.lineHeight24,
+                                                ]}>
                                                     {item.name}
                                                 </Text>
                                                 {
                                                     (item.id == props.selectedId) &&
                                                     <Icon name="done"
-                                                        style={[Styles.paddingRight16, Styles.paddingTop10]}
+                                                        style={[Styles.paddingRight16]}
                                                         size={CONSTANTS.Width18}
                                                         color={COLORS.PRIMARY_COLOR} />
                                                 }

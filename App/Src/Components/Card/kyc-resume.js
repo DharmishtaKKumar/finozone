@@ -6,21 +6,41 @@
  *   Version : v1.1
  */
 
-import React from 'react';
-import { View, Text, Image, TouchableOpacity } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, Animated, Easing, TouchableOpacity } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
-//manual imports 
+//manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
 import { Store } from '../../../Store';
 
-export default function KYCResume() {
+// Hoisted out of render so the asset reference is stable across re-renders
+// — previously the carousel re-rendering Home was re-resolving this require()
+// and causing the icon to flicker.
+const KYC_RESUME_IMG = require("../../../Assets/images/kyc-resume.png");
+
+function KYCResume() {
 
     let SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS;
     let progress = Store.getState().Reducer.USER_DATA;
 
     // navigation declaration
     const navigation = useNavigation();
+
+    // Slow up/down float on the icon. Native-driver so it doesn't stutter
+    // when the parent Carousel re-renders, and it doubles as motion that
+    // draws the eye toward the CTA.
+    const floatY = useRef(new Animated.Value(0)).current;
+    useEffect(() => {
+        const loop = Animated.loop(
+            Animated.sequence([
+                Animated.timing(floatY, { toValue: -6, duration: 1200, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+                Animated.timing(floatY, { toValue: 0,  duration: 1200, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+            ])
+        );
+        loop.start();
+        return () => loop.stop();
+    }, [floatY]);
 
     // handling primary button
     const _resumeKYC = () => {
@@ -33,46 +53,44 @@ export default function KYCResume() {
         navigation.navigate('personalDetail');
     }
 
+    const isNomineeUpdate = progress.signup_progress_status == 'NOMINEE_UPDATE';
+
+    // Compact horizontal layout: icon left, copy + CTA right.
+    // Reduced vertical bulk (was ~400pt, now ~120pt) so the card grabs
+    // attention without dominating the home screen, and the CTA stays
+    // above the fold even on smaller devices.
     return (
-        <View style={[Styles.backgroundColorLavender, Styles.borderRadius16, Styles.padding16]}>
-            <View style={[Styles.alignSelfFlexEnd, Styles.position]}>
-                <Image source={require("../../../Assets/images/kyc-resume-bubble.png")}
-                    style={[Styles.width94, Styles.height72, Styles.borderTopRightRadius16]} />
-            </View>
-            <View style={[Styles.alignItemsCenter, Styles.marginBottom8]}>
-                <Image source={require("../../../Assets/images/kyc-resume.png")}
-                    style={[Styles.Width60, Styles.height72, Styles.marginBottom20]}
-                    resizeMode='contain' />
+        <View style={[Styles.backgroundColorPastleYellow, Styles.borderRadius16, Styles.padding16, Styles.row, Styles.alignItemsCenter]}>
+            <Animated.Image source={KYC_RESUME_IMG}
+                style={[Styles.Width60, Styles.height72, Styles.marginRight16, { transform: [{ translateY: floatY }] }]}
+                resizeMode='contain' />
 
-                <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.manropeSemiBold, Styles.colorBlackTheme, Styles.textAlignCenter]}>
-                   {progress.signup_progress_status == 'NOMINEE_UPDATE' ?  'Authorization Pending' : 'Complete your KYC'}
+            <View style={[Styles.flexOne]}>
+                <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.manropeSemiBold, Styles.colorBlackTheme]}>
+                    {isNomineeUpdate ? 'Authorization Pending' : 'Complete your KYC'}
                 </Text>
-            </View>
-
-            <View style={[Styles.marginBottom38]}>
-                <Text style={[Styles.fontSize14, Styles.manropeMedium, Styles.lineHeight22, Styles.colorBlackTheme, Styles.textAlignCenter]}>
-                   {
-                //    progress.signup_progress_status == 'NOMINEE_UPDATE' ? 'NSE has sent an email to your email id for nominee authentication. Please approve it and wait for some time.' : 
-                   'You almost there. Complete your KYC to start investing.'
-                   }
+                <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.manropeMedium, Styles.colorBlackishLight, Styles.marginTop4]}>
+                    {isNomineeUpdate
+                        ? 'Waiting for nominee approval.'
+                        : 'A few quick steps to start investing.'}
                 </Text>
-            </View>
 
-            {/* <View style={[Styles.paddingBottom16]}>
-                <PrimaryButton label={'Finish set-up'}
-                    onPress={() => _resumeKYC()} />
-            </View> */}
-
-            {
-                (progress.signup_progress_status != 'NOMINEE_UPDATE') &&
-                    <TouchableOpacity style={[Styles.backgroundColorPrimary, Styles.marginTop16, Styles.paddingHorizontal32, Styles.paddingVertical16, Styles.alignSelfCenter, Styles.borderRadius16]}
+                {!isNomineeUpdate && (
+                    <TouchableOpacity
+                        style={[Styles.backgroundColorPrimary, Styles.marginTop12, Styles.paddingHorizontal20, Styles.paddingVertical10, Styles.alignSelfFlexStart, Styles.borderRadius8]}
                         activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _resumeKYC()}>
-                        <Text style={[Styles.fontSize16, Styles.manropeBold, Styles.lineHeight24, Styles.colorWhite]}>
+                        <Text style={[Styles.fontSize14, Styles.manropeBold, Styles.lineHeight20, Styles.colorWhite]}>
                             Finish set-up
                         </Text>
                     </TouchableOpacity>
-            }
+                )}
+            </View>
         </View>
     );
 };
+
+// React.memo skips re-renders when props don't change — KYCResume takes no
+// props, so it now stays mounted across Carousel auto-scrolls instead of
+// re-rendering (and re-flickering the icon) every 2 seconds.
+export default React.memo(KYCResume);

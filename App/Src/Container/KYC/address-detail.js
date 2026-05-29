@@ -109,7 +109,7 @@ export default function AddressDetail() {
   const [politicallyExposedError, setPoliticallyExposedError] = useState('');
   const [citizenCountry, setCitizenCountry] = useState(null);
   const [citizenCountryError, setCitizenCountryError] = useState('');
-  const [nationalityId, setNationalityId] = useState(null);
+  const [nationalityId, setNationalityId] = useState(12); // default: India (country.id=12) — overwhelmingly the common case for mfnxt
   const [nationalityIdError, setNationalityIdError] = useState('');
   const [taxId, setTaxId] = useState(YES_NO_DATA[1].id);
   const [taxIdError, setTaxIdError] = useState('');
@@ -135,14 +135,14 @@ export default function AddressDetail() {
   const [motherNameError, setMotherNameError] = useState('');
   const [birthPlace, setBirthPlace] = useState('');
   const [birthPlaceError, setBirthPlaceError] = useState('');
-  const [birthCountry, setBirthCountry] = useState(null);
+  const [birthCountry, setBirthCountry] = useState(12); // default: India (country.id=12) — common case
   const [birthCountryError, setBirthCountryError] = useState('');
   const [addressline1, setAddressline1] = useState('');
   const [addressline1Error, setAddressline1Error] = useState('');
   const [addressline2, setAddressline2] = useState('');
   const [addressline2Error, setAddressline2Error] = useState('');
   const [countries, setCountries] = useState([]);
-  const [countryId, setCountryId] = useState(null); // assigned india as default, 12 is india id hardcoded in the backend
+  const [countryId, setCountryId] = useState(12); // default: India (country.id=12). Pincode auto-populate only fires when countryId==12, and the BE address payload requires a country.
   const [countryError, setCountryError] = useState('');
 
   const [states, setStates] = useState([]);
@@ -184,7 +184,7 @@ export default function AddressDetail() {
   const [corresAddressline2, setCorresAddressline2] = useState('');
   const [corresAddressline2Error, setCorresAddressline2Error] = useState('');
   const [corresCountries, setCorresCountries] = useState([]);
-  const [corresCountryId, setCorresCountryId] = useState(null); // assigned india as default, 12 is india id hardcoded in the backend
+  const [corresCountryId, setCorresCountryId] = useState(12); // default: India (country.id=12). Same reasoning as countryId above.
   const [corresCountryError, setCorresCountryError] = useState('');
 
   const [corresStateId, setCorresStateId] = useState(null);
@@ -225,7 +225,7 @@ export default function AddressDetail() {
         setFatherName(PROGRESS_DATA?.father_name ?? '');
         setMotherName(PROGRESS_DATA?.mother_name ?? '');
         setDateOfBirth(PROGRESS_DATA?.dob ?? '');
-        setBirthCountry(PROGRESS_DATA?.country_code ?? null);
+        setBirthCountry(PROGRESS_DATA?.country_code ?? 12);
         setBirthPlace(PROGRESS_DATA?.place_of_birth ?? '');
         setTaxId(PROGRESS_DATA?.is_indian_tax_payer == false ? 1 : 2);
         if (PROGRESS_DATA?.is_indian_tax_payer == false) {
@@ -262,7 +262,7 @@ export default function AddressDetail() {
         setMaritalStatus(PROGRESS_DATA?.marital_status_id ?? Store.getState().Reducer.GENERAL_DATA.marital_statuses?.[1]?.i);
 
         // FATCA / CRS pre-fill
-        setNationalityId(PROGRESS_DATA?.nationality_id ?? PROGRESS_DATA?.nationality ?? null);
+        setNationalityId(PROGRESS_DATA?.nationality_id ?? PROGRESS_DATA?.nationality ?? 12);
         setTaxResidencyFromDate(PROGRESS_DATA?.tax_residency_from_date ?? '');
         setTaxResidencyToDate(PROGRESS_DATA?.tax_residency_to_date ?? '');
         setTaxResidencyOngoing(PROGRESS_DATA?.tax_residency_to_date ? YES_NO_DATA[1].id : YES_NO_DATA[0].id);
@@ -383,6 +383,23 @@ export default function AddressDetail() {
 
   useEffect(() => {
     setCorresPincodeError('');
+  }, [corresPincode]);
+
+  // E7: Pincode auto-populate for permanent address (India only).
+  // Calls POST /general/pincode-lookup once the pincode is 6 valid digits
+  // and resolves state_id/city_id from the FP pincode service. Only fills
+  // dropdowns the user hasn't already manually selected.
+  useEffect(() => {
+    if (countryId == 12 && /^[1-9][0-9]{5}$/.test(pincode)) {
+      _lookupPincode(pincode, 1);
+    }
+  }, [pincode]);
+
+  // E7: Same for overseas/correspondence address.
+  useEffect(() => {
+    if (corresCountryId == 12 && /^[1-9][0-9]{5}$/.test(corresPincode)) {
+      _lookupPincode(corresPincode, 2);
+    }
   }, [corresPincode]);
 
   useEffect(() => {
@@ -552,17 +569,8 @@ export default function AddressDetail() {
       motherNameRef.current.focus();
       return false;
     }
-    if (dateOfBirth.length == 0) {
-      setDateOfBirthError('Date of birth is required');
-      dateOfBirthRef.current.focus();
-      Keyboard.dismiss();
-      return false;
-    }
-    if (minorStatus == true) {
-      setDateOfBirthError('Age must be minimum of 18 years');
-      dateOfBirthRef.current.focus();
-      return false;
-    }
+    // DOB validation removed — collected and validated on the PAN screen
+    // (personal-detail), where FP's strict pan+name+dob preverification fires.
     if (taxId == 1) {
       if (taxProofId == null) {
         setTaxProofIdError('Please select the proof');
@@ -950,6 +958,66 @@ export default function AddressDetail() {
     }
   };
 
+  // E7: Lookup pincode via FP and auto-populate state/city dropdowns.
+  // type 1 = permanent address, type 2 = overseas/correspondence address.
+  // If FP doesn't recognise the pincode (or our DB can't match state/city
+  // from FP's response), show a toast so the user knows to pick manually
+  // instead of silently failing.
+  const _lookupPincode = async (pincodeValue, type) => {
+    try {
+      let response = await Service(false, 'general/pincode-lookup', { pincode: pincodeValue });
+      const ok = response?.status === true && response?.status_code === 200 && response?.data;
+      const state_id = ok ? response.data.state_id : null;
+      const city_id = ok ? response.data.city_id : null;
+      const city_name = ok ? response.data.city_name : null;
+
+      // Always overwrite when the lookup succeeds — the pincode is the
+      // geographic source of truth, so changing it implies the prior
+      // state/city are stale. (Previous "only if null" guard meant the
+      // very first lookup populated the fields and every subsequent
+      // pincode change was silently ignored.)
+      //
+      // Also mirror manual dropdown selection by setting the city NAME
+      // string alongside cityId. The validator has a defensive double-
+      // check (`cityId != null && city.length == 0` → "City name is
+      // required") that catches a stale display when manual selection
+      // forgets to update one of the two; without the autofill setting
+      // both, that guard fires and blocks Continue even when the city
+      // is clearly populated on screen.
+      if (ok) {
+        if (type === 1) {
+          if (state_id != null) setStateId(state_id);
+          if (city_id != null) {
+            setCityId(city_id);
+            if (city_name) setCity(city_name);
+            setCityIdError('');
+          }
+        } else if (type === 2) {
+          if (state_id != null) setCorresStateId(state_id);
+          if (city_id != null) {
+            setCorresCityId(city_id);
+            if (city_name) setCorresCity(city_name);
+            setCorresCityIdError('');
+          }
+        }
+      }
+
+      // Toast whenever we couldn't get BOTH state_id and city_id.
+      // Covers: BE 404 (pincode unknown to FP), BE 200 with null
+      // state/city (FP returned a name our DB doesn't have), Service
+      // helper wrapping 4xx as {status:'error'}, etc.
+      if (!state_id || !city_id) {
+        Toast.show({
+          type: 'failure',
+          text1: "Couldn't auto-detect this pincode — please pick state and city manually.",
+          visibilityTime: 3500,
+        });
+      }
+    } catch (error) {
+      // Network/other failure — quiet, user can still pick manually
+    }
+  };
+
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -1052,19 +1120,10 @@ export default function AddressDetail() {
                 }}
               />
 
-              <CustomDatePicker
-                label="Date of birth"
-                type={1}
-                value={dateOfBirth}
-                error={dateOfBirthError}
-                inputRef={dateOfBirthRef}
-                isMandatory={true}
-                editable={false}
-                icon={'calendar'}
-                placeHolder="DD-MM-YYYY"
-                maxDate={maxDate}
-                onConfirm={_handleUpdateDOB}
-              />
+              {/* DOB now collected on the PAN screen (personal-detail) so
+                  /check-pan can run FP's strict triplet match (pan + name + dob)
+                  at the gate. The value is preserved in PROGRESS_DATA.dob and
+                  still posted to verify-personal-data via the dateOfBirth state. */}
 
               <View style={[Styles.paddingTop2]}>
                 <RadioGroup
@@ -1273,6 +1332,37 @@ export default function AddressDetail() {
                 onSelect={(id, status) => _handleDropdowns(id, status, 1)}
               />
 
+              {/* Pincode moved above State/City so the auto-populate
+                  (POST /general/pincode-lookup) fills State + City visibly
+                  for the user instead of changing fields they've already
+                  passed. State/City below are still editable for override. */}
+              <CustomTextInput
+                label={countryId == 12 ? 'Pincode' : 'Zipcode'}
+                value={pincode}
+                error={pincodeError}
+                inputRef={pincodeRef}
+                isMandatory={true}
+                maxLength={countryId == 12 ? 6: 20}
+                keyboardType="numeric"
+                returnKeyType={'next'}
+                placeHolder={
+                  countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'
+                }
+                onSubmitEditing={() => {
+                  // For India, State/City are dropdowns (no keyboard target)
+                  // so the best we can do is dismiss. For non-India, jump
+                  // to the State text input next in the flow.
+                  if (countryId == 12) {
+                    pincodeRef.current?.blur();
+                  } else {
+                    stateRef.current?.focus();
+                  }
+                }}
+                onChangeText={val => {
+                  setPincode(val);
+                }}
+              />
+
               {countryId != null &&
                 (countryId == 12 ? (
                   <View>
@@ -1334,34 +1424,16 @@ export default function AddressDetail() {
                       inputRef={cityRef}
                       isMandatory={true}
                       keyboardType={'default'}
-                      returnKeyType={'next'}
+                      returnKeyType={'done'}
                       autoCapitalize={'sentences'}
                       placeHolder="Enter the city"
-                      onSubmitEditing={() => pincodeRef.current.focus()}
+                      onSubmitEditing={() => cityRef.current?.blur()}
                       onChangeText={val => {
                         setCity(val);
                       }}
                     />
                   </View>
                 ))}
-
-              <CustomTextInput
-                label={countryId == 12 ? 'Pincode' : 'Zipcode'}
-                value={pincode}
-                error={pincodeError}
-                inputRef={pincodeRef}
-                isMandatory={true}
-                maxLength={countryId == 12 ? 6: 20}
-                keyboardType="numeric"
-                returnKeyType={'done'}
-                placeHolder={
-                  countryId == 12 ? 'Enter your Pincode' : 'Enter your Zipcode'
-                }
-                onSubmitEditing={() => pincodeRef.current.blur()}
-                onChangeText={val => {
-                  setPincode(val);
-                }}
-              />
 
               {taxId == 1 && (
                 <View>
