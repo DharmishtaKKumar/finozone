@@ -17,6 +17,8 @@ import { CustomTextInput, PhoneTextInput } from "../FormElement";
 import { DropdownList } from "../FormElement";
 import { CustomDatePicker } from "../FormElement";
 import { Store } from "../../../Store";
+import { useSelector } from "react-redux";
+import { _generalData } from "../../../Helper/api";
 import CountriesDropdown from "../FormElement/countries-dropdown";
 import { Service } from "../../../Service";
 import Toast from "react-native-toast-message";
@@ -45,10 +47,29 @@ export default function NomineeDetail(props) {
     const phoneRef = useRef();
     const emailRef = useRef();
 
+    // Read the relation lists from Redux LIVE — not via useState init,
+    // which captures the value at mount time. The old pattern broke when:
+    //   (a) GENERAL_DATA hadn't loaded yet at mount (cold start race), or
+    //   (b) the cached copy was from a pre-MOTHER build and the user
+    //       never logged out to refresh it. Symptom: Mother / new
+    //       relations missing from the nominee dropdown indefinitely.
+    // useSelector keeps the dropdown in sync with whatever Redux holds
+    // at render time, and the useEffect below kicks a refresh on mount
+    // so a stale cache gets corrected on next render.
+    const relationData = useSelector(s => s.Reducer.GENERAL_DATA?.kyc_relationship) || [];
+    const minorRelationData = useSelector(s => s.Reducer.GENERAL_DATA?.nominee_minor_relation) || [];
+
+    useEffect(() => {
+      // Belt + braces: if the cached list is empty OR missing the common
+      // 'MOTHER' entry, refetch /general/get to repopulate Redux.
+      const hasMother = (relationData || []).some(r => (r.name || '').toUpperCase() === 'MOTHER');
+      if (!relationData.length || !hasMother) {
+        _generalData().catch(() => {});
+      }
+    }, []);
+
     // useState variables
     const [calendarVisible, setCalendarVisible] = useState(false);
-    const [relationData, setRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.kyc_relationship);
-    const [minorRelationData, setMinorRelationData] = useState(Store.getState().Reducer.GENERAL_DATA.nominee_minor_relation);
     const [maxDate, setMaxDate] = useState('');
     const [nomineeId, setNomineeId] = useState(null);
     const [name, setName] = useState('');

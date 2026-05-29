@@ -7,6 +7,8 @@
  */
 
 import React, {useEffect, useState, useRef} from 'react';
+import { useSelector } from 'react-redux';
+import { _generalData } from '../../../Helper/api';
 import {
   View,
   Text,
@@ -120,9 +122,21 @@ export default function NomineeDetailKyc() {
   const [statementSelectedId, setStatementSelectedId] = useState(YES_NO_DATA[0].id);
   const [statementSelectedError, setStatementSelectedError] = useState('');
 
-  const [generalData, setGeneralData] = useState(
-    Store.getState().Reducer.GENERAL_DATA,
-  );
+  // Read GENERAL_DATA live from Redux instead of caching a snapshot
+  // at mount. The old useState(Store.getState()...) pattern broke when
+  // the cached data was missing entries (e.g. Mother relation absent
+  // from kyc_relationship for users who never re-logged after the row
+  // was added to DB). useSelector keeps the dropdowns in sync, and the
+  // useEffect below refreshes the cache when entries look incomplete.
+  const generalData = useSelector(s => s.Reducer.GENERAL_DATA) || {};
+  useEffect(() => {
+    const hasMother = (generalData.kyc_relationship || []).some(
+      r => (r.name || '').toUpperCase() === 'MOTHER',
+    );
+    if (!Object.keys(generalData).length || !hasMother) {
+      _generalData().catch(() => {});
+    }
+  }, []);
   const [countryData, setCountryData] = useState([]);
   const [stateData, setStateData] = useState([]);
 

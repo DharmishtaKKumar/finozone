@@ -7,6 +7,8 @@
  */
 
 import React, {useState, useEffect, useRef} from 'react';
+import { useSelector } from 'react-redux';
+import { _generalData } from '../../../Helper/api';
 import {
   View,
   Text,
@@ -86,9 +88,17 @@ export default function ManageNominee(props) {
   const [timer, setTimer] = useState(30);
   const [modalLoader, setModalLoader] = useState(false);
   const [updateNominee, setUpdateNominee] = useState([]);
-  const [generalData, setGeneralData] = useState(
-    Store.getState().Reducer.GENERAL_DATA,
-  );
+  // Read GENERAL_DATA live from Redux — see comment in
+  // KYC/nominee-details.js for the cache-staleness rationale.
+  const generalData = useSelector(s => s.Reducer.GENERAL_DATA) || {};
+  useEffect(() => {
+    const hasMother = (generalData.kyc_relationship || []).some(
+      r => (r.name || '').toUpperCase() === 'MOTHER',
+    );
+    if (!Object.keys(generalData).length || !hasMother) {
+      _generalData().catch(() => {});
+    }
+  }, []);
   const [countryData, setCountryData] = useState([]);
   const [stateData, setStateData] = useState([]);
   const [statementSelectedId, setStatementSelectedId] = useState(
