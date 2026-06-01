@@ -512,6 +512,7 @@ export default function Invest(props) {
                             if (typeof data.payment_url === 'string' && data.payment_url.includes('upi://')) {
                                 if (upiType.pkg !== '') {
                                     console.log('[POLL] calling _launchUpiApp pkg=', upiType.pkg);
+                                    setShowUpiLoader(true);
                                     const launched = await _launchUpiApp(data.payment_url);
                                     console.log('[POLL] _launchUpiApp returned', launched);
                                     if (!launched) {
@@ -724,7 +725,6 @@ export default function Invest(props) {
                     } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
                         // ONDC netbanking URL is also generated async; poll and
                         // navigate once ready. Same for basket + single fund.
-                        setShowUpiLoader(true);
                         _pollBasketPaymentUri(order_id, false, params);
                     } else {
                         Toast.show({ type: 'failure', text1: 'Payment URL not found' });
