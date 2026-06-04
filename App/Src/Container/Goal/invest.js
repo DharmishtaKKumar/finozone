@@ -94,6 +94,10 @@ export default function Invest(props) {
     const [upiError, setUpiError] = useState('');
     const [upiType, setUpiType] = useState({ type: '', pkg: '' });
     const [showUpiLoader, setShowUpiLoader] = useState(false);
+    // 'preparing'  -> generating the payment link (FE polling get-uri); show a calm
+    //                 "setting up your payment" message so the wait doesn't look stuck.
+    // 'confirming' -> payment app/collect launched; waiting for the user to approve.
+    const [loaderPhase, setLoaderPhase] = useState('preparing');
     const [orderId, setOrderId] = useState('');
     const [installedUpiApps, setInstalledUpiApps] = useState([]);
 
@@ -509,6 +513,9 @@ export default function Invest(props) {
                     console.log('[POLL] response', { ready: data.ready, has_url: !!data.payment_url, status, upi_pkg: upiType.pkg });
                     if (data.ready && data.payment_url) {
                         if (isUpi) {
+                            // URL is ready — we're about to open the UPI app; switch the
+                            // loader copy from "setting up" to "awaiting confirmation".
+                            setLoaderPhase('confirming');
                             if (typeof data.payment_url === 'string' && data.payment_url.includes('upi://')) {
                                 if (upiType.pkg !== '') {
                                     console.log('[POLL] calling _launchUpiApp pkg=', upiType.pkg);
@@ -693,18 +700,21 @@ export default function Invest(props) {
                         if (upiType.pkg !== '') {
                             const launched = await _launchUpiApp(payment_url);
                             if (launched) {
+                                setLoaderPhase('confirming');
                                 setShowUpiLoader(true);
                             } else {
                                 Toast.show({ type: 'failure', text1: 'UPI app not available. Please install the selected app or pick a different one.' });
                             }
                         } else {
                             // upi collect flow (no pkg) — just show the loader
+                            setLoaderPhase('confirming');
                             setShowUpiLoader(true);
                         }
                     } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
                         // FP's ONDC UPI URI generation is async — /invest often returns
                         // payment_url=null. Poll the BE polling endpoint until the URI
                         // is ready, then launch UPI. Same flow for basket + single fund.
+                        setLoaderPhase('preparing');
                         setShowUpiLoader(true);
                         _pollBasketPaymentUri(order_id, true, params);
                     } else {
@@ -725,6 +735,8 @@ export default function Invest(props) {
                     } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
                         // ONDC netbanking URL is also generated async; poll and
                         // navigate once ready. Same for basket + single fund.
+                        setLoaderPhase('preparing');
+                        setShowUpiLoader(true);
                         _pollBasketPaymentUri(order_id, false, params);
                     } else {
                         Toast.show({ type: 'failure', text1: 'Payment URL not found' });
@@ -1103,6 +1115,8 @@ export default function Invest(props) {
                 showUpiLoader == true &&
                 <UpiPaymentLoaderModal visible={showUpiLoader}
                     orderId={orderId}
+                    phase={loaderPhase}
+                    paymentMethod={paymentId == 1 ? 'UPI' : 'NETBANKING'}
                     onClose={() => setShowUpiLoader(false)}
                     onSuccess={_handleUpiSuccess}
                     onFailed={_handleUpiFailed}

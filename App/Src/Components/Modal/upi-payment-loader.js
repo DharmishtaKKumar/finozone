@@ -6,7 +6,7 @@
 */
 
 import React, { useState, memo, useEffect, useRef } from 'react';
-import { View, Modal, Text, AppState, ScrollView } from "react-native";
+import { View, Modal, Text, AppState, ScrollView, ActivityIndicator } from "react-native";
 
 // manual import
 import { Styles } from "../../../Theme";
@@ -140,6 +140,12 @@ function UpiPaymentLoaderModal(props) {
         }
     };
 
+    // While the payment link is being generated (FE polling get-uri) we show a calm
+    // "setting up your payment" state instead of the countdown — nothing has been sent
+    // to the user yet, and a bare timer reads as "stuck" and invites a cancel.
+    const isPreparing = props.phase === 'preparing';
+    const connectingTo = props.paymentMethod === 'NETBANKING' ? 'your bank' : 'your payment app';
+
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
@@ -149,15 +155,32 @@ function UpiPaymentLoaderModal(props) {
         >
             <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16]}>
                 <ScrollView style={[Styles.flexOne]}>
-                    <View style={[Styles.marginTop100]}>
-                        <Text style={[{color: '#282EEB', fontSize: 40}, Styles.manropeSemiBold]}>
-                            {formatTime(timeLeft)}
-                        </Text>
-                    </View>
+                    {isPreparing ? (
+                        <View style={[Styles.marginTop100]}>
+                            <ActivityIndicator size={'large'} color={'#282EEB'} />
+                            <Text style={[{color: '#181614', fontSize: 22, marginTop: 16}, Styles.manropeSemiBold]}>
+                                {`Setting up your payment…`}
+                            </Text>
+                            <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, {color: '#181614'}, Styles.marginTop4]}>
+                                {`Please don't close this screen — we're securely connecting you to ${connectingTo}.`}
+                            </Text>
+                            <Text style={[Styles.manropeRegular, {fontSize: 14, color: '#8C8C8C', marginTop: 4}]}>
+                                {`This can take a few seconds.`}
+                            </Text>
+                        </View>
+                    ) : (
+                        <View>
+                            <View style={[Styles.marginTop100]}>
+                                <Text style={[{color: '#282EEB', fontSize: 40}, Styles.manropeSemiBold]}>
+                                    {formatTime(timeLeft)}
+                                </Text>
+                            </View>
 
-                    <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, {color: '#181614'}, Styles.marginTop4]}>
-                        {`A confirmation request has been sent. Please respond within the time above to proceed with your deposit.`}
-                    </Text>
+                            <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, {color: '#181614'}, Styles.marginTop4]}>
+                                {`A confirmation request has been sent. Please respond within the time above to proceed with your deposit.`}
+                            </Text>
+                        </View>
+                    )}
                 </ScrollView>
                 <PrimaryButton label='Cancel Payment'
                     btnStyle= {{backgroundColor: 'white', borderColor: '#282EEB', borderWidth: 1}}
