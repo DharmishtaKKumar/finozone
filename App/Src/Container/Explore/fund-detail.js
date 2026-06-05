@@ -339,34 +339,41 @@ export default function FundDetail(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setFundData(data);
-                setSip(data.min_investment.min_invest_sip);
-                setLumpsum(data.min_investment.min_invest);
+                // Bulk-catalog funds (ingested) can come back without returns/manager/portfolio
+                // meta. Guard every array/index access so a sparse fund renders instead of crashing.
+                setSip(data.min_investment?.min_invest_sip);
+                setLumpsum(data.min_investment?.min_invest);
                 setPortfolioData(data.portfolio);
-                setHoldingsData(data.portfolio?.holdings.slice(0, 5));      // not showing more than 5 values initially
-                setSectorData(data.portfolio?.sector.slice(0, 5));          // for both holdings and sector
-                setFundManagersList(data.fund_manager);
+                setHoldingsData(data.portfolio?.holdings?.slice(0, 5));      // not showing more than 5 values initially
+                setSectorData(data.portfolio?.sector?.slice(0, 5));          // for both holdings and sector
+                setFundManagersList(data.fund_manager || []);
 
-                let trailing_returns = data.trailing_returns;
+                let trailing_returns = data.trailing_returns || [];
+                let perf_filters_src = data.fund_perf_filters || [];
 
                 // for returns data
                 let returns_data = trailing_returns.map((item, index) => {
                     return {
                         ...item,
-                        filter_type: data.fund_perf_filters[index].filter_type
+                        filter_type: perf_filters_src[index]?.filter_type
                     }
                 });
-                setComparisonFilterId(returns_data[0].filter_type);
+                if (returns_data.length > 0) {
+                    setComparisonFilterId(returns_data[0].filter_type);
+                }
                 setReturnsData(returns_data);
 
                 // for chart filter data
-                let fund_perf_filters = data.fund_perf_filters.map((item, index) => {
+                let fund_perf_filters = perf_filters_src.map((item, index) => {
                     return {
                         ...item,
-                        returns_percentage: trailing_returns[index].fund
+                        returns_percentage: trailing_returns[index]?.fund
                     }
                 });
                 setChartFilterData(fund_perf_filters);
-                setChartFilterId(fund_perf_filters[fund_perf_filters.length - 1].filter_type);
+                if (fund_perf_filters.length > 0) {
+                    setChartFilterId(fund_perf_filters[fund_perf_filters.length - 1].filter_type);
+                }
 
                 // if both sip and lumpsum investments are false then disabling the invest button
                 if (data.lumpsum_available == false) {
