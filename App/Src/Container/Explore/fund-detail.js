@@ -97,10 +97,10 @@ export default function FundDetail(props) {
         }
 
         if (selectedPortfolio == 1) {
-            let data = portfolioData.holdings;
+            let data = portfolioData?.holdings || [];
             showMore == true ? setHoldingsData(data) : setHoldingsData(data.slice(0, 5));
         } else {
-            let data = portfolioData.sector;
+            let data = portfolioData?.sector || [];
             showMore == true ? setSectorData(data) : setSectorData(data.slice(0, 5));
         }
     }, [showMore, selectedPortfolio]);
@@ -468,7 +468,7 @@ export default function FundDetail(props) {
                 </View>
 
                 {
-                    data.length != 0 &&
+                    data?.length > 0 &&
                     <View style={[Styles.marginTop16, Styles.rowSpaceCenter]}>
                         <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight24]}>
                             Name
@@ -740,34 +740,34 @@ export default function FundDetail(props) {
                                 <View style={[Styles.marginTop24]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                         <View style={[Styles.flexTwo]}>
-                                            <FundDetailItem label={`NAV (${(fundData.nav_date)})`}
-                                                data={`₹${fundData.nav}`} />
+                                            <FundDetailItem label={fundData.nav_date ? `NAV (${fundData.nav_date})` : 'NAV'}
+                                                data={fundData.nav != null ? `₹${fundData.nav}` : '—'} />
                                         </View>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Fund Size'
-                                                data={`₹${fundData.fund_size} Cr`} />
+                                                data={fundData.fund_size != null ? `₹${fundData.fund_size} Cr` : '—'} />
                                         </View>
                                     </View>
 
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Min. SIP Invest'
-                                                data={`₹${_formatToRupees(fundData.min_investment?.min_invest_sip)}`} />
+                                                data={fundData.min_investment?.min_invest_sip != null ? `₹${_formatToRupees(fundData.min_investment.min_invest_sip)}` : '—'} />
                                         </View>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Min. lumpsum Invest'
-                                                data={`₹${_formatToRupees(fundData.min_investment?.min_invest)}`} />
+                                                data={fundData.min_investment?.min_invest != null ? `₹${_formatToRupees(fundData.min_investment.min_invest)}` : '—'} />
                                         </View>
                                     </View>
 
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Risk'
-                                                data={fundData.risk_profile} />
+                                                data={fundData.risk_profile || '—'} />
                                         </View>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Expense ratio'
-                                                data={`${fundData.direct_expense}%`} />
+                                                data={fundData.direct_expense != null ? `${fundData.direct_expense}%` : '—'} />
                                         </View>
                                     </View>
                                 </View>
@@ -840,7 +840,7 @@ export default function FundDetail(props) {
                                                         return (
                                                             <View>
                                                                 {
-                                                                    portfolioData.sector.length > 5 &&
+                                                                    portfolioData?.sector?.length > 5 &&
                                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                         onPress={() => setShowMore(!showMore)}
                                                                         style={[Styles.center]}>
