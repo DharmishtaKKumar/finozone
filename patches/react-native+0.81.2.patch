@@ -1,0 +1,28 @@
+diff --git a/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js b/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js
+index 6eca156..f7c824b 100644
+--- a/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js
++++ b/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js
+@@ -21,6 +21,7 @@ import StyleSheet from '../../StyleSheet/StyleSheet';
+ import Platform from '../../Utilities/Platform';
+ import {type EventSubscription} from '../../vendor/emitter/EventEmitter';
+ import AccessibilityInfo from '../AccessibilityInfo/AccessibilityInfo';
++import AppState from '../../AppState/AppState';
+ import View from '../View/View';
+ import Keyboard from './Keyboard';
+ import * as React from 'react';
+@@ -111,6 +112,15 @@ class KeyboardAvoidingView extends React.Component<
+   }
+ 
+   _onKeyboardChange = (event: ?KeyboardEvent) => {
++    // iOS-only: ignore keyboard frame events fired while the app is not active.
++    // During UIScene transitions (screenshot Markup, app switcher, control center)
++    // iOS can deliver stale keyboardWillChangeFrame events that, when applied,
++    // collapse the layout or freeze the main thread on iPhone 16 / iOS 26.
++    // Skipping them here avoids the bad layout pass; the next active state will
++    // deliver a fresh keyboardWillChangeFrame if the keyboard is still up.
++    if (Platform.OS === 'ios' && AppState.currentState !== 'active') {
++      return;
++    }
+     this._keyboardEvent = event;
+     // $FlowFixMe[unused-promise]
+     this._updateBottomIfNecessary();
