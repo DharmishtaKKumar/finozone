@@ -73,3 +73,32 @@ The two projects share the same FastAPI backend structure (forked from the same 
 Commits ready to port:
 - `eacbb61` (E3: kyc_status_id fix)
 - `ce4acef` (E9: webview mandate PENDING handler)
+
+---
+
+## From 2026-06-02 client emails (Sadvika K) — client-specific (mfnxt only)
+
+These are mfnxt branding/content, NOT shared product enhancements — keep them here, don't
+push to the parent (per Jewel: only good-for-the-product, configurable items go up). The
+shared/product-wide items from the same emails are in
+`finvesto-api/docs/plans/SHARED_ENHANCEMENTS.md` (E10–E15).
+
+| # | Item | Category | Notes |
+|---|---|---|---|
+| C10 | Home banner "Start Your Wealth Creation Journey": new colour scheme + recolour "Create Your Account" button for visibility | UI/branding | mfnxt theme only |
+| C11 | About page: replace with supplied copy (index-fund positioning, key features, market-risk disclaimer) + **remove mobile number** | Content | mfnxt content. Note: `050e2b3` already touched "about us" — verify against the new copy |
+
+**A3 — FUNCTIONALITY BUG (classified by Jewel 2026-06-03; reported by Sadvika, UI email).**
+"Action button hidden / not clickable, esp. during payment & before selecting UPI." Can
+block payment completion → treat as a bug, not an enhancement. **Lead (invest.js):** the
+Invest/Create-mandate `PrimaryButton` is OUTSIDE the ScrollView (line ~1059, after the
+ScrollView closes ~1055) inside a 95%-max-height bottom-sheet (`maxHeightkFull95`, ~811),
+wrapped in `KeyboardAvoidingView behavior='padding'` (~817, 'padding' even on Android).
+When content is tall (UPI-app list shown) or the keyboard is open, the button is pushed
+off-screen/clipped. **Fix:** `behavior={Platform.OS==='ios'?'padding':'height'}` (or Android
+adjustResize) + make the CTA a sticky/always-visible footer or add ScrollView paddingBottom.
+Owner: mobile (Anson). Reproduce: small-screen Android, keyboard open on payment step.
+
+**Already addressed / in-flight (cross-checked vs commits):**
+- Nominee pincode (E7) + same-as-address (E8) + home redirect (E3) — done in finvesto, port.
+- Form keyboard-next: `fdd5e5a` (address) done in mfnxt; extend to login/other forms (E14).
