@@ -1,0 +1,106 @@
+function _0x3095() {
+    var _0x48dc44 = [
+        'BankDetail',
+        '1jXWAjK',
+        'tail',
+        '3952542OGMDjQ',
+        '9hQuQSq',
+        '44216986YDmhkF',
+        '__esModule',
+        'ailKyc',
+        '4783720oWWFkz',
+        'default',
+        'defineProp',
+        'ail',
+        'DigiLocker',
+        'NomineeDet',
+        'erty',
+        '10981579SGdhCX',
+        'ESign',
+        '2419114njYdKN',
+        'PersonalDe',
+        '10CmfAUy',
+        '11324421sJNLYP',
+        'IpvVideo',
+        '1998716PJfujD',
+        'Documents',
+        '10CXAdIH',
+        'AddressDet'
+    ];
+    _0x3095 = function () {
+        return _0x48dc44;
+    };
+    return _0x3095();
+}
+var _0x565c9b = _0x7ae4;
+function _0x7ae4(_0x27470a, _0x249bd5) {
+    _0x27470a = _0x27470a - (-0xf97 * 0x1 + -0x2159 + 0x31b0);
+    var _0x4c150c = _0x3095();
+    var _0x129b8f = _0x4c150c[_0x27470a];
+    return _0x129b8f;
+}
+(function (_0x226bdc, _0x341a6f) {
+    var _0x37ebfb = _0x7ae4, _0x1a3b2f = _0x226bdc();
+    while (!![]) {
+        try {
+            var _0xe29521 = -parseInt(_0x37ebfb(0xc4)) / (0x4 * 0x3c2 + -0x4b5 + -0xa52 * 0x1) * (-parseInt(_0x37ebfb(0xd4)) / (0xa2a * 0x1 + 0x111b + -0x7 * 0x3e5)) + -parseInt(_0x37ebfb(0xc7)) / (-0x2203 * -0x1 + -0xea8 + -0x1358 * 0x1) * (-parseInt(_0x37ebfb(0xd9)) / (-0x24ec * 0x1 + -0x6d * 0x17 + 0x2ebb)) + -parseInt(_0x37ebfb(0xc1)) / (0x2501 * 0x1 + -0xb3 * 0x20 + -0xe9c) * (-parseInt(_0x37ebfb(0xc6)) / (0x2681 + -0x554 * 0x2 + -0x1bd3)) + parseInt(_0x37ebfb(0xd2)) / (0x2e8 + 0x236e + -0x264f) + parseInt(_0x37ebfb(0xcb)) / (-0x2532 + -0x1096 + 0x35d0) + -parseInt(_0x37ebfb(0xd7)) / (-0x1 * -0x19f7 + -0x21f6 + 0x808) * (parseInt(_0x37ebfb(0xd6)) / (0x1 * -0xa67 + 0xc5e * 0x3 + -0x1aa9)) + -parseInt(_0x37ebfb(0xc8)) / (0x14 * -0x23 + 0x13 * 0x1a5 + 0xe3c * -0x2);
+            if (_0xe29521 === _0x341a6f)
+                break;
+            else
+                _0x1a3b2f['push'](_0x1a3b2f['shift']());
+        } catch (_0x2deeaf) {
+            _0x1a3b2f['push'](_0x1a3b2f['shift']());
+        }
+    }
+}(_0x3095, -0x19fd9c + 0x2 * 0x57cf7 + 0x1cf969));
+var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[-0x232c + -0x19a * 0x15 + -0x44ce * -0x1]);
+Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xc9), { 'value': !![] }), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xc2) + _0x565c9b(0xce), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x1bdf3d = _0x565c9b;
+        return _addressDetail[_0x1bdf3d(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xc3), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x272d36 = _0x565c9b;
+        return _bankDetail[_0x272d36(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xcf), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x4363da = _0x565c9b;
+        return _digilocker[_0x4363da(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xc0), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x1a55d1 = _0x565c9b;
+        return _documents[_0x1a55d1(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xd3), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x1c0e37 = _0x565c9b;
+        return _eSign[_0x1c0e37(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xd8), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x2f9920 = _0x565c9b;
+        return _ipvVideo[_0x2f9920(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xd0) + _0x565c9b(0xca), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x2d540e = _0x565c9b;
+        return _nomineeDetails[_0x2d540e(0xcc)];
+    }
+}), Object[_0x565c9b(0xcd) + _0x565c9b(0xd1)](exports, _0x565c9b(0xd5) + _0x565c9b(0xc5), {
+    'enumerable': !![],
+    'get': function get() {
+        var _0x1cf0a2 = _0x565c9b;
+        return _personalDetail[_0x1cf0a2(0xcc)];
+    }
+});
+var _personalDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[0x1e0f + 0x708 + -0x2516])), _addressDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x7 * -0x1e1 + 0x221 * 0xd + -0x28d2])), _bankDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x1 * -0x2392 + -0x53 * -0x43 + -0x138 * 0x2f])), _documents = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x1 * 0x154f + -0x8e6 + 0x3 * 0xa13])), _ipvVideo = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x4 * -0x751 + -0x4 * 0x5f9 + -0x55b])), _nomineeDetails = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x1d89 + -0x21eb * -0x1 + -0x45c])), _digilocker = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x43d * 0x1 + -0xa3d * 0x3 + 0x22fb])), _eSign = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[-0x21b4 + 0x161 + 0x205b]));
