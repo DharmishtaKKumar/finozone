@@ -15,6 +15,7 @@ import {
   ScrollView,
   Platform,
   PermissionsAndroid,
+  Linking,
 } from 'react-native';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -176,34 +177,48 @@ export default function Reports() {
       .substring(file_url.lastIndexOf('/') + 1, file_url.length)
       .split('?')[0]
       .trim(); //get file name from link
-    let RootDir = fs.dirs.DownloadDir; //assigns rootdir to downloads folder
-    let options = {
-      fileCache: true,
-      addAndroidDownloads: {
-        path: RootDir + '/' + fileName, //sets file name into downloads folder
-        description: 'Downloading file',
-        notification: true,
-        useDownloadManager: true,
-      },
-      path: ReactNativeBlobUtil.fs.dirs.DocumentDir + '/' + fileName,
-    };
-    config(options)
-      .fetch('GET', file_url)
-      .then(res => {
-        if (Platform.OS === 'ios') {
-          ReactNativeBlobUtil.ios.openDocument(res.data);
-          setTimeout(() => {
-            _setLoader(type, false);
-          }, 800);
-        } else {
-          Toast.show({type: 'success', text1: 'File downloaded'});
-          _setLoader(type, false);
+    if (!fileName) {
+      fileName = `report_${type}.pdf`;
+    }
+
+    console.log('[report] download start', {type, file_url, fileName});
+
+    try {
+      if (Platform.OS === 'ios') {
+        // react-native-blob-util's iOS file download hangs on presigned/
+        // redirected URLs and its document-interaction presenter is
+        // unreliable. Hand the URL to the OS instead: Safari downloads the
+        // file and offers "Save to Files" / "Open in…". Reliable and built-in.
+        const opened = await Linking.openURL(file_url)
+          .then(() => true)
+          .catch(e => {
+            console.log('[report] iOS Linking.openURL error', e);
+            return false;
+          });
+        console.log('[report] iOS openURL', {opened});
+        if (!opened) {
+          Toast.show({type: 'failure', text1: 'Unable to open report'});
         }
-      })
-      .catch(err => {
-        Toast.show({type: 'failure', text1: 'Download failed'});
-        _setLoader(type, false);
-      });
+      } else {
+        const RootDir = fs.dirs.DownloadDir;
+        await config({
+          fileCache: true,
+          addAndroidDownloads: {
+            path: RootDir + '/' + fileName,
+            description: 'Downloading file',
+            notification: true,
+            useDownloadManager: true,
+          },
+        }).fetch('GET', file_url);
+        Toast.show({type: 'success', text1: 'File downloaded'});
+      }
+    } catch (err) {
+      console.log('[report] download error', err);
+      Toast.show({type: 'failure', text1: 'Download failed'});
+    } finally {
+      // Always stop the spinner, regardless of where it failed.
+      _setLoader(type, false);
+    }
   }
 
   // API - Get holding reports
@@ -274,6 +289,10 @@ export default function Reports() {
       if (response.status_code == 200) {
         if (response.data.url != null) {
           _downloadFile(response.data.url, 1);
+        } else {
+          console.log('[report] capital gain: no url in response', response.data);
+          Toast.show({type: 'failure', text1: 'Report not available'});
+          _setLoader(1, false);
         }
       } else {
         Toast.show({type: 'failure', text1: response.message});
