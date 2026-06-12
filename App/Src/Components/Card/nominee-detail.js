@@ -104,6 +104,8 @@ function NomineeDetailCard(props) {
     const [guardianPincodeError, setGuardianPincodeError] = useState('');
     const [allocationMismatch, setAllocationMismatch] = useState(props.isAllocationMismatched);
     const [nomineeErrors, setNomineeErrors] = useState({});
+    // E8: "Same as customer address" toggle
+    const [sameAsCustomer, setSameAsCustomer] = useState(false);
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
 
@@ -991,6 +993,42 @@ function NomineeDetailCard(props) {
                                 onChangeText={val => {
                                     setEmail(val);
                                 }} />
+
+                            {/* E8: Same as customer address toggle */}
+                            {props.user_address && (
+                                <TouchableOpacity
+                                    activeOpacity={0.7}
+                                    style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8]}
+                                    onPress={() => {
+                                        const next = !sameAsCustomer;
+                                        setSameAsCustomer(next);
+                                        if (next && props.user_address) {
+                                            const addr = props.user_address;
+                                            setCountryId(addr.country_id ?? null);
+                                            setAddressline1(addr.address_line1 ?? '');
+                                            setStateId(addr.state_id ?? null);
+                                            setStateName(addr.state ?? '');
+                                            setCityId(addr.city_id ?? null);
+                                            setCityName(addr.city ?? '');
+                                            setPincode(addr.pincode ?? '');
+                                        }
+                                    }}>
+                                    <View style={[{
+                                        width: 20, height: 20, borderRadius: 4,
+                                        borderWidth: 1.5,
+                                        borderColor: sameAsCustomer ? COLORS.PRIMARY_COLOR : COLORS.CARBON_GREY,
+                                        backgroundColor: sameAsCustomer ? COLORS.PRIMARY_COLOR : 'transparent',
+                                        alignItems: 'center', justifyContent: 'center', marginRight: 8,
+                                    }]}>
+                                        {sameAsCustomer && (
+                                            <Text style={[{ color: '#FFFFFF', fontSize: 12, fontWeight: 'bold' }]}>{'✓'}</Text>
+                                        )}
+                                    </View>
+                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.colorCarbonGrey]}>
+                                        Same as customer address
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
 
                             <CountriesDropdown name={'Country'}
                                 label={'Choose country'}
