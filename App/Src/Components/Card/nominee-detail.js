@@ -315,6 +315,20 @@ function NomineeDetailCard(props) {
         _updateNominee();
     }, [pincode]);
 
+    // E7: Pincode auto-populate for adult nominee address (India only)
+    useEffect(() => {
+        if (countryId == 12 && /^[1-9][0-9]{5}$/.test(pincode)) {
+            _lookupPincode(pincode, 'adult');
+        }
+    }, [pincode]);
+
+    // E7: Pincode auto-populate for guardian address (India only)
+    useEffect(() => {
+        if (guardianCountryId == 12 && /^[1-9][0-9]{5}$/.test(guardianPincode)) {
+            _lookupPincode(guardianPincode, 'guardian');
+        }
+    }, [guardianPincode]);
+
 
     useEffect(() => {
         setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
@@ -612,6 +626,31 @@ function NomineeDetailCard(props) {
         setPanNumberError('');
     }
 
+
+    // E7: Lookup pincode and auto-populate state/city for nominee address
+    // Always overwrite on a valid 6-digit pincode — pincode is the geographic
+    // source of truth, so changing it implies any prior state/city is stale.
+    const _lookupPincode = async (pincodeValue, type) => {
+        try {
+            let response = await Service(false, 'general/pincode-lookup', { pincode: pincodeValue });
+            if (response?.status === true && response?.data) {
+                const { state_id, state_name, city_id, city_name } = response.data;
+                if (type === 'adult') {
+                    setStateId(state_id);
+                    setStateName(state_name);
+                    setCityId(city_id);
+                    setCityName(city_name);
+                } else if (type === 'guardian') {
+                    setGuardianStateId(state_id);
+                    setGuardianStateName(state_name);
+                    setGuardianCityId(city_id);
+                    setGuardianCityName(city_name);
+                }
+            }
+        } catch (error) {
+            // Silently fail — user can still select manually
+        }
+    };
 
     // API - api to get the cities list
     const _getCityList = async (type) => {
