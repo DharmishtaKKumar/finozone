@@ -66,7 +66,13 @@ export default function BankDetail() {
   const [accountHolderName, setAccountHolderName] = useState('');
   const [accountHolderNameError, setAccountHolderNameError] = useState('');
   const [accountTypes, setAccountTypes] = useState(
-    Store.getState().Reducer.GENERAL_DATA.bank_account_types,
+    // Show Savings account type first (E12). Tolerant match on label so it
+    // works regardless of backend ordering or exact wording ("Savings" / "Savings Bank").
+    [...Store.getState().Reducer.GENERAL_DATA.bank_account_types].sort((a, b) => {
+      const aSavings = /saving/i.test(a.display_name || a.name || '');
+      const bSavings = /saving/i.test(b.display_name || b.name || '');
+      return (bSavings ? 1 : 0) - (aSavings ? 1 : 0);
+    }),
   );
   const [accountTypeId, setAccountTypeId] = useState(null);
   const [accountTypeError, setAccountTypeError] = useState('');
