@@ -771,10 +771,10 @@ function NomineeDetailCard(props) {
                                     isMandatory={true}
                                     keyboardType={'default'}
                                     returnKeyType={'done'}
-                                    placeHolder='John Honai'
-                                    autoCapitalize={'words'}
+                                    placeHolder='Enter document number'
+                                    autoCapitalize={'characters'}
                                     onSubmitEditing={() => guardianPhoneRef.current.blur()}
-                                    onChangeText={val => setGuardianDocumentName(val)} />
+                                    onChangeText={val => setGuardianDocumentName(val.toUpperCase())} />
                             }
 
                             <PhoneTextInput label={'Guardian mobile number'}
@@ -914,17 +914,17 @@ function NomineeDetailCard(props) {
 
                             {
                                 (documentId != null) &&
-                                <CustomTextInput label='Identity document number*'
+                                <CustomTextInput label='Identity document number'
                                     value={documentName}
                                     error={documentNameError}
                                     inputRef={documentNameRef}
                                     isMandatory={true}
                                     keyboardType={'default'}
                                     returnKeyType={'done'}
-                                    placeHolder='John Honai'
-                                    autoCapitalize={'words'}
+                                    placeHolder='Enter document number'
+                                    autoCapitalize={'characters'}
                                     onSubmitEditing={() => documentNameRef.current.blur()}
-                                    onChangeText={val => setDocumentName(val)} />
+                                    onChangeText={val => setDocumentName(val.toUpperCase())} />
                             }
 
                             <PhoneTextInput label={'Mobile number'}
