@@ -1,167 +1,128 @@
-# Agent prompt — safely port finvesto mobile changes into mfnxt-user
+# Agent prompt — port finvesto → mfnxt (Batch 2: remaining gaps + backend)
 
-**Date:** 2026-06-12
-**Use:** Paste the section below ("=== PROMPT ===") to a Claude Code agent that has filesystem
-access to the four repos named under "Repos & branches". It ports 8 finvesto **mobile** changes
-plus **1 backend** change into mfnxt **safely** — verifying, not blind-copying.
+**Date:** 2026-06-18
+**Status:** **Batch 1 (8 mobile UX items) is ALREADY PORTED and verified in `mfnxt-user`** — do NOT
+re-port them. This doc now covers the **remaining gaps** found in a full ~4-week sweep, plus an
+**urgent backend pairing**.
+**Use:** Paste the `=== PROMPT ===` block to a Claude Code agent with access to all four repos.
 
-**Covers backend too:** mobile items 1–8 go into `mfnxt-user`; backend item **B1**
-(`is_mandate_sip`) goes into `finvesto-nse-base`. Mobile item 7 is **blocked on B1** — do B1 first.
+---
+
+## Already done — DO NOT re-port (verified present in `mfnxt-user @ rn-version-update`)
+E10, E11, E12, E13, E7, E8 (incl. SIGNUP_PROGRESS wiring + dedupe asterisk), **mobile
+`is_mandate_sip`** (`515a84e`), **goal-poll** (`6c2434f`), payment-loader "preparing", basket
+redeem-overview, webview MANDATE callback (E9), Life Goals back button, orders `fund_tab` routing,
+radio-group undefined guard, settings nominee-after-account, cancel-SIP flow, report "View" button.
 
 ---
 
 === PROMPT ===
 
-You are porting a specific set of mobile changes from the **finvesto** RN app into the
-**mfnxt** RN app. mfnxt is a fork of the same base, so structure is similar but **NOT
-identical** — theme constants, screen wording, branding, and some flows differ. Your job is to
-reproduce each change's *intent* in mfnxt, not to paste finvesto code verbatim.
+You are porting the **remaining** finvesto changes into mfnxt. Batch 1 (8 client-UX items) is
+already done — do not touch it. mfnxt is a fork: similar structure, but theme/branding/wording and
+some flows differ. Reproduce each change's *intent*; never paste finvesto code verbatim.
 
 ## Repos & branches
-- **SOURCE (read-only, source of truth):** `/Users/jewel/Projects/investo`, branch `jewel-dev`.
-- **TARGET (you edit here):** `/Users/jewel/Projects/mfnxt-user`, branch `rn-version-update`.
+- **MOBILE SOURCE (read-only):** `/Users/jewel/Projects/investo`, branch `RN-version-update`
+  (origin = GitHub `evoqins-docs/finvesto-S-Investment` — the migrated repo).
+- **MOBILE TARGET:** `/Users/jewel/Projects/mfnxt-user`, branch `rn-version-update`
+  (origin = Bitbucket `finozone-mobile/user` — NOT migrated; still Bitbucket).
 - **BACKEND SOURCE (read-only):** `/Users/jewel/Projects/finvesto-api`, branch `cybrilla-poa`.
-- **BACKEND TARGET (you edit for B1):** `/Users/jewel/Projects/finvesto-nse-base`, branch
-  `cybrilla-poa` (this is mfnxt's live backend; `mfnxt-prod` branch is stale).
+- **BACKEND TARGET:** `/Users/jewel/Projects/finvesto-nse-base`, branch `cybrilla-poa`
+  (mfnxt's live backend; the forks have diverged BOTH ways — nse-base is ~159 commits ahead with
+  its own comms/push/portfolio work. Never overwrite/revert a nse-base file wholesale).
 
 ## Hard rules (safety)
-1. **Per item:** (a) `git show <commit>` in investo to see the finvesto change; (b) Read the
-   FULL target file in mfnxt; (c) apply the *equivalent* edit; (d) lint the file; (e) confirm you
-   introduced **no new** lint errors (repo has many pre-existing `exhaustive-deps` / `Icon
-   not defined` — those are NOT yours).
-2. **Do NOT blind-copy.** Verify every imported symbol exists in mfnxt (theme `COLORS`/`Styles`,
-   component names, prop names). mfnxt's theme is structured differently — if a constant is
-   missing, find mfnxt's equivalent; do not invent one.
-3. **Preserve mfnxt-only work.** Do not revert or overwrite: PAN-DOB strict gate, dropdown
-   accessibility cues, fund-detail sparse-data guards, mfnxt branding/wording. If a port would
-   conflict with mfnxt-intentional wording, keep mfnxt's wording and change only what the item
-   strictly requires.
-4. **Backend-dependent items (7 & 8):** verify the backend prerequisite in `nse-base` FIRST. If
-   absent, **STOP that item**, leave a note, and continue with the others — do not ship mobile
-   code that calls a non-existent flag/endpoint.
-5. **Commits:** one commit per item on `rn-version-update`, using the finvesto-style message.
-   **Do NOT push** without explicit confirmation from the user.
-6. **Already in mfnxt — DO NOT touch:** the payment-loader "preparing" state (built in mfnxt
-   first), basket redeem-overview routing, webview MANDATE callback, Life Goals back button.
-7. **Do NOT port E4** (equity/debt fund split) — it was reverted in finvesto (commit `814c771`).
+1. Per item: `git show <commit>` in the source → Read the FULL target file → apply the equivalent
+   edit → lint → confirm NO new lint errors (repo has many pre-existing `exhaustive-deps` /
+   `Icon not defined` — not yours).
+2. **No blind-copy.** Verify every imported symbol exists in the target (theme `COLORS`/`Styles`,
+   components, prop names, response fields). Substitute the target's equivalents; never invent.
+3. **Preserve target-only work** (PAN-DOB strict gate, dropdown a11y, fund-detail guards, mfnxt
+   branding/wording, nse-base comms/push/portfolio). If a port conflicts with intentional mfnxt
+   wording, keep mfnxt's and change only what the item strictly requires.
+4. One commit per item, finvesto-style message. **Do NOT push** without explicit confirmation.
+5. Honour the **DO NOT PORT** and **VERIFY** lists below.
 
-## Items (priority order)
+## ✅ B1 is DONE — do not re-port
+**B1 — `is_mandate_sip` backend is already committed and LIVE in prod** (nse-base `7e4a702` on
+`cybrilla-poa`, deployed to `finvesto-nse-ba-ondc-prod` on 2026-06-18, LastUpdateStatus Successful).
+The flag is present in all three controllers (mf.py / basket.py / goal.py), matches nse-base's own
+conventions (`mandate_based_sip_mf`), and is verified frontend-safe (non-mandate path unchanged;
+fields are additive). Paired with the mobile reader (`515a84e`), mandate SIPs are wired end-to-end.
+**Skip B1.** Remaining backend work is B2–B4 below (all VERIFY-first).
 
-### 1. E10 — name label "as per PAN"  ·  source commit `362ff0e`
-- Finvesto: `App/Src/Container/Auth/signup.js` — name `CustomTextInput` label → `Enter your name as per PAN` (sentence case, PAN uppercase).
-- mfnxt target: same signup/welcome name field. Match mfnxt's label casing convention.
+## BACKEND items (target: finvesto-nse-base @ cybrilla-poa)
 
-### 2. E11 — address "Special characters are not allowed"  ·  `362ff0e`
-- Finvesto: `App/Src/Container/KYC/address-detail.js` — split each address-line check into:
-  empty → "Address cannot be empty"; else fails allowed-char regex → "Special characters are not
-  allowed". **Allowed-char regex is unchanged.**
-- mfnxt target: the same address validation block. Keep mfnxt's existing regex; only split the
-  message. NOTE: backend does not enforce this — it's a frontend-only message fix.
+### B1 — `is_mandate_sip`  ✅ DONE — nse-base `7e4a702`, deployed prod 2026-06-18
+- Source (finvesto-api): `dbb89ee` (mf), `2baa6a7` (goal), `ddc1445` (basket). Already ported into
+  nse-base `mf.py` / `basket.py` / `goal.py` (flag present in all three), matching nse-base's own
+  conventions, verified frontend-safe, and live in prod. **No action — listed for traceability.**
 
-### 3. E12 — bank account type "Savings" first  ·  `362ff0e`
-- Finvesto: `App/Src/Container/KYC/bank-detail.js` — sorts `GENERAL_DATA.bank_account_types` so a
-  `/saving/i` label comes first; rest keep order.
-- mfnxt target: where `accountTypes` is initialised from `GENERAL_DATA.bank_account_types`.
+### B2 — UPI hosted-https page on non-prod (VERIFY first)
+- Source: `ef2fbdc` "force UPI hosted https page on non-prod for invest/basket/goal".
+- Only relevant if mfnxt's non-prod env needs the same payment-simulation behaviour. Verify nse-base
+  doesn't already handle this under different naming; port only if genuinely missing.
 
-### 4. E13 — nominee identity doc-no: UPPERCASE + placeholder + (investigate) duplicate `*`  ·  `362ff0e`
-- Finvesto: `App/Src/Components/Card/nominee-detail.js` — adult + guardian doc-no fields:
-  `autoCapitalize='characters'`, `onChangeText` wraps `.toUpperCase()`, placeholder
-  `'John Honai'` → `'Enter document number'`.
-- mfnxt target: `nominee-detail.js` ~L767–775 (adult) + ~L739/675 area (guardian) — same edits.
-- **Duplicate `*` (client-reported, mfnxt-specific):** finvesto renders a single asterisk via
-  `isMandatory`. In mfnxt, **investigate** where a second asterisk appears: check (a) the label
-  string for a literal `*`, (b) `CustomTextInput`/`DropdownList` rendering of `isMandatory`,
-  (c) the "Select Identity document" dropdown above it. Remove the duplicate so exactly one `*`
-  shows. Do not assert the location — find it.
+### B3 — disable old created mandate (VERIFY first)
+- Source: `af33014` "disable_old_created_mandate". Confirm nse-base lacks equivalent mandate-cleanup
+  before porting.
 
-### 5. E7 — nominee pincode → city/state auto-populate  ·  `969cca7` (final state incl. `39bee53`, `7aee145`)
-- Finvesto: `App/Src/Components/Card/nominee-detail.js` — `_lookupPincode(value, type)` calls
-  `general/pincode-lookup` and sets state/city for adult + guardian; two `useEffect`s fire it on
-  a valid 6-digit India pincode. This is exactly what the client reported missing on the nominee
-  tab. Port the lookup fn + both effects. Verify mfnxt's nominee form uses the same state setters
-  (`setStateId/Name`, `setCityId/Name`, guardian equivalents) — wire to whatever mfnxt calls them.
-- **Do NOT port the E4 equity/debt parts of `969cca7`.**
+### B4 — scheme-not-present fallback (VERIFY first — may be schema-specific)
+- Source: `77c8f9e` "scheme-not-present fallback + surface field-level errors". NOTE: finvesto's
+  scheme/AMC joins are finvesto-schema-specific (e.g. `amc_code` vs `mf_data_amc_id`). Verify
+  nse-base's schema before porting; adapt, don't copy.
 
-### 6. E8 — nominee "Same as customer address" toggle  ·  `969cca7`
-- Finvesto: `nominee-detail.js` — `sameAsCustomer` state (~L105–106) + toggle UI (~L810–841)
-  that copies the user's permanent address into the nominee address. Uses `COLORS.PRIMARY_COLOR`
-  / `COLORS.CARBON_GREY`.
-- mfnxt target: **verify these COLORS exist in mfnxt's theme** (path differs); substitute mfnxt's
-  equivalents if not. Verify the source of the customer's permanent address in mfnxt's Redux.
+### Backend — already in nse-base, DO NOT port
+AMC `amc_code` join, cancel/edit SIP, `review_completed` poll, basket null-`returns_data` guard,
+nominee identity-proof v2, SIP FOT batch flow, goal/basket payment-uri endpoints, capital-gain
+report.
 
-### 7. is_mandate_sip — show success without polling  ·  `e5571d4`  ⚠️ BACKEND-DEPENDENT
-- Finvesto: `App/Src/Container/Goal/invest.js` — when the invest response has `is_mandate_sip`,
-  skip payment-URL polling and show success (mandate auto-debits the first installment).
-- **PRECONDITION — KNOWN BLOCKED:** `is_mandate_sip` is **absent from nse-base** (verified across
-  all its branches). You MUST complete **Backend item B1 first**; only then port this mobile
-  change. Without B1 the app would read a flag the backend never sends.
+## MOBILE items (target: mfnxt-user @ rn-version-update)
 
-### 8. invest `'goal'` async-poll branch  ·  `da91d37`  ⚠️ BACKEND-DEPENDENT
-- Finvesto: `invest.js` — adds `'goal'` to the `investFrom` conditions that poll
-  `_pollBasketPaymentUri` for the async ONDC payment URL (UPI + netbanking).
-- mfnxt `invest.js` already has `_pollBasketPaymentUri` (~L497) and basket/mf branches (~L719/740)
-  but no `'goal'`. Add `'goal'` to those conditions.
-- **PRECONDITION — SATISFIED:** nse-base already exposes the basket/goal payment-uri poll
-  endpoints (verified in `basket.py` / `mf.py` / `payment.py`). No backend work — just add
-  `'goal'` to the mobile conditions.
+### M9 — app version on Profile (READY, trivial)
+- Source: `6fa59fc` "feat(profile): add footer with member-since date + app version" —
+  `App/Src/Container/Profile/profile.js` (~L158): footer showing member-since + `Finvesto
+  v{DeviceInfo.getVersion()} ({DeviceInfo.getBuildNumber()})`.
+- Target: mfnxt `Profile/profile.js`. `react-native-device-info` is already imported in mfnxt
+  (`Other/reports.js`). **Use mfnxt's app name**, not "Finvesto".
 
-## BACKEND PORT — do this BEFORE mobile item 7
+### M10 — Bank Accounts / multibank screen (GATED — needs a decision + backend)
+- Source: `c51af72` (Bank Accounts screen: list + set-primary), `af10ac6` (drawer entry +
+  verification badge), `926793f` (add-bank via `/bank/add-bank`, webview PENDING). Files:
+  `Other/bank-accounts.js`, `Other/index.js`, `Other/settings.js` ("Manage all ›" link),
+  `Profile/update-bank.js`.
+- **GATE 1 (product):** does mfnxt offer multiple bank accounts? If it's single-bank by design, do
+  NOT port — ask the user.
+- **GATE 2 (backend):** multibank lives in 3 places (our DB + FP `bank_accounts` + FP
+  `folio_defaults`). nse-base must expose add-bank / set-primary / list endpoints. Verify these
+  exist before any UI port; if absent, this needs a backend port first.
 
-**Context — this is NOT a one-way copy.** finvesto-api and nse-base are forks that diverged from a
-common base (2026-04-30): finvesto-api is 127 commits ahead, **nse-base is 159 ahead**. nse-base
-has substantial work finvesto LACKS (comms/email/push wiring, portfolio shared-folio goal split).
-So: **never overwrite or revert a nse-base file wholesale, and never copy a finvesto controller
-function verbatim** — nse-base's SIP/mandate code is structured differently. Add ONLY the one
-missing feature below, by editing nse-base's own code in place.
+## DO NOT PORT
+- **UPI→netbanking bypass** (`ecd5940`): a finvesto test hack — `if (paymentId == 1 && false) //
+  for FINVESTO Testing purpose`. Env-specific, never port.
+- finvesto branding (app name, logo). E4 equity/debt split (reverted in finvesto, `814c771`).
 
-### B1. `is_mandate_sip` — skip payment-URL gen for mandate-based SIPs
-- **Verified gap:** present in finvesto-api (`goal.py`, `basket.py`, `mf.py`), **absent from every
-  nse-base branch** (`cybrilla-poa`, `master`, `mfnxt-prod`).
-- **Source (read-only, finvesto-api @ cybrilla-poa):**
-  - `project/controller/v2/customer/mf.py`     — commit `dbb89ee` (also "adds the flag everywhere")
-  - `project/controller/v1/customer/goal.py`   — commit `2baa6a7` (+ part of `dbb89ee`)
-  - `project/controller/v2/customer/basket.py` — commit `ddc1445` (+ part of `dbb89ee`)
-  - Read all three with `git show dbb89ee 2baa6a7 ddc1445` to see the exact logic.
-- **What it does:** for a SIP backed by an existing mandate, the first installment auto-debits via
-  the mandate, so there is no payment to make. The backend must (a) **skip payment-URL
-  generation** for that case and (b) return **`is_mandate_sip: true`** in the response, so the app
-  shows success immediately instead of polling a URL that never comes.
-- **Target (finvesto-nse-base @ cybrilla-poa):** the same three controllers. In each, find where
-  the SIP path generates the payment URL, add the mandate short-circuit, and include the
-  `is_mandate_sip` flag in the response payload. **Match nse-base's existing variable/response
-  conventions** — do not import finvesto's.
-- **Safety:** read nse-base's version of each controller in full first; confirm how it detects a
-  mandate-based SIP in *its* schema before wiring the short-circuit. One commit on `cybrilla-poa`,
-  message style like finvesto's. **Do not push** without confirmation.
-- **Test:** trigger a mandate-based SIP for mf, goal, and basket → response carries
-  `is_mandate_sip: true` and **no** payment URL; a non-mandate SIP is unchanged.
-
-### Backend — already present in nse-base, DO NOT port
-Verified already in nse-base (independently developed or previously ported): goal/basket
-**payment-uri poll endpoints**, **SIP FOT batch flow**, **FP field-level error surfacing**,
-**nominee adult identity-proof v2**, **holdings/transaction/capital-gain report**.
-
-### Backend — reverse direction (FYI, OUT OF SCOPE here)
-nse-base has **portfolio shared-folio goal split** (and more comprehensive comms/push wiring) that
-finvesto-api lacks. That would flow nse-base → finvesto and is a *separate* effort — do NOT touch
-it in this task.
+## VERIFY (uncertain — may be n/a in mfnxt)
+- **KYC status-6 / post-invest redirect (E3):** finvesto fixed an invested user being bounced to
+  the KYC flow via `kyc_status_id` mapping (ACCOUNT_CREATED→5, INVESTED→6). mfnxt redesigned its
+  KYC/home (KycCards + pan-dob gate) and shows NO matching markers → likely handled differently.
+  Verify a fully-invested mfnxt user is NOT redirected to KYC; only port a guard if the bug repros.
 
 ## When done
-- Run the project linter on every file you touched; report only NEW issues.
-- Produce: a per-item table (commit, files, PORTED / SKIPPED+reason), and a QA checklist a tester
-  can run on a mfnxt build.
-- List any items skipped on backend-precondition grounds, with the exact missing flag/endpoint.
-- Do NOT push; wait for the user to review.
+- Lint every touched file; report only NEW issues.
+- Produce a per-item table: PORTED / SKIPPED+reason / BLOCKED-on-backend.
+- B1 is already shipped (see top) — no action; B2–B4 are the open backend candidates.
+- Do NOT push; wait for review.
 
 ## References
-- Finvesto handover (diffs + QA matrix): `investo/docs/HANDOVER_CLIENT_ENHANCEMENTS_2026-06-03.md`
-- Master plan: `finvesto-api/docs/plans/SHARED_ENHANCEMENTS.md`
-- mfnxt client items: `mfnxt-user/docs/plans/MFNXT_CLIENT_ENHANCEMENTS.md`
-- Mobile source commits (in `investo`): `362ff0e` (E10–E13), `969cca7` +`39bee53`+`7aee145`
-  (E7/E8), `e5571d4` (mobile is_mandate_sip), `da91d37` (goal poll). Do NOT port `814c771`/E4.
-- Backend source commits (in `finvesto-api`): `dbb89ee` (mf + flag), `2baa6a7` (goal),
-  `ddc1445` (basket). Backend diff basis: merge-base `d5b7598` (2026-04-30); finvesto-api +127,
-  nse-base +159 commits ahead.
-- Suggested order: **B1 backend** → mobile **7** (paired) → mobile **1–6, 8** (independent).
+- Mobile source commits (investo): `6fa59fc` (M9 app version), `c51af72`/`af10ac6`/`926793f`
+  (M10 multibank). DO NOT port `ecd5940` (test hack) or `814c771` (E4).
+- Backend source commits (finvesto-api): `dbb89ee`/`2baa6a7`/`ddc1445` (B1), `ef2fbdc` (B2),
+  `af33014` (B3), `77c8f9e` (B4).
+- Batch-1 (done) lives in mfnxt history: `526fb5d` E10 … `e4d0c5f` E8, `515a84e` is_mandate_sip,
+  `6c2434f` goal-poll, `0ec5e8d` port QA matrix.
+- Plans: `finvesto-api/docs/plans/SHARED_ENHANCEMENTS.md`,
+  `mfnxt-user/docs/plans/MFNXT_CLIENT_ENHANCEMENTS.md`.
 
 === END PROMPT ===
