@@ -397,6 +397,13 @@ export default function NomineeDetailKyc() {
           nominee_errors = {
             documentname: 'Please enter last 4 digit number',
           };
+        } else if (
+          local_nominees[i].documentid == 174 &&
+          !pan_regex.test((local_nominees[i]['documentname'] || '').toUpperCase())
+        ) {
+          // PAN proof selected (id 174) but the number isn't a valid PAN — blocks the
+          // "name typed into the PAN field" case that FP rejects ('should be valid individual pan').
+          nominee_errors = {documentname: 'Enter a valid PAN (e.g. ABCDE1234F)'};
         } else if (local_nominees[i]?.contact_detail.phonenumber.length == 0) {
           nominee_errors = {phonenumber: 'Please enter your phone number'};
         } else if (local_nominees[i]?.contact_detail.phonenumber.length != 10) {
