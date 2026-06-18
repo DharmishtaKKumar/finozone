@@ -16,6 +16,7 @@ import { CONSTANTS, Styles, COLORS } from "../../../Theme";
 import { CustomNavBar } from "../../Components/Header";
 import { Store } from "../../../Store";
 import { _getProfile } from "../../../Helper";
+import DeviceInfo from "react-native-device-info";
 
 export default function Profile() {
 
@@ -147,6 +148,18 @@ export default function Profile() {
                                     </Text>
                                 </View>
                             </View>
+                        </View>
+
+                        {/* footer — app version pinned to the bottom (M9) */}
+                        <View style={{ marginTop: 'auto', paddingVertical: 24, alignItems: 'center' }}>
+                            {userData.joined_at ? (
+                                <Text style={[Styles.colorSecondaryGrey, { fontSize: 12, fontStyle: 'italic', textAlign: 'center' }]}>
+                                    Member since {userData.joined_at}
+                                </Text>
+                            ) : null}
+                            <Text style={[Styles.colorSecondaryGrey, { fontSize: 12, fontStyle: 'italic', textAlign: 'center', marginTop: 4 }]}>
+                                MFnxt v{DeviceInfo.getVersion()} ({DeviceInfo.getBuildNumber()})
+                            </Text>
                         </View>
                     </View>
                 )
