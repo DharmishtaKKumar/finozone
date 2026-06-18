@@ -13,5 +13,6 @@ import Redeem from "./redeem";
 import NoInternet from "./no-internet";
 import AboutUs from "./about-us";
 import Update from "./update";
+import BankAccounts from "./bank-accounts";
 
-export { Settings, Reports, ManageNominee, Redeem, NoInternet, AboutUs, Update};
+export { Settings, Reports, ManageNominee, Redeem, NoInternet, AboutUs, Update, BankAccounts};

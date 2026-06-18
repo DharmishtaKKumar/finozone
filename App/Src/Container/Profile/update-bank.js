@@ -146,7 +146,11 @@ export default function UpdateBank(props) {
   // API - update bank details
   async function _updateBank() {
     let get = false;
-    let api = 'profile/bank/update';
+    // BankAccounts screen navigates here with route.params.mode='add' for the
+    // "+ Add another bank" flow. /bank/update only REPLACES the single active
+    // bank; profile/v2/bank/add-bank ADDS a new one alongside the existing ones.
+    const isAddMode = props?.route?.params?.mode === 'add';
+    let api = isAddMode ? 'profile/v2/bank/add-bank' : 'profile/bank/update';
     let params = {
       account_number: accountNumber,
       account_holder_name: accountHolderName,
@@ -159,7 +163,7 @@ export default function UpdateBank(props) {
       let response = await Service(get, api, params);
       // console.log(api, 'response |', response);
       if (response.status_code == 200) {
-        if (response.data.mandate_url != null) {
+        if (response.data && response.data.mandate_url != null) {
           navigation.replace('webview', {
             url: response.data.mandate_url,
             title: 'Create Mandate',
@@ -169,7 +173,7 @@ export default function UpdateBank(props) {
           navigation.goBack();
           Toast.show({
             type: 'success',
-            text1: 'Bank details updated successfully',
+            text1: isAddMode ? 'Bank added successfully' : 'Bank details updated successfully',
           });
         }
       } else {
