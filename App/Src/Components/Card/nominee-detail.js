@@ -104,6 +104,8 @@ function NomineeDetailCard(props) {
     const [guardianPincodeError, setGuardianPincodeError] = useState('');
     const [allocationMismatch, setAllocationMismatch] = useState(props.isAllocationMismatched);
     const [nomineeErrors, setNomineeErrors] = useState({});
+    // E8: "Same as customer address" toggle
+    const [sameAsCustomer, setSameAsCustomer] = useState(false);
     const [panNumber, setPanNumber] = useState('');
     const [panNumberError, setPanNumberError] = useState('');
 
@@ -314,6 +316,20 @@ function NomineeDetailCard(props) {
         setPincodeError('');
         _updateNominee();
     }, [pincode]);
+
+    // E7: Pincode auto-populate for adult nominee address (India only)
+    useEffect(() => {
+        if (countryId == 12 && /^[1-9][0-9]{5}$/.test(pincode)) {
+            _lookupPincode(pincode, 'adult');
+        }
+    }, [pincode]);
+
+    // E7: Pincode auto-populate for guardian address (India only)
+    useEffect(() => {
+        if (guardianCountryId == 12 && /^[1-9][0-9]{5}$/.test(guardianPincode)) {
+            _lookupPincode(guardianPincode, 'guardian');
+        }
+    }, [guardianPincode]);
 
 
     useEffect(() => {
@@ -613,6 +629,31 @@ function NomineeDetailCard(props) {
     }
 
 
+    // E7: Lookup pincode and auto-populate state/city for nominee address
+    // Always overwrite on a valid 6-digit pincode — pincode is the geographic
+    // source of truth, so changing it implies any prior state/city is stale.
+    const _lookupPincode = async (pincodeValue, type) => {
+        try {
+            let response = await Service(false, 'general/pincode-lookup', { pincode: pincodeValue });
+            if (response?.status === true && response?.data) {
+                const { state_id, state_name, city_id, city_name } = response.data;
+                if (type === 'adult') {
+                    setStateId(state_id);
+                    setStateName(state_name);
+                    setCityId(city_id);
+                    setCityName(city_name);
+                } else if (type === 'guardian') {
+                    setGuardianStateId(state_id);
+                    setGuardianStateName(state_name);
+                    setGuardianCityId(city_id);
+                    setGuardianCityName(city_name);
+                }
+            }
+        } catch (error) {
+            // Silently fail — user can still select manually
+        }
+    };
+
     // API - api to get the cities list
     const _getCityList = async (type) => {
         console.log('type:---',type, stateId);
@@ -771,10 +812,10 @@ function NomineeDetailCard(props) {
                                     isMandatory={true}
                                     keyboardType={'default'}
                                     returnKeyType={'done'}
-                                    placeHolder='John Honai'
-                                    autoCapitalize={'words'}
+                                    placeHolder='Enter document number'
+                                    autoCapitalize={'characters'}
                                     onSubmitEditing={() => guardianPhoneRef.current.blur()}
-                                    onChangeText={val => setGuardianDocumentName(val)} />
+                                    onChangeText={val => setGuardianDocumentName(val.toUpperCase())} />
                             }
 
                             <PhoneTextInput label={'Guardian mobile number'}
@@ -914,17 +955,17 @@ function NomineeDetailCard(props) {
 
                             {
                                 (documentId != null) &&
-                                <CustomTextInput label='Identity document number*'
+                                <CustomTextInput label='Identity document number'
                                     value={documentName}
                                     error={documentNameError}
                                     inputRef={documentNameRef}
                                     isMandatory={true}
                                     keyboardType={'default'}
                                     returnKeyType={'done'}
-                                    placeHolder='John Honai'
-                                    autoCapitalize={'words'}
+                                    placeHolder='Enter document number'
+                                    autoCapitalize={'characters'}
                                     onSubmitEditing={() => documentNameRef.current.blur()}
-                                    onChangeText={val => setDocumentName(val)} />
+                                    onChangeText={val => setDocumentName(val.toUpperCase())} />
                             }
 
                             <PhoneTextInput label={'Mobile number'}
@@ -952,6 +993,42 @@ function NomineeDetailCard(props) {
                                 onChangeText={val => {
                                     setEmail(val);
                                 }} />
+
+                            {/* E8: Same as customer address toggle */}
+                            {props.user_address && (
+                                <TouchableOpacity
+                                    activeOpacity={0.7}
+                                    style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8]}
+                                    onPress={() => {
+                                        const next = !sameAsCustomer;
+                                        setSameAsCustomer(next);
+                                        if (next && props.user_address) {
+                                            const addr = props.user_address;
+                                            setCountryId(addr.country_id ?? null);
+                                            setAddressline1(addr.address_line1 ?? '');
+                                            setStateId(addr.state_id ?? null);
+                                            setStateName(addr.state ?? '');
+                                            setCityId(addr.city_id ?? null);
+                                            setCityName(addr.city ?? '');
+                                            setPincode(addr.pincode ?? '');
+                                        }
+                                    }}>
+                                    <View style={[{
+                                        width: 20, height: 20, borderRadius: 4,
+                                        borderWidth: 1.5,
+                                        borderColor: sameAsCustomer ? COLORS.PRIMARY_COLOR : COLORS.CARBON_GREY,
+                                        backgroundColor: sameAsCustomer ? COLORS.PRIMARY_COLOR : 'transparent',
+                                        alignItems: 'center', justifyContent: 'center', marginRight: 8,
+                                    }]}>
+                                        {sameAsCustomer && (
+                                            <Text style={[{ color: '#FFFFFF', fontSize: 12, fontWeight: 'bold' }]}>{'✓'}</Text>
+                                        )}
+                                    </View>
+                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.colorCarbonGrey]}>
+                                        Same as customer address
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
 
                             <CountriesDropdown name={'Country'}
                                 label={'Choose country'}

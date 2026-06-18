@@ -758,6 +758,7 @@ export default function ManageNominee(props) {
                     general_data={generalData}
                     country_data={countryData}
                     state_data={stateData}
+                    user_address={Store.getState().Reducer.USER_DATA?.address?.permanent_address}
                     isAllocationMismatched={allocationsMismatching}
                     isActive={nomineeActiveSections.includes(index)}
                     handleNomineeActiveSections={_handleNomineeActiveSections}

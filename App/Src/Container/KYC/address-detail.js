@@ -613,14 +613,26 @@ export default function AddressDetail() {
       return false;
     }
 
-    if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline1) == false) {
+    if (addressline1.trim().length == 0) {
       setAddressline1Error('Address cannot be empty');
       addressline1Ref.current.focus();
       return false;
     }
 
-    if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline2) == false) {
+    if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline1) == false) {
+      setAddressline1Error('Special characters are not allowed');
+      addressline1Ref.current.focus();
+      return false;
+    }
+
+    if (addressline2.trim().length == 0) {
       setAddressline2Error('Address cannot be empty');
+      addressline2Ref.current.focus();
+      return false;
+    }
+
+    if (/^[a-zA-Z0-9\s,.'-:]{3,}$/.test(addressline2) == false) {
+      setAddressline2Error('Special characters are not allowed');
       addressline2Ref.current.focus();
       return false;
     }

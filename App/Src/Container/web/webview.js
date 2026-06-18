@@ -322,10 +322,26 @@ export default function Webview(props) {
                             }
 
                             if ((props?.route?.params?.type === 'ESIGN' || props?.route?.params?.type === 'DIGILOCKER') && callbackStatus === 'FAILURE') {
-                                Toast.show({ type: 'failure', text1: 'Verification failed. Please try again.' });
+                                // Surface FP's ACTUAL failure reason (e.g. "Aadhaar data is not available
+                                // for this user. Please perform Aadhaar eKYC again") instead of a generic
+                                // message + silent loop — so the user knows why and can retry.
+                                let callbackMessage = '';
+                                if (callbackQuery) {
+                                    callbackQuery.split('&').forEach(param => {
+                                        const [key, value] = param.split('=');
+                                        if (key?.toLowerCase() === 'message') {
+                                            callbackMessage = decodeURI(value || '');
+                                        }
+                                    });
+                                }
+                                Toast.show({
+                                    type: 'failure',
+                                    text1: callbackMessage || 'Verification failed. Please try again.',
+                                    visibilityTime: 5000,
+                                });
                                 setTimeout(() => {
                                     navigation.goBack();
-                                }, 2500);
+                                }, 3000);
                             } else if (props?.route?.params?.type === 'ESIGN') {
                                 await _getSignupProgress();
                                 setShowESignModal(true);

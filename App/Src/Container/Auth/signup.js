@@ -182,7 +182,7 @@ export default function SignUp(props) {
             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
               {/* name input */}
               <CustomTextInput
-                label="Enter your name"
+                label="Enter your name as per PAN"
                 isMandatory={true}
                 value={name}
                 error={nameError}

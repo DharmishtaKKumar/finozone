@@ -243,14 +243,19 @@ function OrderCard(props) {
             }
 
             {
-                investmentData.payment_status != null && investmentData.order_status != null && (
+                investmentData.order_status != null && (
                     <View style={[Styles.rowCenter, Styles.backgroundColorGreyWhite, Styles.borderRadius8, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
 
-                        {/* payment status */}
-                        <StatusCard label={'Payment Status'}
-                            icon={paymentIcon}
-                            color={paymentColor}
-                            status={paymentStatus} />
+                        {/* payment status — hidden for withdrawal/redemption orders (no payment leg) */}
+                        {
+                            investmentData.payment_status != null &&
+                            investmentData.type !== 'Withdrawal' && investmentData.type !== 'Redemption' && (
+                                <StatusCard label={'Payment Status'}
+                                    icon={paymentIcon}
+                                    color={paymentColor}
+                                    status={paymentStatus} />
+                            )
+                        }
 
                         {/* order status */}
                         <StatusCard label={'Order Status'}

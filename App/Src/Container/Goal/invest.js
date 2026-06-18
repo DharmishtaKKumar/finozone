@@ -491,20 +491,24 @@ export default function Invest(props) {
     }
 
 
-    // Poll BE for the basket payment URL when /invest didn't return one inline.
-    // BE: GET /api/v1/customer/baskets/v2/payment/get-uri/{order_id}
+    // Poll BE for the payment URL when /invest didn't return one inline.
+    // BE: GET /api/v1/customer/baskets/v2/payment/get-uri/{order_id}  (basket + mf — endpoint is generic)
+    //     GET /api/v1/customer/goal/payment/get-uri/{order_id}         (goal — mirrors basket route)
     //   { ready: bool, payment_url: str|null, payment_status: str, payment_id, vpa }
     const _pollBasketPaymentUri = (orderId, isUpi, paramsData) => {
         const POLL_INTERVAL_MS = 2500;
         const POLL_TIMEOUT_MS = 60000;
         const startedAt = Date.now();
         const TERMINAL_FAILURES = ['FAILED', 'EXPIRED', 'CANCELLED', 'REJECTED'];
+        const pollUrl = investFrom === 'goal'
+            ? `goal/payment/get-uri/${orderId}`
+            : `baskets/v2/payment/get-uri/${orderId}`;
 
         const stopLoader = () => setShowUpiLoader(false);
 
         const tick = async () => {
             try {
-                const response = await Service(true, `baskets/v2/payment/get-uri/${orderId}`);
+                const response = await Service(true, pollUrl);
                 // console.log('_pollBasketPaymentUri ||', response.data);              
                 if (response?.status_code === 200) {
                     const data = response.data || {};
@@ -710,7 +714,7 @@ export default function Invest(props) {
                             setLoaderPhase('confirming');
                             setShowUpiLoader(true);
                         }
-                    } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
+                    } else if ((investFrom === 'basket' || investFrom === 'mf' || investFrom === 'goal') && order_id) {
                         // FP's ONDC UPI URI generation is async — /invest often returns
                         // payment_url=null. Poll the BE polling endpoint until the URI
                         // is ready, then launch UPI. Same flow for basket + single fund.
@@ -732,7 +736,17 @@ export default function Invest(props) {
                             amountType: amountType,
                             orderId: order_id,
                         });
-                    } else if ((investFrom === 'basket' || investFrom === 'mf') && order_id) {
+                    } else if (response?.data?.is_mandate_sip) {
+                        // Mandate-based SIPs have no payment URL by design — first
+                        // installment auto-debits via the mandate. Show success directly.
+                        Toast.show({
+                            type: 'success',
+                            text1: response.message || 'SIP activated successfully',
+                            text2: 'First installment will be debited via your mandate.',
+                        });
+                        navigation.popToTop();
+                        navigation.navigate('orders', { fund_tab: investFrom === 'mf' });
+                    } else if ((investFrom === 'basket' || investFrom === 'mf' || investFrom === 'goal') && order_id) {
                         // ONDC netbanking URL is also generated async; poll and
                         // navigate once ready. Same for basket + single fund.
                         setLoaderPhase('preparing');
