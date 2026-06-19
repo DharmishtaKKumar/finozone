@@ -486,7 +486,7 @@ const Home = () => {
                                 // (USER_TOKEN != null) &&
                                 <View>
                                     {
-                                        (homeData.investment_data != null) && (kyc.status == 6) &&  // condition to show investment summary card if kyc is completed and homeData.investment_Data is not null
+                                        (homeData.investment_data != null) && (kyc.status >= 5) &&  // E3: invested = status 5 on this backend (was ==6, which this backend never emits); show the My-investments card for invested users
                                         <View style={[Styles.marginBottom8]}>
                                             <View style={[Styles.row, Styles.spaceBetween]}>
                                                 <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlackTheme]}>

@@ -234,8 +234,9 @@ export const _checkKycStatus = async () => {
       let kyc = response.data.kyc;
       let status = kyc.status;
 
-      if (status == 5 || status == 4) {
-        // 'ACCOUNT_CREATED', 'INVESTED'
+      if (status >= 4) {
+        // E3: 4=ACCOUNT_CREATED/VERIFIED, 5=INVESTED (+ any future onboarded
+        // status). Use >=4 so an already-onboarded user is never bounced to KYC.
         kyc_status = 3;
       } else if (status == 3) {
         //'SUBMITTED'
