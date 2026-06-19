@@ -32,6 +32,12 @@ import {VerifyOtpModal} from '../../Components/Modal';
 import {Store} from '../../../Store';
 import RadioGroup from '../../Components/FormElement/radio-group';
 
+// Same Yes/No options the onboarding nominee step uses.
+const YES_NO_DATA = [
+  {id: 1, name: 'Yes'},
+  {id: 2, name: 'No'},
+];
+
 const EMPTY_NOMINEE = {
   allocation: null,
   dob: null,
@@ -95,6 +101,13 @@ export default function ManageNominee(props) {
     Store.getState().Reducer.GENERAL_DATA.nominee_visibility_status[0].id,
   );
   const [statementSelectedError, setStatementSelectedError] = useState('');
+
+  // Opt-in toggle — same control as the onboarding nominee step. Default "Yes"
+  // when the user already has nominees, "No" otherwise.
+  const _initialNominees = props?.route?.params?.data || [];
+  const [optInId, setOptInId] = useState(
+    Array.isArray(_initialNominees) && _initialNominees.length > 0 ? 1 : 2,
+  );
 
   useEffect(() => {
     let data = props.route.params.data.map(item => {
@@ -557,9 +570,11 @@ export default function ManageNominee(props) {
     setModalLoader(true);
     let api = 'profile/v2/upsert-nominee';
     let get = false;
+    // Opt-out (No) wins regardless of any nominees still in local state.
+    const optedIn = optInId === 1 && nomineeData.length > 0;
     let params = {
-      is_nominee_available: nomineeData.length > 0,
-      nominee_visibility_status: statementSelectedId,
+      is_nominee_available: optedIn,
+      nominee_visibility_status: optedIn ? statementSelectedId : null,
       otp: otp,
       nominee: [],
     };
@@ -714,8 +729,8 @@ export default function ManageNominee(props) {
             </Text>
 
             {
-              // [ 'Add new' button ]
-              nomineeData.length < 3 && (
+              // 'Add new' button — only when opted in and there's room for more
+              optInId === 1 && nomineeData.length < 3 && (
                 <TouchableOpacity
                   activeOpacity={CONSTANTS.activeOpacity}
                   disabled={apiLoading}
@@ -746,8 +761,38 @@ export default function ManageNominee(props) {
                 scrollRef.current.scrollToEnd();
               }
             }}>
-            {/* nominee details */}
-            <View style={[Styles.paddingBottom16]}>
+            {/* Opt-in toggle — mirrors the onboarding nominee step. Toggling to
+                No clears the form locally and saves is_nominee_available=false. */}
+            <RadioGroup
+              data={YES_NO_DATA}
+              isMandatory={true}
+              label={'Do you want to opt-in nominee?'}
+              selectedId={optInId}
+              onChange={id => setOptInId(id)}
+            />
+
+            {optInId === 2 && (
+              <View style={[Styles.paddingVertical16]}>
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.manropeRegular,
+                    Styles.colorSecondaryGrey,
+                    Styles.lineHeight20,
+                  ]}>
+                  You've chosen to skip nominees. Tap "Save" below to confirm. You
+                  can opt back in any time by selecting "Yes" and adding nominee
+                  details.
+                </Text>
+              </View>
+            )}
+
+            {/* nominee details — hidden when opted out */}
+            <View
+              style={[
+                Styles.paddingBottom16,
+                {display: optInId === 1 ? 'flex' : 'none'},
+              ]}>
               {nomineeData.map((item, index) => {
                 return (
                   <NomineeDetail

@@ -28,20 +28,22 @@ export default function Profile() {
     const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     useEffect(() => {
-        _getUserData();
-    }, []);
+        // Refetch on every screen focus so newly-exposed backend fields surface
+        // without a logout (e.g. bank.mandates).
+        const unsubscribe = navigation.addListener('focus', () => {
+            _getUserData();
+        });
+        return unsubscribe;
+    }, [navigation]);
     
     console.log('profile data :', userData);
 
-    // API - api to get the user profile data if its empty
+    // API - always refetch so newly-exposed backend fields land without a logout.
+    // Profile payload is small + low-traffic.
     const _getUserData = async () => {
-        if (Object.keys(userData).length == 0) {
-            await _getProfile();
-            setUserData(Store.getState().Reducer.USER_DATA);
-            setApiLoading(false);
-        } else {
-            setApiLoading(false);
-        }
+        await _getProfile();
+        setUserData(Store.getState().Reducer.USER_DATA);
+        setApiLoading(false);
     };
 
     return (

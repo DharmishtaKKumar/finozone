@@ -512,7 +512,7 @@ const Home = () => {
                                     Explore mutual funds
                                 </Text>
 
-                                <FlatList data={homeData.mf_categories}
+                                <FlatList data={(homeData.mf_categories || []).filter(c => !['hybrid', 'other'].includes(String(c?.name || '').trim().toLowerCase()))}
                                     style={[Styles.paddingTop24]}
                                     bounces={false}
                                     overScrollMode={'never'}

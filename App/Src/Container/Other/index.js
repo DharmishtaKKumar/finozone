@@ -14,5 +14,6 @@ import NoInternet from "./no-internet";
 import AboutUs from "./about-us";
 import Update from "./update";
 import BankAccounts from "./bank-accounts";
+import ChangePin from "./change-pin";
 
-export { Settings, Reports, ManageNominee, Redeem, NoInternet, AboutUs, Update, BankAccounts};
+export { Settings, Reports, ManageNominee, Redeem, NoInternet, AboutUs, Update, BankAccounts, ChangePin};

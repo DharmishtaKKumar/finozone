@@ -499,12 +499,11 @@ export default function Settings() {
                 Styles.backgroundColorGreyWhite,
                 Styles.borderRadius16,
               ]}>
-              <View
-                style={[
-                  Styles.row,
-                  Styles.spaceBetween,
-                  Styles.paddingBottom16,
-                ]}>
+              {/* Change PIN moved to its own dedicated screen (changePin). */}
+              <TouchableOpacity
+                activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => navigation.navigate('changePin')}
+                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <Text
                   style={[
                     Styles.fontSize18,
@@ -514,70 +513,10 @@ export default function Settings() {
                   ]}>
                   Change PIN
                 </Text>
-              </View>
-
-              {/* current pin */}
-              <CustomTextInput
-                label="Current PIN"
-                value={currentPin}
-                error={currentPinError}
-                inputRef={currentPinRef}
-                keyboardType={'number-pad'}
-                placeHolder="Current PIN"
-                isMandatory={true}
-                maxLength={4}
-                returnKeyType={Platform.OS == 'android' ? 'next' : 'done'}
-                onSubmitEditing={() => newPinRef.current.focus()}
-                onChangeText={val => {
-                  setCurrentPinError('');
-                  setCurrentPin(val);
-                }}
-              />
-
-              {/* new pin */}
-              <CustomTextInput
-                label="New PIN"
-                value={newPin}
-                error={newPinError}
-                inputRef={newPinRef}
-                keyboardType={'number-pad'}
-                placeHolder="New PIN"
-                returnKeyType={Platform.OS == 'android' ? 'next' : 'done'}
-                maxLength={4}
-                isMandatory={true}
-                onSubmitEditing={() => repeatPinRef.current.focus()}
-                onChangeText={val => {
-                  setNewPinError('');
-                  setNewPin(val);
-                }}
-              />
-
-              {/* repeat pin */}
-              <CustomTextInput
-                label="Repeat New PIN"
-                value={repeatPin}
-                error={repeatPinError}
-                inputRef={repeatPinRef}
-                keyboardType={'number-pad'}
-                placeHolder="Repeat new PIN"
-                returnKeyType={'done'}
-                maxLength={4}
-                isMandatory={true}
-                onSubmitEditing={() => repeatPinRef.current.blur()}
-                onChangeText={val => {
-                  setRepeatPinError('');
-                  setRepeatPin(val);
-                }}
-              />
-
-              {/* update button */}
-              <View style={[Styles.alignItemsFlexEnd]}>
-                <PrimaryButton
-                  label={'    Update PIN     '}
-                  loading={apiLoading}
-                  onPress={_handlePrimaryButton}
-                />
-              </View>
+                <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.colorPrimary]}>
+                  ›
+                </Text>
+              </TouchableOpacity>
             </View>
           </ScrollView>
         )}

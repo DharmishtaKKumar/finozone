@@ -33,7 +33,7 @@ import { KycPersonalDetailStatus } from '../Src/Components/KYC_status';
 import { AddressDetail, BankDetail, Documents, IpvVideo, NomineeDetailKyc, PersonalDetail, DigiLocker, ESign } from '../Src/Container/KYC';
 import { Profile, UpdateBank } from '../Src/Container/Profile';
 import { CancelSip, EditSip, Sip } from '../Src/Container/Sip';
-import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update, BankAccounts } from '../Src/Container/Other';
+import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update, BankAccounts, ChangePin } from '../Src/Container/Other';
 import { Store } from '../Store';
 import { Webview } from '../Src/Container/web';
 import { retry } from 'redux-saga/effects';
@@ -462,6 +462,12 @@ function SignedIn() {
                 }} />
             <Stack.Screen name='bankAccounts'
                 component={BankAccounts}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='changePin'
+                component={ChangePin}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
