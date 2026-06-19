@@ -696,7 +696,18 @@ export default function Invest(props) {
                 let payment_url = response?.data?.payment_url;
                 let order_id = response?.data?.order_id ?? '';
 
-                if (paymentId == 1) {
+                if (response?.data?.is_mandate_sip) {
+                    // Mandate-based SIPs have no payment URL (UPI OR netbanking) —
+                    // the first installment auto-debits via the mandate. Show
+                    // success directly regardless of the selected payment method.
+                    Toast.show({
+                        type: 'success',
+                        text1: response.message || 'SIP activated successfully',
+                        text2: 'First installment will be debited via your mandate.',
+                    });
+                    navigation.popToTop();
+                    navigation.navigate('orders', { fund_tab: investFrom === 'mf' });
+                } else if (paymentId == 1) {
                     // UPI payment - try to launch UPI app first; only show the
                     // loader if the launch actually succeeded.
                     setOrderId(order_id);
@@ -736,16 +747,6 @@ export default function Invest(props) {
                             amountType: amountType,
                             orderId: order_id,
                         });
-                    } else if (response?.data?.is_mandate_sip) {
-                        // Mandate-based SIPs have no payment URL by design — first
-                        // installment auto-debits via the mandate. Show success directly.
-                        Toast.show({
-                            type: 'success',
-                            text1: response.message || 'SIP activated successfully',
-                            text2: 'First installment will be debited via your mandate.',
-                        });
-                        navigation.popToTop();
-                        navigation.navigate('orders', { fund_tab: investFrom === 'mf' });
                     } else if ((investFrom === 'basket' || investFrom === 'mf' || investFrom === 'goal') && order_id) {
                         // ONDC netbanking URL is also generated async; poll and
                         // navigate once ready. Same for basket + single fund.

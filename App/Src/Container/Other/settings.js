@@ -17,6 +17,8 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Modal,
+  Keyboard,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -25,7 +27,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import {CONSTANTS, Styles, COLORS} from '../../../Theme';
 import {CustomNavBar} from '../../Components/Header';
-import {CustomTextInput} from '../../Components/FormElement';
+import {CustomTextInput, AmountTextInput} from '../../Components/FormElement';
 import {PrimaryButton} from '../../Components/Button';
 import {NomineeViewCard} from '../../Components/Card';
 ``;
@@ -54,7 +56,60 @@ export default function Settings() {
   const [repeatPinError, setRepeatPinError] = useState('');
   const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
+  // Mandate-limit input modal state — opened by the "+ Create new mandate" button.
+  const [limitModalVisible, setLimitModalVisible] = useState(false);
+  const [mandateLimitInput, setMandateLimitInput] = useState('');
+  const [mandateLimitError, setMandateLimitError] = useState('');
+
   console.log('setUserData:::', JSON.stringify(userData));
+
+  // --- Mandate create flow ---
+  // "+ Create new mandate" opens a limit-input modal; Continue calls
+  // mandate/v2/check (create=true) with the typed amount and opens the bank
+  // e-NACH page in a webview. Asking up front avoids a hard-coded limit.
+  async function _proceedWithMandate(amountInRupees) {
+    const api = 'mandate/v2/check';
+    const params = {
+      create: true,
+      amount: amountInRupees,
+      mandate_type: 'E_MANDATE',
+      upi_method: null,
+    };
+    try {
+      setApiLoading(true);
+      const response = await Service(false, api, params);
+      if (response.status_code == 200 && response.data?.mandate_url) {
+        navigation.navigate('webview', {
+          url: response.data.mandate_url,
+          title: 'Create Mandate',
+          type: 'MANDATE',
+          mandateId: response.data?.mandate_id,
+          callBackUrl: response.data?.status_url,
+        });
+      } else {
+        Toast.show({
+          type: 'failure',
+          text1: response.message || 'Unable to create mandate, please try again later',
+        });
+      }
+    } catch (err) {
+      Toast.show({type: 'failure', text1: 'Unable to create mandate'});
+    } finally {
+      setApiLoading(false);
+    }
+  }
+
+  // Friendly status label. is_active=false alone does NOT mean cancelled — it's
+  // also the initial state of a freshly-created pending mandate, so check the
+  // explicit status string first.
+  function _formatMandateStatus(m) {
+    const raw = (m.status || '').toUpperCase();
+    if (raw === 'CANCELLED' || raw === 'CANCELED') return 'Cancelled';
+    if (m.approved && m.is_active) return 'Active';
+    if (raw === 'PENDING' || raw === 'INITIATED') return 'Pending bank approval';
+    if (raw === 'FAILED' || raw === 'REJECTED') return 'Failed';
+    return raw ? raw.charAt(0) + raw.slice(1).toLowerCase() : 'Pending';
+  }
 
   // clearing issues
   useEffect(() => {
@@ -217,7 +272,7 @@ export default function Settings() {
                     Styles.borderColorGreyishWhite,
                     Styles.boxShadow,
                   ]}>
-                  <View style={[Styles.row, Styles.spaceBetween]}>
+                  <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                     <Text
                       style={[
                         Styles.fontSize18,
@@ -227,17 +282,15 @@ export default function Settings() {
                       ]}>
                       Bank details
                     </Text>
-                    {/* {
-                                                    (userData.signup_progress_status == 'INVESTED' || userData.signup_progress_status == 'ACCOUNT_CREATED') ?
-                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={() => _handleEditBank()}>
-                                                            <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.manropeBold, Styles.colorPrimary]}>
-                                                                Edit
-                                                            </Text>
-                                                        </TouchableOpacity>
-                                                        :
-                                                        null
-                                                } */}
+                    {/* Manage all -> Bank Accounts (multibank) screen */}
+                    <TouchableOpacity
+                      activeOpacity={CONSTANTS.activeOpacity}
+                      onPress={() => navigation.navigate('bankAccounts')}
+                      hitSlop={Styles.hitSlop5}>
+                      <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.colorPrimary]}>
+                        Manage all ›
+                      </Text>
+                    </TouchableOpacity>
                   </View>
 
                   {/* bank details */}
@@ -299,25 +352,15 @@ export default function Settings() {
                       </View>
                     </View>
                   </View>
+                  {/* Mandates — replaces the old single "Autopay ID" line */}
                   <View
                     style={[
                       Styles.backgroundColorGreyWhite,
                       Styles.paddingTop12,
                       Styles.paddingBottom12,
                       Styles.paddingHorizontal16,
-                      Styles.row,
-                      Styles.spaceBetween,
                       Styles.borderRadius8,
                     ]}>
-                    <Text
-                      style={[
-                        Styles.fontSize14,
-                        Styles.manropeRegular,
-                        Styles.lineHeight20,
-                        Styles.colorGunSmokeGrey,
-                      ]}>
-                      Autopay ID
-                    </Text>
                     <Text
                       style={[
                         Styles.fontSize14,
@@ -325,8 +368,66 @@ export default function Settings() {
                         Styles.lineHeight20,
                         Styles.colorBlackTheme,
                       ]}>
-                      {userData.bank.autopay_id}
+                      Mandates
                     </Text>
+                    {Array.isArray(userData.bank.mandates) && userData.bank.mandates.length > 0 ? (
+                      userData.bank.mandates.map((m, idx) => (
+                        <View
+                          key={`mandate-${m.id || idx}`}
+                          style={[Styles.row, Styles.spaceBetween, {paddingVertical: 6}]}>
+                          <Text
+                            style={[
+                              Styles.fontSize14,
+                              Styles.manropeRegular,
+                              Styles.colorGunSmokeGrey,
+                              {flex: 1},
+                            ]}>
+                            ₹{m.mandate_limit != null ? Number(m.mandate_limit).toLocaleString('en-IN') : '—'} limit
+                          </Text>
+                          <Text
+                            style={[
+                              Styles.fontSize14,
+                              Styles.manropeSemiBold,
+                              !m.is_active
+                                ? Styles.colorRed
+                                : m.approved
+                                ? Styles.colorSuccessGreen
+                                : Styles.colorGunSmokeGrey,
+                            ]}>
+                            {_formatMandateStatus(m)}
+                          </Text>
+                        </View>
+                      ))
+                    ) : (
+                      <Text
+                        style={[
+                          Styles.fontSize14,
+                          Styles.manropeRegular,
+                          Styles.colorGunSmokeGrey,
+                          {paddingTop: 4},
+                        ]}>
+                        No mandates yet.
+                      </Text>
+                    )}
+
+                    <TouchableOpacity
+                      activeOpacity={CONSTANTS.activeOpacity}
+                      onPress={() => {
+                        setMandateLimitInput('');
+                        setMandateLimitError('');
+                        setLimitModalVisible(true);
+                      }}
+                      disabled={apiLoading}
+                      style={[{paddingVertical: 10, marginTop: 6}]}>
+                      <Text
+                        style={[
+                          Styles.fontSize14,
+                          Styles.manropeBold,
+                          Styles.colorPrimary,
+                        ]}>
+                        + Create new mandate
+                      </Text>
+                    </TouchableOpacity>
                   </View>
                 </View>
               </View>
@@ -482,6 +583,88 @@ export default function Settings() {
         )}
       </KeyboardAvoidingView>
 
+      {/* Mandate-limit modal — asked before opening the e-NACH webview. Uses
+          AmountTextInput for the ₹ prefix + number-pad with Done. */}
+      <Modal
+        visible={limitModalVisible}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setLimitModalVisible(false)}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={{flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.35)'}}>
+          <View
+            style={{
+              backgroundColor: COLORS.WHITE,
+              borderTopLeftRadius: 20,
+              borderTopRightRadius: 20,
+              paddingHorizontal: 20,
+              paddingTop: 20,
+              paddingBottom: Platform.OS === 'ios' ? 28 : 16,
+            }}>
+            <Text style={[Styles.fontSize18, Styles.manropeSemiBold, Styles.colorBlackTheme, {marginBottom: 6}]}>
+              Mandate limit
+            </Text>
+            <Text style={[Styles.fontSize14, Styles.manropeRegular, Styles.colorSecondaryGrey, {marginBottom: 16}]}>
+              Enter the maximum amount you authorise the bank to debit per SIP.
+              Your bank may further restrict this limit.
+            </Text>
+
+            <AmountTextInput
+              value={mandateLimitInput}
+              label={null}
+              error={mandateLimitError || ''}
+              keyboardType={'number-pad'}
+              returnKeyType={'done'}
+              placeHolder={'1,00,000'}
+              maxLength={7}
+              onChangeText={val => {
+                setMandateLimitError('');
+                setMandateLimitInput(val);
+              }}
+              onSubmitEditing={() => Keyboard.dismiss()}
+            />
+
+            <View style={[Styles.row, Styles.spaceBetween, {marginTop: 4}]}>
+              <TouchableOpacity
+                onPress={() => {
+                  Keyboard.dismiss();
+                  setLimitModalVisible(false);
+                }}
+                activeOpacity={CONSTANTS.activeOpacity}
+                style={{paddingVertical: 12, paddingHorizontal: 16}}>
+                <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.colorSecondaryGrey]}>
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                activeOpacity={CONSTANTS.activeOpacity}
+                disabled={apiLoading}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  const n = Number(mandateLimitInput);
+                  if (!n || n <= 0) {
+                    setMandateLimitError('Enter a valid amount');
+                    return;
+                  }
+                  setLimitModalVisible(false);
+                  _proceedWithMandate(n);
+                }}
+                style={{
+                  paddingVertical: 12,
+                  paddingHorizontal: 32,
+                  backgroundColor: COLORS.PRIMARY_COLOR,
+                  borderRadius: 8,
+                  opacity: apiLoading ? 0.6 : 1,
+                }}>
+                <Text style={[Styles.fontSize14, Styles.manropeSemiBold, {color: COLORS.WHITE}]}>
+                  Continue
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
     </SafeAreaView>
   );
 }
