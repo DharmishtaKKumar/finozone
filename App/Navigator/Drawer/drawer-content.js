@@ -187,6 +187,11 @@ export default function DrawerContent({ navigation }) {
                             screen={'settings'}
                             icon={'account-settings'} />
 
+                        {/* bank accounts */}
+                        <DrawerItem label={'Bank accounts'}
+                            screen={'bankAccounts'}
+                            icon={'bank'} />
+
                         {/* {About Us} */}
                         <DrawerItem label={'About'}
                             screen={'about-us'}

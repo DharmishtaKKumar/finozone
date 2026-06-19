@@ -225,7 +225,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
             Send your feedbacks at
           </Text>
 
-          <View>
+          <View style={[Styles.marginBottom32]}>
             <TouchableOpacity
               activeOpacity={CONSTANTS.activeOpacity}
               onPress={() => Linking.openURL('mailto:mfnxt.com@gmail.com')}>
@@ -240,21 +240,6 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
               </Text>
             </TouchableOpacity>
           </View>
-
-          <TouchableOpacity
-            activeOpacity={CONSTANTS.activeOpacity}
-            onPress={() => Linking.openURL(`tel:{+91 9844 9969 61}`)}
-            style={[Styles.marginBottom32]}>
-            <Text
-              style={[
-                Styles.fontSize14,
-                Styles.lineHeight24,
-                Styles.manropeRegular,
-                Styles.colorPrimary,
-              ]}>
-              +91 9844 9969 61
-            </Text>
-          </TouchableOpacity>
         </View>
 
         {/* <View style={[Styles.rowCenter, Styles.center]}>

@@ -840,7 +840,11 @@ export default function Invest(props) {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            {/* A3 fix: 'padding' on Android pushed the Invest/Create-mandate CTA
+                (which sits OUTSIDE the ScrollView) off-screen when the UPI list or
+                keyboard made the sheet tall. 'height' resizes instead, keeping the
+                button visible. */}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16,Styles.maxHeightFull95]}>
 
