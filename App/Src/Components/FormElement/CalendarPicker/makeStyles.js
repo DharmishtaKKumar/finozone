@@ -262,9 +262,14 @@ export function makeStyles(params) {
     },
 
     yearsWrapper: {
+      // NOTE: this is a ScrollView's `style` — child-layout props like
+      // justifyContent must live on contentContainerStyle (RN 0.81 invariant),
+      // so it's applied in YearsGridView instead.
       alignSelf: 'center',
-      justifyContent: 'center',
       width: containerWidth,
+      // Bound the scrollable year list to the day-grid footprint so it scrolls
+      // internally instead of expanding to fill the whole screen.
+      maxHeight: 320*scaler,
     },
 
     yearsRow: {

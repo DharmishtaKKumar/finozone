@@ -259,7 +259,7 @@ export default function Fund(props) {
                         overScrollMode={'never'}
                         style={[Styles.flexGrowOne]}
                         contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom66]}
-                        scrollEnabled={searchQuery != null ? false : true}>
+                        scrollEnabled={searchResults.length === 0}>
 
                         {/* search button */}
                         <View style={[Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.position, searchResults.length > 0 && Styles.activeZindex]}>
@@ -310,7 +310,7 @@ export default function Fund(props) {
                             showsVerticalScrollIndicator={false}
                             keyExtractor={(item, i) => `key-${i}`}
                             contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom16]}
-                            scrollEnabled={searchQuery != null ? false : true}
+                            scrollEnabled={searchResults.length === 0}
                             onEndReachedThreshold={0.7}
                             onEndReached={_handlepagination}
                             ListEmptyComponent={() => {

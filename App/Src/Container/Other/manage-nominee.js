@@ -34,8 +34,8 @@ import RadioGroup from '../../Components/FormElement/radio-group';
 
 // Same Yes/No options the onboarding nominee step uses.
 const YES_NO_DATA = [
-  {id: 1, name: 'Yes'},
-  {id: 2, name: 'No'},
+  {id: 1, display_name: 'Yes'},
+  {id: 2, display_name: 'No'},
 ];
 
 const EMPTY_NOMINEE = {
@@ -76,6 +76,9 @@ export default function ManageNominee(props) {
   // reference declaration
   const scrollRef = useRef(null);
   const nomineeRef = useRef([]);
+  // Set true only when a nominee is added, so the next content-size change
+  // scrolls to the new card — without yanking scroll on every layout change.
+  const shouldScrollToEnd = useRef(false);
 
   // navigation declaration
   const navigation = useNavigation();
@@ -134,6 +137,7 @@ export default function ManageNominee(props) {
   function _addNewNominee() {
     let nominee_length = nomineeRef.current.length;
     setNomineeActiveSections([nominee_length]); // opening the new nominee and closing the remaining
+    shouldScrollToEnd.current = true; // scroll to reveal the new card
 
     let temp_array = [...nomineeRef.current];
     temp_array.push(EMPTY_NOMINEE);
@@ -178,6 +182,17 @@ export default function ManageNominee(props) {
   async function _handleSaveButton() {
     let local_nominees = [...nomineeRef.current];
     console.log('local_nominees:---->', local_nominees);
+
+    // Opted in but no nominee added — the validation loop below would no-op and
+    // the submit gate (allocation === 100) would never pass, leaving Save dead
+    // with no feedback. Guard with an explicit toast instead.
+    if (optInId === 1 && local_nominees.length === 0) {
+      Toast.show({
+        type: 'failure',
+        text1: "Please add at least one nominee or select 'No' to opt out.",
+      });
+      return;
+    }
 
     setNomineeErrors([]);
     let nominee_validation = [];
@@ -757,8 +772,10 @@ export default function ManageNominee(props) {
             overScrollMode={'never'}
             ref={scrollRef}
             onContentSizeChange={() => {
-              if (nomineeErrors.length == 0) {
-                scrollRef.current.scrollToEnd();
+              // Only scroll after adding a nominee — not on every layout change.
+              if (shouldScrollToEnd.current && nomineeErrors.length == 0) {
+                scrollRef.current?.scrollToEnd();
+                shouldScrollToEnd.current = false;
               }
             }}>
             {/* Opt-in toggle — mirrors the onboarding nominee step. Toggling to
@@ -816,12 +833,16 @@ export default function ManageNominee(props) {
                 );
               })}
             </View>
-            {nomineeData == 0 && (
+            {/* Empty state + visibility — only relevant when opted in. When
+                opted out, visibility is saved as null, so both are hidden to
+                keep the opt-out screen clean and the layout deterministic. */}
+            {optInId === 1 && nomineeData.length === 0 && (
               <View style={[Styles.alignItemsCenter, Styles.paddingTop32]}>
                 <View style={[Styles.center]}>
                   <ListEmptyComponent
                     image={require('../../../Assets/images/empty.png')}
                     text="No nominee details"
+                    disableFlexOne={true}
                   />
                 </View>
               </View>

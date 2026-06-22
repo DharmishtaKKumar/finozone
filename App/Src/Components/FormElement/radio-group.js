@@ -61,7 +61,7 @@ function RadioGroup(props) {
             {/* error message */}
             <View style={[Styles.height24]}>
                 {
-                    props?.error?.length != 0 &&
+                    props?.error?.length > 0 &&
                     <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
                         numberOfLines={1}>
                         {'* '}{props.error}

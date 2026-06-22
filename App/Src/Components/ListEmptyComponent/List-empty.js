@@ -16,7 +16,7 @@ import { PrimaryButton } from '../Button';
 export default function ListEmptyComponent(props) {
 
     return (
-        <View style={[Styles.flexOne, Styles.center]}>
+        <View style={[Styles.center, !props.disableFlexOne && Styles.flexOne]}>
             <Image style={[Styles.Width191, Styles.height178]}
                 resizeMode={"contain"}
                 source={props.image} />

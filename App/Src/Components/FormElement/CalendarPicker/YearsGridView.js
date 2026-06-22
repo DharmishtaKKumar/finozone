@@ -34,7 +34,7 @@ export default function YearsGridView(props) {
   }
 
   return (
-    <ScrollView style={styles.yearsWrapper} contentContainerStyle={{ paddingVertical: 4 }}>
+    <ScrollView style={styles.yearsWrapper} contentContainerStyle={{ paddingVertical: 4, justifyContent: 'center' }}>
       { rows.map((rowYears, rowIndex) => (
         <View key={rowIndex} style={styles.yearsRow}>
           { rowYears.map(year => (
