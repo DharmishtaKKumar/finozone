@@ -6,7 +6,7 @@
  *   Version : v1.0
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import {
   View,
   Text,
@@ -62,6 +62,13 @@ export default function BankAccounts() {
       _loadBanks();
     }, []),
   );
+
+  // If the customer has exactly one bank, it should be primary by default.
+  useEffect(() => {
+    if (banks.length === 1 && !banks[0].primary) {
+      _setPrimary(banks[0]);
+    }
+  }, [banks]);
 
   const _setPrimary = async (bank) => {
     if (bank.primary) return;

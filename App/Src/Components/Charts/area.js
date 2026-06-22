@@ -65,7 +65,7 @@ function AreaChart(props) {
     };
 
     return (
-        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.borderWidth1, Styles.boxShadow, Styles.borderColorGreyishWhite]}>
+        <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16]}>
             <View style={[Styles.row, Styles.marginBottom8]}>
                 <Text style={[Styles.manropeRegular, Styles.colorGunSmokeGrey, Styles.fontSize14, Styles.lineHeight20]}>
                     Total returns in {_getTenureText(tenureCode)}

@@ -713,6 +713,7 @@ export default function NomineeDetailKyc() {
                     error={nomineeErrors}
                     country_data={countryData}
                     state_data={stateData}
+                    user_address={Store.getState().Reducer.SIGNUP_PROGRESS?.address?.permanent_address}
                     isAllocationMismatched={allocationsMismatching}
                     handleAllocationMismatch={() =>
                       setAllocationsMismatching(false)

@@ -185,19 +185,30 @@ export default function Reports() {
 
     try {
       if (Platform.OS === 'ios') {
-        // react-native-blob-util's iOS file download hangs on presigned/
-        // redirected URLs and its document-interaction presenter is
-        // unreliable. Hand the URL to the OS instead: Safari downloads the
-        // file and offers "Save to Files" / "Open in…". Reliable and built-in.
-        const opened = await Linking.openURL(file_url)
-          .then(() => true)
-          .catch(e => {
-            console.log('[report] iOS Linking.openURL error', e);
-            return false;
-          });
-        console.log('[report] iOS openURL', {opened});
-        if (!opened) {
-          Toast.show({type: 'failure', text1: 'Unable to open report'});
+        // Download the file to DocumentDir, then hand it to the iOS document
+        // previewer (Quick Look) which offers "Save to Files" / "Open in…".
+        // NOTE: do NOT switch to ReactNativeBlobUtil.ios.openDocument — it
+        // hangs on presigned URLs (see commit f33d393).
+        try {
+          const res = await config({
+            fileCache: true,
+            appendExt: 'pdf',
+            path: fs.dirs.DocumentDir + '/' + fileName,
+          }).fetch('GET', file_url);
+          await ReactNativeBlobUtil.ios.previewDocument(res.path());
+          console.log('[report] iOS previewDocument', {path: res.path()});
+        } catch (iosErr) {
+          // Fall back to handing the URL to the OS if the blob download fails.
+          console.log('[report] iOS blob download error, falling back to Linking', iosErr);
+          const opened = await Linking.openURL(file_url)
+            .then(() => true)
+            .catch(e => {
+              console.log('[report] iOS Linking.openURL error', e);
+              return false;
+            });
+          if (!opened) {
+            Toast.show({type: 'failure', text1: 'Unable to open report'});
+          }
         }
       } else {
         const RootDir = fs.dirs.DownloadDir;

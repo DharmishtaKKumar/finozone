@@ -1086,7 +1086,7 @@ export default function Invest(props) {
                             </ScrollView>
 
                             {/* primary button */}
-                            <View style={[Styles.paddingVertical16, Styles.flexOne]}>
+                            <View style={[Styles.paddingVertical16]}>
                                 <PrimaryButton label={(investData.mandate_status_data == false && investData.sip != 0) ? 'Create mandate' : 'Invest'}
                                     // <PrimaryButton label={'Invest'}
                                     type={2}
