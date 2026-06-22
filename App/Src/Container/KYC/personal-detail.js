@@ -186,8 +186,13 @@ export default function PersonalDetail() {
 
     await _getSignupProgress();
     let data = Store.getState().Reducer.SIGNUP_PROGRESS;
-    // prefill name as per PAN from signup name regardless of status (available right after signup in LOGGED_IN state)
-    setNameAsPan(data.name != null && data.name != '' ? data.name : '');
+    // prefill name as per PAN from signup name — but ONLY when the field is empty. _updateDetails()
+    // re-runs on every screen 'focus' (listener above), and unconditionally re-setting the name was
+    // clobbering the user's in-progress edits (e.g. trying to delete a typo'd trailing char reverted
+    // to the stored name) — i.e. "won't let me remove characters". Guard preserves edits on re-focus.
+    setNameAsPan(prev => (prev && prev.trim() !== '')
+      ? prev
+      : (data.name != null && data.name !== '' ? data.name : ''));
     if (data['status'] != 'LOGGED_IN') {
       setPersonsTitleId(data.title_id != null ? data.title_id : null);
       setUserName(data.name != '' ? data.name : '');
