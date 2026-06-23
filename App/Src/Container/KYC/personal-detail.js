@@ -17,6 +17,7 @@ import {
   ActivityIndicator,
   Keyboard,
 } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -371,7 +372,9 @@ export default function PersonalDetail() {
           </View>
         ) : (
           <View style={[Styles.flexOne]}>
-            <ScrollView
+            <KeyboardAwareScrollView
+              enableOnAndroid
+              extraScrollHeight={20}
               style={[Styles.flexOne]}
               keyboardShouldPersistTaps={'always'}
               bounces={false}
@@ -575,7 +578,7 @@ export default function PersonalDetail() {
                 </Text>
               </View> */}
               <View style={[Styles.marginBottom16]} />
-            </ScrollView>
+            </KeyboardAwareScrollView>
 
             {/* primary button */}
             <View style={[Styles.padding16]}>
