@@ -211,14 +211,28 @@ export default function Reports() {
           }
         }
       } else {
-        const RootDir = fs.dirs.DownloadDir;
+        // Android 10+ scoped storage: do NOT hand DownloadManager a public
+        // file:// `path` (setDestinationUri throws -> "Download failed").
+        // storeInDownloads -> setDestinationInExternalPublicDir(DIRECTORY_DOWNLOADS),
+        // the API that actually works under scoped storage.
+        const ext = (fileName.split('.').pop() || 'xlsx').toLowerCase();
+        const mime =
+          ext === 'pdf'
+            ? 'application/pdf'
+            : ext === 'xlsx'
+            ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            : '*/*';
         await config({
           fileCache: true,
+          appendExt: ext,
           addAndroidDownloads: {
-            path: RootDir + '/' + fileName,
-            description: 'Downloading file',
-            notification: true,
             useDownloadManager: true,
+            storeInDownloads: true,
+            title: fileName,
+            description: 'Downloading report',
+            mime,
+            notification: true,
+            mediaScannable: true,
           },
         }).fetch('GET', file_url);
         Toast.show({type: 'success', text1: 'File downloaded'});
