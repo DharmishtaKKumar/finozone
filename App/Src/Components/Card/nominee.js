@@ -102,6 +102,7 @@ export default function NomineeDetail(props) {
     const [cityIdError, setCityIdError] = useState('');
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
+    const [sameAsCustomer, setSameAsCustomer] = useState(false); // "Same as customer address" prefill toggle
     const [guardianCountryId, setGuardianCountryId] = useState('');     // assigned india as default, 12 is india id hardcoded in the backend
     const [guardianCountryIdName, setGuardianCountryIdName] = useState('');
     const [guardianCountryIdError, setGuardianCountryIdError] = useState('');
@@ -988,6 +989,42 @@ export default function NomineeDetail(props) {
                                                 onChangeText={val => {
                                                     setEmail(val);
                                                 }} />
+
+                                            {/* Same as customer address toggle (parity with KYC nominee card) */}
+                                            {props.user_address && (
+                                                <TouchableOpacity
+                                                    activeOpacity={0.7}
+                                                    style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8]}
+                                                    onPress={() => {
+                                                        const next = !sameAsCustomer;
+                                                        setSameAsCustomer(next);
+                                                        if (next && props.user_address) {
+                                                            const addr = props.user_address;
+                                                            setCountryId(addr.country_id ?? 12); // default India so the gated address block renders
+                                                            setAddressline1(addr.address_line1 ?? '');
+                                                            setStateId(addr.state_id ?? null);
+                                                            setStateName(addr.state ?? '');
+                                                            setCityId(addr.city_id ?? null);
+                                                            setCityName(addr.city ?? '');
+                                                            setPincode(addr.pincode ?? '');
+                                                        }
+                                                    }}>
+                                                    <View style={[{
+                                                        width: 20, height: 20, borderRadius: 4,
+                                                        borderWidth: 1.5,
+                                                        borderColor: sameAsCustomer ? COLORS.PRIMARY_COLOR : COLORS.CARBON_GREY,
+                                                        backgroundColor: sameAsCustomer ? COLORS.PRIMARY_COLOR : 'transparent',
+                                                        alignItems: 'center', justifyContent: 'center', marginRight: 8,
+                                                    }]}>
+                                                        {sameAsCustomer && (
+                                                            <Text style={[{ color: '#FFFFFF', fontSize: 12, fontWeight: 'bold' }]}>{'✓'}</Text>
+                                                        )}
+                                                    </View>
+                                                    <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.colorCarbonGrey]}>
+                                                        Same as customer address
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            )}
 
                                                    <CountriesDropdown name={'Country'}
                                                 label={'Choose country'}
