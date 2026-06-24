@@ -19,6 +19,7 @@ import {
 } from 'react-native';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import {PERMISSIONS, request} from 'react-native-permissions';
 import DeviceInfo from 'react-native-device-info';
@@ -30,6 +31,9 @@ import {DateRangePicker} from '../../Components/FormElement';
 import {Service} from '../../../Service';
 
 export default function Reports() {
+  // useNavigation
+  const navigation = useNavigation();
+
   // useState variables
   const [cgStartDate, setCgStartDate] = useState('');
   const [cgEndDate, setCgEndtDate] = useState('');
@@ -39,6 +43,10 @@ export default function Reports() {
   const [cgLoader, setCgLoader] = useState(false);
   const [transactionLoader, setTransactionLoader] = useState(false);
   const [holdingsLoader, setHoldingsLoader] = useState(false);
+  // view loaders (in-app report preview)
+  const [cgViewLoader, setCgViewLoader] = useState(false);
+  const [transactionViewLoader, setTransactionViewLoader] = useState(false);
+  const [holdingsViewLoader, setHoldingsViewLoader] = useState(false);
 
   // handle cg startDate
   const _handleSetCGStartDate = start_date => {
@@ -84,7 +92,7 @@ export default function Reports() {
   }
 
   // validating the captain gain report
-  function _handleCg() {
+  function _handleCg(action = 'download') {
     if (cgStartDate.length == 0) {
       Toast.show({type: 'failure', text1: 'Start date should not be empty'});
       return;
@@ -95,12 +103,12 @@ export default function Reports() {
     }
     let valid = _validateFields(cgStartDate, cgEndDate);
     if (valid) {
-      _getCapitalGainReports();
+      action == 'view' ? _getCapitalGainReportView() : _getCapitalGainReports();
     }
   }
 
   // validating the transaction report
-  function _handleTransaction() {
+  function _handleTransaction(action = 'download') {
     if (transactionStartDate.length == 0) {
       Toast.show({type: 'failure', text1: 'Start date should not be empty'});
       return;
@@ -111,13 +119,15 @@ export default function Reports() {
     }
     let valid = _validateFields(transactionStartDate, transactionEndDate);
     if (valid) {
-      _getTransactionReports();
+      action == 'view'
+        ? _getTransactionReportView()
+        : _getTransactionReports();
     }
   }
 
   // validating the current holding report
-  function _handleHolding() {
-    _getHoldingReports();
+  function _handleHolding(action = 'download') {
+    action == 'view' ? _getHoldingReportView() : _getHoldingReports();
   }
 
   // common function to handle loaders
@@ -329,6 +339,81 @@ export default function Reports() {
     }
   }
 
+  // open the fetched HTML report inside the app
+  const _openReport = (title, html) => {
+    navigation.navigate('report-view', {title: title, html: html});
+  };
+
+  // common handler for the *-report-view endpoints.
+  // on success the Service returns the raw HTML string; on error an object with message.
+  function _handleViewResponse(response, title) {
+    if (typeof response === 'string' && response.trim().length > 0) {
+      _openReport(title, response);
+    } else {
+      Toast.show({
+        type: 'failure',
+        text1: response?.message || 'Unable to load report',
+      });
+    }
+  }
+
+  // API - View capital gain report (in-app HTML preview)
+  async function _getCapitalGainReportView() {
+    setCgViewLoader(true);
+    let get = false;
+    let api = 'profile/capitalgain-report-view';
+    let params = {
+      from_date: _dateConverter(cgStartDate),
+      till_date: _dateConverter(cgEndDate),
+    };
+
+    try {
+      let response = await Service(get, api, params);
+      _handleViewResponse(response, 'Capital gain');
+    } catch (err) {
+      // console.log('err', err);
+    } finally {
+      setCgViewLoader(false);
+    }
+  }
+
+  // API - View transaction report (in-app HTML preview)
+  async function _getTransactionReportView() {
+    setTransactionViewLoader(true);
+    let get = false;
+    let api = 'profile/transaction-report-view';
+    let params = {
+      from_date: _dateConverter(transactionStartDate),
+      till_date: _dateConverter(transactionEndDate),
+    };
+
+    try {
+      let response = await Service(get, api, params);
+      _handleViewResponse(response, 'Transaction');
+    } catch (err) {
+      // console.log('err', err);
+    } finally {
+      setTransactionViewLoader(false);
+    }
+  }
+
+  // API - View current holding report (in-app HTML preview)
+  async function _getHoldingReportView() {
+    setHoldingsViewLoader(true);
+    let get = true;
+    let api = 'profile/holdings-report-view';
+    let params = null;
+
+    try {
+      let response = await Service(get, api, params);
+      _handleViewResponse(response, 'Current holding report');
+    } catch (err) {
+      // console.log('err', err);
+    } finally {
+      setHoldingsViewLoader(false);
+    }
+  }
+
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -370,33 +455,65 @@ export default function Reports() {
             onSetEndDate={_handleSetCGEndDate}
           />
 
-          {/* primary button for capital gain */}
-          <TouchableOpacity
-            style={[
-              Styles.backgroundColorPrimary,
-              Styles.alignSelfFlexStart,
-              Styles.Width146,
-              Styles.height40,
-              Styles.center,
-              Styles.borderRadius10,
-            ]}
-            activeOpacity={CONSTANTS.activeOpacity}
-            disabled={cgLoader}
-            onPress={() => _handleCg()}>
-            {cgLoader == true ? (
-              <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-            ) : (
-              <Text
-                style={[
-                  Styles.fontSize16,
-                  Styles.manropeBold,
-                  Styles.lineHeight24,
-                  Styles.colorWhite,
-                ]}>
-                Download
-              </Text>
-            )}
-          </TouchableOpacity>
+          {/* action buttons for capital gain */}
+          <View style={[Styles.row]}>
+            {/* view button */}
+            <TouchableOpacity
+              style={[
+                Styles.flexOne,
+                Styles.backgroundColorWhite,
+                Styles.borderWidth1,
+                Styles.borderColorPrimary,
+                Styles.height40,
+                Styles.center,
+                Styles.borderRadius10,
+                Styles.marginRight12,
+              ]}
+              activeOpacity={CONSTANTS.activeOpacity}
+              disabled={cgViewLoader}
+              onPress={() => _handleCg('view')}>
+              {cgViewLoader == true ? (
+                <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
+              ) : (
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.manropeBold,
+                    Styles.lineHeight24,
+                    Styles.colorPrimary,
+                  ]}>
+                  View
+                </Text>
+              )}
+            </TouchableOpacity>
+
+            {/* download button */}
+            <TouchableOpacity
+              style={[
+                Styles.flexOne,
+                Styles.backgroundColorPrimary,
+                Styles.height40,
+                Styles.center,
+                Styles.borderRadius10,
+              ]}
+              activeOpacity={CONSTANTS.activeOpacity}
+              disabled={cgLoader}
+              onPress={() => _handleCg('download')}>
+              {cgLoader == true ? (
+                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+              ) : (
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.manropeBold,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
+                  ]}>
+                  Download
+                </Text>
+              )}
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Transaction card */}
@@ -428,33 +545,68 @@ export default function Reports() {
               onSetEndDate={_handleSetTransactionEndDate}
             />
 
-            {/* primary button for transaction */}
-            <TouchableOpacity
-              style={[
-                Styles.backgroundColorPrimary,
-                Styles.alignSelfFlexStart,
-                Styles.Width146,
-                Styles.height40,
-                Styles.center,
-                Styles.borderRadius10,
-              ]}
-              activeOpacity={CONSTANTS.activeOpacity}
-              disabled={transactionLoader}
-              onPress={() => _handleTransaction()}>
-              {transactionLoader == true ? (
-                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-              ) : (
-                <Text
-                  style={[
-                    Styles.fontSize16,
-                    Styles.manropeBold,
-                    Styles.lineHeight24,
-                    Styles.colorWhite,
-                  ]}>
-                  Download
-                </Text>
-              )}
-            </TouchableOpacity>
+            {/* action buttons for transaction */}
+            <View style={[Styles.row]}>
+              {/* view button */}
+              <TouchableOpacity
+                style={[
+                  Styles.flexOne,
+                  Styles.backgroundColorWhite,
+                  Styles.borderWidth1,
+                  Styles.borderColorPrimary,
+                  Styles.height40,
+                  Styles.center,
+                  Styles.borderRadius10,
+                  Styles.marginRight12,
+                ]}
+                activeOpacity={CONSTANTS.activeOpacity}
+                disabled={transactionViewLoader}
+                onPress={() => _handleTransaction('view')}>
+                {transactionViewLoader == true ? (
+                  <ActivityIndicator
+                    color={COLORS.PRIMARY_COLOR}
+                    size={'small'}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.manropeBold,
+                      Styles.lineHeight24,
+                      Styles.colorPrimary,
+                    ]}>
+                    View
+                  </Text>
+                )}
+              </TouchableOpacity>
+
+              {/* download button */}
+              <TouchableOpacity
+                style={[
+                  Styles.flexOne,
+                  Styles.backgroundColorPrimary,
+                  Styles.height40,
+                  Styles.center,
+                  Styles.borderRadius10,
+                ]}
+                activeOpacity={CONSTANTS.activeOpacity}
+                disabled={transactionLoader}
+                onPress={() => _handleTransaction('download')}>
+                {transactionLoader == true ? (
+                  <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                ) : (
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.manropeBold,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                    ]}>
+                    Download
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
 
@@ -482,33 +634,68 @@ export default function Reports() {
               Current holding report
             </Text>
 
-            {/* primary button for holding data */}
-            <TouchableOpacity
-              style={[
-                Styles.backgroundColorPrimary,
-                Styles.alignSelfFlexStart,
-                Styles.Width146,
-                Styles.height40,
-                Styles.center,
-                Styles.borderRadius10,
-              ]}
-              activeOpacity={CONSTANTS.activeOpacity}
-              disabled={holdingsLoader}
-              onPress={() => _handleHolding()}>
-              {holdingsLoader == true ? (
-                <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-              ) : (
-                <Text
-                  style={[
-                    Styles.fontSize16,
-                    Styles.manropeBold,
-                    Styles.lineHeight24,
-                    Styles.colorWhite,
-                  ]}>
-                  Download
-                </Text>
-              )}
-            </TouchableOpacity>
+            {/* action buttons for holding data */}
+            <View style={[Styles.row]}>
+              {/* view button */}
+              <TouchableOpacity
+                style={[
+                  Styles.flexOne,
+                  Styles.backgroundColorWhite,
+                  Styles.borderWidth1,
+                  Styles.borderColorPrimary,
+                  Styles.height40,
+                  Styles.center,
+                  Styles.borderRadius10,
+                  Styles.marginRight12,
+                ]}
+                activeOpacity={CONSTANTS.activeOpacity}
+                disabled={holdingsViewLoader}
+                onPress={() => _handleHolding('view')}>
+                {holdingsViewLoader == true ? (
+                  <ActivityIndicator
+                    color={COLORS.PRIMARY_COLOR}
+                    size={'small'}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.manropeBold,
+                      Styles.lineHeight24,
+                      Styles.colorPrimary,
+                    ]}>
+                    View
+                  </Text>
+                )}
+              </TouchableOpacity>
+
+              {/* download button */}
+              <TouchableOpacity
+                style={[
+                  Styles.flexOne,
+                  Styles.backgroundColorPrimary,
+                  Styles.height40,
+                  Styles.center,
+                  Styles.borderRadius10,
+                ]}
+                activeOpacity={CONSTANTS.activeOpacity}
+                disabled={holdingsLoader}
+                onPress={() => _handleHolding('download')}>
+                {holdingsLoader == true ? (
+                  <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                ) : (
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.manropeBold,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                    ]}>
+                    Download
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </ScrollView>
