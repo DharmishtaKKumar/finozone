@@ -18,6 +18,7 @@ import {
   TextInput,
   Keyboard,
 } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -220,7 +221,9 @@ export default function BankDetail() {
         </View>
 
         <View style={[Styles.flexOne]}>
-        <ScrollView
+        <KeyboardAwareScrollView
+          enableOnAndroid
+          extraScrollHeight={20}
           contentContainerStyle={[
             // Styles.flexGrowOne,
             Styles.paddingHorizontal16,
@@ -321,7 +324,7 @@ export default function BankDetail() {
 
           {/* fixed height to avoid button from blocking */}
           <View style={[Styles.marginBottom16, isKeyboardVisible && {height: 150}]} />
-        </ScrollView>
+        </KeyboardAwareScrollView>
 
         {/* primary button */}
         <View style={[Styles.padding16]}>

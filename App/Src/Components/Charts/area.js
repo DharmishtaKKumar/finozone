@@ -41,8 +41,9 @@ function AreaChart(props) {
 
     const chartWidth = CONSTANTS.Width328;
     const initialSpacing = CONSTANTS.Width4;
+    const endSpacing = CONSTANTS.Width12; // right-side breathing room so the last point isn't clipped by the overflow:hidden wrapper
     const spacing = chartPoints.length > 1
-        ? (chartWidth - initialSpacing) / (chartPoints.length - 1)
+        ? (chartWidth - initialSpacing - endSpacing) / (chartPoints.length - 1)
         : 0;
 
     const _getTenureText = (id) => {
@@ -124,7 +125,7 @@ function AreaChart(props) {
                             spacing={spacing}
                             initialSpacing={initialSpacing}
                             adjustToWidth={false}
-                            endSpacing={0}
+                            endSpacing={endSpacing}
                             noOfSections={4}
                             noOfVerticalLines={0}
                             hideYAxisText={true}

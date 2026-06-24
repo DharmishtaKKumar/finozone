@@ -1004,7 +1004,7 @@ function NomineeDetailCard(props) {
                                         setSameAsCustomer(next);
                                         if (next && props.user_address) {
                                             const addr = props.user_address;
-                                            setCountryId(addr.country_id ?? null);
+                                            setCountryId(addr.country_id ?? 12); // default India so the gated address block renders
                                             setAddressline1(addr.address_line1 ?? '');
                                             setStateId(addr.state_id ?? null);
                                             setStateName(addr.state ?? '');

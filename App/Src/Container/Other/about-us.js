@@ -75,7 +75,7 @@ export default function AboutUs() {
               Styles.lineHeight32,
               Styles.colorRaisinBlack,
             ]}>
-            Index Fund Investing, Simplified
+            About MFnxt
           </Text>
         </View>
 
@@ -87,8 +87,7 @@ export default function AboutUs() {
               Styles.lineHeight20,
               Styles.colorOuterSpace,
             ]}>
-            {/* The MFnxt app provides goal-based investment, SIP or Lumpsum investment amount recommendation, portfolio rebalancing, and e-KYC to smoothen the clients' investment journey. In addition, it provides features for individual investors to explore various mutual fund schemes based on their life goals and perform direct investments. */}
-         Welcome to MFnxt — India’s only index fund-only investment platform. We make your investment journey easier with curated baskets like Emergency, Secured, Stable, Growth, Growth Plus, and Momentum — each built to suit different risk levels and goals.
+         MFnxt is a digital platform focused on index fund investing. It provides access to index fund baskets across different categories, enabling investors to explore investment options based on their financial goals, investment horizon, and risk preferences.
            </Text>
         </View>
 
@@ -100,8 +99,7 @@ export default function AboutUs() {
               Styles.lineHeight24,
               Styles.colorOuterSpace,
             ]}>
-            {/* The MFnxt app provides goal-based investment, SIP or Lumpsum investment amount recommendation, portfolio rebalancing, and e-KYC to smoothen the clients' investment journey. In addition, it provides features for individual investors to explore various mutual fund schemes based on their life goals and perform direct investments. */}
-Get started in just 5 simple steps with the flexibility to invest via SIP or lumpsum. Whether you prefer a DIY approach or want expert guidance, we’re here to support you with our hybrid model.
+Investors can invest through SIP or lump sum mode and manage their investments digitally through a simple and convenient experience.
           </Text>
         </View>
 
@@ -131,7 +129,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
               Styles.fontSize14,
               Styles.lineHeight18,
             ]}>
-            Curated Baskets
+            Index Fund Baskets
           </Text>
         </View>
 
@@ -151,7 +149,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
               Styles.fontSize14,
               Styles.lineHeight18,
             ]}>
-            SIP & Lumpsum Options
+            SIP & Lump Sum Investment Options
           </Text>
         </View>
         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
@@ -170,7 +168,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
               Styles.fontSize14,
               Styles.lineHeight18,
             ]}>
-            DIY-Friendly & Expert Support
+            Category-Based Investment Options
           </Text>
         </View>
 
@@ -190,7 +188,7 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
               Styles.fontSize14,
               Styles.lineHeight18,
             ]}>
-            Risk-Based Investment Choices
+            Goal-Oriented Investing
           </Text>
         </View>
 
@@ -210,36 +208,30 @@ Get started in just 5 simple steps with the flexibility to invest via SIP or lum
               Styles.fontSize14,
               Styles.lineHeight18,
             ]}>
-            100% Index Fund-Only Platform
+            100% Index Fund Focused Platform
           </Text>
         </View>
 
-        <View style={[Styles.column, Styles.paddingTop16]}>
+        <View style={[Styles.column, Styles.paddingTop16, Styles.marginBottom32]}>
+          <Text
+            style={[
+              Styles.fontSize14,
+              Styles.manropeSemiBold,
+              Styles.lineHeight20,
+              Styles.colorRaisinBlack,
+            ]}>
+            Disclaimer
+          </Text>
           <Text
             style={[
               Styles.fontSize14,
               Styles.manropeRegular,
               Styles.lineHeight24,
-              Styles.colorGunSmokeGrey,
+              Styles.colorOuterSpace,
+              Styles.paddingTop8,
             ]}>
-            Send your feedbacks at
+            Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully before investing. Past performance may or may not be sustained in the future.
           </Text>
-
-          <View style={[Styles.marginBottom32]}>
-            <TouchableOpacity
-              activeOpacity={CONSTANTS.activeOpacity}
-              onPress={() => Linking.openURL('mailto:mfnxt.com@gmail.com')}>
-              <Text
-                style={[
-                  Styles.fontSize14,
-                  Styles.lineHeight24,
-                  Styles.manropeRegular,
-                  Styles.colorPrimary,
-                ]}>
-                hello@mfnxt.com
-              </Text>
-            </TouchableOpacity>
-          </View>
         </View>
 
         {/* <View style={[Styles.rowCenter, Styles.center]}>

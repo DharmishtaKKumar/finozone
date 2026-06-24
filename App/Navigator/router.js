@@ -35,7 +35,7 @@ import { Profile, UpdateBank } from '../Src/Container/Profile';
 import { CancelSip, EditSip, Sip } from '../Src/Container/Sip';
 import { ManageNominee, Reports, Settings, Redeem, NoInternet, AboutUs, Update, BankAccounts, ChangePin } from '../Src/Container/Other';
 import { Store } from '../Store';
-import { Webview } from '../Src/Container/web';
+import { Webview, ReportViewer } from '../Src/Container/web';
 import { retry } from 'redux-saga/effects';
 import { BasketDetail, BasketList } from '../Src/Container/Basket';
 
@@ -281,6 +281,12 @@ function SignedIn() {
                 }} />
             <Stack.Screen name='webview'
                 component={Webview}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='report-view'
+                component={ReportViewer}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

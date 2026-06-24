@@ -767,7 +767,7 @@ export default function FundDetail(props) {
                                         </View>
                                         <View style={[Styles.flexTwo]}>
                                             <FundDetailItem label='Expense ratio'
-                                                data={fundData.direct_expense != null ? `${fundData.direct_expense}%` : '—'} />
+                                                data={fundData.regular_expense != null ? `${fundData.regular_expense}%` : '—'} />
                                         </View>
                                     </View>
                                 </View>

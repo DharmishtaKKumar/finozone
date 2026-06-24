@@ -7,5 +7,6 @@
  */
 
 import Webview from "./webview";
+import ReportViewer from "./report-viewer";
 
-export { Webview };
+export { Webview, ReportViewer };

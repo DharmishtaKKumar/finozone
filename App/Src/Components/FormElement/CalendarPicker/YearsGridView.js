@@ -33,10 +33,33 @@ export default function YearsGridView(props) {
     rows.push(years.slice(i, i + 5));
   }
 
+  // Auto-scroll to the row holding the currently-selected (or latest) year so
+  // the list opens on the user's birth decade instead of pinned at the oldest
+  // year. Captured via onLayout of the target row -> no hardcoded row height.
+  const scrollRef = React.useRef(null);
+  const targetOffsetRef = React.useRef(0);
+  const targetYear = intialYear || currentYear || endYear;
+  const targetRowIndex = Math.max(0, Math.floor((targetYear - startYear) / 5));
+
+  const _scrollToTarget = (animated = false) => {
+    scrollRef.current?.scrollTo({ y: targetOffsetRef.current, animated });
+  };
+
   return (
-    <ScrollView style={styles.yearsWrapper} contentContainerStyle={{ paddingVertical: 4, justifyContent: 'center' }}>
+    <ScrollView
+      ref={scrollRef}
+      style={styles.yearsWrapper}
+      contentContainerStyle={{ paddingVertical: 4 }}
+      onContentSizeChange={() => _scrollToTarget(false)}>
       { rows.map((rowYears, rowIndex) => (
-        <View key={rowIndex} style={styles.yearsRow}>
+        <View
+          key={rowIndex}
+          style={styles.yearsRow}
+          onLayout={rowIndex === targetRowIndex ? (e) => {
+            // Land a couple of rows above the target so it isn't flush at the top.
+            targetOffsetRef.current = Math.max(0, e.nativeEvent.layout.y - 70);
+            requestAnimationFrame(() => _scrollToTarget(false));
+          } : undefined}>
           { rowYears.map(year => (
             <Year
               key={year}
