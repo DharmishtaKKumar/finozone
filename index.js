@@ -2,7 +2,23 @@
  * @format
  */
 
+// Polyfill for crypto.getRandomValues to support uuid in react-native-blob-util on Android
+if (typeof global.crypto !== 'object') {
+  global.crypto = {};
+}
+if (typeof global.crypto.getRandomValues !== 'function') {
+  global.crypto.getRandomValues = function (array) {
+    if (array) {
+      for (let i = 0; i < array.length; i++) {
+        array[i] = Math.floor(Math.random() * 256);
+      }
+    }
+    return array;
+  };
+}
+
 import 'react-native-gesture-handler';
+
 
 import { AppRegistry, Text, TextInput } from 'react-native';
 import App from './App/Navigator/router';
