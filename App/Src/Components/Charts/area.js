@@ -172,6 +172,16 @@ function AreaChart(props) {
                                 pointerLabelComponent: (items) => {
                                     const [item1] = items;
                                     const idx = item1?.index ?? 0;
+                                    const labelW = CONSTANTS.Width150;
+                                    // The pointer persists on the last data point, so a centered
+                                    // label clips off the right edge. Shift it left near the right
+                                    // edge (and right near the left) so it stays fully on-screen.
+                                    let shiftX = 0;
+                                    if (idx >= chartPoints.length - 2) {
+                                        shiftX = -(labelW / 2) + 16;
+                                    } else if (idx <= 1) {
+                                        shiftX = (labelW / 2) - 16;
+                                    }
                                     return (
                                         <View style={[Styles.backgroundColorWhite, Styles.borderRadius4, Styles.paddingHorizontal8, Styles.paddingVertical5, Styles.center, {
                                             shadowColor: '#000',
@@ -179,7 +189,8 @@ function AreaChart(props) {
                                             shadowOpacity: 0.2,
                                             shadowRadius: 2,
                                             elevation: 3,
-                                            width: CONSTANTS.Width150,
+                                            width: labelW,
+                                            transform: [{ translateX: shiftX }],
                                         }]}>
                                             <Text style={[Styles.fontSize11, Styles.manropeRegular, Styles.colorBlackTheme]}>
                                                 NAV ₹{item1?.value} ({labels[idx] ?? '-'})
