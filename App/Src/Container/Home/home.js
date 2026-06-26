@@ -42,21 +42,9 @@ const KycCards = React.memo(function KycCards({ data, onCreateAccount }) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={onCreateAccount}>
-                <ImageBackground source={require('../../../Assets/images/creataccountbg.png')}
+                <ImageBackground source={require('../../../Assets/images/creataccountbg-1.png')}
                     style={[Styles.width328, Styles.height144, Styles.borderRadius16, Styles.paddingHorizontal16]}
                     resizeMode='contain'>
-                    <Text style={[Styles.manropeSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorWhite, Styles.paddingTop24]}>
-                        Start your wealth creation today
-                    </Text>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                        <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorPrimary, Styles.marginRight10]}>
-                            Create your account
-                        </Text>
-                        <Icon name={'arrow-left'}
-                            size={CONSTANTS.Width14}
-                            color={COLORS.PRIMARY_COLOR}
-                            style={[Styles.transForm180]} />
-                    </View>
                 </ImageBackground>
             </TouchableOpacity>
         );
@@ -391,16 +379,6 @@ const Home = () => {
                         </View> */}
                         {/* </TouchableOpacity> */}
 
-                        {/* Account-opening CTA for fresh users (status=0):
-                            render at the very top so a user who hasn't even
-                            started signup sees "Create your account" before
-                            anything else. Mid-flow / fully-onboarded users
-                            see the normal banner carousel here instead. */}
-                        {kyc.status == 0 && (
-                            <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
-                                <KycCards data={kyc} onCreateAccount={_handleAccountNavigation} />
-                            </View>
-                        )}
 
                         {/* banner */}
                         {
@@ -560,6 +538,17 @@ const Home = () => {
                                 render here anymore for any status. */}
 
                         </View>
+
+                                                {/* Account-opening CTA for fresh users (status=0):
+                            render at the very top so a user who hasn't even
+                            started signup sees "Create your account" before
+                            anything else. Mid-flow / fully-onboarded users
+                            see the normal banner carousel here instead. */}
+                        {kyc.status == 0 && (
+                            <View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
+                                <KycCards data={kyc} onCreateAccount={_handleAccountNavigation} />
+                            </View>
+                        )}
 
                         {/* Explore funds of top AMC's */}
                         <View style={[Styles.paddingBottom80]}>

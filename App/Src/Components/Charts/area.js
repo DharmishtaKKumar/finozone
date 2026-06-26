@@ -144,9 +144,14 @@ function AreaChart(props) {
                                 autoAdjustPointerLabelPosition: true,
                                 showPointerStrip: true,
                                 showPointer: true,
-                                showPointerInitially: true,
                                 persistPointer: true,
                                 initialPointerIndex: Math.max(0, chartPoints.length - 1),
+                                // Without a delay the initial pointer is placed during mount, before the
+                                // chart's SVG layout is final — so the strip/dot get positioned against
+                                // stale layout and end up clipped (only the auto-clamped label shows).
+                                // Deferring to after first paint makes the dot + strip render correctly.
+                                // (showPointerInitially is not supported in this lib version; initialPointerIndex drives it.)
+                                initialPointerAppearDelay: 300,
                                 pointerLabelWidth: CONSTANTS.Width150,
                                 pointerLabelHeight: CONSTANTS.Width120,
                                 pointerComponent: () => (
@@ -173,15 +178,10 @@ function AreaChart(props) {
                                     const [item1] = items;
                                     const idx = item1?.index ?? 0;
                                     const labelW = CONSTANTS.Width150;
-                                    // The pointer persists on the last data point, so a centered
-                                    // label clips off the right edge. Shift it left near the right
-                                    // edge (and right near the left) so it stays fully on-screen.
-                                    let shiftX = 0;
-                                    if (idx >= chartPoints.length - 2) {
-                                        shiftX = -(labelW / 2) + 16;
-                                    } else if (idx <= 1) {
-                                        shiftX = (labelW / 2) - 16;
-                                    }
+                                    // Edge clamping is handled by autoAdjustPointerLabelPosition (it pins
+                                    // the label just right of the dot near the left edge and just left of it
+                                    // near the right edge). Don't also shift via translateX here — the two
+                                    // adjustments stack and over-shift the label at both ends.
                                     return (
                                         <View style={[Styles.backgroundColorWhite, Styles.borderRadius4, Styles.paddingHorizontal8, Styles.paddingVertical5, Styles.center, {
                                             shadowColor: '#000',
@@ -190,7 +190,6 @@ function AreaChart(props) {
                                             shadowRadius: 2,
                                             elevation: 3,
                                             width: labelW,
-                                            transform: [{ translateX: shiftX }],
                                         }]}>
                                             <Text style={[Styles.fontSize11, Styles.manropeRegular, Styles.colorBlackTheme]}>
                                                 NAV ₹{item1?.value} ({labels[idx] ?? '-'})

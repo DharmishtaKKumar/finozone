@@ -15,6 +15,7 @@ import { Service } from '../../../Service';
 //manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { DigiLockerStatusModal, KYCStatusModal } from "../../Components/Modal";
+import { CustomNavBar } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 // import { _getKYCStatus } from "../../../Helper";
 import { _getSignupProgress } from '../../../Helper';
@@ -291,6 +292,14 @@ export default function Webview(props) {
         <SafeAreaView style={[Styles.flexOne]}
             edges={CONSTANTS.edges}>
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+            {
+                // Banner webview (type 2) opens an external/general URL with no
+                // built-in way out — render a back button so the user can return.
+                type === 2 &&
+                <View style={[Styles.paddingHorizontal16]}>
+                    <CustomNavBar navigationEnabled={true} />
+                </View>
+            }
             <WebView source={{ uri: webUrl }}
                 renderLoading={true}
                 ignoreSslError={true}
