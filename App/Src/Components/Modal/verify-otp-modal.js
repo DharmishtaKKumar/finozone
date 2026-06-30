@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, createRef, useRef } from "react";
-import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
@@ -107,6 +107,17 @@ export default function VerifyOtpModal(props) {
     //Function to cancel the otp
     const _handleCancelOtp = (status) => {
         props.onClose(status);
+    }
+
+    // Open the device's mail app — the email OTP is emailed, not sent over SMS,
+    // and users were waiting for an SMS. Best-effort: iOS opens Mail, Android the
+    // default mail app; if neither opens, the on-screen text still guides them.
+    const _openMail = async () => {
+        try {
+            await Linking.openURL(Platform.OS === 'ios' ? 'message://' : 'mailto:');
+        } catch (e) {
+            Toast.show({ type: 'failure', text1: 'Please open your email app to view the OTP' });
+        }
     }
 
     //Function to submit the otp button
@@ -243,10 +254,20 @@ export default function VerifyOtpModal(props) {
                         </View>
 
                         <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16]}>
-                            {/* An OTP has been sent to your registered mobile number. */}
-                            {/* {`${'An OTP has been sent to your registered'}` props.type =='email' ? 'dnckjdsc': 'dnckdmc'} */}
-                            {`An OTP has been sent to your ${props.type == 'email' ? 'email' : 'registered mobile number'}.`}
+                            {props.type == 'email'
+                                ? `We've sent a 4-digit OTP to your email${props.emailId ? ` (${props.emailId})` : ''}. Please check your inbox — it's sent to your email, not SMS.`
+                                : 'An OTP has been sent to your registered mobile number.'}
                         </Text>
+
+                        {props.type == 'email' && (
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}
+                                onPress={_openMail}>
+                                <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorPrimary, Styles.underLine]}>
+                                    Open email app
+                                </Text>
+                            </TouchableOpacity>
+                        )}
 
                         <OtpInput label={'Enter your OTP'}
                             isMandatory={true}

@@ -15,8 +15,8 @@ import { Service } from '../../../Service';
 //manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { DigiLockerStatusModal, KYCStatusModal } from "../../Components/Modal";
-import { CustomNavBar } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
+import { CustomNavBar } from "../../Components/Header";
 // import { _getKYCStatus } from "../../../Helper";
 import { _getSignupProgress } from '../../../Helper';
 import { OrderStatusModal } from "../../Components/Modal";
