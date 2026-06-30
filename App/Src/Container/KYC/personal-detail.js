@@ -119,19 +119,17 @@ export default function PersonalDetail() {
   const [otpModalVisible, setOtpModalVisible] = useState(false);
   const [modalLoader, setModalLoader] = useState(false);
   const [emailOtp, setEmailOtp] = useState('');
-  // #6 — one-time "keep these documents handy" alert at the start of KYC.
-  // List derived from the LIVE KYC steps: PAN (personal-detail + pan-card upload),
-  // bank acct/IFSC + bank proof (bank-detail/documents), and Aadhaar via DigiLocker
-  // e-KYC + e-Sign (needs the Aadhaar-linked mobile for OTP). The live path is
-  // documents -> digiLocker -> eSign; there is NO IPV/selfie-video step (the
-  // ipv-video screen exists but nothing navigates to it), and the photo/signature
-  // come from Aadhaar e-KYC/e-Sign — so neither is asked of the user.
-  const [showDocsModal, setShowDocsModal] = useState(true);
-  const DOCS_HANDY = [
-    'PAN card',
-    'Bank account number & IFSC (plus a cancelled cheque / bank statement)',
-    'Aadhaar with its linked mobile number (for DigiLocker e-KYC & e-Sign OTP)',
-  ];
+  // #6 — one-time "keep these documents handy" alert, shown only at the genuine
+  // START of KYC (no PAN yet) and tailored to KYC status:
+  //  - NON-KYC users go PAN->address->bank->nominee->documents->DigiLocker
+  //    (Aadhaar e-KYC)->e-Sign, so they need PAN, bank (+proof) and Aadhaar
+  //    (+linked mobile for DigiLocker e-KYC & e-Sign OTP).
+  //  - KYC-COMPLIANT users skip documents/DigiLocker/e-Sign (nominee -> create
+  //    investment account), so they only need PAN + bank — NO Aadhaar.
+  // Triggered from _updateDetails after is_kyc_compliant resolves; list built in
+  // render from isKycCompleted. (No IPV/selfie step — ipv-video is unused.)
+  const [showDocsModal, setShowDocsModal] = useState(false);
+  const docsShownRef = useRef(false);
   const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
   const [isNseCreatedId, setIsNseCreatedId] = useState(IS_NSE[0].id);
   // const [isNseCreatedError, setIsNseCreatedError] = useState('');
@@ -219,6 +217,12 @@ export default function PersonalDetail() {
     setIsKycCompleted(data?.is_kyc_compliant != null ? data?.is_kyc_compliant : false);
     setIsInitialStep(data.pan == null ? true : false);
     setIsEmailVerified(data.is_email_verified);
+    // #6 — show the "documents handy" alert once, only when genuinely starting
+    // KYC (no PAN yet). The list (built in render) is tailored by is_kyc_compliant.
+    if (data.pan == null && !docsShownRef.current) {
+      docsShownRef.current = true;
+      setShowDocsModal(true);
+    }
     // if pan is not recorded in the signup progress then 3 steps is assigned
     // if pan is recorded, based on the is_kyc_complaint value steps will be assigned
     setScreenLoading(false);
@@ -359,6 +363,19 @@ export default function PersonalDetail() {
       setApiLoading(false);
     }
   };
+
+  // #6 — documents the user should keep handy, tailored to KYC status.
+  // KYC-compliant users skip DigiLocker/e-Sign (no Aadhaar); non-KYC users need it.
+  const docsHandy = isKycCompleted
+    ? [
+        'PAN card',
+        'Bank account number & IFSC',
+      ]
+    : [
+        'PAN card',
+        'Bank account number & IFSC (plus a cancelled cheque / bank statement)',
+        'Aadhaar with its linked mobile number (for DigiLocker e-KYC & e-Sign OTP)',
+      ];
 
   return (
     <SafeAreaView
@@ -631,7 +648,7 @@ export default function PersonalDetail() {
             <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack, Styles.marginBottom12]}>
               You'll need the following to complete your KYC:
             </Text>
-            {DOCS_HANDY.map((doc, i) => (
+            {docsHandy.map((doc, i) => (
               <View key={i} style={[Styles.row, Styles.marginBottom8]}>
                 <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPrimary, Styles.marginRight8]}>{'•'}</Text>
                 <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne]}>{doc}</Text>
