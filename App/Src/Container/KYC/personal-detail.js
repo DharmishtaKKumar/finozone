@@ -120,13 +120,16 @@ export default function PersonalDetail() {
   const [modalLoader, setModalLoader] = useState(false);
   const [emailOtp, setEmailOtp] = useState('');
   // #6 — one-time "keep these documents handy" alert at the start of KYC.
-  // NOTE: exact list pending client (Santhosh) confirmation — edit DOCS_HANDY below.
+  // List derived from the actual KYC steps: PAN (personal-detail + pan upload),
+  // bank acct/IFSC + bank proof (bank-detail/documents), Aadhaar for DigiLocker
+  // e-KYC + e-Sign (needs the Aadhaar-linked mobile for OTP), and the IPV selfie
+  // video (ipv-video). Signature is captured via Aadhaar e-Sign, not uploaded.
   const [showDocsModal, setShowDocsModal] = useState(true);
   const DOCS_HANDY = [
     'PAN card',
-    'Bank account number & IFSC (or a cancelled cheque)',
-    'Aadhaar-linked mobile number (for DigiLocker e-KYC)',
-    'A clear selfie & your signature (for the video/IPV step)',
+    'Bank account number & IFSC (plus a cancelled cheque / bank statement)',
+    'Aadhaar with its linked mobile number (for DigiLocker e-KYC & e-Sign OTP)',
+    'Be ready to record a short selfie video (in-person verification)',
   ];
   const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
   const [isNseCreatedId, setIsNseCreatedId] = useState(IS_NSE[0].id);
