@@ -16,6 +16,8 @@ import {
   StatusBar,
   ActivityIndicator,
   Keyboard,
+  Modal,
+  TouchableOpacity,
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -117,6 +119,15 @@ export default function PersonalDetail() {
   const [otpModalVisible, setOtpModalVisible] = useState(false);
   const [modalLoader, setModalLoader] = useState(false);
   const [emailOtp, setEmailOtp] = useState('');
+  // #6 — one-time "keep these documents handy" alert at the start of KYC.
+  // NOTE: exact list pending client (Santhosh) confirmation — edit DOCS_HANDY below.
+  const [showDocsModal, setShowDocsModal] = useState(true);
+  const DOCS_HANDY = [
+    'PAN card',
+    'Bank account number & IFSC (or a cancelled cheque)',
+    'Aadhaar-linked mobile number (for DigiLocker e-KYC)',
+    'A clear selfie & your signature (for the video/IPV step)',
+  ];
   const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
   const [isNseCreatedId, setIsNseCreatedId] = useState(IS_NSE[0].id);
   // const [isNseCreatedError, setIsNseCreatedError] = useState('');
@@ -605,6 +616,29 @@ export default function PersonalDetail() {
         // onSubmit={_verifyEmail}
         />
       )}
+
+      {/* #6 — "Keep documents handy" alert shown once at the start of KYC. */}
+      <Modal animationType="fade" transparent visible={showDocsModal} onRequestClose={() => setShowDocsModal(false)}>
+        <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorModal, Styles.paddingHorizontal16]}>
+          <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, { width: '100%' }]}>
+            <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginBottom8]}>
+              Before you begin — keep these handy
+            </Text>
+            <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack, Styles.marginBottom12]}>
+              You'll need the following to complete your KYC:
+            </Text>
+            {DOCS_HANDY.map((doc, i) => (
+              <View key={i} style={[Styles.row, Styles.marginBottom8]}>
+                <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPrimary, Styles.marginRight8]}>{'•'}</Text>
+                <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlackTheme, Styles.flexOne]}>{doc}</Text>
+              </View>
+            ))}
+            <View style={[Styles.marginTop12]}>
+              <PrimaryButton label="Got it, continue" type={2} onPress={() => setShowDocsModal(false)} />
+            </View>
+          </View>
+        </View>
+      </Modal>
 
     </SafeAreaView>
   );

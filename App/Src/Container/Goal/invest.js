@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, TouchableOpacity, ActivityIndicator, Keyboard, BackHandler, NativeModules, Image } from 'react-native';
+import { View, Text, ScrollView, StatusBar, Platform, KeyboardAvoidingView, TouchableOpacity, ActivityIndicator, Keyboard, BackHandler, NativeModules, Image, Modal } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -100,6 +100,13 @@ export default function Invest(props) {
     const [loaderPhase, setLoaderPhase] = useState('preparing');
     const [orderId, setOrderId] = useState('');
     const [installedUpiApps, setInstalledUpiApps] = useState([]);
+    // Bank-confirmation hint shown right before the UPI app is launched, so the
+    // user picks their REGISTERED bank in the UPI app (not a different account).
+    const [showBankConfirm, setShowBankConfirm] = useState(false);
+    const [bankConfirmBody, setBankConfirmBody] = useState('');
+    // Holds the resolver for the promise _launchUpiApp awaits while the
+    // confirmation modal is open. Continue -> resolve(true); Cancel -> resolve(false).
+    const bankConfirmResolver = useRef(null);
 
     useEffect(() => {
         setInvestFrom(props.route.params.from);
@@ -303,11 +310,68 @@ export default function Invest(props) {
         Keyboard.dismiss();
     };
 
+    // Build the bank-confirmation body. Source the registered bank from the
+    // profile already in redux (same shape settings.js reads: USER_DATA.bank).
+    // Prefer a primary/default flag if exposed; else fall back to the single
+    // registered bank. If no bank name is available, return a generic message
+    // (we never block the launch on this).
+    const _buildBankConfirmBody = (kind) => {
+        const action = kind === 'mandate' ? 'mandate' : 'payment';
+        let bank = null;
+        try {
+            const user = Store.getState()?.Reducer?.USER_DATA;
+            bank = user?.bank ?? null;
+        } catch (e) {
+            bank = null;
+        }
+        const bankName = bank?.bank_name || bank?.name || '';
+        const accountNumber = bank?.account_number || bank?.masked_account_number || '';
+        const last4 = accountNumber ? String(accountNumber).slice(-4) : '';
+        if (bankName) {
+            const acc = last4 ? ` (A/C ****${last4})` : '';
+            return `Please select your registered bank in the UPI app to complete this ${action}: ${bankName}${acc}`;
+        }
+        return `Please select your registered bank in the UPI app to complete this ${action}.`;
+    };
+
+    // Cancel the bank-confirmation modal -> resolve the awaited promise false.
+    const _onBankConfirmCancel = () => {
+        setShowBankConfirm(false);
+        if (typeof bankConfirmResolver.current === 'function') {
+            const resolve = bankConfirmResolver.current;
+            bankConfirmResolver.current = null;
+            resolve(false);
+        }
+    };
+
+    // Continue from the bank-confirmation modal -> resolve the awaited promise true.
+    const _onBankConfirmContinue = () => {
+        setShowBankConfirm(false);
+        if (typeof bankConfirmResolver.current === 'function') {
+            const resolve = bankConfirmResolver.current;
+            bankConfirmResolver.current = null;
+            resolve(true);
+        }
+    };
+
     // Launch UPI app with payment URL. Returns true if the launch succeeded,
-    // false otherwise (e.g. selected UPI app not installed on the device).
+    // false otherwise (e.g. selected UPI app not installed on the device, or
+    // the user cancelled the bank-confirmation hint).
     // Callers are expected to check the result and surface a user-visible
     // toast / route reset on failure — don't leave the user on the UPI loader.
-    const _launchUpiApp = async (uri) => {
+    // `kind` ('payment' | 'mandate') only affects the confirmation copy.
+    const _launchUpiApp = async (uri, kind = 'payment') => {
+        // Show the registered-bank hint before opening the UPI app so the user
+        // doesn't pick the wrong account. Wait for the user to Continue/Cancel.
+        const proceed = await new Promise((resolve) => {
+            bankConfirmResolver.current = resolve;
+            setBankConfirmBody(_buildBankConfirmBody(kind));
+            setShowBankConfirm(true);
+        });
+        if (!proceed) {
+            // User cancelled — treat as a failed launch so callers stop the loader.
+            return false;
+        }
         try {
             const response = await UpiIntent.launchApp(uri, upiType.pkg);
             console.log('UPI launchApp response:', response);
@@ -801,7 +865,7 @@ export default function Invest(props) {
                             setOrderId(response.data?.mandate_id ?? '');
                             setShowUpiLoader(true);
                             if (upiType.pkg !== '') {
-                                _launchUpiApp(response.data.mandate_url);
+                                _launchUpiApp(response.data.mandate_url, 'mandate');
                             }
                         } else {
                             // Netbanking or non-UPI - open webview
@@ -1150,6 +1214,27 @@ export default function Invest(props) {
                     onTimeout={_handleUpiTimeout}
                 />
             }
+
+            {/* #5 — Bank-confirmation hint shown right before the UPI app opens, so
+                the user selects their REGISTERED bank (not a different account). */}
+            <Modal animationType="fade" transparent visible={showBankConfirm} onRequestClose={_onBankConfirmCancel}>
+                <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorModal, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, { width: '100%' }]}>
+                        <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlackTheme, Styles.marginBottom8]}>
+                            Use your registered bank
+                        </Text>
+                        <Text style={[Styles.manropeRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack, Styles.marginBottom16]}>
+                            {bankConfirmBody}
+                        </Text>
+                        <PrimaryButton label="Continue" type={2} onPress={_onBankConfirmContinue} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.center, Styles.marginTop12]}
+                            onPress={_onBankConfirmCancel}>
+                            <Text style={[Styles.manropeSemiBold, Styles.fontSize14, Styles.colorPrimary]}>Cancel</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
 
         </SafeAreaView>
     )
