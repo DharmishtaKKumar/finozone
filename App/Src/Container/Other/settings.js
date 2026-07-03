@@ -435,9 +435,14 @@ export default function Settings() {
 
             {/* Nominee details*/}
             {
-              // userData.signup_progress_status == 'LOGGED_IN' || userData.signup_progress_status == 'OTP_REQUESTED' || userData.signup_progress_status == 'PERSONAL_DETAIL_ADDED' ? null : (
+              // Show the Nominee section once the account exists (or KYC verified).
+              // Was INVESTED||VERIFIED only, which hid the whole section for
+              // ACCOUNT_CREATED users (e.g. created without a nominee) so they could
+              // never add one — the +Add/Edit inner check already allowed ACCOUNT_CREATED.
               (userData.signup_progress_status == 'INVESTED' ||
-                userData.signup_progress_status == 'VERIFIED') && (
+                userData.signup_progress_status == 'VERIFIED' ||
+                userData.signup_progress_status == 'ACCOUNT_CREATED' ||
+                userData.signup_progress_status == 'NOMINEE_UPDATE') && (
                 <View style={[Styles.paddingTop16]}>
                   <View
                     style={[
@@ -457,7 +462,9 @@ export default function Settings() {
                         Nominee details
                       </Text>
                       {userData.signup_progress_status == 'INVESTED' ||
-                      userData.signup_progress_status == 'ACCOUNT_CREATED' ? (
+                      userData.signup_progress_status == 'ACCOUNT_CREATED' ||
+                      userData.signup_progress_status == 'VERIFIED' ||
+                      userData.signup_progress_status == 'NOMINEE_UPDATE' ? (
                         <TouchableOpacity
                           activeOpacity={CONSTANTS.activeOpacity}
                           onPress={() => _handleEditNominee()}>
