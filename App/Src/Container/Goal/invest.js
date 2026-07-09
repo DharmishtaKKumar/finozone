@@ -1137,7 +1137,7 @@ export default function Invest(props) {
                                                 color={COLORS.EGYPTIAN_BLUE}
                                                 style={[Styles.marginRight8]} />
                                             <Text style={[Styles.manropeSemiBold, Styles.colorEgyptianBlue, Styles.fontSize14, Styles.lineHeight20, Styles.flexOne]}>
-                                                {(investData.mandate_status_data == false) ? `Your mandate will be created ₹${_formatToRupees(3 * investData.sip)}` : 'Mandate is created. Please proceed with the investment'}
+                                                {(investData.mandate_status_data == false) ? `A mandate of ₹${_formatToRupees(investData.sip)} will be created for your SIP auto-debit` : 'Mandate is created. Please proceed with the investment'}
                                             </Text>
                                         </View>
                                     )
