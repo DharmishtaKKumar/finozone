@@ -826,6 +826,8 @@ function NomineeDetailCard(props) {
                                 inputRef={guardianPhoneRef}
                                 placeholder={'9876543210'}
                                 error={guardianPhoneError}
+                                returnKeyType={'next'}
+                                onSubmitEditing={() => guardianEmailRef.current.focus()}
                                 onChangeStatus={true}
                                 onChangeValue={(value) => _handlePhone(value, 1)} />
 
@@ -976,6 +978,8 @@ function NomineeDetailCard(props) {
                                 phone_country_code={false}
                                 placeholder={'9876543210'}
                                 error={phoneError}
+                                returnKeyType={'next'}
+                                onSubmitEditing={() => emailRef.current.focus()}
                                 onChangeStatus={true}
                                 onChangeValue={(value) => _handlePhone(value, 2)} />
 

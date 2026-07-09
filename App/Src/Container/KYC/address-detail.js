@@ -18,7 +18,6 @@ import {
   ActivityIndicator,
   Keyboard,
 } from 'react-native';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -1058,9 +1057,7 @@ export default function AddressDetail() {
           </View>
         ) : (
           <View style={[Styles.flexOne]}>
-            <KeyboardAwareScrollView
-              enableOnAndroid
-              extraScrollHeight={20}
+            <ScrollView
               style={[Styles.flexOne, Styles.paddingHorizontal16]}
               keyboardShouldPersistTaps={'always'}
               bounces={false}
@@ -1263,10 +1260,10 @@ export default function AddressDetail() {
                 inputRef={birthPlaceRef}
                 isMandatory={true}
                 keyboardType={'default'}
-                returnKeyType={'next'}
+                returnKeyType={'done'}
                 autoCapitalize={'sentences'}
                 placeHolder="Enter your place of birth"
-                onSubmitEditing={() => addressline1Ref.current.focus()}
+                onSubmitEditing={() => birthPlaceRef.current.blur()}
                 onChangeText={val => {
                   setBirthPlace(val);
                 }}
@@ -1622,7 +1619,7 @@ export default function AddressDetail() {
                 selectedId={annualIncomeId}
                 onSelect={(id, status) => _handleDropdowns(id, status, 10)}
               />
-            </KeyboardAwareScrollView>
+            </ScrollView>
 
             {/* primary button */}
             <View style={[Styles.padding16]}>

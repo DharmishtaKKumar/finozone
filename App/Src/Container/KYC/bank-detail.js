@@ -18,7 +18,6 @@ import {
   TextInput,
   Keyboard,
 } from 'react-native';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -221,9 +220,7 @@ export default function BankDetail() {
         </View>
 
         <View style={[Styles.flexOne]}>
-        <KeyboardAwareScrollView
-          enableOnAndroid
-          extraScrollHeight={20}
+        <ScrollView
           contentContainerStyle={[
             // Styles.flexGrowOne,
             Styles.paddingHorizontal16,
@@ -318,13 +315,13 @@ export default function BankDetail() {
             placeHolder="Enter the IFSC code"
             onSubmitEditing={() => ifscCodeRef.current.blur()}
             onChangeText={val => {
-              setIFSCCode(val);
+              setIFSCCode(val.toUpperCase());
             }}
           />
 
           {/* fixed height to avoid button from blocking */}
           <View style={[Styles.marginBottom16, isKeyboardVisible && {height: 150}]} />
-        </KeyboardAwareScrollView>
+        </ScrollView>
 
         {/* primary button */}
         <View style={[Styles.padding16]}>

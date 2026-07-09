@@ -20,5 +20,6 @@ import CustomDatePicker from "./datepicker";
 import SearchTextInput from "./search-input";
 import CountriesDropdown from './countries-dropdown';
 import DecimalTextInput from './decimal-input';
+import PaymentMethodPicker, { PAYMENT_METHOD_DATA } from './payment-method-picker';
 
-export { OtpInput, CustomTextInput, PhoneTextInput, Slider, DropdownList, RadioGroup, AmountTextInput, CalendarInput, FileInput, DateRangePicker, CustomDatePicker, SearchTextInput, CountriesDropdown, DecimalTextInput };
+export { OtpInput, CustomTextInput, PhoneTextInput, Slider, DropdownList, RadioGroup, AmountTextInput, CalendarInput, FileInput, DateRangePicker, CustomDatePicker, SearchTextInput, CountriesDropdown, DecimalTextInput, PaymentMethodPicker, PAYMENT_METHOD_DATA };

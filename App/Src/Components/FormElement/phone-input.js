@@ -85,7 +85,8 @@ export default function PhoneTextInput(props) {
                         maxLength={10}
                         editable={props.editable}
                         keyboardType={'number-pad'}
-                        returnKeyType={'done'}
+                        returnKeyType={props.returnKeyType ? props.returnKeyType : 'done'}
+                        onSubmitEditing={props.onSubmitEditing}
                         cursorColor={COLORS.PRIMARY_COLOR}
                         placeholder={props.placeholder}
                         placeholderTextColor={COLORS.LIGHT_SILVER}

@@ -27,11 +27,11 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import {CONSTANTS, Styles, COLORS} from '../../../Theme';
 import {CustomNavBar} from '../../Components/Header';
-import {CustomTextInput, AmountTextInput} from '../../Components/FormElement';
+import {CustomTextInput, AmountTextInput, PaymentMethodPicker, PAYMENT_METHOD_DATA} from '../../Components/FormElement';
 import {PrimaryButton} from '../../Components/Button';
 import {NomineeViewCard} from '../../Components/Card';
-``;
-import {_getProfile, _getGeneralData} from '../../../Helper';
+import {UpiPaymentLoaderModal} from '../../Components/Modal';
+import {_getProfile, _getGeneralData, _launchUpiApp} from '../../../Helper';
 import {useEffect} from 'react';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
@@ -61,31 +61,90 @@ export default function Settings() {
   const [mandateLimitInput, setMandateLimitInput] = useState('');
   const [mandateLimitError, setMandateLimitError] = useState('');
 
+  // Payment method (UPI / Net banking) picked in the mandate-limit modal.
+  // Self-contained — no dependency on the invest screen; uses the shared
+  // PaymentMethodPicker + UPI helper only.
+  const [paymentId, setPaymentId] = useState(PAYMENT_METHOD_DATA[0].id);
+  const [paymentIdError, setPaymentIdError] = useState('');
+  const [upiType, setUpiType] = useState({type: '', pkg: ''});
+  const [orderId, setOrderId] = useState('');
+  const [showUpiLoader, setShowUpiLoader] = useState(false);
+  const [loaderPhase, setLoaderPhase] = useState('preparing');
+
   console.log('setUserData:::', JSON.stringify(userData));
+
+  // handling payment method change
+  const _handlePaymentChange = id => {
+    setPaymentId(id);
+    setPaymentIdError('');
+  };
+
+  // handling UPI app selection
+  const _handleUpiSelect = (pkg, type, name) => {
+    setUpiType({type, pkg});
+    Keyboard.dismiss();
+  };
+
+  // UPI mandate creation success — refresh the mandates list so the new
+  // (pending) mandate shows up without the user having to leave the screen.
+  const _handleUpiSuccess = () => {
+    setShowUpiLoader(false);
+    Toast.show({type: 'success', text1: 'Mandate created successfully'});
+    _getUserData();
+  };
+
+  const _handleUpiFailed = reason => {
+    setShowUpiLoader(false);
+    Toast.show({type: 'failure', text1: reason || 'Mandate creation failed'});
+  };
+
+  // Timer expired with no terminal status — the mandate may still be
+  // approved on the bank's side, so just refresh instead of declaring failure.
+  const _handleUpiTimeout = () => {
+    setShowUpiLoader(false);
+    Toast.show({
+      type: 'success',
+      text1: 'Mandate is being processed',
+      text2: 'Pull to refresh to check the latest status.',
+    });
+    _getUserData();
+  };
 
   // --- Mandate create flow ---
   // "+ Create new mandate" opens a limit-input modal; Continue calls
-  // mandate/v2/check (create=true) with the typed amount and opens the bank
-  // e-NACH page in a webview. Asking up front avoids a hard-coded limit.
+  // mandate/v2/check (create=true) with the typed amount and either launches
+  // the selected UPI app or opens the bank e-NACH page in a webview,
+  // depending on the chosen payment method. Asking up front avoids a
+  // hard-coded limit.
   async function _proceedWithMandate(amountInRupees) {
     const api = 'mandate/v2/check';
     const params = {
       create: true,
       amount: amountInRupees,
-      mandate_type: 'E_MANDATE',
-      upi_method: null,
+      mandate_type: paymentId == 1 ? 'UPI' : 'E_MANDATE',
+      upi_method: paymentId == 1 ? 'uri' : null,
     };
     try {
       setApiLoading(true);
       const response = await Service(false, api, params);
       if (response.status_code == 200 && response.data?.mandate_url) {
-        navigation.navigate('webview', {
-          url: response.data.mandate_url,
-          title: 'Create Mandate',
-          type: 'MANDATE',
-          mandateId: response.data?.mandate_id,
-          callBackUrl: response.data?.status_url,
-        });
+        if (paymentId == 1 && response.data.mandate_url.includes('upi://')) {
+          // UPI intent - launch UPI app
+          setOrderId(response.data?.mandate_id ?? '');
+          setShowUpiLoader(true);
+          if (upiType.pkg !== '') {
+            _launchUpiApp(response.data.mandate_url, upiType.pkg);
+          }
+        } else {
+          // Netbanking or non-UPI - open webview
+          navigation.navigate('webview', {
+            url: response.data.mandate_url,
+            title: 'Create Mandate',
+            type: 'MANDATE',
+            mandateId: response.data?.mandate_id,
+            callBackUrl: response.data?.status_url,
+          });
+        }
       } else {
         Toast.show({
           type: 'failure',
@@ -415,6 +474,9 @@ export default function Settings() {
                       onPress={() => {
                         setMandateLimitInput('');
                         setMandateLimitError('');
+                        setPaymentId(PAYMENT_METHOD_DATA[0].id);
+                        setPaymentIdError('');
+                        setUpiType({type: '', pkg: ''});
                         setLimitModalVisible(true);
                       }}
                       disabled={apiLoading}
@@ -564,6 +626,13 @@ export default function Settings() {
               onSubmitEditing={() => Keyboard.dismiss()}
             />
 
+            <PaymentMethodPicker
+              paymentId={paymentId}
+              onPaymentChange={_handlePaymentChange}
+              upiType={upiType}
+              onUpiSelect={_handleUpiSelect}
+              error={paymentIdError} />
+
             <View style={[Styles.row, Styles.spaceBetween, {marginTop: 4}]}>
               <TouchableOpacity
                 onPress={() => {
@@ -578,7 +647,7 @@ export default function Settings() {
               </TouchableOpacity>
               <TouchableOpacity
                 activeOpacity={CONSTANTS.activeOpacity}
-                disabled={apiLoading}
+                disabled={apiLoading || (paymentId == 1 && upiType.pkg === '')}
                 onPress={() => {
                   Keyboard.dismiss();
                   const n = Number(mandateLimitInput);
@@ -594,7 +663,7 @@ export default function Settings() {
                   paddingHorizontal: 32,
                   backgroundColor: COLORS.PRIMARY_COLOR,
                   borderRadius: 8,
-                  opacity: apiLoading ? 0.6 : 1,
+                  opacity: (apiLoading || (paymentId == 1 && upiType.pkg === '')) ? 0.6 : 1,
                 }}>
                 <Text style={[Styles.fontSize14, Styles.manropeSemiBold, {color: COLORS.WHITE}]}>
                   Continue
@@ -604,6 +673,19 @@ export default function Settings() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
+
+      {showUpiLoader == true && (
+        <UpiPaymentLoaderModal
+          visible={showUpiLoader}
+          orderId={orderId}
+          phase={loaderPhase}
+          paymentMethod={paymentId == 1 ? 'UPI' : 'NETBANKING'}
+          onClose={() => setShowUpiLoader(false)}
+          onSuccess={_handleUpiSuccess}
+          onFailed={_handleUpiFailed}
+          onTimeout={_handleUpiTimeout}
+        />
+      )}
     </SafeAreaView>
   );
 }

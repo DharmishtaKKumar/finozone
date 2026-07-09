@@ -17,7 +17,6 @@ import {
   Keyboard,
   TouchableOpacity,
 } from 'react-native';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import {useNavigation} from '@react-navigation/native';
@@ -163,9 +162,7 @@ export default function SignUp(props) {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 20}
         enabled={true}
         style={[Styles.flexOne, Styles.backgroundColorWhite]}>
-        <KeyboardAwareScrollView
-          enableOnAndroid
-          extraScrollHeight={20}
+        <ScrollView
           style={[Styles.flexOne, Styles.marginBottom24]}
           keyboardShouldPersistTaps={'always'}
           bounces={false}
@@ -217,7 +214,7 @@ export default function SignUp(props) {
               />
             </View>
           </View>
-        </KeyboardAwareScrollView>
+        </ScrollView>
 
         <View style={[Styles.paddingHorizontal16]}>
           {/* continue button  */}
