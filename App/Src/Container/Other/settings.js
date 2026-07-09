@@ -19,6 +19,7 @@ import {
   Platform,
   Modal,
   Keyboard,
+  Linking,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -60,6 +61,9 @@ export default function Settings() {
   const [limitModalVisible, setLimitModalVisible] = useState(false);
   const [mandateLimitInput, setMandateLimitInput] = useState('');
   const [mandateLimitError, setMandateLimitError] = useState('');
+  // UPI AutoPay or Net banking (e-NACH) — was hardcoded to E_MANDATE, which
+  // forced every mandate onto net banking (client-reported 2026-07-09).
+  const [mandateType, setMandateType] = useState('UPI');
 
   console.log('setUserData:::', JSON.stringify(userData));
 
@@ -67,20 +71,39 @@ export default function Settings() {
   // "+ Create new mandate" opens a limit-input modal; Continue calls
   // mandate/v2/check (create=true) with the typed amount and opens the bank
   // e-NACH page in a webview. Asking up front avoids a hard-coded limit.
-  async function _proceedWithMandate(amountInRupees) {
+  async function _proceedWithMandate(amountInRupees, type) {
     const api = 'mandate/v2/check';
     const params = {
       create: true,
       amount: amountInRupees,
-      mandate_type: 'E_MANDATE',
-      upi_method: null,
+      mandate_type: type,
+      upi_method: type === 'UPI' ? 'uri' : null,
     };
     try {
       setApiLoading(true);
       const response = await Service(false, api, params);
       if (response.status_code == 200 && response.data?.mandate_url) {
+        const url = response.data.mandate_url;
+        if (typeof url === 'string' && url.startsWith('upi://')) {
+          // UPI AutoPay returns an upi:// intent — hand it to the UPI app;
+          // a webview can't render it.
+          const canOpen = await Linking.canOpenURL(url);
+          if (canOpen) {
+            await Linking.openURL(url);
+            Toast.show({
+              type: 'success',
+              text1: 'Approve the AutoPay request in your UPI app.',
+            });
+          } else {
+            Toast.show({
+              type: 'failure',
+              text1: 'No UPI app found. Please install one or use Net banking.',
+            });
+          }
+          return;
+        }
         navigation.navigate('webview', {
-          url: response.data.mandate_url,
+          url: url,
           title: 'Create Mandate',
           type: 'MANDATE',
           mandateId: response.data?.mandate_id,
@@ -564,6 +587,57 @@ export default function Settings() {
               onSubmitEditing={() => Keyboard.dismiss()}
             />
 
+            {/* Approval method — UPI AutoPay or Net banking e-NACH. Selected
+                state follows the 4-channel convention: bg + bold text +
+                left bar + check icon (never colour alone). */}
+            <Text style={[Styles.fontSize14, Styles.manropeSemiBold, Styles.colorBlackTheme, {marginTop: 12, marginBottom: 8}]}>
+              Approve via
+            </Text>
+            {[
+              {key: 'UPI', label: 'UPI AutoPay', hint: 'Approve in your UPI app · up to ₹1,00,000'},
+              {key: 'E_MANDATE', label: 'Net banking (e-NACH)', hint: 'Approve on your bank’s website'},
+            ].map(opt => {
+              const selected = mandateType === opt.key;
+              return (
+                <TouchableOpacity
+                  key={opt.key}
+                  activeOpacity={CONSTANTS.activeOpacity}
+                  accessibilityState={{selected}}
+                  onPress={() => {
+                    setMandateLimitError('');
+                    setMandateType(opt.key);
+                  }}
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingVertical: 10,
+                    paddingHorizontal: 12,
+                    marginBottom: 8,
+                    borderRadius: 8,
+                    borderLeftWidth: 4,
+                    borderLeftColor: selected ? COLORS.PRIMARY_COLOR : 'transparent',
+                    backgroundColor: selected ? COLORS.ZIRCON : COLORS.WHITE,
+                    borderWidth: 1,
+                    borderColor: selected ? COLORS.PRIMARY_COLOR : COLORS.SOFT_PEACH_GREY,
+                  }}>
+                  <View style={{flex: 1, paddingRight: 8}}>
+                    <Text style={[Styles.fontSize14, selected ? Styles.manropeBold : Styles.manropeRegular, Styles.colorBlackTheme]}>
+                      {opt.label}
+                    </Text>
+                    <Text style={[Styles.fontSize12, Styles.manropeRegular, Styles.colorSecondaryGrey]}>
+                      {opt.hint}
+                    </Text>
+                  </View>
+                  {selected && (
+                    <Text style={[Styles.fontSize14, Styles.manropeBold, {color: COLORS.PRIMARY_COLOR}]}>
+                      ✓
+                    </Text>
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+
             <View style={[Styles.row, Styles.spaceBetween, {marginTop: 4}]}>
               <TouchableOpacity
                 onPress={() => {
@@ -586,8 +660,14 @@ export default function Settings() {
                     setMandateLimitError('Enter a valid amount');
                     return;
                   }
+                  if (mandateType === 'UPI' && n > 100000) {
+                    // NPCI caps UPI AutoPay at ₹1L; the BE silently clamps,
+                    // which would surprise the user — block it here instead.
+                    setMandateLimitError('UPI AutoPay supports up to ₹1,00,000 — choose Net banking for higher limits');
+                    return;
+                  }
                   setLimitModalVisible(false);
-                  _proceedWithMandate(n);
+                  _proceedWithMandate(n, mandateType);
                 }}
                 style={{
                   paddingVertical: 12,
