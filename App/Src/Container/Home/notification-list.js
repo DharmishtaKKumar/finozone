@@ -82,6 +82,22 @@ export default function NotificationList() {
 
     };
 
+    // Mark ALL notifications read when the list opens (the backend marks all when
+    // no notification_id is sent). Fixes informational notifications — e.g. SIP
+    // reminders — that aren't tappable and so never cleared the unread badge.
+    useEffect(() => {
+        _markAllRead();
+    }, []);
+
+    // API - mark all notifications as read (no notification_id)
+    async function _markAllRead() {
+        try {
+            await Service(false, 'notification/read', { notification_id: null });
+        } catch (err) {
+            console.log('markAllRead err', err);
+        }
+    }
+
     // API - api to read notification
     async function _readNotifications(id) {
         let get = false;

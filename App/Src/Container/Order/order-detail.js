@@ -161,7 +161,7 @@ export default function OrderDetail(props) {
                             </View>
                             <View style={[Styles.marginTop2, Styles.marginBottom16]}>
                                 <Text style={[Styles.manropeRegular, Styles.colorBlackTheme, Styles.fontSize14, Styles.lineHeight20]}>
-                                    Payment recieved
+                                    Payment received
                                 </Text>
                                 <View style={[Styles.marginTop2]}>
                                     <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize12, Styles.lineHeight20]}>
@@ -173,9 +173,12 @@ export default function OrderDetail(props) {
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.flexOne]}>
                             <View style={[Styles.marginRight6, Styles.alignItemsCenter]}>
-                                <Icon name={data.payment_received != '-' ? 'tick' : 'clock'}
+                                {/* This step tracks AMC acceptance (order_accepted), not the
+                                    payment — it previously mirrored payment_received, so it
+                                    stayed orange even when the AMC had accepted the order. */}
+                                <Icon name={data.order_accepted != '-' ? 'tick' : 'clock'}
                                     size={CONSTANTS.Width20}
-                                    color={data.payment_received != '-' ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
+                                    color={data.order_accepted != '-' ? COLORS.SUCCESS_GREEN : COLORS.ALERT_ORANGE}
                                     style={[Styles.activeZindex]} />
 
                                 {/* vertical line */}
@@ -187,7 +190,7 @@ export default function OrderDetail(props) {
                                 </Text>
                                 <View style={[Styles.marginTop2]}>
                                     <Text style={[Styles.manropeSemiBold, Styles.colorSecondary, Styles.fontSize12, Styles.lineHeight20]}>
-                                        {data.payment_received != '-' ? data.payment_received : '-'}
+                                        {data.order_accepted != '-' ? data.order_accepted : '-'}
                                     </Text>
                                 </View>
                             </View>
