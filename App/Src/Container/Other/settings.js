@@ -320,12 +320,19 @@ export default function Settings() {
             userData.signup_progress_status ==
               'PERSONAL_DETAIL_ADDED' ? null : (
               <View>
-                {/* Bank details card — guarded: profile/v2/get returns bank:null
-                    when the customer has no active primary bank (e.g. a user at
-                    EMAIL_VERIFIED/ADDRESS_ADDED who opens Settings before adding a
-                    bank), and the bank_name/mandates reads below are unguarded, so
-                    an unguarded render crashed the whole Settings screen. */}
-                {userData.bank && (
+                {/* Bank details card — show only once the account (and its
+                    verified bank) exists: ACCOUNT_CREATED / INVESTED and their
+                    equivalents (AUTH_PENDING = account settling, NOMINEE_UPDATE =
+                    post-invest edit). Mid-KYC states have no confirmed bank yet.
+                    The `&& userData.bank` is null-safety: profile/v2/get returns
+                    bank:null when there's no active primary bank, and the
+                    bank_name/mandates reads below are unguarded — without this the
+                    whole Settings screen crashed. */}
+                {(userData.signup_progress_status == 'ACCOUNT_CREATED' ||
+                  userData.signup_progress_status == 'AUTH_PENDING' ||
+                  userData.signup_progress_status == 'INVESTED' ||
+                  userData.signup_progress_status == 'NOMINEE_UPDATE') &&
+                  userData.bank && (
                 <View
                   style={[
                     Styles.backgroundColorWhite,
