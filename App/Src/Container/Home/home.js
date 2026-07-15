@@ -418,12 +418,15 @@ const Home = () => {
                             </View>
                         }
 
-                        {/* Continue-KYC CTA right below the banner for any
-                            in-progress KYC status (1=resume, 2=failed,
-                            3=verifying, 4=success-pending-investor-creation).
-                            status 0 is rendered above the banner; status 5/6
-                            render nothing inside KycCards. */}
-                        {(kyc.status == 1 || kyc.status == 2 || kyc.status == 3 || kyc.status == 4) && (
+                        {/* Action nudge right below the banner for every
+                            pre-invested state (client enhancement: banner
+                            stays on top, the user's next action comes
+                            immediately under it, above the fund categories):
+                            0=create account, 1=resume KYC, 2=failed,
+                            3=verifying, 4=account created → start investing.
+                            5 (invested) renders nothing inside KycCards —
+                            those users get the My-investments section. */}
+                        {(kyc.status == 0 || kyc.status == 1 || kyc.status == 2 || kyc.status == 3 || kyc.status == 4) && (
                             <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                 <KycCards data={kyc} onCreateAccount={_handleAccountNavigation} />
                             </View>
@@ -539,16 +542,11 @@ const Home = () => {
 
                         </View>
 
-                                                {/* Account-opening CTA for fresh users (status=0):
-                            render at the very top so a user who hasn't even
-                            started signup sees "Create your account" before
-                            anything else. Mid-flow / fully-onboarded users
-                            see the normal banner carousel here instead. */}
-                        {kyc.status == 0 && (
-                            <View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
-                                <KycCards data={kyc} onCreateAccount={_handleAccountNavigation} />
-                            </View>
-                        )}
+                        {/* status=0 "Create your account" card used to render
+                            HERE — below the fund/basket sections — which is
+                            what the client kept reporting as the banner/CTA
+                            ordering bug. It now renders with the other
+                            KycCards directly below the banner. */}
 
                         {/* Explore funds of top AMC's */}
                         <View style={[Styles.paddingBottom80]}>

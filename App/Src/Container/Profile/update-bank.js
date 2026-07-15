@@ -29,6 +29,7 @@ import {CustomTextInput, DropdownList} from '../../Components/FormElement';
 import {PrimaryButton, LineButton} from '../../Components/Button';
 import {Store} from '../../../Store';
 import {Service} from '../../../Service';
+import {_getGeneralData} from '../../../Helper';
 
 export default function UpdateBank(props) {
   // useRef variables
@@ -44,8 +45,22 @@ export default function UpdateBank(props) {
   const [accountHolderName, setAccountHolderName] = useState('');
   const [accountHolderNameError, setAccountHolderNameError] = useState('');
   const [accountTypes, setAccountTypes] = useState(
-    Store.getState().Reducer.GENERAL_DATA.bank_account_types,
+    Store.getState().Reducer.GENERAL_DATA.bank_account_types || [],
   );
+
+  // GENERAL_DATA is only fetched by the onboarding/Settings screens, so a
+  // returning user who opens Bank accounts -> Edit directly gets an empty
+  // store and the Account-type sheet renders no options. Hydrate on mount.
+  useEffect(() => {
+    if (!accountTypes || accountTypes.length === 0) {
+      (async () => {
+        await _getGeneralData();
+        setAccountTypes(
+          Store.getState().Reducer.GENERAL_DATA.bank_account_types || [],
+        );
+      })();
+    }
+  }, []);
   const [accountTypeId, setAccountTypeId] = useState(null);
   const [accountTypeError, setAccountTypeError] = useState('');
   const [IFSCCode, setIFSCCode] = useState('');
