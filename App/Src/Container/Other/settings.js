@@ -320,7 +320,12 @@ export default function Settings() {
             userData.signup_progress_status ==
               'PERSONAL_DETAIL_ADDED' ? null : (
               <View>
-                {/* Bank details card */}
+                {/* Bank details card — guarded: profile/v2/get returns bank:null
+                    when the customer has no active primary bank (e.g. a user at
+                    EMAIL_VERIFIED/ADDRESS_ADDED who opens Settings before adding a
+                    bank), and the bank_name/mandates reads below are unguarded, so
+                    an unguarded render crashed the whole Settings screen. */}
+                {userData.bank && (
                 <View
                   style={[
                     Styles.backgroundColorWhite,
@@ -492,6 +497,7 @@ export default function Settings() {
                     </TouchableOpacity>
                   </View>
                 </View>
+                )}
               </View>
             )}
 
