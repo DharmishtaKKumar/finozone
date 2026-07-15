@@ -465,6 +465,7 @@ export default function Settings() {
               (userData.signup_progress_status == 'INVESTED' ||
                 userData.signup_progress_status == 'VERIFIED' ||
                 userData.signup_progress_status == 'ACCOUNT_CREATED' ||
+                userData.signup_progress_status == 'AUTH_PENDING' ||
                 userData.signup_progress_status == 'NOMINEE_UPDATE') && (
                 <View style={[Styles.paddingTop16]}>
                   <View
@@ -486,6 +487,7 @@ export default function Settings() {
                       </Text>
                       {userData.signup_progress_status == 'INVESTED' ||
                       userData.signup_progress_status == 'ACCOUNT_CREATED' ||
+                      userData.signup_progress_status == 'AUTH_PENDING' ||
                       userData.signup_progress_status == 'VERIFIED' ||
                       userData.signup_progress_status == 'NOMINEE_UPDATE' ? (
                         <TouchableOpacity
