@@ -30,6 +30,18 @@
 		<string>paytmmp</string>
 		<string>amazonpay</string>
 		<string>bhim</string>
+		<string>message</string>
+		<string>googlegmail</string>
+		<string>inbox-gmail</string>
+		<string>readdle-spark</string>
+		<string>airmail</string>
+		<string>ms-outlook</string>
+		<string>ymail</string>
+		<string>superhuman</string>
+		<string>yandexmail</string>
+		<string>fastmail</string>
+		<string>protonmail</string>
+		<string>szn-email</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

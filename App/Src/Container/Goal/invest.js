@@ -899,27 +899,19 @@ export default function Invest(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd,Styles.maxHeightkFull95, Styles.backgroundColorModal]}
+        <SafeAreaView style={[Styles.flexGrowOne,  Styles.backgroundColorModal]}
             edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.MODAL} />
 
-            {/* A3 fix: 'padding' on Android pushed the Invest/Create-mandate CTA
-                (which sits OUTSIDE the ScrollView) off-screen when the UPI list or
-                keyboard made the sheet tall. 'height' resizes instead, keeping the
-                button visible. */}
-            {/* Disable this avoider while the OTP modal is open: that modal's input
-                autoFocuses and raises the keyboard, and if this (still-mounted)
-                background avoider also reacts, the screen behind the modal
-                resizes/scrolls down and hides. The OTP modal has its own avoider.
-                The `key` remounts it when the modal opens/closes — without that, the
-                disabled avoider misses the keyboardDidHide fired while the modal was
-                up and stays stuck-collapsed (blank sheet) after closing. */}
+            
             <KeyboardAvoidingView key={otpModalVisible ? 'kav-otp-open' : 'kav-otp-closed'}
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={!otpModalVisible}
-                style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.padding16,Styles.maxHeightFull95]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite,  Styles.padding16, Styles.justifyFlexEnd]}>
+
+                <View style={[Styles.flexGrowOne, Styles.maxHeightFull95]}>
 
                 {/* name and closing */}
                 <View style={[Styles.rowSpace]}>
@@ -1169,6 +1161,7 @@ export default function Invest(props) {
                         </View>
                     )
                 }
+                </View>
             </KeyboardAvoidingView>
 
 

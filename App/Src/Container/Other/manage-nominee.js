@@ -663,23 +663,25 @@ export default function ManageNominee(props) {
         JSON.stringify(params),
       );
       if (response.status_code == 200) {
-        // _getProfile();
-        // navigation.navigate('settings');
         console.log(
           ' response.data.confirmation_link,:',
           response.data.confirmation_link,
         );
 
         Toast.show({type: 'success', text1: response.message});
-        navigation.navigate('webview', {
-          url: response.data.confirmation_link,
-          title: 'Nominee',
-          type: 7,
-          // from: investFrom,
-          // paramsData: params,
-          // amountType: amountType,
-          // orderId: response?.data?.order_id ?? '',
-        });
+        if (response.data?.confirmation_link) {
+          navigation.navigate('webview', {
+            url: response.data.confirmation_link,
+            title: 'Nominee',
+            type: 7,
+          });
+        } else {
+          // No confirmation link (e.g. opt-out, or no change needing e-sign) —
+          // nothing to show in a webview. Refresh profile and go back instead
+          // of pushing a WebView with an undefined uri (crashes RNCWebView).
+          await _getProfile();
+          navigation.goBack();
+        }
         setModalLoader(false);
         setOtpModalVisible(false);
       } else {

@@ -448,7 +448,11 @@ export default function DirectInvestment(props) {
             </ScrollView>
             <View style={[Styles.padding16]}>
               <PrimaryButton
-                label={'Invest Now'}
+                label={
+                  activeTab == 1 && summaryData.mandate_status == false
+                    ? 'Create Mandate'
+                    : 'Invest Now'
+                }
                 loading={apiLoading}
                 onPress={_handlePrimaryButton}
               />

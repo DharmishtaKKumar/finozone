@@ -198,7 +198,6 @@ export default function UpdateBank(props) {
       <SafeAreaView
         style={[
           Styles.flexOne,
-          Styles.justifyFlexEnd,
           {backgroundColor: 'transparent'},
         ]}
         edges= {['top']}>

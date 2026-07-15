@@ -7,8 +7,9 @@
  */
 
 import React, { useState, useEffect, createRef, useRef } from "react";
-import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import { openInbox } from "react-native-email-link";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -109,12 +110,25 @@ export default function VerifyOtpModal(props) {
         props.onClose(status);
     }
 
-    // Open the device's mail app — the email OTP is emailed, not sent over SMS,
-    // and users were waiting for an SMS. Best-effort: iOS opens Mail, Android the
-    // default mail app; if neither opens, the on-screen text still guides them.
+    // Open the device's mail app to its INBOX (not compose) — the email OTP
+    // is emailed, not sent over SMS, and users were waiting for an SMS.
+    // iOS: try Gmail directly first (most users), falling back to a picker
+    // of whatever mail apps are actually installed if Gmail isn't one of them.
+    // Android: react-native-email-link uses a native ACTION_MAIN +
+    // CATEGORY_APP_EMAIL intent — there's no per-app targeting on Android,
+    // but this already opens Gmail directly on the vast majority of devices
+    // since it's the default/only mail app there.
     const _openMail = async () => {
         try {
-            await Linking.openURL(Platform.OS === 'ios' ? 'message://' : 'mailto:');
+            if (Platform.OS === 'ios') {
+                try {
+                    await openInbox({ app: 'gmail' });
+                } catch (e) {
+                    await openInbox();
+                }
+            } else {
+                await openInbox();
+            }
         } catch (e) {
             Toast.show({ type: 'failure', text1: 'Please open your email app to view the OTP' });
         }

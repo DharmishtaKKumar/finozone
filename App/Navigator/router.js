@@ -265,6 +265,14 @@ function SignedIn() {
                 options={{
                     headerShown: false,
                     gestureEnabled: false,
+                    // Android-only: on the very first navigation to this modal
+                    // screen, react-native-screens' default detach-on-blur
+                    // optimization raced the slide-up transition, so the
+                    // screen flashed open and immediately reverted (worked
+                    // fine on retry, once the native screen state had
+                    // settled). Keeping the previous screen attached avoids
+                    // that race.
+                    detachPreviousScreen: false,
                     ...TransitionPresets.ModalSlideFromBottomIOS
                 }} />
             <Stack.Screen name='orders'
@@ -326,6 +334,9 @@ function SignedIn() {
                     presentation: 'transparentModal',
                     headerShown: false,
                     cardOverlayEnabled: false,
+                    // Same Android first-navigation flash/revert issue as
+                    // 'invest' below — see comment there.
+                    detachPreviousScreen: false,
                     ...TransitionPresets.ModalSlideFromBottomIOS
                 }} />
             <Stack.Screen name='edit-sip'
